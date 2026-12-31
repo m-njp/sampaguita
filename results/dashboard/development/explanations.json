@@ -1,0 +1,1184 @@
+{
+ "discrepancies": 66,
+ "dropped_reasons": {},
+ "grounded_rate_of_published": 1.0,
+ "label": "advisory: deterministically retrieved COA passages, every quote and amount verified by grounding.py",
+ "mode": "deterministic_citation_assembler",
+ "peak_vram_gb": 0.0,
+ "recall": {
+  "cases": 5,
+  "reviewed_page_cited": 4,
+  "reviewed_page_shown": 4
+ },
+ "records": [
+  {
+   "discrepancy": "Consolidated Due from Other Funds 1,162,327.74 and Due to Other Funds 1,163,817.06 do not eliminate; residual -1,489.32 (PARTIAL_IMBALANCE).",
+   "dropped": [],
+   "id": "reciprocal|Amulung|2014",
+   "kind": "reciprocal",
+   "links": [],
+   "pages": [
+    2
+   ],
+   "town": "Amulung",
+   "year": 2014
+  },
+  {
+   "discrepancy": "Consolidated Due from Other Funds 9,293,166.83 and Due to Other Funds 9,497,435.69 do not eliminate; residual -204,268.86 (IMBALANCE).",
+   "dropped": [],
+   "id": "reciprocal|Baggao|2014",
+   "kind": "reciprocal",
+   "links": [],
+   "pages": [
+    1,
+    2
+   ],
+   "town": "Baggao",
+   "year": 2014
+  },
+  {
+   "discrepancy": "Consolidated Due from Other Funds 0.00 and Due to Other Funds 52,382.00 do not eliminate; residual -52,382.00 (PARTIAL_IMBALANCE).",
+   "dropped": [],
+   "id": "reciprocal|Camalaniugan|2014",
+   "kind": "reciprocal",
+   "links": [
+    {
+     "account": "due_from_funds",
+     "amount": null,
+     "cause": "COA Executive Summary page 2 discusses due from funds relevant to the reciprocal check.",
+     "confidence": "medium",
+     "fund": "CONSOLIDATED",
+     "label": "advisory",
+     "matched": false,
+     "page": 2,
+     "quote": "Likewise, the audit was conducted to identify the practices that require compliance with laws, rules and regulations for the purpose of recommending measures to correct them IV. Independent Auditor’s Report on the Financial Statements We rendered a qualified opinion on the financial statements due to the failure of the GSO and the Municipal Accountant to reconcile the balance of the Land and building accounts, erroneous recording of Due from Officers and Employees instead of Advances to Officers and Employees and transferring the unexpended balance of the LDRRMF in"
+    },
+    {
+     "account": "due_from_funds",
+     "amount": null,
+     "cause": "COA Executive Summary page 2 discusses due from funds relevant to the reciprocal check.",
+     "confidence": "medium",
+     "fund": "CONSOLIDATED",
+     "label": "advisory",
+     "matched": false,
+     "page": 2,
+     "quote": "Independent Auditor’s Report on the Financial Statements We rendered a qualified opinion on the financial statements due to the failure of the GSO and the Municipal Accountant to reconcile the balance of the Land and building accounts, erroneous recording of Due from Officers and Employees instead of Advances to Officers and Employees and transferring the unexpended balance of the LDRRMF in the General fund books to the Trust Fund books, thus affecting the fair presentation of the accounts in the financial statements V."
+    }
+   ],
+   "pages": [
+    2
+   ],
+   "town": "Camalaniugan",
+   "year": 2014
+  },
+  {
+   "discrepancy": "Consolidated Due from Other Funds 379,202.11 and Due to Other Funds 911,727.71 do not eliminate; residual -532,525.60 (IMBALANCE).",
+   "dropped": [],
+   "id": "reciprocal|Claveria|2014",
+   "kind": "reciprocal",
+   "links": [
+    {
+     "account": "due_from_funds",
+     "amount": "4,262.97",
+     "cause": "COA Executive Summary page 2 discusses due from funds relevant to the reciprocal check.",
+     "confidence": "medium",
+     "fund": "CONSOLIDATED",
+     "label": "advisory",
+     "matched": false,
+     "page": 2,
+     "quote": "Comparative Statement of Funds Transfer to and from NGA’s, NGO’s and PO’s. 2014 2013 Increase/(Decrease) Fund Transferred to Other Agencies: Due from NGAs P 0.00 P 0.00 P 0.00 Due from GOCCs 0.00 0.00 0.00 Due from LGUs 4,262.97 4,262.97 0.00 Due from NGOs/Pos 0.00 0.00 0.00 Others 20,788.50 11,339.00 9,449.50 TOTAL P 25,051.47 P 15,601.97 P 9,449.50 Fund Received from Other Agencies: Due to Other NGAs P 4,587,391.52 P 1,987,365.10 P 2,600,026.42 Due to LGUs 2,273,900.00 1,649,317.76 624,582.24 Due to NGOs/POs 0.00 0.00 0.00 Others 828,395.53 3,122,415.80"
+    },
+    {
+     "account": "due_from_funds",
+     "amount": "4,262.97",
+     "cause": "COA Executive Summary page 2 discusses due from funds relevant to the reciprocal check.",
+     "confidence": "medium",
+     "fund": "CONSOLIDATED",
+     "label": "advisory",
+     "matched": false,
+     "page": 2,
+     "quote": "2014 2013 Increase/(Decrease) Fund Transferred to Other Agencies: Due from NGAs P 0.00 P 0.00 P 0.00 Due from GOCCs 0.00 0.00 0.00 Due from LGUs 4,262.97 4,262.97 0.00 Due from NGOs/Pos 0.00 0.00 0.00 Others 20,788.50 11,339.00 9,449.50 TOTAL P 25,051.47 P 15,601.97 P 9,449.50 Fund Received from Other Agencies: Due to Other NGAs P 4,587,391.52 P 1,987,365.10 P 2,600,026.42 Due to LGUs 2,273,900.00 1,649,317.76 624,582.24 Due to NGOs/POs 0.00 0.00 0.00 Others 828,395.53 3,122,415.80 (2,294,020.27) TOTAL P 7,689,687.05 P 6,759,098.66 P 930,588.39 Operational Highlights"
+    }
+   ],
+   "pages": [
+    2
+   ],
+   "town": "Claveria",
+   "year": 2014
+  },
+  {
+   "discrepancy": "Consolidated Due from Other Funds 1,651,425.22 and Due to Other Funds 1,362,206.04 do not eliminate; residual 289,219.18 (PARTIAL_IMBALANCE).",
+   "dropped": [],
+   "id": "reciprocal|Claveria|2015",
+   "kind": "reciprocal",
+   "links": [
+    {
+     "account": "due_from_funds",
+     "amount": "6,058,257.97",
+     "cause": "COA Executive Summary page 2 discusses due from funds relevant to the reciprocal check.",
+     "confidence": "medium",
+     "fund": "CONSOLIDATED",
+     "label": "advisory",
+     "matched": false,
+     "page": 2,
+     "quote": "Comparative Statement of Funds Transfer to and from NGA’s, NGO’s and PO’s. 2015 2014 Increase/(Decrease) Fund Transferred to Other Agencies: Due from NGAs P 0.00 P 0.00 P 0.00 Due from GOCCs 0.00 0.00 0.00 Due from LGUs 0.00 0.00 0.00 Due from NGOs/Pos 0.00 0.00 0.00 TOTAL P 0.00 P 0.00 P 0.00 Fund Received from Other Agencies: Due to Other NGAs P 6,058,257.97 P 4,587,391.52 P 1,470,866.45 Due to LGUs 2,847,908.20 2,273,900.00 574,008.20 Due to NGOs/Pos 0.00 0.00 0.00 TOTAL P 8,906,166.17 P 6,861,291.52 P 2,044,874.65 3."
+    }
+   ],
+   "pages": [
+    2,
+    3
+   ],
+   "town": "Claveria",
+   "year": 2015
+  },
+  {
+   "discrepancy": "Consolidated Due from Other Funds 454,872.29 and Due to Other Funds 179,463.38 do not eliminate; residual 275,408.91 (PARTIAL_IMBALANCE).",
+   "dropped": [],
+   "id": "reciprocal|Claveria|2016",
+   "kind": "reciprocal",
+   "links": [
+    {
+     "account": "due_from_funds",
+     "amount": "22,079,000.00",
+     "cause": "COA Executive Summary page 2 discusses due from funds relevant to the reciprocal check.",
+     "confidence": "medium",
+     "fund": "CONSOLIDATED",
+     "label": "advisory",
+     "matched": false,
+     "page": 2,
+     "quote": "Comparative Statement of Funds Transfer to and from NGA’s, NGO’s and PO’s. 2016 2015 Increase/(Decrease) Fund Transferred to Other Agencies: Due from NGAs P 0.00 P 0.00 P 0.00 Due from GOCCs 0.00 0.00 0.00 Due from LGUs 0.00 0.00 0.00 Due from NGOs/Pos 0.00 0.00 0.00 TOTAL P 0.00 P 0.00 P 0.00 Fund Received from Other Agencies: Due to Other NGAs P 22,079,000.00 P 6,058,257.97 P 16,020,742.03 Due to LGUs 0.00 2,847,908.20 (2,847,908.20) Due to NGOs/Pos 0.00 0.00 0.00 TOTAL P 22,079,000.00 P 8,906,166.17 P 13,172,833.83 3."
+    }
+   ],
+   "pages": [
+    2,
+    3
+   ],
+   "town": "Claveria",
+   "year": 2016
+  },
+  {
+   "discrepancy": "Consolidated Due from Other Funds 570,865.98 and Due to Other Funds 2,802,345.94 do not eliminate; residual -2,231,479.96 (PARTIAL_IMBALANCE).",
+   "dropped": [],
+   "id": "reciprocal|Enrile|2016",
+   "kind": "reciprocal",
+   "links": [],
+   "pages": [
+    2
+   ],
+   "town": "Enrile",
+   "year": 2016
+  },
+  {
+   "discrepancy": "Consolidated Due from Other Funds 1,278,468.64 and Due to Other Funds 1,278,453.96 do not eliminate; residual 14.68 (PARTIAL_IMBALANCE).",
+   "dropped": [],
+   "id": "reciprocal|Enrile|2018",
+   "kind": "reciprocal",
+   "links": [],
+   "pages": [
+    5
+   ],
+   "town": "Enrile",
+   "year": 2018
+  },
+  {
+   "discrepancy": "Consolidated Due from Other Funds 10,139,276.73 and Due to Other Funds 8,176,033.63 do not eliminate; residual 1,963,243.10 (IMBALANCE).",
+   "dropped": [],
+   "id": "reciprocal|Enrile|2022",
+   "kind": "reciprocal",
+   "links": [],
+   "pages": [
+    2
+   ],
+   "town": "Enrile",
+   "year": 2022
+  },
+  {
+   "discrepancy": "Consolidated Due from Other Funds 340,632.69 and Due to Other Funds 128,719.97 do not eliminate; residual 211,912.72 (PARTIAL_IMBALANCE).",
+   "dropped": [],
+   "id": "reciprocal|Iguig|2023",
+   "kind": "reciprocal",
+   "links": [],
+   "pages": [
+    2,
+    3
+   ],
+   "town": "Iguig",
+   "year": 2023
+  },
+  {
+   "discrepancy": "Consolidated Due from Other Funds 51,318.20 and Due to Other Funds 59,303.57 do not eliminate; residual -7,985.37 (PARTIAL_IMBALANCE).",
+   "dropped": [],
+   "id": "reciprocal|Pamplona|2015",
+   "kind": "reciprocal",
+   "links": [
+    {
+     "account": "due_from_funds",
+     "amount": "6,050,000.00",
+     "cause": "COA Executive Summary page 2 discusses due from funds relevant to the reciprocal check.",
+     "confidence": "medium",
+     "fund": "CONSOLIDATED",
+     "label": "advisory",
+     "matched": false,
+     "page": 2,
+     "quote": "Statement of Funds Transfer to and from NGA’s, NGO’s and PO’s. 2015 2014 Increase/(Decrease) Fund Transferred to Other Agencies: Due from NGAs P 0.00 0.00 P 0.00 Due from GOCCs 0.00 0.00 0.00 Due from LGUs 6,050,000.00 0.00 6,050,000.00 Due from NGOs/POs 0.00 0.00 0.00 Others 0.00 0.00 0.00 TOTAL P 6,050,000.00 0.00 P 6,050,000.00 Fund Received from Other Agencies: Due to Other NGAs P 8,346,320.00 P 8,179,010.50 P 167,309.50 Due to LGUs 250,000.00 0.00 250,000.00 Due to NGOs/POs 0.00 0.00 0.00 Others 0.00 0.00 0.00 TOTAL P 8,596,320.00 P 8,179,010.50 P 417,309.50 3."
+    }
+   ],
+   "pages": [
+    2
+   ],
+   "town": "Pamplona",
+   "year": 2015
+  },
+  {
+   "discrepancy": "Consolidated Due from Other Funds 10,198,306.82 and Due to Other Funds 7,847,240.58 do not eliminate; residual 2,351,066.24 (IMBALANCE).",
+   "dropped": [],
+   "id": "reciprocal|Piat|2014",
+   "kind": "reciprocal",
+   "links": [],
+   "pages": [
+    1,
+    2
+   ],
+   "town": "Piat",
+   "year": 2014
+  },
+  {
+   "discrepancy": "Consolidated Due from Other Funds 370,481.36 and Due to Other Funds 343,347.06 do not eliminate; residual 27,134.30 (IMBALANCE).",
+   "dropped": [],
+   "id": "reciprocal|Santa Praxedes|2014",
+   "kind": "reciprocal",
+   "links": [
+    {
+     "account": "due_from_funds",
+     "amount": "9,962,460.00",
+     "cause": "COA Executive Summary page 2 discusses due from funds relevant to the reciprocal check.",
+     "confidence": "medium",
+     "fund": "CONSOLIDATED",
+     "label": "advisory",
+     "matched": false,
+     "page": 2,
+     "quote": "Comparative Statement of Funds Transfer to and from NGA’s, NGO’s and PO’s. 2014 2013 Increase/(Decrease) Fund Transferred to Other Agencies: Due from NGAs 0.00 0.00 0.00 Due from GOCCs 0.00 0.00 0.00 Due from LGUs 0.00 0.00 0.00 Due from NGOs/POs 0.00 0.00 0.00 Others 0.00 0.00 0.00 TOTAL 0.00 0.00 0.00 Fund Received from Other Agencies: Due to Other NGAs P 9,962,460.00 P 3,734,675.00 P 6,227,785.00 Due to LGUs 3,851,481.54 3,436,531.83 414,949.71 Due to NGOs/POs 0.00 0.00 0.00 Others 0.00 0.00 0.00 TOTAL P 13,813,941.54 P 7,171,206.83 P 6,642,734.71 Operational"
+    },
+    {
+     "account": "due_from_funds",
+     "amount": "9,962,460.00",
+     "cause": "COA Executive Summary page 2 discusses due from funds relevant to the reciprocal check.",
+     "confidence": "medium",
+     "fund": "CONSOLIDATED",
+     "label": "advisory",
+     "matched": false,
+     "page": 2,
+     "quote": "2014 2013 Increase/(Decrease) Fund Transferred to Other Agencies: Due from NGAs 0.00 0.00 0.00 Due from GOCCs 0.00 0.00 0.00 Due from LGUs 0.00 0.00 0.00 Due from NGOs/POs 0.00 0.00 0.00 Others 0.00 0.00 0.00 TOTAL 0.00 0.00 0.00 Fund Received from Other Agencies: Due to Other NGAs P 9,962,460.00 P 3,734,675.00 P 6,227,785.00 Due to LGUs 3,851,481.54 3,436,531.83 414,949.71 Due to NGOs/POs 0.00 0.00 0.00 Others 0.00 0.00 0.00 TOTAL P 13,813,941.54 P 7,171,206.83 P 6,642,734.71 Operational Highlights Major Activities/Programs/Projects Target Accomplishments % of"
+    }
+   ],
+   "pages": [
+    2
+   ],
+   "town": "Santa Praxedes",
+   "year": 2014
+  },
+  {
+   "discrepancy": "Consolidated Due from Other Funds 359,261.09 and Due to Other Funds 371,639.91 do not eliminate; residual -12,378.82 (PARTIAL_IMBALANCE).",
+   "dropped": [],
+   "id": "reciprocal|Santa Praxedes|2015",
+   "kind": "reciprocal",
+   "links": [
+    {
+     "account": "due_from_funds",
+     "amount": "304,676.00",
+     "cause": "COA Executive Summary page 2 discusses due from funds relevant to the reciprocal check.",
+     "confidence": "medium",
+     "fund": "CONSOLIDATED",
+     "label": "advisory",
+     "matched": false,
+     "page": 2,
+     "quote": "Comparative Statement of Funds Transfer to and from NGA’s, NGO’s and PO’s. 2015 2014 Increase/(Decrease) Fund Transferred to Other Agencies: Due from NGAs 304,676.00 0.00 304,676.00 Due from GOCCs 0.00 0.00 0.00 Due from LGUs 16,660.22 0.00 16,660.22 Due from NGOs/POs 0.00 0.00 0.00 TOTAL 321,336.22 0.00 321,336.22 Fund Received from Other Agencies: Due to Other NGAs P 7,640,166.08 P 9,962,460.00 P (2,322,293.92) Due to LGUs 1,347,871.41 3,851,481.54 (2,503,610.13) Due to NGOs/POs 0.00 0.00 0.00 TOTAL P 8,988,037.49 P 13,813,941.54 P (4,825,904.05) 3."
+    }
+   ],
+   "pages": [
+    2,
+    3
+   ],
+   "town": "Santa Praxedes",
+   "year": 2015
+  },
+  {
+   "discrepancy": "Consolidated Due from Other Funds 356,250.00 and Due to Other Funds 0.00 do not eliminate; residual 356,250.00 (PARTIAL_IMBALANCE).",
+   "dropped": [],
+   "id": "reciprocal|Santa Praxedes|2016",
+   "kind": "reciprocal",
+   "links": [
+    {
+     "account": "due_from_funds",
+     "amount": "304,676.00",
+     "cause": "COA Executive Summary page 2 discusses due from funds relevant to the reciprocal check.",
+     "confidence": "medium",
+     "fund": "CONSOLIDATED",
+     "label": "advisory",
+     "matched": false,
+     "page": 2,
+     "quote": "Comparative Statement of Funds Transfer to and from NGA’s, NGO’s and PO’s. 2016 2015 Increase/(Decrease) Fund Transferred to Other Agencies: Due from NGAs 0.00 304,676.00 P (304,676.00) Due from GOCCs 0.00 0.00 0.00 Due from LGUs 0.00 16,660.22 (16,660.22) Due from NGOs/POs 0.00 0.00 0.00 TOTAL 321,336.22 P 321,336.22 Fund Received from Other Agencies: Due to Other NGAs P 23,400,261.82 P 7,640,166.08 P 15,760,095.74 Due to LGUs 2,572,509.24 1,347,871.41 1,224,637.83 Due to NGOs/POs 0.00 0.00 0.00 TOTAL P 25,972,771.06 P 8,988,037.49 P 16,984,733.57 3."
+    }
+   ],
+   "pages": [
+    2,
+    3
+   ],
+   "town": "Santa Praxedes",
+   "year": 2016
+  },
+  {
+   "discrepancy": "Consolidated Due from Other Funds 20,000.00 and Due to Other Funds 983,588.93 do not eliminate; residual -963,588.93 (PARTIAL_IMBALANCE).",
+   "dropped": [],
+   "id": "reciprocal|Santo Niño|2014",
+   "kind": "reciprocal",
+   "links": [],
+   "pages": [
+    3
+   ],
+   "town": "Santo Niño",
+   "year": 2014
+  },
+  {
+   "discrepancy": "Consolidated Due from Other Funds 50,971,231.68 and Due to Other Funds 3,334,057.46 do not eliminate; residual 47,637,174.22 (IMBALANCE).",
+   "dropped": [],
+   "id": "reciprocal|Santo Niño|2025",
+   "kind": "reciprocal",
+   "links": [
+    {
+     "account": "due_from_funds",
+     "amount": null,
+     "cause": "COA Executive Summary page 3 discusses due from funds relevant to the reciprocal check.",
+     "confidence": "medium",
+     "fund": "CONSOLIDATED",
+     "label": "advisory",
+     "matched": false,
+     "page": 3,
+     "quote": "Independent Auditor’s Report on the Financial Statements The Auditor rendered a qualified opinion on the fair presentation of the financial statements of the Municipality of Sto. Niño, Cagayan for the year-ended December 31, 2025, due to: (a) a discrepancy of ₱31.588 million between the book and bank balances of the Cash in Bank-Local Currency, Current Account; (b) a discrepancy between the balances of reciprocal accounts Due from Other Funds and Due to Other Funds amounting to ₱47.637 million; (c) unreconciled PPE balances between accounting and property records"
+    },
+    {
+     "account": "due_from_funds",
+     "amount": null,
+     "cause": "COA Executive Summary page 3 discusses due from funds relevant to the reciprocal check.",
+     "confidence": "medium",
+     "fund": "CONSOLIDATED",
+     "label": "advisory",
+     "matched": false,
+     "page": 3,
+     "quote": "Niño, Cagayan for the year-ended December 31, 2025, due to: (a) a discrepancy of ₱31.588 million between the book and bank balances of the Cash in Bank-Local Currency, Current Account; (b) a discrepancy between the balances of reciprocal accounts Due from Other Funds and Due to Other Funds amounting to ₱47.637 million; (c) unreconciled PPE balances between accounting and property records amounting to ₱202.242 million; and (d) unreconciled balance of Trust Liabilities-Disaster Risk Reduction and Management Fund accounts amounting to ₱2.360 million."
+    }
+   ],
+   "pages": [
+    3,
+    4
+   ],
+   "town": "Santo Niño",
+   "year": 2025
+  },
+  {
+   "discrepancy": "Consolidated Due from Other Funds 7,279,809.02 and Due to Other Funds 6,360,603.35 do not eliminate; residual 919,205.67 (PARTIAL_IMBALANCE).",
+   "dropped": [],
+   "id": "reciprocal|Tuao|2023",
+   "kind": "reciprocal",
+   "links": [],
+   "pages": [
+    3
+   ],
+   "town": "Tuao",
+   "year": 2023
+  },
+  {
+   "discrepancy": "Consolidated Due from Other Funds 443,168,531.24 and Due to Other Funds 444,382,300.73 do not eliminate; residual -1,213,769.49 (IMBALANCE).",
+   "dropped": [],
+   "id": "reciprocal|Tuguegarao City|2014",
+   "kind": "reciprocal",
+   "links": [],
+   "pages": [
+    2
+   ],
+   "town": "Tuguegarao City",
+   "year": 2014
+  },
+  {
+   "discrepancy": "LDRRMF transfer from the General Fund not found against the Trust Fund DRRMF closing balance 35,133,860.98 (CONFLICT).",
+   "dropped": [],
+   "id": "drrmf|Baggao|2023",
+   "kind": "drrmf",
+   "links": [
+    {
+     "account": "transfers",
+     "amount": null,
+     "cause": "COA Executive Summary page 4 discusses transfers relevant to the drrmf check.",
+     "confidence": "medium",
+     "fund": "TF",
+     "label": "advisory",
+     "matched": false,
+     "page": 4,
+     "quote": "The balance of Due from National Government Agencies (NGAS) account in the amount of P0.713 million have remained outstanding for 5 years now. We recommended the Management to: a. instruct the Municipal Accountant to reconcile with CVMC records for the remaining balance of the Due from NGAS account relative to the Point of Care sponsored program, to present fairly the said account in the FS pursuant to Paragraph 27 of IPSAS; b. cause the formal termination of the agreement to recover the receivable balance transferred to CVMC to generate additional funds to LGU for"
+    },
+    {
+     "account": "transfers",
+     "amount": null,
+     "cause": "COA Executive Summary page 4 discusses transfers relevant to the drrmf check.",
+     "confidence": "medium",
+     "fund": "TF",
+     "label": "advisory",
+     "matched": false,
+     "page": 4,
+     "quote": "We recommended the Management to: a. instruct the Municipal Accountant to reconcile with CVMC records for the remaining balance of the Due from NGAS account relative to the Point of Care sponsored program, to present fairly the said account in the FS pursuant to Paragraph 27 of IPSAS; b. cause the formal termination of the agreement to recover the receivable balance transferred to CVMC to generate additional funds to LGU for the delivery of basic services to constituents; and c. moving forward, refrain from making advance payment for services not yet rendered or for"
+    }
+   ],
+   "pages": [
+    2,
+    4
+   ],
+   "town": "Baggao",
+   "year": 2023
+  },
+  {
+   "discrepancy": "LDRRMF transfer from the General Fund 1,024,387.59 against the Trust Fund DRRMF closing balance 691,311.37 (CLOSING_BELOW_SENDER).",
+   "dropped": [],
+   "id": "drrmf|Rizal|2023",
+   "kind": "drrmf",
+   "links": [
+    {
+     "account": "transfers",
+     "amount": null,
+     "cause": "COA Executive Summary page 3 discusses transfers relevant to the drrmf check.",
+     "confidence": "medium",
+     "fund": "TF",
+     "label": "advisory",
+     "matched": false,
+     "page": 3,
+     "quote": "iii V. Independent Auditor’s Report on the Financial Statements The Auditor rendered a qualified opinion on the fair presentation of the financial statements of the LGU Rizal for the year-ended December 31, 2023, due to: a) erroneous recording of disbursements of fund transfers received from different NGAs and b) the erroneous recording of the LGU’s share from the collection of tobacco excise taxes under the account Due to NGAs, instead of the Share from Tobacco Excise Tax account."
+    },
+    {
+     "account": "transfers",
+     "amount": null,
+     "cause": "COA Executive Summary page 3 discusses transfers relevant to the drrmf check.",
+     "confidence": "medium",
+     "fund": "TF",
+     "label": "advisory",
+     "matched": false,
+     "page": 3,
+     "quote": "Fund transfers received by the LGU Rizal from different National Government Agencies (NGAs) and other Local Government Units (LGUs), totaling to P8.593 million remained unliquidated as at year-end, despite the fulfillment of its purpose."
+    }
+   ],
+   "pages": [
+    3
+   ],
+   "town": "Rizal",
+   "year": 2023
+  },
+  {
+   "discrepancy": "LDRRMF transfer from the General Fund 377,615.12 against the Trust Fund DRRMF closing balance 310,106.87 (CLOSING_BELOW_SENDER).",
+   "dropped": [],
+   "id": "drrmf|Rizal|2025",
+   "kind": "drrmf",
+   "links": [
+    {
+     "account": "drrmf",
+     "amount": "377,615.12",
+     "cause": "COA Executive Summary page 3 cites drrmf with matching amount 377,615.12.",
+     "confidence": "high",
+     "fund": "TF",
+     "label": "advisory",
+     "matched": true,
+     "page": 3,
+     "quote": "Our audit of the financial statements of the Municipality disclosed misstatements totaling to ₱19,845,144.27, in absolute value, which is material to modify the auditor’s opinion based on the overall planning materiality threshold, summarized as follows: Accounts Asset Liability Prior Period Adjustment/ Revenue/ Expense Total Construction In Progress ₱ 18,068,000.00 ₱ - ₱ - ₱ 18,068,000.00 Accounts Payable - 1,399,529.15 - 1,399,529.15 Trust Liabilities – DRRMF account - 377,615.12 -377,615.12 Total ₱ 18,068,000.00 ₱ 1,777,144.27 ₱ - ₱ 19,845,144.27 As a result, the"
+    },
+    {
+     "account": "transfers",
+     "amount": "377,615.12",
+     "cause": "COA Executive Summary page 4 cites transfers with matching amount 377,615.12.",
+     "confidence": "high",
+     "fund": "TF",
+     "label": "advisory",
+     "matched": true,
+     "page": 4,
+     "quote": "3. The transfer of unspent Quick Response Fund and 70% Mitigation Fund-Maintenance and Other Operating Expenses balances amounting to P377,615.12 was not recognized in the Trust Fund books at year-end,"
+    }
+   ],
+   "pages": [
+    3,
+    4
+   ],
+   "town": "Rizal",
+   "year": 2025
+  },
+  {
+   "discrepancy": "LDRRMF transfer from the General Fund 500,571.53 against the Trust Fund DRRMF closing balance 274,642.66 (CLOSING_BELOW_SENDER).",
+   "dropped": [],
+   "id": "drrmf|Solana|2018",
+   "kind": "drrmf",
+   "links": [
+    {
+     "account": "transfers",
+     "amount": "5,408,858.91",
+     "cause": "COA Executive Summary page 4 discusses transfers relevant to the drrmf check.",
+     "confidence": "medium",
+     "fund": "TF",
+     "label": "advisory",
+     "matched": false,
+     "page": 4,
+     "quote": "8. School buildings and other structures, equipment, furniture and fixtures, with total net book value of Ᵽ5,408,858.91, are carried in the books of accounts of the Municipality, instead of these being transferred to the Schools Division Office/Department of Education, which is contrary to International Public Sector Accounting Standards 17 - Property, Plant and Equipment."
+    }
+   ],
+   "pages": [
+    1,
+    4
+   ],
+   "town": "Solana",
+   "year": 2018
+  },
+  {
+   "discrepancy": "LDRRMF transfer from the General Fund 3,680,165.78 against the Trust Fund DRRMF closing balance 526,033.19 (CLOSING_BELOW_SENDER).",
+   "dropped": [],
+   "id": "drrmf|Solana|2019",
+   "kind": "drrmf",
+   "links": [
+    {
+     "account": "transfers",
+     "amount": "496,574.00",
+     "cause": "COA Executive Summary page 2 discusses transfers relevant to the drrmf check.",
+     "confidence": "medium",
+     "fund": "TF",
+     "label": "advisory",
+     "matched": false,
+     "page": 2,
+     "quote": "2019 2018 Increase/(Decrease) Funds Transferred to Other Agencies: NGAs 0.00 0.00 0.00 LGUs 496,574.00 3,440,000.00 (2,943,426.00) NGOs/POs 0.00 0.00 0.00 Others 0.00 0.00 0.00 Total P496,574.00 3,440,000.00 (P2,943,426.00) C."
+    },
+    {
+     "account": "transfers",
+     "amount": null,
+     "cause": "COA Executive Summary page 2 discusses transfers relevant to the drrmf check.",
+     "confidence": "medium",
+     "fund": "TF",
+     "label": "advisory",
+     "matched": false,
+     "page": 2,
+     "quote": "1445, thus the absolute title over the properties were not yet transferred to the Municipality."
+    }
+   ],
+   "pages": [
+    1,
+    2
+   ],
+   "town": "Solana",
+   "year": 2019
+  },
+  {
+   "discrepancy": "LDRRMF transfer from the General Fund 5,877,939.54 against the Trust Fund DRRMF closing balance 109,027.17 (CLOSING_BELOW_SENDER).",
+   "dropped": [],
+   "id": "drrmf|Solana|2022",
+   "kind": "drrmf",
+   "links": [
+    {
+     "account": "drrmf",
+     "amount": "5,877,939.54",
+     "cause": "COA Executive Summary page 3 cites drrmf with matching amount 5,877,939.54.",
+     "confidence": "high",
+     "fund": "TF",
+     "label": "advisory",
+     "matched": true,
+     "page": 3,
+     "quote": "Grants and Donations in Kind - - ₱16,311,722.38 16,311,722.38 Trust Liabilities-DRRMF - ₱5,877,939.54 - 5,877,939.54 Real Property Tax Receivable 2,684,405.46 - - 2,684,405.46 Deferred Real Property Tax;"
+    },
+    {
+     "account": "drrmf",
+     "amount": "5,877,939.54",
+     "cause": "COA Executive Summary page 4 cites drrmf with matching amount 5,877,939.54.",
+     "confidence": "high",
+     "fund": "TF",
+     "label": "advisory",
+     "matched": true,
+     "page": 4,
+     "quote": "Cash in Bank – Local Currency, Current Account ₱22,450,776.18 - 1 Medical, Dental and Laboratory Supplies Expenses; Grants and Donations in Kind 16,311,722.38 - 2 Trust Liabilities-DRRMF 5,877,939.54 - 5 Real Property Tax Receivable 2,684,405.46 - 4 Deferred Real Property Tax;"
+    }
+   ],
+   "pages": [
+    3,
+    4
+   ],
+   "town": "Solana",
+   "year": 2022
+  },
+  {
+   "discrepancy": "Unusual ratio: positive(sender-closing)/(abs(sender)+abs(closing)) is 0.9636, expected 0.0000; operands closing, sender.",
+   "dropped": [],
+   "id": "anomaly|0201527000-2022",
+   "kind": "anomaly",
+   "links": [
+    {
+     "account": "transfers",
+     "amount": "5,717,785.70",
+     "cause": "COA Executive Summary page 3 discusses transfers relevant to the anomaly check.",
+     "confidence": "medium",
+     "fund": "UNKNOWN",
+     "label": "advisory",
+     "matched": false,
+     "page": 3,
+     "quote": "Funds Transferred to Other Agencies 2022 2021 Increase/(Decrease) Due from NGAs ₱0.00 ₱0.00 ₱0.00 Due from LGUs 5,717,785.70 6,690,285.70 (972,500) Due from NGOs/POs 0.00 0.00 0.00 Due from Others 6,319,680.20 4,048,452.24 2,271,227.96 Total ₱12,037,465.9 ₱10,738,737.94 ₱1,298,727.96 D."
+    },
+    {
+     "account": "transfers",
+     "amount": "13,990,153.90",
+     "cause": "COA Executive Summary page 4 discusses transfers relevant to the anomaly check.",
+     "confidence": "medium",
+     "fund": "UNKNOWN",
+     "label": "advisory",
+     "matched": false,
+     "page": 4,
+     "quote": "Summary of Significant Observations and Recommendations 1. Notable provisions of the Memorandum of Agreement for the Construction of Solana Agricultural Trading Center, Lannig Solana project with a contract cost of P13,990,153.90 were not strictly complied with by the Municipality, thereby exposing it to the risk that it may no longer be considered for additional grants or fund transfers."
+    }
+   ],
+   "pages": [
+    3,
+    4
+   ],
+   "town": "Solana",
+   "year": 2022
+  },
+  {
+   "discrepancy": "Unusual ratio: positive(sender-closing)/(abs(sender)+abs(closing)) is 0.7499, expected 0.0000; operands closing, sender.",
+   "dropped": [],
+   "id": "anomaly|0201527000-2019",
+   "kind": "anomaly",
+   "links": [
+    {
+     "account": "transfers",
+     "amount": "496,574.00",
+     "cause": "COA Executive Summary page 2 discusses transfers relevant to the anomaly check.",
+     "confidence": "medium",
+     "fund": "UNKNOWN",
+     "label": "advisory",
+     "matched": false,
+     "page": 2,
+     "quote": "2019 2018 Increase/(Decrease) Funds Transferred to Other Agencies: NGAs 0.00 0.00 0.00 LGUs 496,574.00 3,440,000.00 (2,943,426.00) NGOs/POs 0.00 0.00 0.00 Others 0.00 0.00 0.00 Total P496,574.00 3,440,000.00 (P2,943,426.00) C."
+    },
+    {
+     "account": "transfers",
+     "amount": null,
+     "cause": "COA Executive Summary page 2 discusses transfers relevant to the anomaly check.",
+     "confidence": "medium",
+     "fund": "UNKNOWN",
+     "label": "advisory",
+     "matched": false,
+     "page": 2,
+     "quote": "1445, thus the absolute title over the properties were not yet transferred to the Municipality."
+    }
+   ],
+   "pages": [
+    1,
+    2
+   ],
+   "town": "Solana",
+   "year": 2019
+  },
+  {
+   "discrepancy": "Unusual ratio: positive(sender-closing)/(abs(sender)+abs(closing)) is 0.2914, expected 0.0000; operands closing, sender.",
+   "dropped": [],
+   "id": "anomaly|0201527000-2018",
+   "kind": "anomaly",
+   "links": [],
+   "pages": [
+    1,
+    2
+   ],
+   "town": "Solana",
+   "year": 2018
+  },
+  {
+   "discrepancy": "Unusual ratio: (due_from-due_to)/(abs(due_from)+abs(due_to)) is 0.8772, expected 0.0000; operands due_from, due_to.",
+   "dropped": [],
+   "id": "anomaly|0201526000-2025",
+   "kind": "anomaly",
+   "links": [
+    {
+     "account": "due_from_funds",
+     "amount": null,
+     "cause": "COA Executive Summary page 3 discusses due from funds relevant to the anomaly check.",
+     "confidence": "medium",
+     "fund": "UNKNOWN",
+     "label": "advisory",
+     "matched": false,
+     "page": 3,
+     "quote": "Independent Auditor’s Report on the Financial Statements The Auditor rendered a qualified opinion on the fair presentation of the financial statements of the Municipality of Sto. Niño, Cagayan for the year-ended December 31, 2025, due to: (a) a discrepancy of ₱31.588 million between the book and bank balances of the Cash in Bank-Local Currency, Current Account; (b) a discrepancy between the balances of reciprocal accounts Due from Other Funds and Due to Other Funds amounting to ₱47.637 million; (c) unreconciled PPE balances between accounting and property records"
+    },
+    {
+     "account": "due_from_funds",
+     "amount": null,
+     "cause": "COA Executive Summary page 3 discusses due from funds relevant to the anomaly check.",
+     "confidence": "medium",
+     "fund": "UNKNOWN",
+     "label": "advisory",
+     "matched": false,
+     "page": 3,
+     "quote": "Niño, Cagayan for the year-ended December 31, 2025, due to: (a) a discrepancy of ₱31.588 million between the book and bank balances of the Cash in Bank-Local Currency, Current Account; (b) a discrepancy between the balances of reciprocal accounts Due from Other Funds and Due to Other Funds amounting to ₱47.637 million; (c) unreconciled PPE balances between accounting and property records amounting to ₱202.242 million; and (d) unreconciled balance of Trust Liabilities-Disaster Risk Reduction and Management Fund accounts amounting to ₱2.360 million."
+    }
+   ],
+   "pages": [
+    3,
+    4
+   ],
+   "town": "Santo Niño",
+   "year": 2025
+  },
+  {
+   "discrepancy": "Unusual ratio: (prior_mooe-original_mooe)/abs(original_mooe) is -0.1651, expected 0.0000; operands original_mooe, prior_mooe.",
+   "dropped": [],
+   "id": "anomaly|0201501000-2016",
+   "kind": "anomaly",
+   "links": [
+    {
+     "account": "expenses",
+     "amount": "96,608,613.70",
+     "cause": "COA Executive Summary page 1 discusses expenses relevant to the anomaly check.",
+     "confidence": "low",
+     "fund": "UNKNOWN",
+     "label": "advisory",
+     "matched": false,
+     "page": 1,
+     "quote": "Income and Expenses 2016 2015 Increase (Decrease) Income 96,608,613.70 ₱88,349,529.58 ₱8,259,084.12 Expenses 77,647,053.70 73,534,653.26 4,112,400.44 c."
+    },
+    {
+     "account": "expenses",
+     "amount": "163,740.00",
+     "cause": "COA Executive Summary page 2 discusses expenses relevant to the anomaly check.",
+     "confidence": "low",
+     "fund": "UNKNOWN",
+     "label": "advisory",
+     "matched": false,
+     "page": 2,
+     "quote": "The significant findings and recommendations are as follows: 1. Travelling expenses claimed amounting to ₱163,740.00 during the “Seminar-Write shop of the Updating Revenue Code and Formulation of Market Code” on August 9 to 13, 2016 was not in accordance with the rates prescribed under Section 4 of the Executive Order No."
+    }
+   ],
+   "pages": [
+    1,
+    2
+   ],
+   "town": "Abulug",
+   "year": 2016
+  },
+  {
+   "discrepancy": "Unusual ratio: (prior_mooe-original_mooe)/abs(original_mooe) is -0.1214, expected 0.0000; operands original_mooe, prior_mooe.",
+   "dropped": [],
+   "id": "anomaly|0201529000-2016",
+   "kind": "anomaly",
+   "links": [
+    {
+     "account": "expenses",
+     "amount": "3,043,978,872.01",
+     "cause": "COA Executive Summary page 1 discusses expenses relevant to the anomaly check.",
+     "confidence": "low",
+     "fund": "UNKNOWN",
+     "label": "advisory",
+     "matched": false,
+     "page": 1,
+     "quote": "B. Highlights of Financial Information: The financial condition and results of operations of LGU-Tuguegarao City for CY 2016 with comparative figures for CY 2015, expressed in Philippine Peso, are as follows: Accounts 2016 2015 Increase/(Decrease) Assets 3,043,978,872.01 2,679,994,276.17 363,984,595.84 Liabilities 947,295,153.52 923,965,168.09 23,329,985.43 Government Equity 2,096,683,718.49 1,756,029,108.08 340,654,610.41 Income 772,974,071.61 707,365,303.55 65,608,768.06 Expense 522,806,566.73 465,756,974.99 57,049,591.74 Appropriation 825,147,446.00 733,585,068.00"
+    },
+    {
+     "account": "expenses",
+     "amount": "43,130,861.13",
+     "cause": "COA Executive Summary page 2 discusses expenses relevant to the anomaly check.",
+     "confidence": "low",
+     "fund": "UNKNOWN",
+     "label": "advisory",
+     "matched": false,
+     "page": 2,
+     "quote": "Summary of Significant Findings and Recommendations: 1. Disbursements totaling P43,130,861.13 for various projects were not supported with complete documentary requirements as prescribed under COA Circular No."
+    }
+   ],
+   "pages": [
+    1,
+    2
+   ],
+   "town": "Tuguegarao City",
+   "year": 2016
+  },
+  {
+   "discrepancy": "Unusual ratio: (prior_mooe-original_mooe)/abs(original_mooe) is -0.1215, expected 0.0000; operands original_mooe, prior_mooe.",
+   "dropped": [],
+   "id": "anomaly|0201505000-2018",
+   "kind": "anomaly",
+   "links": [
+    {
+     "account": "expenses",
+     "amount": "613,363,166.52",
+     "cause": "COA Executive Summary page 2 discusses expenses relevant to the anomaly check.",
+     "confidence": "low",
+     "fund": "UNKNOWN",
+     "label": "advisory",
+     "matched": false,
+     "page": 2,
+     "quote": "Equity 613,363,166.52 505,371,141.71 107,992,024.81 21.37% Financial Performance Income 212,493,958.32 197,712,108.15 14,781,850.17 7.48% Expense 134,516,980.32 114,244,926.65 20,272,053.67 17.74% Appropriations, Allotments and Obligation Appropriations 305,075,693.38 244,684,890.00 60,390,803.38 24.68% Allotments 393,575,693.38 244,684,890.00 148,890,803.38 60.85% Obligations 190,867,639.04 107,825,766.37 83,041,872.67 77.01% 3."
+    }
+   ],
+   "pages": [
+    2
+   ],
+   "town": "Aparri",
+   "year": 2018
+  },
+  {
+   "discrepancy": "Unusual ratio: (prior_mooe-original_mooe)/abs(original_mooe) is -0.0425, expected 0.0000; operands original_mooe, prior_mooe.",
+   "dropped": [],
+   "id": "anomaly|0201521000-2023",
+   "kind": "anomaly",
+   "links": [
+    {
+     "account": "expenses",
+     "amount": null,
+     "cause": "COA Executive Summary page 3 discusses expenses relevant to the anomaly check.",
+     "confidence": "medium",
+     "fund": "UNKNOWN",
+     "label": "advisory",
+     "matched": false,
+     "page": 3,
+     "quote": "iii V. Independent Auditor’s Report on the Financial Statements The Auditor rendered a qualified opinion on the fair presentation of the financial statements of the LGU Rizal for the year-ended December 31, 2023, due to: a) erroneous recording of disbursements of fund transfers received from different NGAs and b) the erroneous recording of the LGU’s share from the collection of tobacco excise taxes under the account Due to NGAs, instead of the Share from Tobacco Excise Tax account."
+    },
+    {
+     "account": "expenses",
+     "amount": "187,737,473.46",
+     "cause": "COA Executive Summary page 2 discusses expenses relevant to the anomaly check.",
+     "confidence": "low",
+     "fund": "UNKNOWN",
+     "label": "advisory",
+     "matched": false,
+     "page": 2,
+     "quote": "ii Accounts 2023 2022 Increase (Decrease) Total Government Equity P 187,737,473.46 P 169,535,815.19 P 18,201,658.27 Results of Operations Total Income P 136,842,656.46 P 143,289,819.88 P (6,447,163.42) Total Expenses P 120,227,627.92 P 119,664,378.18 P 563,249.74 Net Income P 16,615,028.54 P 23,625,441.70 P (7,010,413.16) IV."
+    }
+   ],
+   "pages": [
+    2,
+    3
+   ],
+   "town": "Rizal",
+   "year": 2023
+  },
+  {
+   "discrepancy": "Unusual ratio: (due_from-due_to)/(abs(due_from)+abs(due_to)) is 0.1303, expected 0.0000; operands due_from, due_to.",
+   "dropped": [],
+   "id": "anomaly|0201520000-2014",
+   "kind": "anomaly",
+   "links": [],
+   "pages": [
+    2,
+    3
+   ],
+   "town": "Piat",
+   "year": 2014
+  },
+  {
+   "discrepancy": "Unusual ratio: (prior_mooe-original_mooe)/abs(original_mooe) is -0.0647, expected 0.0000; operands original_mooe, prior_mooe.",
+   "dropped": [],
+   "id": "anomaly|0201506000-2025",
+   "kind": "anomaly",
+   "links": [
+    {
+     "account": "expenses",
+     "amount": "4,608,334.56",
+     "cause": "COA Executive Summary page 3 discusses expenses relevant to the anomaly check.",
+     "confidence": "medium",
+     "fund": "UNKNOWN",
+     "label": "advisory",
+     "matched": false,
+     "page": 3,
+     "quote": "Our audit of the financial statements of the Municipality of Baggao disclosed misstatements totaling P4,608,334.56 in absolute value as follows: Account Asset Liability Prior Period Adjustment/ Revenue/ Expense Total Insurance Expenses ₱ 2,143,125.45 ₱ 2,143,125.45 Repairs and Maintenance – Transportation Equipment 2,143,125.45 2,143,125.45 Medical, Dental and Laboratory Supplies Expenses 151,450.00 151,450.00 Information and Communication Technology Equipment (ICT) ₱ 151,450.00 151,450.00"
+    }
+   ],
+   "pages": [
+    2,
+    3
+   ],
+   "town": "Baggao",
+   "year": 2025
+  },
+  {
+   "discrepancy": "Unusual ratio: (prior_mooe-original_mooe)/abs(original_mooe) is -0.0509, expected 0.0000; operands original_mooe, prior_mooe.",
+   "dropped": [],
+   "id": "anomaly|0201528000-2025",
+   "kind": "anomaly",
+   "links": [
+    {
+     "account": "expenses",
+     "amount": "10,673,906.59",
+     "cause": "COA Executive Summary page 4 discusses expenses relevant to the anomaly check.",
+     "confidence": "medium",
+     "fund": "UNKNOWN",
+     "label": "advisory",
+     "matched": false,
+     "page": 4,
+     "quote": "iv Accounts Understatement Overstatement Observation No. Other Supplies and Materials Expenses 10,673,906.59 - 3 Medical, Dental and Laboratory Supplies Expenses 12,364.00 - 3 Food Supplies Expenses 167,036.00 - 3 Agricultural Supplies Expenses 182,961.69 - 3 Welfare Goods Expenses 3,583,186.00 - 3 Telephone Expenses 10,994.00 - 3 Internet Subscription Expenses 16,348.00 - 3 Prizes 1,399,575.00 - 3 Rent/Lease Expenses 5,654,712.50 - 3 Repairs and Maintenance – Machinery/Equipment 210,398.90 - 3 Repairs and Maintenance – Transportation Equipment 223,851.96 - 3"
+    },
+    {
+     "account": "expenses",
+     "amount": "79,630,760.54",
+     "cause": "COA Executive Summary page 3 discusses expenses relevant to the anomaly check.",
+     "confidence": "medium",
+     "fund": "UNKNOWN",
+     "label": "advisory",
+     "matched": false,
+     "page": 3,
+     "quote": "Our audit of the financial statements of the Municipality disclosed misstatements totaling to ₱79,630,760.54, in absolute value, which is material to modify the auditor’s opinion based on the overall planning materiality threshold, summarized as follows: Accounts Asset Liability Prior Period Adjustment/ Revenue/ Expense Total Cash in Bank - Local Currency, Current Account ₱ 438,836.83 ₱ - ₱ - ₱ 438,836.83 Guaranty/Security Deposits Payable - 7,709,232.12 - 7,709,232.12 Other Maintenance and Operating Expenses - - 49,897,212.10 49,897,212.10 Construction in"
+    }
+   ],
+   "pages": [
+    3,
+    4
+   ],
+   "town": "Tuao",
+   "year": 2025
+  },
+  {
+   "discrepancy": "Unusual ratio: (prior_mooe-original_mooe)/abs(original_mooe) is -0.0293, expected 0.0000; operands original_mooe, prior_mooe.",
+   "dropped": [],
+   "id": "anomaly|0201512000-2025",
+   "kind": "anomaly",
+   "links": [
+    {
+     "account": "expenses",
+     "amount": "548,906,709.26",
+     "cause": "COA Executive Summary page 2 discusses expenses relevant to the anomaly check.",
+     "confidence": "low",
+     "fund": "UNKNOWN",
+     "label": "advisory",
+     "matched": false,
+     "page": 2,
+     "quote": "ii Accounts 2025 2024 Increase/ (Decrease) Financial Condition: Assets ₱548,906,709.26 ₱475,408,223.49 ₱73,498,485.77 Liabilities 124,917,361.47 84,126,474.86 40,790,886.61 Government Equity 423,989,347.78 391,281,748.63 32,707,599.15 Results of Operation: Income 320,926,560.17 272,011,996.86 48,914,563.31 Expense 288,104,449.64 256,322,104.51 31,782,345.13 Net Income 32,822,110.53 15,689,892.35 17,132,218.18 Appropriations, Allotments and Obligations: Appropriations – Current 253,067,495.70 231,322,868.52 21,744,627.18 Allotments – Current 253,067,495.70"
+    }
+   ],
+   "pages": [
+    2,
+    5
+   ],
+   "town": "Enrile",
+   "year": 2025
+  },
+  {
+   "discrepancy": "Unusual ratio: (prior_mooe-original_mooe)/abs(original_mooe) is -0.0191, expected 0.0000; operands original_mooe, prior_mooe.",
+   "dropped": [],
+   "id": "anomaly|0201503000-2020",
+   "kind": "anomaly",
+   "links": [
+    {
+     "account": "expenses",
+     "amount": "188,154,279.78",
+     "cause": "COA Executive Summary page 1 discusses expenses relevant to the anomaly check.",
+     "confidence": "low",
+     "fund": "UNKNOWN",
+     "label": "advisory",
+     "matched": false,
+     "page": 1,
+     "quote": "On the other hand, income earned and expenses incurred during the year amounted to P188,154,279.78 and P157,562,114.26, which increased by 19.38% and 20.88%, respectively, from last year’s figures."
+    },
+    {
+     "account": "expenses",
+     "amount": "953,927.00",
+     "cause": "COA Executive Summary page 4 discusses expenses relevant to the anomaly check.",
+     "confidence": "low",
+     "fund": "UNKNOWN",
+     "label": "advisory",
+     "matched": false,
+     "page": 4,
+     "quote": "3. Purchased medical, dental and laboratory supplies costing P953,927.00 were taken up as outright expenses instead of inventories which were not in conformity with existing rules and regulations, hence, the affected accounts were not presented fairly in the books of accounts of the LGU."
+    }
+   ],
+   "pages": [
+    1,
+    4
+   ],
+   "town": "Allacapan",
+   "year": 2020
+  },
+  {
+   "discrepancy": "Unusual ratio: (due_from-due_to)/(abs(due_from)+abs(due_to)) is -0.4125, expected 0.0000; operands due_from, due_to.",
+   "dropped": [],
+   "id": "anomaly|0201511000-2014",
+   "kind": "anomaly",
+   "links": [
+    {
+     "account": "due_from_funds",
+     "amount": "4,262.97",
+     "cause": "COA Executive Summary page 2 discusses due from funds relevant to the anomaly check.",
+     "confidence": "medium",
+     "fund": "UNKNOWN",
+     "label": "advisory",
+     "matched": false,
+     "page": 2,
+     "quote": "Comparative Statement of Funds Transfer to and from NGA’s, NGO’s and PO’s. 2014 2013 Increase/(Decrease) Fund Transferred to Other Agencies: Due from NGAs P 0.00 P 0.00 P 0.00 Due from GOCCs 0.00 0.00 0.00 Due from LGUs 4,262.97 4,262.97 0.00 Due from NGOs/Pos 0.00 0.00 0.00 Others 20,788.50 11,339.00 9,449.50 TOTAL P 25,051.47 P 15,601.97 P 9,449.50 Fund Received from Other Agencies: Due to Other NGAs P 4,587,391.52 P 1,987,365.10 P 2,600,026.42 Due to LGUs 2,273,900.00 1,649,317.76 624,582.24 Due to NGOs/POs 0.00 0.00 0.00 Others 828,395.53 3,122,415.80"
+    },
+    {
+     "account": "due_from_funds",
+     "amount": "4,262.97",
+     "cause": "COA Executive Summary page 2 discusses due from funds relevant to the anomaly check.",
+     "confidence": "medium",
+     "fund": "UNKNOWN",
+     "label": "advisory",
+     "matched": false,
+     "page": 2,
+     "quote": "2014 2013 Increase/(Decrease) Fund Transferred to Other Agencies: Due from NGAs P 0.00 P 0.00 P 0.00 Due from GOCCs 0.00 0.00 0.00 Due from LGUs 4,262.97 4,262.97 0.00 Due from NGOs/Pos 0.00 0.00 0.00 Others 20,788.50 11,339.00 9,449.50 TOTAL P 25,051.47 P 15,601.97 P 9,449.50 Fund Received from Other Agencies: Due to Other NGAs P 4,587,391.52 P 1,987,365.10 P 2,600,026.42 Due to LGUs 2,273,900.00 1,649,317.76 624,582.24 Due to NGOs/POs 0.00 0.00 0.00 Others 828,395.53 3,122,415.80 (2,294,020.27) TOTAL P 7,689,687.05 P 6,759,098.66 P 930,588.39 Operational Highlights"
+    }
+   ],
+   "pages": [
+    2,
+    3
+   ],
+   "town": "Claveria",
+   "year": 2014
+  },
+  {
+   "discrepancy": "Unusual ratio: (due_from-due_to)/(abs(due_from)+abs(due_to)) is 0.0380, expected 0.0000; operands due_from, due_to.",
+   "dropped": [],
+   "id": "anomaly|0201524000-2014",
+   "kind": "anomaly",
+   "links": [
+    {
+     "account": "due_from_funds",
+     "amount": "9,962,460.00",
+     "cause": "COA Executive Summary page 2 discusses due from funds relevant to the anomaly check.",
+     "confidence": "medium",
+     "fund": "UNKNOWN",
+     "label": "advisory",
+     "matched": false,
+     "page": 2,
+     "quote": "Comparative Statement of Funds Transfer to and from NGA’s, NGO’s and PO’s. 2014 2013 Increase/(Decrease) Fund Transferred to Other Agencies: Due from NGAs 0.00 0.00 0.00 Due from GOCCs 0.00 0.00 0.00 Due from LGUs 0.00 0.00 0.00 Due from NGOs/POs 0.00 0.00 0.00 Others 0.00 0.00 0.00 TOTAL 0.00 0.00 0.00 Fund Received from Other Agencies: Due to Other NGAs P 9,962,460.00 P 3,734,675.00 P 6,227,785.00 Due to LGUs 3,851,481.54 3,436,531.83 414,949.71 Due to NGOs/POs 0.00 0.00 0.00 Others 0.00 0.00 0.00 TOTAL P 13,813,941.54 P 7,171,206.83 P 6,642,734.71 Operational"
+    },
+    {
+     "account": "due_from_funds",
+     "amount": "9,962,460.00",
+     "cause": "COA Executive Summary page 2 discusses due from funds relevant to the anomaly check.",
+     "confidence": "medium",
+     "fund": "UNKNOWN",
+     "label": "advisory",
+     "matched": false,
+     "page": 2,
+     "quote": "2014 2013 Increase/(Decrease) Fund Transferred to Other Agencies: Due from NGAs 0.00 0.00 0.00 Due from GOCCs 0.00 0.00 0.00 Due from LGUs 0.00 0.00 0.00 Due from NGOs/POs 0.00 0.00 0.00 Others 0.00 0.00 0.00 TOTAL 0.00 0.00 0.00 Fund Received from Other Agencies: Due to Other NGAs P 9,962,460.00 P 3,734,675.00 P 6,227,785.00 Due to LGUs 3,851,481.54 3,436,531.83 414,949.71 Due to NGOs/POs 0.00 0.00 0.00 Others 0.00 0.00 0.00 TOTAL P 13,813,941.54 P 7,171,206.83 P 6,642,734.71 Operational Highlights Major Activities/Programs/Projects Target Accomplishments % of"
+    }
+   ],
+   "pages": [
+    2
+   ],
+   "town": "Santa Praxedes",
+   "year": 2014
+  },
+  {
+   "discrepancy": "Unusual ratio: (prior_expenses-original_expenses)/abs(original_expenses) is 0.0459, expected 0.0000; operands original_expenses, prior_expenses.",
+   "dropped": [],
+   "id": "anomaly|0201516000-2018",
+   "kind": "anomaly",
+   "links": [
+    {
+     "account": "expenses",
+     "amount": null,
+     "cause": "COA Executive Summary page 3 discusses expenses relevant to the anomaly check.",
+     "confidence": "medium",
+     "fund": "UNKNOWN",
+     "label": "advisory",
+     "matched": false,
+     "page": 3,
+     "quote": "2015- 009 dated December 1, 2015 resulting in the overstatement of the “Other Maintenance and Other Operating Expenses” account and understating other appropriate expense accounts in the financial statements."
+    },
+    {
+     "account": "expenses",
+     "amount": "13,529,103.50",
+     "cause": "COA Executive Summary page 3 discusses expenses relevant to the anomaly check.",
+     "confidence": "low",
+     "fund": "UNKNOWN",
+     "label": "advisory",
+     "matched": false,
+     "page": 3,
+     "quote": "Various expenses amounting to P13,529,103.50 were classified as “Other Maintenance and Operating Expenses” account instead of the appropriate expense accounts contrary to Annexes A and B of the COA Circular No."
+    }
+   ],
+   "pages": [
+    3,
+    4
+   ],
+   "town": "Lal-Lo",
+   "year": 2018
+  },
+  {
+   "discrepancy": "Unusual ratio: (prior_expenses-original_expenses)/abs(original_expenses) is 0.0268, expected 0.0000; operands original_expenses, prior_expenses.",
+   "dropped": [],
+   "id": "anomaly|0201506000-2022",
+   "kind": "anomaly",
+   "links": [
+    {
+     "account": "expenses",
+     "amount": "145,365,136.20",
+     "cause": "COA Executive Summary page 3 discusses expenses relevant to the anomaly check.",
+     "confidence": "medium",
+     "fund": "UNKNOWN",
+     "label": "advisory",
+     "matched": false,
+     "page": 3,
+     "quote": "Our audit of the financial statements of the Municipality of Baggao disclosed misstatements totaling P145,365,136.20 in absolute value as follows: No. Account Asset Liability Revenue/ Expenses Total 1 PPE Accounts 65,993,334.79 65,993,334.79 2 Real Property Tax Receivable 25,162,313.45 25,162,313.45 3 Special Education Tax Receivable 25,162,313.45 25,162,313.45 4 Grants and Donations in Kind 16,681,179.91 16,681,179.91 5 Receipt from Market Operation 4,222,495.23 4,222,495.23 6 Construction in Progress (CIP) – Infrastructure Assets 2,091,832.59 2,091,832.59 7 Trust"
+    },
+    {
+     "account": "expenses",
+     "amount": "65,993,334.79",
+     "cause": "COA Executive Summary page 3 discusses expenses relevant to the anomaly check.",
+     "confidence": "low",
+     "fund": "UNKNOWN",
+     "label": "advisory",
+     "matched": false,
+     "page": 3,
+     "quote": "Account Asset Liability Revenue/ Expenses Total 1 PPE Accounts 65,993,334.79 65,993,334.79 2 Real Property Tax Receivable 25,162,313.45 25,162,313.45 3 Special Education Tax Receivable 25,162,313.45 25,162,313.45 4 Grants and Donations in Kind 16,681,179.91 16,681,179.91 5 Receipt from Market Operation 4,222,495.23 4,222,495.23 6 Construction in Progress (CIP) – Infrastructure Assets 2,091,832.59 2,091,832.59 7 Trust Liabilities - LDRRMF 2,043,808.38 2,043,808.38 8 Other Receivables 998,116.45 998,116.45 9 Deferred Real Property Tax 920,436.38 920,436.38 9 Deferred"
+    }
+   ],
+   "pages": [
+    2,
+    3
+   ],
+   "town": "Baggao",
+   "year": 2022
+  },
+  {
+   "discrepancy": "Unusual ratio: (prior_mooe-original_mooe)/abs(original_mooe) is -0.0042, expected 0.0000; operands original_mooe, prior_mooe.",
+   "dropped": [],
+   "id": "anomaly|0201510000-2020",
+   "kind": "anomaly",
+   "links": [
+    {
+     "account": "expenses",
+     "amount": "208,375,168.43",
+     "cause": "COA Executive Summary page 2 discusses expenses relevant to the anomaly check.",
+     "confidence": "low",
+     "fund": "UNKNOWN",
+     "label": "advisory",
+     "matched": false,
+     "page": 2,
+     "quote": "Equity 208,375,168.43 76,222,580.44 132,152,587.99 173.38% Financial Performance Income 129,755,046.99 110,294,955.76 19,460,091.23 17.64% Expense 106,548,599.27 96,756,635.76 9,791,963.51 10.12% Appropriations, Allotments and Obligation Appropriations 160,945,645.71 116,749,927.97 44,195,717.74 37.86% Obligations 148,499,668.39 109,541,947.28 38,957,721.11 35.56%"
+    }
+   ],
+   "pages": [
+    2,
+    3
+   ],
+   "town": "Camalaniugan",
+   "year": 2020
+  },
+  {
+   "discrepancy": "Unusual ratio: (due_from-due_to)/(abs(due_from)+abs(due_to)) is -0.0109, expected 0.0000; operands due_from, due_to.",
+   "dropped": [],
+   "id": "anomaly|0201506000-2014",
+   "kind": "anomaly",
+   "links": [],
+   "pages": [
+    2,
+    4
+   ],
+   "town": "Baggao",
+   "year": 2014
+  }
+ ],
+ "seconds_per_discrepancy": 0.002,
+ "stats": {
+  "claims dropped": 0,
+  "claims published": 52,
+  "no page retrieved": 22,
+  "schema valid": 44
+ },
+ "total_seconds": 0.089
+}

@@ -1,0 +1,163 @@
+{
+ "cash": {
+  "name": "Cash and cash equivalents",
+  "meanings": [
+   "Money the entity can spend at once: cash on hand, cash in the treasury, deposits in banks and very short placements.",
+   "Notes, coins and bank balances available immediately."
+  ]
+ },
+ "receivable": {
+  "name": "Current receivables",
+  "meanings": [
+   "Money other people, taxpayers, funds or agencies still owe the entity and should pay soon.",
+   "Amounts billed or due that have not been collected yet."
+  ]
+ },
+ "inventories": {
+  "name": "Inventories",
+  "meanings": [
+   "Supplies, materials, medicines, food or goods kept to be used, given out or sold.",
+   "Stock that will be consumed in operations or sold."
+  ]
+ },
+ "current_assets": {
+  "name": "Total current assets",
+  "meanings": [
+   "The sum of cash, receivables, inventories and other assets expected to be used or turned into cash within a year.",
+   "Subtotal of short-term assets."
+  ]
+ },
+ "ppe": {
+  "name": "Property, plant and equipment",
+  "meanings": [
+   "Land, buildings, roads, vehicles, machines and furniture used for years, after depreciation.",
+   "Physical long-lived assets used in operations."
+  ]
+ },
+ "noncurrent_assets": {
+  "name": "Total non-current assets",
+  "meanings": [
+   "The sum of assets kept longer than a year, such as property, long-term investments and intangibles.",
+   "Subtotal of long-term assets."
+  ]
+ },
+ "assets": {
+  "name": "Total assets",
+  "meanings": [
+   "The sum of everything the entity owns, both current and non-current.",
+   "Grand total of resources; equals liabilities plus equity."
+  ]
+ },
+ "trust_liabilities": {
+  "name": "Trust liabilities",
+  "meanings": [
+   "Money the entity holds for someone else or for a set purpose and must pay out or return.",
+   "Funds received in trust, such as disaster funds or deposits for others."
+  ]
+ },
+ "current_liabilities": {
+  "name": "Total current liabilities",
+  "meanings": [
+   "The sum of debts and obligations due within a year.",
+   "Subtotal of short-term debts."
+  ]
+ },
+ "noncurrent_liabilities": {
+  "name": "Total non-current liabilities",
+  "meanings": [
+   "The sum of debts and obligations due after more than a year.",
+   "Subtotal of long-term debts."
+  ]
+ },
+ "liabilities": {
+  "name": "Total liabilities",
+  "meanings": [
+   "The sum of everything the entity owes, both current and non-current.",
+   "Grand total of debts and obligations, without equity."
+  ]
+ },
+ "equity": {
+  "name": "Net assets or equity",
+  "meanings": [
+   "What is left for the owners or the government after debts are taken from assets.",
+   "The ending balance of government equity, capital or accumulated surplus."
+  ]
+ },
+ "tax": {
+  "name": "Tax revenue",
+  "meanings": [
+   "Income from taxes the entity itself collects, such as real property tax and business tax.",
+   "Local taxes earned this year."
+  ]
+ },
+ "revenue": {
+  "name": "Total revenue",
+  "meanings": [
+   "The sum of all income earned this year from taxes, shares, fees, sales and other sources.",
+   "Grand total of income before expenses."
+  ]
+ },
+ "personnel": {
+  "name": "Personnel services",
+  "meanings": [
+   "The cost of people: salaries, wages, allowances, bonuses and benefits of employees.",
+   "What the entity pays its workers."
+  ]
+ },
+ "mooe": {
+  "name": "Maintenance and other operating expenses",
+  "meanings": [
+   "The cost of running day-to-day work other than pay: supplies, travel, utilities, repairs, services.",
+   "General running costs that are not salaries, interest or depreciation."
+  ]
+ },
+ "financial_expenses": {
+  "name": "Financial expenses",
+  "meanings": [
+   "Interest on loans, bank charges and other costs of borrowing money.",
+   "What the entity pays lenders and banks for the use of money."
+  ]
+ },
+ "noncash_expenses": {
+  "name": "Non-cash expenses",
+  "meanings": [
+   "Costs recorded without paying cash: depreciation, amortization, impairment and write-downs.",
+   "Value that assets lose as they age or are damaged."
+  ]
+ },
+ "expense": {
+  "name": "Total expenses",
+  "meanings": [
+   "The sum of all operating costs this year.",
+   "Grand total of pay, running costs, interest and non-cash costs."
+  ]
+ },
+ "transfer_in": {
+  "name": "Transfers, assistance and subsidy from",
+  "meanings": [
+   "Grants, aid or subsidies the entity receives from other funds, agencies or governments, shown apart from revenue.",
+   "Help coming in from others."
+  ]
+ },
+ "transfer_out": {
+  "name": "Transfers, assistance and subsidy to",
+  "meanings": [
+   "Grants, aid or subsidies the entity gives to other funds, agencies, governments or people.",
+   "Help going out to others."
+  ]
+ },
+ "surplus": {
+  "name": "Surplus or deficit for the period",
+  "meanings": [
+   "What remains this year after all expenses and transfers are taken from all income.",
+   "The final result of the year, at the bottom of the statement."
+  ]
+ },
+ "none": {
+  "name": "None of these accounts",
+  "meanings": [
+   "A line that is not one of the main accounts: a component, another kind of account, an interim subtotal, or a beginning balance.",
+   "Any other line, such as investments, intangible assets, payables, deferred credits, other income, or liabilities plus equity."
+  ]
+ }
+}

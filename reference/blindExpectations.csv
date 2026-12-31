@@ -1,0 +1,49 @@
+scenario,exit,current,comparative
+M10a_zero_leg_blank,0,one leg matches,verified directional arithmetic
+M10b_zero_leg_dash,0,one leg matches,verified directional arithmetic
+M10c_zero_leg_explicit_000,0,verified directional arithmetic,verified directional arithmetic
+M10d_nonzero_leg_blank,0,one leg matches,verified directional arithmetic
+M10e_nonzero_leg_dash,0,one leg matches,verified directional arithmetic
+M11a_pdf_hash_flipped,2,,
+M11b_workbook_bytes_changed,2,,
+M11c_path_traversal,2,,
+M11d_missing_file,2,,
+M11e_duplicate_government_year,2,,
+M11f_annex_hash_wrong,2,,
+M11g_hash_uppercase,2,,
+M12_pdf_only_dataset,0,unavailable workbook,unavailable workbook
+M1_rename_AlphaTown,0,verified directional arithmetic,equal printed totals
+M1_rename_BetaCity,0,verified directional arithmetic,verified directional arithmetic
+M1_rename_DeltaTown,0,verified directional arithmetic,verified directional arithmetic
+M1_rename_EpsilonTown,0,insufficient scope,insufficient scope
+M1_rename_GammaTown,0,verified net arithmetic,verified net arithmetic
+M1_rename_ZetaTown,0,equal printed totals,equal printed totals
+M2a_wb_layout_swap,0,verified directional arithmetic,equal printed totals
+M2b_wb_data_swap_headers_kept,0,unexplained difference,unexplained difference
+M2c_pdf_swap_with_header,0,verified directional arithmetic,equal printed totals
+M2d_pdf_data_swap_header_kept,0,PDF held,PDF held
+M3a_blank_rows_above_header,0,verified directional arithmetic,equal printed totals
+M3b_preamble_pushes_header_down,0,unresolved column,unresolved column
+M4a_caption_variants,0,verified directional arithmetic,equal printed totals
+M4b_from_to_captions_swapped,0,direction conflict,direction conflict
+M4c_closing_caption_variant,0,missing closing row,missing closing row
+M5a_wb_thousands_header_scaled,0,check workbook units,check workbook units
+M5b_pdf_thousands_header_scaled,0,PDF held,PDF held
+M5c_both_scaled_only_pdf_declares,0,PDF held,PDF held
+M6a_revenue_total_uncached,0,uncached formula,equal printed totals
+M6b_closing_uncached,0,closing unavailable,equal printed totals
+M6c_transfer_leg_uncached,0,one leg matches,equal printed totals
+M7a_external_closing,0,external formula,equal printed totals
+M7b_external_closing_value_sheet,0,external formula,verified directional arithmetic
+M7c_external_transfer_leg,0,external formula,equal printed totals
+M7d_external_in_revenue_total,0,external formula,equal printed totals
+M7e_external_via_defined_name,0,unsupported formula,equal printed totals
+M8a_revenue_plus_centavo,0,conflicting figures,equal printed totals
+M8b_revenue_plus_100,0,conflicting figures,equal printed totals
+M8c_closing_plus_centavo,0,conflicting figures,equal printed totals
+M8d_compensating_100_shift,0,component conflict,equal printed totals
+M8e_pdf_income_plus_centavo,0,one leg matches,equal printed totals
+M8f_compensating_100_values_only,0,component conflict,verified directional arithmetic
+M9a_funds_without_all_funds_column,0,insufficient scope,insufficient scope
+M9b_single_dated_fund_column,0,insufficient scope,insufficient scope
+S0_synthetic_pdf_control,0,verified directional arithmetic,equal printed totals

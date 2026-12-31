@@ -1,0 +1,76 @@
+<svg hidden aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<symbol id="i-guide" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
+<symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 19V5q0-1 1-1h6l2 3h8q1 0 1 1v3M3 19l2-8h17l-2 8Z"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M3 6h1M3 12h1M3 18h1"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+<symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2 7M4 5v6h6"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="i-prev" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="i-external" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+<symbol id="i-report" viewBox="0 0 24 24"><path d="M14 3H5v18h14V8l-5-5v5h5M9 12h6m-6 4h5"/></symbol>
+<symbol id="i-explained" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+<symbol id="i-unresolved" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 5 2.2Q12 12.5 12 14m0 2.9v.1"/></symbol>
+<symbol id="i-missing" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></symbol>
+<symbol id="i-inferred" viewBox="0 0 24 24"><path d="M12 2 2 12l10 10 10-10Z M12 8v5m0 3v.1"/></symbol>
+<symbol id="i-sort" viewBox="0 0 24 24"><path d="M12 4v16m-6-6 6 6 6-6"/></symbol>
+<symbol id="i-location" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0"/><circle cx="12" cy="10" r="2.5"/></symbol>
+</defs>
+</svg>
+<main class="wrap">
+  <section class="hero" aria-labelledby="title">
+    <div>
+      <h1 id="title"><span class="prompt" aria-hidden="true">&gt;_</span> Discrepancy Review</h1>
+      <div class="location"><svg><use href="#i-location"/></svg>Cagayan<span>/</span>2014 to 2025 Reports</div>
+    </div>
+    $landscape
+  </section>
+  <form id="filters" role="search" aria-label="Filter findings">
+    <label class="query"><svg><use href="#i-search"/></svg><input id="query" type="search" aria-label="Search municipality or account" autocomplete="off" placeholder="Search municipality or account"><kbd>/</kbd></label>
+    <label><select id="year" aria-label="Fiscal year"><option value="">All Fiscal Years</option></select><svg><use href="#i-down"/></svg></label>
+    <label><select id="kind" aria-label="Finding type"><option value="">All Findings</option></select><svg><use href="#i-down"/></svg></label>
+    <label><select id="status" aria-label="Explanation"><option value="">All Explanations</option></select><svg><use href="#i-down"/></svg></label>
+    <button type="reset" class="reset"><svg><use href="#i-reset"/></svg>Reset</button>
+  </form>
+  <div id="workspace">
+    <section class="panel ledger" aria-label="Discrepancies">
+      <div class="bar">
+        <h2><svg><use href="#i-list"/></svg>Findings</h2>
+        <span id="range" role="status"></span>
+        <button class="square" id="previous" aria-label="Previous page"><svg><use href="#i-prev"/></svg></button>
+        <button class="square" id="next" aria-label="Next page"><svg><use href="#i-next"/></svg></button>
+      </div>
+      <table aria-label="Financial findings">
+        <thead><tr>
+          <th><button data-sort="town">Municipality</button></th>
+          <th><button data-sort="year" aria-label="Sort by fiscal year">FY</button></th>
+          <th>Finding</th>
+          <th class="numeric"><button data-sort="amount">Amount (₱)</button></th>
+          <th>Explanation</th>
+        </tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <div id="empty" hidden><strong>No matching findings</strong><button type="reset" form="filters">Clear Filters</button></div>
+    </section>
+    <aside id="inspector" class="panel" aria-label="Selected finding" aria-live="polite"></aside>
+  </div>
+  <noscript>Enable JavaScript to browse this offline report.</noscript>
+</main>
+<dialog id="mobile-case" aria-label="Finding details"></dialog>
+<dialog id="guide" aria-labelledby="guide-title">
+  <div class="bar"><h2 id="guide-title">Reading Guide</h2><button class="square" aria-label="Close guide" autofocus><svg><use href="#i-close"/></svg></button></div>
+  <div class="guide-body">
+    <h3>What Does the Amount Mean?</h3>
+    <p>FY means fiscal year. A later report can reprint an earlier year. The list shows the size of each difference in pesos. Select a row to see the direction and original figures.</p>
+    <p>For transfers, the amount is the entry under review. One transaction can appear in several checks. Adding the rows would double-count some amounts.</p>
+    <h3>How Strong Is the Explanation?</h3>
+    <p><b class="explained">Explained</b> A documented entry or a calculation accounts for the difference.</p>
+    <p><b class="inferred">Inferred</b> The evidence suggests a cause, but a direct link remains unverified.</p>
+    <p><b class="unresolved">Unresolved</b> The figures disagree or the amount is uncertain. The available records cannot establish why.</p>
+    <p>A discrepancy alone cannot establish missing cash or misconduct. Open a source to check the cited page or worksheet.</p>
+  </div>
+</dialog>
+<script type="application/json" id="records">$findings</script>
+<script>$script</script>

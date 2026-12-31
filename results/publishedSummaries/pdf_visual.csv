@@ -1,0 +1,219 @@
+test,file,page,field,result
+frozen PDF sample,executive-summaries/2014/Gonzaga/Gonzaga-Executive-Summary-2014.pdf,2,assets,match
+frozen PDF sample,executive-summaries/2014/Gonzaga/Gonzaga-Executive-Summary-2014.pdf,2,liabilities,match
+frozen PDF sample,executive-summaries/2014/Gonzaga/Gonzaga-Executive-Summary-2014.pdf,2,equity,match
+frozen PDF sample,executive-summaries/2014/Gonzaga/Gonzaga-Executive-Summary-2014.pdf,2,revenue,match
+frozen PDF sample,executive-summaries/2014/Gonzaga/Gonzaga-Executive-Summary-2014.pdf,2,expenses,match
+frozen PDF sample,executive-summaries/2015/Buguey/Buguey-Executive-Summary-2015.pdf,1,assets,match
+frozen PDF sample,executive-summaries/2015/Buguey/Buguey-Executive-Summary-2015.pdf,1,liabilities,match
+frozen PDF sample,executive-summaries/2015/Buguey/Buguey-Executive-Summary-2015.pdf,1,equity,match
+frozen PDF sample,executive-summaries/2015/Buguey/Buguey-Executive-Summary-2015.pdf,1,revenue,match
+frozen PDF sample,executive-summaries/2015/Buguey/Buguey-Executive-Summary-2015.pdf,1,expenses,match
+frozen PDF sample,executive-summaries/2016/Lal-lo/Lal-Lo-Executive-Summary-2016.pdf,2,assets,match
+frozen PDF sample,executive-summaries/2016/Lal-lo/Lal-Lo-Executive-Summary-2016.pdf,2,liabilities,match
+frozen PDF sample,executive-summaries/2016/Lal-lo/Lal-Lo-Executive-Summary-2016.pdf,2,equity,match
+frozen PDF sample,executive-summaries/2016/Lal-lo/Lal-Lo-Executive-Summary-2016.pdf,2,revenue,match
+frozen PDF sample,executive-summaries/2016/Lal-lo/Lal-Lo-Executive-Summary-2016.pdf,2,expenses,match
+frozen PDF sample,executive-summaries/2017/Calayan/Calayan-Executive-Summary-2017.pdf,1,assets,match
+frozen PDF sample,executive-summaries/2017/Calayan/Calayan-Executive-Summary-2017.pdf,1,liabilities,match
+frozen PDF sample,executive-summaries/2017/Calayan/Calayan-Executive-Summary-2017.pdf,1,equity,match
+frozen PDF sample,executive-summaries/2017/Calayan/Calayan-Executive-Summary-2017.pdf,1,revenue,match
+frozen PDF sample,executive-summaries/2017/Calayan/Calayan-Executive-Summary-2017.pdf,1,expenses,match
+frozen PDF sample,executive-summaries/2018/Tuao/Tuao-Executive-Summary-2018.pdf,1,assets,match
+frozen PDF sample,executive-summaries/2018/Tuao/Tuao-Executive-Summary-2018.pdf,1,liabilities,match
+frozen PDF sample,executive-summaries/2018/Tuao/Tuao-Executive-Summary-2018.pdf,1,equity,match
+frozen PDF sample,executive-summaries/2018/Tuao/Tuao-Executive-Summary-2018.pdf,1,revenue,match
+frozen PDF sample,executive-summaries/2018/Tuao/Tuao-Executive-Summary-2018.pdf,1,expenses,match
+frozen PDF sample,executive-summaries/2019/Amulung/Amulung-Executive-Summary-2019.pdf,1,assets,match
+frozen PDF sample,executive-summaries/2019/Amulung/Amulung-Executive-Summary-2019.pdf,1,liabilities,match
+frozen PDF sample,executive-summaries/2019/Amulung/Amulung-Executive-Summary-2019.pdf,1,equity,match
+frozen PDF sample,executive-summaries/2019/Amulung/Amulung-Executive-Summary-2019.pdf,1,revenue,match
+frozen PDF sample,executive-summaries/2019/Amulung/Amulung-Executive-Summary-2019.pdf,1,expenses,match
+frozen PDF sample,executive-summaries/2020/Sanchez-Mira/Sanchez-Mira-Executive-Summary-2020.pdf,1,assets,match
+frozen PDF sample,executive-summaries/2020/Sanchez-Mira/Sanchez-Mira-Executive-Summary-2020.pdf,1,liabilities,match
+frozen PDF sample,executive-summaries/2020/Sanchez-Mira/Sanchez-Mira-Executive-Summary-2020.pdf,1,equity,match
+frozen PDF sample,executive-summaries/2020/Sanchez-Mira/Sanchez-Mira-Executive-Summary-2020.pdf,1,revenue,match
+frozen PDF sample,executive-summaries/2020/Sanchez-Mira/Sanchez-Mira-Executive-Summary-2020.pdf,1,expenses,match
+frozen PDF sample,executive-summaries/2021/Abulug/Abulug-Executive-Summary-2021.pdf,1,assets,match
+frozen PDF sample,executive-summaries/2021/Abulug/Abulug-Executive-Summary-2021.pdf,1,liabilities,match
+frozen PDF sample,executive-summaries/2021/Abulug/Abulug-Executive-Summary-2021.pdf,1,equity,match
+frozen PDF sample,executive-summaries/2021/Abulug/Abulug-Executive-Summary-2021.pdf,1,revenue,match
+frozen PDF sample,executive-summaries/2021/Abulug/Abulug-Executive-Summary-2021.pdf,1,expenses,match
+frozen PDF sample,executive-summaries/2022/Abulug/Abulug-Executive-Summary-2022.pdf,1,assets,match
+frozen PDF sample,executive-summaries/2022/Abulug/Abulug-Executive-Summary-2022.pdf,1,liabilities,match
+frozen PDF sample,executive-summaries/2022/Abulug/Abulug-Executive-Summary-2022.pdf,1,equity,match
+frozen PDF sample,executive-summaries/2022/Abulug/Abulug-Executive-Summary-2022.pdf,1,revenue,match
+frozen PDF sample,executive-summaries/2022/Abulug/Abulug-Executive-Summary-2022.pdf,1,expenses,match
+frozen PDF sample,executive-summaries/2023/Tuguegarao-City/Tuguegarao-City-Executive-Summary-2023.pdf,1,assets,match
+frozen PDF sample,executive-summaries/2023/Tuguegarao-City/Tuguegarao-City-Executive-Summary-2023.pdf,1,liabilities,match
+frozen PDF sample,executive-summaries/2023/Tuguegarao-City/Tuguegarao-City-Executive-Summary-2023.pdf,2,equity,match
+frozen PDF sample,executive-summaries/2023/Tuguegarao-City/Tuguegarao-City-Executive-Summary-2023.pdf,2,revenue,match
+frozen PDF sample,executive-summaries/2023/Tuguegarao-City/Tuguegarao-City-Executive-Summary-2023.pdf,2,expenses,match
+frozen PDF sample,executive-summaries/2024/Sta.-Teresita/Sta.-Teresita-Executive-Summary-2024.pdf,1,assets,match
+frozen PDF sample,executive-summaries/2024/Sta.-Teresita/Sta.-Teresita-Executive-Summary-2024.pdf,1,liabilities,match
+frozen PDF sample,executive-summaries/2024/Sta.-Teresita/Sta.-Teresita-Executive-Summary-2024.pdf,1,equity,match
+frozen PDF sample,executive-summaries/2024/Sta.-Teresita/Sta.-Teresita-Executive-Summary-2024.pdf,1,revenue,match
+frozen PDF sample,executive-summaries/2024/Sta.-Teresita/Sta.-Teresita-Executive-Summary-2024.pdf,1,expenses,match
+frozen PDF sample,executive-summaries/2025/Iguig/Iguig-Executive-Summary-2025.pdf,1,assets,match
+frozen PDF sample,executive-summaries/2025/Iguig/Iguig-Executive-Summary-2025.pdf,1,liabilities,match
+frozen PDF sample,executive-summaries/2025/Iguig/Iguig-Executive-Summary-2025.pdf,1,equity,match
+frozen PDF sample,executive-summaries/2025/Iguig/Iguig-Executive-Summary-2025.pdf,1,revenue,match
+frozen PDF sample,executive-summaries/2025/Iguig/Iguig-Executive-Summary-2025.pdf,1,expenses,match
+next comparative,executive-summaries/2015/Amulung/Amulung-Executive-Summary-2015.pdf,1,assets,match
+next comparative,executive-summaries/2015/Amulung/Amulung-Executive-Summary-2015.pdf,1,liabilities,match
+next comparative,executive-summaries/2015/Sta.-Praxedes/Santa-Praxedes-Executive-Summary-2015.pdf,1,assets,match
+next comparative,executive-summaries/2015/Sta.-Teresita/Santa-Teresita-Executive-Summary-2015.pdf,1,equity,match
+next comparative,executive-summaries/2016/Gonzaga/Gonzaga-Executive-Summary-2016.pdf,1,liabilities,match
+next comparative,executive-summaries/2016/Sto.-Nino/Santo-Nino-Executive-Summary-2016.pdf,1,equity,match
+next comparative,executive-summaries/2017/Sanchez-Mira/Sanchez-Mira-Executive-Summary-2017.pdf,1,assets,match
+next comparative,executive-summaries/2017/Sanchez-Mira/Sanchez-Mira-Executive-Summary-2017.pdf,1,liabilities,match
+next comparative,executive-summaries/2017/Sanchez-Mira/Sanchez-Mira-Executive-Summary-2017.pdf,1,equity,match
+next comparative,executive-summaries/2017/Santa-Ana/Santa-Ana-Executive-Summary-2017.pdf,1,liabilities,match
+next comparative,executive-summaries/2017/Santa-Ana/Santa-Ana-Executive-Summary-2017.pdf,1,equity,match
+next comparative,executive-summaries/2017/Tuao/Tuao-Executive-Summary-2017.pdf,1,liabilities,match
+next comparative,executive-summaries/2017/Tuao/Tuao-Executive-Summary-2017.pdf,1,equity,match
+next comparative,executive-summaries/2018/Alcala/Alcala-Executive-Summary-2018.pdf,1,assets,match
+next comparative,executive-summaries/2018/Alcala/Alcala-Executive-Summary-2018.pdf,1,liabilities,match
+next comparative,executive-summaries/2018/Ballesteros/Ballesteros-Executive-Summary-2018.pdf,1,expenses,match
+next comparative,executive-summaries/2018/Enrile/Enrile-Executive-Summary-2018.pdf,1,expenses,match
+next comparative,executive-summaries/2018/Gattaran/Gattaran-Executive-Summary-2018.pdf,2,expenses,match
+next comparative,executive-summaries/2018/Rizal/Rizal-Executive-Summary-2018.pdf,1,revenue,held
+next comparative,executive-summaries/2018/Solana/Solana-Executive-Summary-2018.pdf,1,assets,match
+next comparative,executive-summaries/2018/Solana/Solana-Executive-Summary-2018.pdf,1,liabilities,match
+next comparative,executive-summaries/2018/Solana/Solana-Executive-Summary-2018.pdf,1,equity,match
+next comparative,executive-summaries/2018/Tuao/Tuao-Executive-Summary-2018.pdf,1,expenses,match
+next comparative,executive-summaries/2019/Camalaniugan/Camalaniugan-Executive-Summary-2019.pdf,2,expenses,match
+next comparative,executive-summaries/2019/Gattaran/Gattaran-Executive-Summary-2019.pdf,2,expenses,match
+next comparative,executive-summaries/2019/Sto.-Nino/Sto.-Nino-Executive-Summary-2019.pdf,1,assets,match
+next comparative,executive-summaries/2019/Sto.-Nino/Sto.-Nino-Executive-Summary-2019.pdf,1,liabilities,match
+next comparative,executive-summaries/2019/Sto.-Nino/Sto.-Nino-Executive-Summary-2019.pdf,1,equity,match
+next comparative,executive-summaries/2019/Sto.-Nino/Sto.-Nino-Executive-Summary-2019.pdf,1,revenue,match
+next comparative,executive-summaries/2019/Sto.-Nino/Sto.-Nino-Executive-Summary-2019.pdf,2,expenses,match
+next comparative,executive-summaries/2020/Aparri/Aparri-Executive-Summary-2020.pdf,2,liabilities,match
+next comparative,executive-summaries/2020/Enrile/Enrile-Executive-Summary-2020.pdf,1,equity,match
+next comparative,executive-summaries/2020/Enrile/Enrile-Executive-Summary-2020.pdf,1,expenses,match
+next comparative,executive-summaries/2020/Piat/Piat-Executive-Summary-2020.pdf,1,revenue,match
+next comparative,executive-summaries/2020/Sta.-Teresita/Sta.-Teresita-Executive-Summary-2020.pdf,2,revenue,match
+next comparative,executive-summaries/2020/Sta.-Teresita/Sta.-Teresita-Executive-Summary-2020.pdf,2,expenses,match
+next comparative,executive-summaries/2021/Enrile/Enrile-Executive-Summary-2021.pdf,2,revenue,match
+next comparative,executive-summaries/2022/Sanchez-Mira/Sanchez-Mira-Executive-Summary-2022.pdf,1,equity,match
+position cell,executive-summaries/2014/Aparri/Aparri-Executive-Summary-2014.pdf,1,prior assets,match
+position cell,executive-summaries/2014/Aparri/Aparri-Executive-Summary-2014.pdf,1,prior liabilities,match
+position cell,executive-summaries/2014/Aparri/Aparri-Executive-Summary-2014.pdf,1,prior equity,match
+position cell,executive-summaries/2014/Gattaran/Gattaran-Executive-Summary-2014.pdf,1,prior assets,match
+position cell,executive-summaries/2014/Gattaran/Gattaran-Executive-Summary-2014.pdf,1,prior liabilities,match
+position cell,executive-summaries/2014/Gattaran/Gattaran-Executive-Summary-2014.pdf,1,prior equity,match
+position cell,executive-summaries/2014/Gattaran/Gattaran-Executive-Summary-2014.pdf,1,current assets,match
+position cell,executive-summaries/2014/Gattaran/Gattaran-Executive-Summary-2014.pdf,1,current liabilities,match
+position cell,executive-summaries/2014/Gattaran/Gattaran-Executive-Summary-2014.pdf,1,current equity,match
+position cell,executive-summaries/2015/Gattaran/Gattaran-Executive-Summary-2015.pdf,1,prior assets,match
+position cell,executive-summaries/2015/Gattaran/Gattaran-Executive-Summary-2015.pdf,1,prior liabilities,match
+position cell,executive-summaries/2015/Gattaran/Gattaran-Executive-Summary-2015.pdf,1,prior equity,match
+position cell,executive-summaries/2014/Lal-lo/Lal-Lo-Executive-Summary-2014.pdf,2,prior assets,match
+position cell,executive-summaries/2014/Lal-lo/Lal-Lo-Executive-Summary-2014.pdf,2,prior liabilities,match
+position cell,executive-summaries/2014/Lal-lo/Lal-Lo-Executive-Summary-2014.pdf,2,prior equity,match
+position cell,executive-summaries/2014/Pamplona/Pamplona-Executive-Summary-2014.pdf,1,current assets,match
+position cell,executive-summaries/2014/Pamplona/Pamplona-Executive-Summary-2014.pdf,1,current liabilities,match
+position cell,executive-summaries/2014/Pamplona/Pamplona-Executive-Summary-2014.pdf,1,current equity,match
+position cell,executive-summaries/2015/Pamplona/Pamplona-Executive-Summary-2015.pdf,1,prior assets,match
+position cell,executive-summaries/2015/Pamplona/Pamplona-Executive-Summary-2015.pdf,1,prior liabilities,match
+position cell,executive-summaries/2015/Pamplona/Pamplona-Executive-Summary-2015.pdf,1,prior equity,match
+position cell,executive-summaries/2015/Pamplona/Pamplona-Executive-Summary-2015.pdf,1,current assets,match
+position cell,executive-summaries/2015/Pamplona/Pamplona-Executive-Summary-2015.pdf,1,current liabilities,match
+position cell,executive-summaries/2015/Pamplona/Pamplona-Executive-Summary-2015.pdf,1,current equity,match
+position cell,executive-summaries/2016/Pamplona/Pamplona-Executive-Summary-2016.pdf,1,prior assets,match
+position cell,executive-summaries/2016/Pamplona/Pamplona-Executive-Summary-2016.pdf,1,prior liabilities,match
+position cell,executive-summaries/2016/Pamplona/Pamplona-Executive-Summary-2016.pdf,1,prior equity,match
+position cell,executive-summaries/2014/Sta.-Praxedes/Santa-Praxedes-Executive-Summary-2014.pdf,1,current assets,match
+position cell,executive-summaries/2014/Sta.-Praxedes/Santa-Praxedes-Executive-Summary-2014.pdf,1,current liabilities,match
+position cell,executive-summaries/2014/Sta.-Praxedes/Santa-Praxedes-Executive-Summary-2014.pdf,1,current equity,match
+position cell,executive-summaries/2015/Sta.-Praxedes/Santa-Praxedes-Executive-Summary-2015.pdf,1,prior assets,match
+position cell,executive-summaries/2015/Sta.-Praxedes/Santa-Praxedes-Executive-Summary-2015.pdf,1,prior liabilities,match
+position cell,executive-summaries/2015/Sta.-Praxedes/Santa-Praxedes-Executive-Summary-2015.pdf,1,prior equity,match
+position cell,executive-summaries/2014/Sta.-Teresita/Santa-Teresita-Executive-Summary-2014.pdf,2,current assets,match
+position cell,executive-summaries/2014/Sta.-Teresita/Santa-Teresita-Executive-Summary-2014.pdf,2,current liabilities,held
+position cell,executive-summaries/2014/Sta.-Teresita/Santa-Teresita-Executive-Summary-2014.pdf,2,current equity,match
+position cell,executive-summaries/2015/Sta.-Teresita/Santa-Teresita-Executive-Summary-2015.pdf,1,prior assets,match
+position cell,executive-summaries/2015/Sta.-Teresita/Santa-Teresita-Executive-Summary-2015.pdf,1,prior liabilities,match
+position cell,executive-summaries/2015/Sta.-Teresita/Santa-Teresita-Executive-Summary-2015.pdf,1,prior equity,match
+position cell,executive-summaries/2015/Sto.-Nino/Santo-Nino-Executive-Summary-2015.pdf,1,current assets,match
+position cell,executive-summaries/2015/Sto.-Nino/Santo-Nino-Executive-Summary-2015.pdf,1,current liabilities,match
+position cell,executive-summaries/2015/Sto.-Nino/Santo-Nino-Executive-Summary-2015.pdf,1,current equity,match
+position cell,executive-summaries/2016/Sto.-Nino/Santo-Nino-Executive-Summary-2016.pdf,1,prior assets,match
+position cell,executive-summaries/2016/Sto.-Nino/Santo-Nino-Executive-Summary-2016.pdf,1,prior liabilities,match
+position cell,executive-summaries/2016/Sto.-Nino/Santo-Nino-Executive-Summary-2016.pdf,1,prior equity,match
+position cell,executive-summaries/2016/Allacapan/Allacapan-Executive-Summary-2016.pdf,1,current assets,match
+position cell,executive-summaries/2016/Allacapan/Allacapan-Executive-Summary-2016.pdf,1,current liabilities,match
+position cell,executive-summaries/2016/Allacapan/Allacapan-Executive-Summary-2016.pdf,1,current equity,match
+position cell,executive-summaries/2017/Allacapan/Allacapan-Executive-Summary-2017.pdf,1,prior assets,match
+position cell,executive-summaries/2017/Allacapan/Allacapan-Executive-Summary-2017.pdf,1,prior liabilities,match
+position cell,executive-summaries/2017/Allacapan/Allacapan-Executive-Summary-2017.pdf,1,prior equity,match
+position cell,executive-summaries/2016/Tuao/Tuao-Executive-Summary-2016.pdf,1,current assets,match
+position cell,executive-summaries/2016/Tuao/Tuao-Executive-Summary-2016.pdf,1,current liabilities,match
+position cell,executive-summaries/2016/Tuao/Tuao-Executive-Summary-2016.pdf,1,current equity,match
+position cell,executive-summaries/2017/Tuao/Tuao-Executive-Summary-2017.pdf,1,prior assets,match
+position cell,executive-summaries/2017/Tuao/Tuao-Executive-Summary-2017.pdf,1,prior liabilities,match
+position cell,executive-summaries/2017/Tuao/Tuao-Executive-Summary-2017.pdf,1,prior equity,match
+position cell,executive-summaries/2017/Lal-lo/Lal-Lo-Executive-Summary-2017.pdf,2,current assets,match
+position cell,executive-summaries/2017/Lal-lo/Lal-Lo-Executive-Summary-2017.pdf,2,current liabilities,match
+position cell,executive-summaries/2017/Lal-lo/Lal-Lo-Executive-Summary-2017.pdf,2,current equity,match
+position cell,executive-summaries/2018/Lal-lo/Lallo-Executive-Summary-2018.pdf,2,prior assets,match
+position cell,executive-summaries/2018/Lal-lo/Lallo-Executive-Summary-2018.pdf,2,prior liabilities,match
+position cell,executive-summaries/2018/Lal-lo/Lallo-Executive-Summary-2018.pdf,2,prior equity,match
+position cell,executive-summaries/2017/Pamplona/Pamplona-Executive-Summary-2017.pdf,1,current assets,match
+position cell,executive-summaries/2017/Pamplona/Pamplona-Executive-Summary-2017.pdf,1,current liabilities,match
+position cell,executive-summaries/2017/Pamplona/Pamplona-Executive-Summary-2017.pdf,1,current equity,match
+position cell,executive-summaries/2018/Pamplona/Pamplona-Executive-Summary-2018.pdf,1,prior assets,match
+position cell,executive-summaries/2018/Pamplona/Pamplona-Executive-Summary-2018.pdf,1,prior liabilities,match
+position cell,executive-summaries/2018/Pamplona/Pamplona-Executive-Summary-2018.pdf,1,prior equity,match
+position cell,executive-summaries/2017/Santa-Ana/Santa-Ana-Executive-Summary-2017.pdf,1,current assets,match
+position cell,executive-summaries/2017/Santa-Ana/Santa-Ana-Executive-Summary-2017.pdf,1,current liabilities,match
+position cell,executive-summaries/2017/Santa-Ana/Santa-Ana-Executive-Summary-2017.pdf,1,current equity,match
+position cell,executive-summaries/2018/Santa-Ana/Santa-Ana-Executive-Report-2018.pdf,1,prior assets,match
+position cell,executive-summaries/2018/Santa-Ana/Santa-Ana-Executive-Report-2018.pdf,1,prior liabilities,match
+position cell,executive-summaries/2018/Santa-Ana/Santa-Ana-Executive-Report-2018.pdf,1,prior equity,match
+position cell,executive-summaries/2017/Solana/Solana-Executive-Summary-2017.pdf,1,current assets,match
+position cell,executive-summaries/2017/Solana/Solana-Executive-Summary-2017.pdf,1,current liabilities,match
+position cell,executive-summaries/2017/Solana/Solana-Executive-Summary-2017.pdf,1,current equity,match
+position cell,executive-summaries/2018/Solana/Solana-Executive-Summary-2018.pdf,1,prior assets,match
+position cell,executive-summaries/2018/Solana/Solana-Executive-Summary-2018.pdf,1,prior liabilities,match
+position cell,executive-summaries/2018/Solana/Solana-Executive-Summary-2018.pdf,1,prior equity,match
+position cell,executive-summaries/2018/Sto.-Nino/Sto.-Nino-Executive-Summary-2018.pdf,1,current assets,match
+position cell,executive-summaries/2018/Sto.-Nino/Sto.-Nino-Executive-Summary-2018.pdf,1,current liabilities,match
+position cell,executive-summaries/2018/Sto.-Nino/Sto.-Nino-Executive-Summary-2018.pdf,1,current equity,match
+position cell,executive-summaries/2019/Sto.-Nino/Sto.-Nino-Executive-Summary-2019.pdf,1,prior assets,match
+position cell,executive-summaries/2019/Sto.-Nino/Sto.-Nino-Executive-Summary-2019.pdf,1,prior liabilities,match
+position cell,executive-summaries/2019/Sto.-Nino/Sto.-Nino-Executive-Summary-2019.pdf,1,prior equity,match
+position cell,executive-summaries/2019/Amulung/Amulung-Executive-Summary-2019.pdf,1,current assets,match
+position cell,executive-summaries/2019/Amulung/Amulung-Executive-Summary-2019.pdf,1,current liabilities,match
+position cell,executive-summaries/2019/Amulung/Amulung-Executive-Summary-2019.pdf,1,current equity,match
+position cell,executive-summaries/2020/Amulung/Amulung-Executive-Summary-2020.pdf,1,prior assets,match
+position cell,executive-summaries/2020/Amulung/Amulung-Executive-Summary-2020.pdf,1,prior liabilities,match
+position cell,executive-summaries/2020/Amulung/Amulung-Executive-Summary-2020.pdf,1,prior equity,match
+position cell,executive-summaries/2022/Sta.-Praxedes/Sta.-Praxedes-Executive-Summary-2022.pdf,1,current assets,match
+position cell,executive-summaries/2022/Sta.-Praxedes/Sta.-Praxedes-Executive-Summary-2022.pdf,1,current liabilities,match
+position cell,executive-summaries/2022/Sta.-Praxedes/Sta.-Praxedes-Executive-Summary-2022.pdf,1,current equity,match
+position cell,executive-summaries/2023/Sta.-Praxedes/Sta.-Praxedes-Executive-Summary-2023.pdf,1,prior assets,match
+position cell,executive-summaries/2023/Sta.-Praxedes/Sta.-Praxedes-Executive-Summary-2023.pdf,1,prior liabilities,match
+position cell,executive-summaries/2023/Sta.-Praxedes/Sta.-Praxedes-Executive-Summary-2023.pdf,1,prior equity,match
+position cell,executive-summaries/2022/Lal-lo/Lal-lo-Executive-Summary-2022.pdf,1,current assets,match
+position cell,executive-summaries/2022/Lal-lo/Lal-lo-Executive-Summary-2022.pdf,1,current liabilities,match
+position cell,executive-summaries/2022/Lal-lo/Lal-lo-Executive-Summary-2022.pdf,2,current equity,match
+position cell,executive-summaries/2023/Lal-lo/Lal-lo-Executive-Summary-2023.pdf,1,prior assets,match
+position cell,executive-summaries/2023/Lal-lo/Lal-lo-Executive-Summary-2023.pdf,1,prior liabilities,match
+position cell,executive-summaries/2023/Lal-lo/Lal-lo-Executive-Summary-2023.pdf,1,prior equity,match
+position cell,executive-summaries/2024/Baggao/Baggao-Executive-Summary-2024.pdf,2,current assets,match
+position cell,executive-summaries/2024/Baggao/Baggao-Executive-Summary-2024.pdf,2,current liabilities,match
+position cell,executive-summaries/2024/Baggao/Baggao-Executive-Summary-2024.pdf,2,current equity,match
+position cell,executive-summaries/2025/Baggao/Baggao-Executive-Summary-2025.pdf,2,prior assets,match
+position cell,executive-summaries/2025/Baggao/Baggao-Executive-Summary-2025.pdf,2,prior liabilities,match
+position cell,executive-summaries/2025/Baggao/Baggao-Executive-Summary-2025.pdf,2,prior equity,match
+position cell,executive-summaries/2024/Penablanca/Penablanca-Executive-Summary-2024.pdf,1,current assets,match
+position cell,executive-summaries/2024/Penablanca/Penablanca-Executive-Summary-2024.pdf,1,current liabilities,match
+position cell,executive-summaries/2024/Penablanca/Penablanca-Executive-Summary-2024.pdf,2,current equity,match
+position cell,executive-summaries/2025/Penablanca/Penablanca-Executive-Summary-2025.pdf,1,prior assets,match
+position cell,executive-summaries/2025/Penablanca/Penablanca-Executive-Summary-2025.pdf,1,prior liabilities,match
+position cell,executive-summaries/2025/Penablanca/Penablanca-Executive-Summary-2025.pdf,2,prior equity,match
+position cell,executive-summaries/2025/Enrile/Enrile-Executive-Summary-2025.pdf,2,current assets,match
+position cell,executive-summaries/2025/Enrile/Enrile-Executive-Summary-2025.pdf,2,current liabilities,match
+position cell,executive-summaries/2025/Enrile/Enrile-Executive-Summary-2025.pdf,2,current equity,match
