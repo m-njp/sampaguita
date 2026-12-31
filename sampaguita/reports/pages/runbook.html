@@ -1,0 +1,132 @@
+<!-- Operations Runbook: hand-written page body; {{freezeDigest}} is filled from the freeze digest file -->
+<h2>Environment and Integrity Anchors</h2>
+<div>
+  <table>
+    <thead>
+      <tr>
+        <th>Component</th>
+        <th>Path or Digest</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Core Python</td>
+        <td><code>.\.venv\Scripts\python.exe</code></td>
+      </tr>
+      <tr>
+        <td>Neural GPU Python</td>
+        <td><code>.\.venv-neural\Scripts\python.exe</code></td>
+      </tr>
+      <tr>
+        <td>Ruff Linter</td>
+        <td><code>.\.venv\Scripts\ruff.exe</code></td>
+      </tr>
+      <tr>
+        <td>Pinned Checkpoint</td>
+        <td><code>artifacts/qwen3-0.6b/ (Qwen3-0.6B, c1899de289a04d12)</code></td>
+      </tr>
+      <tr>
+        <td>Pre-Blind Freeze</td>
+        <td><code>{{freezeDigest}}</code></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<h2>Verification and Dashboard Commands</h2>
+<div>
+  <table>
+    <thead>
+      <tr>
+        <th>Task</th>
+        <th>PowerShell Command</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Verify freezes and seals</td>
+        <td><code>&amp; $py -B run.py --check</code></td>
+      </tr>
+      <tr>
+        <td>Rebuild offline HTML reports</td>
+        <td><code>&amp; $py -B run.py --dashboard</code></td>
+      </tr>
+      <tr>
+        <td>Run verification test suite</td>
+        <td><code>&amp; $py -B -m pytest -q verification/tests</code></td>
+      </tr>
+      <tr>
+        <td>Lint and format check</td>
+        <td><code>&amp; $ruff check --no-cache .; &amp; $ruff format --check --no-cache .</code></td>
+      </tr>
+      <tr>
+        <td>Verify disk budget (<= 8 GB)</td>
+        <td><code>&amp; $py -B run.py disk-usage</code></td>
+      </tr>
+      <tr>
+        <td>Stress test for new layouts and planted errors</td>
+        <td><code>&amp; $py -B run.py stress-test</code></td>
+      </tr>
+      <tr>
+        <td>Find totals that do not add up</td>
+        <td><code>&amp; $py -B run.py broken-totals</code></td>
+      </tr>
+      <tr>
+        <td>Choose the questions for the Teach page</td>
+        <td><code>&amp; $py -B run.py owner-questions</code></td>
+      </tr>
+      <tr>
+        <td>Take in the answers saved by the Teach page</td>
+        <td><code>&amp; $py -B run.py feedback sampaguita-answers.json</code></td>
+      </tr>
+      <tr>
+        <td>Compare the statement reader with the deployed model</td>
+        <td><code>&amp; $py -B run.py reader-challenges</code></td>
+      </tr>
+      <tr>
+        <td>Compare the findings with what COA wrote</td>
+        <td><code>&amp; $py -B run.py answer-key</code></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<h2>Fresh Blind Validation Workflow</h2>
+<div>
+  <table>
+    <thead>
+      <tr>
+        <th>Stage</th>
+        <th>PowerShell Command</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Step 1: Ingest quarantined panel</td>
+        <td><code>&amp; $py -B run.py --blind ingest --inputs "&lt;blind inputs folder&gt;"</code></td>
+      </tr>
+      <tr>
+        <td>Step 2: Run the deterministic first pass</td>
+        <td><code>&amp; $py -B run.py --blind first-pass</code></td>
+      </tr>
+      <tr>
+        <td>Step 3: Export entity-scrubbed rows</td>
+        <td><code>&amp; $py -B run.py --blind rows</code></td>
+      </tr>
+      <tr>
+        <td>Step 4: Score rows offline on GPU</td>
+        <td><code>$env:HF_HUB_OFFLINE="1"; $env:TRANSFORMERS_OFFLINE="1"; $env:USE_HUB_KERNELS="NO"; &amp; $neural -B run.py classifier --score artifacts\model\blind\rows.jsonl --out artifacts\model\blind\scores.npz --tag multitaskRecipe --all-folds</code></td>
+      </tr>
+      <tr>
+        <td>Step 5: Run frozen 2.5P extraction</td>
+        <td><code>&amp; $py -B run.py --blind v25p</code></td>
+      </tr>
+      <tr>
+        <td>Step 6: Build blind audit package</td>
+        <td><code>&amp; $py -B run.py --blind audit-package --dest "&lt;blind audit folder&gt;"</code></td>
+      </tr>
+      <tr>
+        <td>Step 7: Import gold and score</td>
+        <td><code>&amp; $py -B run.py --blind audit-import --gold "&lt;blind audit folder&gt;\gold.json"; &amp; $py -B run.py --blind score; &amp; $py -B run.py --blind discover; &amp; $py -B run.py --dashboard</code></td>
+      </tr>
+    </tbody>
+  </table>
+</div>

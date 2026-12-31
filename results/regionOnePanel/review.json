@@ -1,0 +1,2978 @@
+{
+ "92457/assets/2023": {
+  "axis": "E7",
+  "caption": "Total Assets",
+  "cell": "E17",
+  "printed": "2023.0",
+  "raw": "294624950.69",
+  "sheet": "Position",
+  "value": "294624950.69"
+ },
+ "92457/assets/2024": {
+  "axis": "C7",
+  "caption": "Total Assets",
+  "cell": "C17",
+  "printed": "2024.0",
+  "raw": "335373645.84000003",
+  "sheet": "Position",
+  "value": "335373645.84"
+ },
+ "92457/equity/2023": {
+  "axis": "E7",
+  "caption": "Government Equity",
+  "cell": "E31",
+  "printed": "2023.0",
+  "raw": "275450082.61",
+  "sheet": "Position",
+  "value": "275450082.61"
+ },
+ "92457/equity/2024": {
+  "axis": "C7",
+  "caption": "Government Equity",
+  "cell": "C31",
+  "printed": "2024.0",
+  "raw": "308575495.64",
+  "sheet": "Position",
+  "value": "308575495.64"
+ },
+ "92457/expenses/2023": {
+  "axis": "F6",
+  "caption": "Current Operating Expenses",
+  "cell": "F22",
+  "printed": "2023.0",
+  "raw": "105929456.83",
+  "sheet": "Performance",
+  "value": "105929456.83"
+ },
+ "92457/expenses/2024": {
+  "axis": "D6",
+  "caption": "Current Operating Expenses",
+  "cell": "D22",
+  "printed": "2024.0",
+  "raw": "104976610.86999999",
+  "sheet": "Performance",
+  "value": "104976610.87"
+ },
+ "92457/liabilities/2023": {
+  "axis": "E7",
+  "caption": "Total Liabilities",
+  "cell": "E28",
+  "printed": "2023.0",
+  "raw": "19174868.080000002",
+  "sheet": "Position",
+  "value": "19174868.08"
+ },
+ "92457/liabilities/2024": {
+  "axis": "C7",
+  "caption": "Total Liabilities",
+  "cell": "C28",
+  "printed": "2024.0",
+  "raw": "26798150.2",
+  "sheet": "Position",
+  "value": "26798150.20"
+ },
+ "92457/revenue/2023": {
+  "axis": "F6",
+  "caption": "Total Revenue",
+  "cell": "F14",
+  "printed": "2023.0",
+  "raw": "98500130.00999999",
+  "sheet": "Performance",
+  "value": "98500130.01"
+ },
+ "92457/revenue/2024": {
+  "axis": "D6",
+  "caption": "Total Revenue",
+  "cell": "D14",
+  "printed": "2024.0",
+  "raw": "142389730.45000002",
+  "sheet": "Performance",
+  "value": "142389730.45"
+ },
+ "92459/assets/2023": {
+  "axis": "E7",
+  "caption": "Total Assets",
+  "cell": "E26",
+  "printed": "2023 \n(As Restated)",
+  "raw": "354305896.31",
+  "sheet": "SFPo",
+  "value": "354305896.31"
+ },
+ "92459/assets/2024": {
+  "axis": "C7",
+  "caption": "Total Assets",
+  "cell": "C26",
+  "printed": "2024",
+  "raw": "468701257.18",
+  "sheet": "SFPo",
+  "value": "468701257.18"
+ },
+ "92459/equity/2023": {
+  "axis": "E7",
+  "caption": "Government Equity",
+  "cell": "E49",
+  "printed": "2023 \n(As Restated)",
+  "raw": "229848213.46",
+  "sheet": "SFPo",
+  "value": "229848213.46"
+ },
+ "92459/equity/2024": {
+  "axis": "C7",
+  "caption": "Government Equity",
+  "cell": "C49",
+  "printed": "2024",
+  "raw": "282958395.18",
+  "sheet": "SFPo",
+  "value": "282958395.18"
+ },
+ "92459/expenses/2023": {
+  "axis": "E7",
+  "caption": "Current Operating Expenses",
+  "cell": "E23",
+  "printed": "2023 \n(As Restated)",
+  "raw": "196637518.26999998",
+  "sheet": "SFPer",
+  "value": "196637518.27"
+ },
+ "92459/expenses/2024": {
+  "axis": "C7",
+  "caption": "Current Operating Expenses",
+  "cell": "C23",
+  "printed": "2024",
+  "raw": "196676658.95",
+  "sheet": "SFPer",
+  "value": "196676658.95"
+ },
+ "92459/liabilities/2023": {
+  "axis": "E7",
+  "caption": "Total Liabilities",
+  "cell": "E46",
+  "printed": "2023 \n(As Restated)",
+  "raw": "124457682.85",
+  "sheet": "SFPo",
+  "value": "124457682.85"
+ },
+ "92459/liabilities/2024": {
+  "axis": "C7",
+  "caption": "Total Liabilities",
+  "cell": "C46",
+  "printed": "2024",
+  "raw": "185742862",
+  "sheet": "SFPo",
+  "value": "185742862.00"
+ },
+ "92459/revenue/2023": {
+  "axis": "E7",
+  "caption": "Total Revenue",
+  "cell": "E16",
+  "printed": "2023 \n(As Restated)",
+  "raw": "203308715.65",
+  "sheet": "SFPer",
+  "value": "203308715.65"
+ },
+ "92459/revenue/2024": {
+  "axis": "C7",
+  "caption": "Total Revenue",
+  "cell": "C16",
+  "printed": "2024",
+  "raw": "255279934.35",
+  "sheet": "SFPer",
+  "value": "255279934.35"
+ },
+ "92461/assets/2023": {
+  "axis": "E6",
+  "caption": "TOTAL ASSETS",
+  "cell": "E21",
+  "printed": "2023",
+  "raw": "1358012169.7599998",
+  "sheet": "Position",
+  "value": "1358012169.76"
+ },
+ "92461/assets/2024": {
+  "axis": "C6",
+  "caption": "TOTAL ASSETS",
+  "cell": "C21",
+  "printed": "2024",
+  "raw": "1207648979.62",
+  "sheet": "Position",
+  "value": "1207648979.62"
+ },
+ "92461/equity/2023": {
+  "axis": "E6",
+  "caption": "Government Equity",
+  "cell": "E39",
+  "printed": "2023",
+  "raw": "1149746129.74",
+  "sheet": "Position",
+  "value": "1149746129.74"
+ },
+ "92461/equity/2024": {
+  "axis": "C6",
+  "caption": "Government Equity",
+  "cell": "C39",
+  "printed": "2024",
+  "raw": "1065071754.4699999",
+  "sheet": "Position",
+  "value": "1065071754.47"
+ },
+ "92461/expenses/2023": {
+  "axis": "F6",
+  "caption": "Current Operating Expenses",
+  "cell": "F21",
+  "printed": "2023",
+  "raw": "439292312.59",
+  "sheet": "Performance",
+  "value": "439292312.59"
+ },
+ "92461/expenses/2024": {
+  "axis": "D6",
+  "caption": "Current Operating Expenses",
+  "cell": "D21",
+  "printed": "2024",
+  "raw": "328859951.3",
+  "sheet": "Performance",
+  "value": "328859951.30"
+ },
+ "92461/liabilities/2023": {
+  "axis": "E6",
+  "caption": "Total Liabilities",
+  "cell": "E36",
+  "printed": "2023",
+  "raw": "208266040.01999995",
+  "sheet": "Position",
+  "value": "208266040.02"
+ },
+ "92461/liabilities/2024": {
+  "axis": "C6",
+  "caption": "Total Liabilities",
+  "cell": "C36",
+  "printed": "2024",
+  "raw": "142577225.15",
+  "sheet": "Position",
+  "value": "142577225.15"
+ },
+ "92461/revenue/2023": {
+  "axis": "F6",
+  "caption": "Total Revenue",
+  "cell": "F14",
+  "printed": "2023",
+  "raw": "253848213.63",
+  "sheet": "Performance",
+  "value": "253848213.63"
+ },
+ "92461/revenue/2024": {
+  "axis": "D6",
+  "caption": "Total Revenue",
+  "cell": "D14",
+  "printed": "2024",
+  "raw": "552936250.92",
+  "sheet": "Performance",
+  "value": "552936250.92"
+ },
+ "92463/assets/2023": {
+  "axis": "G6",
+  "caption": "Total Assets",
+  "cell": "G21",
+  "printed": "2023\nAs restated",
+  "raw": "565438281.4699999",
+  "sheet": "Con_SFPosition",
+  "value": "565438281.47"
+ },
+ "92463/assets/2024": {
+  "axis": "E6",
+  "caption": "Total Assets",
+  "cell": "E21",
+  "printed": "2024",
+  "raw": "589584241.27",
+  "sheet": "Con_SFPosition",
+  "value": "589584241.27"
+ },
+ "92463/equity/2023": {
+  "axis": "G6",
+  "caption": "Government Equity",
+  "cell": "G41",
+  "printed": "2023\nAs restated",
+  "raw": "462108773.59",
+  "sheet": "Con_SFPosition",
+  "value": "462108773.59"
+ },
+ "92463/equity/2024": {
+  "axis": "E6",
+  "caption": "Government Equity",
+  "cell": "E41",
+  "printed": "2024",
+  "raw": "507679152.97",
+  "sheet": "Con_SFPosition",
+  "value": "507679152.97"
+ },
+ "92463/expenses/2023": {
+  "axis": "G6",
+  "caption": "Current Operating Expenses",
+  "cell": "G21",
+  "printed": "2023\nAs restated",
+  "raw": "152802425.06",
+  "sheet": "Con_SFPerformance",
+  "value": "152802425.06"
+ },
+ "92463/expenses/2024": {
+  "axis": "E6",
+  "caption": "Current Operating Expenses",
+  "cell": "E21",
+  "printed": "2024",
+  "raw": "151269356.95999998",
+  "sheet": "Con_SFPerformance",
+  "value": "151269356.96"
+ },
+ "92463/liabilities/2023": {
+  "axis": "G6",
+  "caption": "Total Liabilities",
+  "cell": "G38",
+  "printed": "2023\nAs restated",
+  "raw": "103329507.88",
+  "sheet": "Con_SFPosition",
+  "value": "103329507.88"
+ },
+ "92463/liabilities/2024": {
+  "axis": "E6",
+  "caption": "Total Liabilities",
+  "cell": "E38",
+  "printed": "2024",
+  "raw": "81905088.3",
+  "sheet": "Con_SFPosition",
+  "value": "81905088.30"
+ },
+ "92463/revenue/2023": {
+  "axis": "G6",
+  "caption": "Total Revenue",
+  "cell": "G14",
+  "printed": "2023\nAs restated",
+  "raw": "163831519.97",
+  "sheet": "Con_SFPerformance",
+  "value": "163831519.97"
+ },
+ "92463/revenue/2024": {
+  "axis": "E6",
+  "caption": "Total Revenue",
+  "cell": "E14",
+  "printed": "2024",
+  "raw": "215236892.77",
+  "sheet": "Con_SFPerformance",
+  "value": "215236892.77"
+ },
+ "92465/assets/2023": {
+  "axis": "G6",
+  "caption": "TOTAL ASSETS",
+  "cell": "G20",
+  "printed": "2023",
+  "raw": "1013370938.1275651",
+  "sheet": "Financial Position",
+  "value": "1013370938.13"
+ },
+ "92465/assets/2024": {
+  "axis": "E6",
+  "caption": "TOTAL ASSETS",
+  "cell": "E20",
+  "printed": "2024",
+  "raw": "1308073637.3523583",
+  "sheet": "Financial Position",
+  "value": "1308073637.35"
+ },
+ "92465/equity/2023": {
+  "axis": "G6",
+  "caption": "Government Equity",
+  "cell": "G39",
+  "printed": "2023",
+  "raw": "817411536.03",
+  "sheet": "Financial Position",
+  "value": "817411536.03"
+ },
+ "92465/equity/2024": {
+  "axis": "E6",
+  "caption": "Government Equity",
+  "cell": "E39",
+  "printed": "2024",
+  "raw": "1142681689.34",
+  "sheet": "Financial Position",
+  "value": "1142681689.34"
+ },
+ "92465/expenses/2023": {
+  "axis": "G6",
+  "caption": "Current Operating Expenses",
+  "cell": "G18",
+  "printed": "2023",
+  "raw": "151765838.79",
+  "sheet": "Financial Performance",
+  "value": "151765838.79"
+ },
+ "92465/expenses/2024": {
+  "axis": "E6",
+  "caption": "Current Operating Expenses",
+  "cell": "E18",
+  "printed": "2024",
+  "raw": "153901478.7775968",
+  "sheet": "Financial Performance",
+  "value": "153901478.78"
+ },
+ "92465/liabilities/2023": {
+  "axis": "G6",
+  "caption": "TOTAL LIABILITIES",
+  "cell": "G36",
+  "printed": "2023",
+  "raw": "195959402.10050002",
+  "sheet": "Financial Position",
+  "value": "195959402.10"
+ },
+ "92465/liabilities/2024": {
+  "axis": "E6",
+  "caption": "TOTAL LIABILITIES",
+  "cell": "E36",
+  "printed": "2024",
+  "raw": "165391948.0145",
+  "sheet": "Financial Position",
+  "value": "165391948.01"
+ },
+ "92465/revenue/2023": {
+  "axis": "G6",
+  "caption": "Total Revenue",
+  "cell": "G13",
+  "printed": "2023",
+  "raw": "175530136.436",
+  "sheet": "Financial Performance",
+  "value": "175530136.44"
+ },
+ "92465/revenue/2024": {
+  "axis": "E6",
+  "caption": "Total Revenue",
+  "cell": "E13",
+  "printed": "2024",
+  "raw": "446107344.01600003",
+  "sheet": "Financial Performance",
+  "value": "446107344.02"
+ },
+ "92467/assets/2023": {
+  "axis": "I7",
+  "caption": "Total Assets",
+  "cell": "I22",
+  "printed": "2023\n(restated)",
+  "raw": "1069176950.9300001",
+  "sheet": "Position",
+  "value": "1069176950.93"
+ },
+ "92467/assets/2024": {
+  "axis": "G7",
+  "caption": "Total Assets",
+  "cell": "G22",
+  "printed": "2024",
+  "raw": "984286397.0509768",
+  "sheet": "Position",
+  "value": "984286397.05"
+ },
+ "92467/equity/2023": {
+  "axis": "I7",
+  "caption": "Government Equity",
+  "cell": "I40",
+  "printed": "2023\n(restated)",
+  "raw": "588599498.44",
+  "sheet": "Position",
+  "value": "588599498.44"
+ },
+ "92467/equity/2024": {
+  "axis": "G7",
+  "caption": "Government Equity",
+  "cell": "G40",
+  "printed": "2024",
+  "raw": "627223818.55",
+  "sheet": "Position",
+  "value": "627223818.55"
+ },
+ "92467/expenses/2023": {
+  "axis": "J7",
+  "caption": "Total Current Operating Expenses",
+  "cell": "J22",
+  "printed": "2023\n(restated)",
+  "raw": "160858705.49",
+  "sheet": "Performance",
+  "value": "160858705.49"
+ },
+ "92467/expenses/2024": {
+  "axis": "H7",
+  "caption": "Total Current Operating Expenses",
+  "cell": "H22",
+  "printed": "2024",
+  "raw": "161566424.23999998",
+  "sheet": "Performance",
+  "value": "161566424.24"
+ },
+ "92467/liabilities/2023": {
+  "axis": "I7",
+  "caption": "Total Liabilities",
+  "cell": "I37",
+  "printed": "2023\n(restated)",
+  "raw": "480577452.49",
+  "sheet": "Position",
+  "value": "480577452.49"
+ },
+ "92467/liabilities/2024": {
+  "axis": "G7",
+  "caption": "Total Liabilities",
+  "cell": "G37",
+  "printed": "2024",
+  "raw": "357062578.5",
+  "sheet": "Position",
+  "value": "357062578.50"
+ },
+ "92467/revenue/2023": {
+  "axis": "J7",
+  "caption": "Total Revenue",
+  "cell": "J15",
+  "printed": "2023\n(restated)",
+  "raw": "178577742.69",
+  "sheet": "Performance",
+  "value": "178577742.69"
+ },
+ "92467/revenue/2024": {
+  "axis": "H7",
+  "caption": "Total Revenue",
+  "cell": "H15",
+  "printed": "2024",
+  "raw": "227151454.01000002",
+  "sheet": "Performance",
+  "value": "227151454.01"
+ },
+ "92469/assets/2023": {
+  "axis": "G6",
+  "caption": "Total Assets",
+  "cell": "G19",
+  "printed": "2023",
+  "raw": "211103494.08999997",
+  "sheet": "SFPos",
+  "value": "211103494.09"
+ },
+ "92469/assets/2024": {
+  "axis": "E6",
+  "caption": "Total Assets",
+  "cell": "E19",
+  "printed": "2024",
+  "raw": "261828679.64",
+  "sheet": "SFPos",
+  "value": "261828679.64"
+ },
+ "92469/equity/2023": {
+  "axis": "G6",
+  "caption": "Government Equity",
+  "cell": "G34",
+  "printed": "2023",
+  "raw": "187373047.3",
+  "sheet": "SFPos",
+  "value": "187373047.30"
+ },
+ "92469/equity/2024": {
+  "axis": "E6",
+  "caption": "Government Equity",
+  "cell": "E34",
+  "printed": "2024",
+  "raw": "228075432.95000002",
+  "sheet": "SFPos",
+  "value": "228075432.95"
+ },
+ "92469/expenses/2023": {
+  "axis": "G6",
+  "caption": "Current Operating Expenses",
+  "cell": "G21",
+  "printed": "2023",
+  "raw": "71948970.60000001",
+  "sheet": "SFPerf",
+  "value": "71948970.60"
+ },
+ "92469/expenses/2024": {
+  "axis": "E6",
+  "caption": "Current Operating Expenses",
+  "cell": "E21",
+  "printed": "2024",
+  "raw": "90506586.87",
+  "sheet": "SFPerf",
+  "value": "90506586.87"
+ },
+ "92469/liabilities/2023": {
+  "axis": "G6",
+  "caption": "Total Liabilities",
+  "cell": "G31",
+  "printed": "2023",
+  "raw": "23730446.791",
+  "sheet": "SFPos",
+  "value": "23730446.79"
+ },
+ "92469/liabilities/2024": {
+  "axis": "E6",
+  "caption": "Total Liabilities",
+  "cell": "E31",
+  "printed": "2024",
+  "raw": "33753246.69",
+  "sheet": "SFPos",
+  "value": "33753246.69"
+ },
+ "92469/revenue/2023": {
+  "axis": "G6",
+  "caption": "Total Revenue",
+  "cell": "G14",
+  "printed": "2023",
+  "raw": "79591652.76",
+  "sheet": "SFPerf",
+  "value": "79591652.76"
+ },
+ "92469/revenue/2024": {
+  "axis": "E6",
+  "caption": "Total Revenue",
+  "cell": "E14",
+  "printed": "2024",
+  "raw": "122524971.64999999",
+  "sheet": "SFPerf",
+  "value": "122524971.65"
+ },
+ "92471/assets/2023": {
+  "axis": "G7",
+  "caption": "Total Assets",
+  "cell": "G22",
+  "printed": "2023",
+  "raw": "503324625.3000001",
+  "sheet": "SFPo",
+  "value": "503324625.30"
+ },
+ "92471/assets/2024": {
+  "axis": "E7",
+  "caption": "Total Assets",
+  "cell": "E22",
+  "printed": "2024",
+  "raw": "669762163.656",
+  "sheet": "SFPo",
+  "value": "669762163.66"
+ },
+ "92471/equity/2023": {
+  "axis": "G7",
+  "caption": "Government Equity",
+  "cell": "G40",
+  "printed": "2023",
+  "raw": "340013325.96999997",
+  "sheet": "SFPo",
+  "value": "340013325.97"
+ },
+ "92471/equity/2024": {
+  "axis": "E7",
+  "caption": "Government Equity",
+  "cell": "E40",
+  "printed": "2024",
+  "raw": "490815385.06",
+  "sheet": "SFPo",
+  "value": "490815385.06"
+ },
+ "92471/expenses/2023": {
+  "axis": "K6",
+  "caption": "Current Operating Expenses",
+  "cell": "K22",
+  "printed": "2023",
+  "raw": "121937699.09",
+  "sheet": "SFPer",
+  "value": "121937699.09"
+ },
+ "92471/expenses/2024": {
+  "axis": "I6",
+  "caption": "Current Operating Expenses",
+  "cell": "I22",
+  "printed": "2024",
+  "raw": "161399276.26",
+  "sheet": "SFPer",
+  "value": "161399276.26"
+ },
+ "92471/liabilities/2023": {
+  "axis": "G7",
+  "caption": "Total Liabilities",
+  "cell": "G37",
+  "printed": "2023",
+  "raw": "163311299.32999998",
+  "sheet": "SFPo",
+  "value": "163311299.33"
+ },
+ "92471/liabilities/2024": {
+  "axis": "E7",
+  "caption": "Total Liabilities",
+  "cell": "E37",
+  "printed": "2024",
+  "raw": "178946778.60000002",
+  "sheet": "SFPo",
+  "value": "178946778.60"
+ },
+ "92471/revenue/2023": {
+  "axis": "K6",
+  "caption": "Total Revenue",
+  "cell": "K15",
+  "printed": "2023",
+  "raw": "135149912.56000003",
+  "sheet": "SFPer",
+  "value": "135149912.56"
+ },
+ "92471/revenue/2024": {
+  "axis": "I6",
+  "caption": "Total Revenue",
+  "cell": "I15",
+  "printed": "2024",
+  "raw": "327827767.98",
+  "sheet": "SFPer",
+  "value": "327827767.98"
+ },
+ "92473/assets/2023": {
+  "axis": "H6",
+  "caption": "TOTAL ASSETS",
+  "cell": "H18",
+  "printed": "2023",
+  "raw": "1102372552.95",
+  "sheet": "Financial Position",
+  "value": "1102372552.95"
+ },
+ "92473/assets/2024": {
+  "axis": "F6",
+  "caption": "TOTAL ASSETS",
+  "cell": "F18",
+  "printed": "2024",
+  "raw": "1296262548.85",
+  "sheet": "Financial Position",
+  "value": "1296262548.85"
+ },
+ "92473/equity/2023": {
+  "axis": "H6",
+  "caption": "Government Equity",
+  "cell": "H34",
+  "printed": "2023",
+  "raw": "821538964.35",
+  "sheet": "Financial Position",
+  "value": "821538964.35"
+ },
+ "92473/equity/2024": {
+  "axis": "F6",
+  "caption": "Government Equity",
+  "cell": "F34",
+  "printed": "2024",
+  "raw": "982272324.97",
+  "sheet": "Financial Position",
+  "value": "982272324.97"
+ },
+ "92473/expenses/2023": {
+  "axis": "G6",
+  "caption": "Current Operating Expenses",
+  "cell": "G21",
+  "printed": "2023",
+  "raw": "185290429.35",
+  "sheet": "Financial Performance",
+  "value": "185290429.35"
+ },
+ "92473/expenses/2024": {
+  "axis": "E6",
+  "caption": "Current Operating Expenses",
+  "cell": "E21",
+  "printed": "2024",
+  "raw": "210378948.59999996",
+  "sheet": "Financial Performance",
+  "value": "210378948.60"
+ },
+ "92473/liabilities/2023": {
+  "axis": "H6",
+  "caption": "TOTAL LIABILITIES",
+  "cell": "H32",
+  "printed": "2023",
+  "raw": "280833588.6",
+  "sheet": "Financial Position",
+  "value": "280833588.60"
+ },
+ "92473/liabilities/2024": {
+  "axis": "F6",
+  "caption": "TOTAL LIABILITIES",
+  "cell": "F32",
+  "printed": "2024",
+  "raw": "313990223.88",
+  "sheet": "Financial Position",
+  "value": "313990223.88"
+ },
+ "92473/revenue/2023": {
+  "axis": "G6",
+  "caption": "Total Revenue",
+  "cell": "G15",
+  "printed": "2023",
+  "raw": "229159113.21",
+  "sheet": "Financial Performance",
+  "value": "229159113.21"
+ },
+ "92473/revenue/2024": {
+  "axis": "E6",
+  "caption": "Total Revenue",
+  "cell": "E15",
+  "printed": "2024",
+  "raw": "383633989.71000004",
+  "sheet": "Financial Performance",
+  "value": "383633989.71"
+ },
+ "92475/assets/2023": {
+  "axis": "E7",
+  "caption": "Total Assets",
+  "cell": "E18",
+  "printed": "2023.0",
+  "raw": "333326547.83000004",
+  "sheet": "Position",
+  "value": "333326547.83"
+ },
+ "92475/assets/2024": {
+  "axis": "C7",
+  "caption": "Total Assets",
+  "cell": "C18",
+  "printed": "2024.0",
+  "raw": "391709635.16",
+  "sheet": "Position",
+  "value": "391709635.16"
+ },
+ "92475/equity/2023": {
+  "axis": "E7",
+  "caption": "Government Equity",
+  "cell": "E32",
+  "printed": "2023.0",
+  "raw": "306892917.71000004",
+  "sheet": "Position",
+  "value": "306892917.71"
+ },
+ "92475/equity/2024": {
+  "axis": "C7",
+  "caption": "Government Equity",
+  "cell": "C32",
+  "printed": "2024.0",
+  "raw": "351685666.54",
+  "sheet": "Position",
+  "value": "351685666.54"
+ },
+ "92475/expenses/2023": {
+  "axis": "F7",
+  "caption": "Current Operating Expenses",
+  "cell": "F23",
+  "printed": "2023.0",
+  "raw": "74491228.52",
+  "sheet": "Performance",
+  "value": "74491228.52"
+ },
+ "92475/expenses/2024": {
+  "axis": "D7",
+  "caption": "Current Operating Expenses",
+  "cell": "D23",
+  "printed": "2024.0",
+  "raw": "83033418.82999998",
+  "sheet": "Performance",
+  "value": "83033418.83"
+ },
+ "92475/liabilities/2023": {
+  "axis": "E7",
+  "caption": "Total Liabilities",
+  "cell": "E29",
+  "printed": "2023.0",
+  "raw": "26433630.12",
+  "sheet": "Position",
+  "value": "26433630.12"
+ },
+ "92475/liabilities/2024": {
+  "axis": "C7",
+  "caption": "Total Liabilities",
+  "cell": "C29",
+  "printed": "2024.0",
+  "raw": "40023968.620000005",
+  "sheet": "Position",
+  "value": "40023968.62"
+ },
+ "92475/revenue/2023": {
+  "axis": "F7",
+  "caption": "Total Revenue",
+  "cell": "F15",
+  "printed": "2023.0",
+  "raw": "94073787.99",
+  "sheet": "Performance",
+  "value": "94073787.99"
+ },
+ "92475/revenue/2024": {
+  "axis": "D7",
+  "caption": "Total Revenue",
+  "cell": "D15",
+  "printed": "2024.0",
+  "raw": "129443372.09",
+  "sheet": "Performance",
+  "value": "129443372.09"
+ },
+ "92499/assets/2023": {
+  "axis": "G7",
+  "caption": "Total Assets",
+  "cell": "G27",
+  "printed": "2023",
+  "raw": "823474784.3399999",
+  "sheet": "F Position",
+  "value": "823474784.34"
+ },
+ "92499/assets/2024": {
+  "axis": "D7",
+  "caption": "Total Assets",
+  "cell": "D27",
+  "printed": "2024",
+  "raw": "972244308.1000004",
+  "sheet": "F Position",
+  "value": "972244308.10"
+ },
+ "92499/equity/2023": {
+  "axis": "G7",
+  "caption": "Government Equity",
+  "cell": "G47",
+  "printed": "2023",
+  "raw": "738372787.89",
+  "sheet": "F Position",
+  "value": "738372787.89"
+ },
+ "92499/equity/2024": {
+  "axis": "D7",
+  "caption": "Government Equity",
+  "cell": "D47",
+  "printed": "2024",
+  "raw": "902837925.7800002",
+  "sheet": "F Position",
+  "value": "902837925.78"
+ },
+ "92499/expenses/2023": {
+  "axis": "G6",
+  "caption": "Current Operating Expenses",
+  "cell": "G25",
+  "printed": "2023",
+  "raw": "114622282.27",
+  "sheet": "F Performance",
+  "value": "114622282.27"
+ },
+ "92499/expenses/2024": {
+  "axis": "D6",
+  "caption": "Current Operating Expenses",
+  "cell": "D25",
+  "printed": "2024",
+  "raw": "142552181.13",
+  "sheet": "F Performance",
+  "value": "142552181.13"
+ },
+ "92499/liabilities/2023": {
+  "axis": "G7",
+  "caption": "Total Liabilities",
+  "cell": "G44",
+  "printed": "2023",
+  "raw": "85101996.45",
+  "sheet": "F Position",
+  "value": "85101996.45"
+ },
+ "92499/liabilities/2024": {
+  "axis": "D7",
+  "caption": "Total Liabilities",
+  "cell": "D44",
+  "printed": "2024",
+  "raw": "69406382.32",
+  "sheet": "F Position",
+  "value": "69406382.32"
+ },
+ "92499/revenue/2023": {
+  "axis": "G6",
+  "caption": "Total Revenue",
+  "cell": "G17",
+  "printed": "2023",
+  "raw": "173977765.7",
+  "sheet": "F Performance",
+  "value": "173977765.70"
+ },
+ "92499/revenue/2024": {
+  "axis": "D6",
+  "caption": "Total Revenue",
+  "cell": "D17",
+  "printed": "2024",
+  "raw": "309048793.85",
+  "sheet": "F Performance",
+  "value": "309048793.85"
+ },
+ "92501/assets/2023": {
+  "axis": "G6",
+  "caption": "Total Assets",
+  "cell": "G20",
+  "printed": "2023",
+  "raw": "1816710169.34",
+  "sheet": "F Position",
+  "value": "1816710169.34"
+ },
+ "92501/assets/2024": {
+  "axis": "E6",
+  "caption": "Total Assets",
+  "cell": "E20",
+  "printed": "2024",
+  "raw": "2210604282.58",
+  "sheet": "F Position",
+  "value": "2210604282.58"
+ },
+ "92501/equity/2023": {
+  "axis": "G6",
+  "caption": "Government Equity",
+  "cell": "G39",
+  "printed": "2023",
+  "raw": "1743011105.9099998",
+  "sheet": "F Position",
+  "value": "1743011105.91"
+ },
+ "92501/equity/2024": {
+  "axis": "E6",
+  "caption": "Government Equity",
+  "cell": "E39",
+  "printed": "2024",
+  "raw": "2088678138.72",
+  "sheet": "F Position",
+  "value": "2088678138.72"
+ },
+ "92501/expenses/2023": {
+  "axis": "H6",
+  "caption": "Current Operating Expenses",
+  "cell": "H21",
+  "printed": "2023",
+  "raw": "121133402.77000001",
+  "sheet": "F Performance",
+  "value": "121133402.77"
+ },
+ "92501/expenses/2024": {
+  "axis": "F6",
+  "caption": "Current Operating Expenses",
+  "cell": "F21",
+  "printed": "2024",
+  "raw": "108400615.6",
+  "sheet": "F Performance",
+  "value": "108400615.60"
+ },
+ "92501/liabilities/2023": {
+  "axis": "G6",
+  "caption": "Total Liabilities",
+  "cell": "G36",
+  "printed": "2023",
+  "raw": "73699063.42999999",
+  "sheet": "F Position",
+  "value": "73699063.43"
+ },
+ "92501/liabilities/2024": {
+  "axis": "E6",
+  "caption": "Total Liabilities",
+  "cell": "E36",
+  "printed": "2024",
+  "raw": "121926143.85999998",
+  "sheet": "F Position",
+  "value": "121926143.86"
+ },
+ "92501/revenue/2023": {
+  "axis": "H6",
+  "caption": "Total Revenue",
+  "cell": "H14",
+  "printed": "2023",
+  "raw": "150878281.13",
+  "sheet": "F Performance",
+  "value": "150878281.13"
+ },
+ "92501/revenue/2024": {
+  "axis": "F6",
+  "caption": "Total Revenue",
+  "cell": "F14",
+  "printed": "2024",
+  "raw": "456980194.45",
+  "sheet": "F Performance",
+  "value": "456980194.45"
+ },
+ "92503/assets/2023": {
+  "axis": "E7",
+  "caption": "Total Assets",
+  "cell": "E23",
+  "printed": "2023 Restated",
+  "raw": "880536415.2699999",
+  "sheet": "F Position",
+  "value": "880536415.27"
+ },
+ "92503/assets/2024": {
+  "axis": "C7",
+  "caption": "Total Assets",
+  "cell": "C23",
+  "printed": "2024",
+  "raw": "987578418.21",
+  "sheet": "F Position",
+  "value": "987578418.21"
+ },
+ "92503/equity/2023": {
+  "axis": "E7",
+  "caption": "Government Equity",
+  "cell": "E42",
+  "printed": "2023 Restated",
+  "raw": "827126023.8199999",
+  "sheet": "F Position",
+  "value": "827126023.82"
+ },
+ "92503/equity/2024": {
+  "axis": "C7",
+  "caption": "Government Equity",
+  "cell": "C42",
+  "printed": "2024",
+  "raw": "891952497.78",
+  "sheet": "F Position",
+  "value": "891952497.78"
+ },
+ "92503/expenses/2023": {
+  "axis": "E7",
+  "caption": "Current Operating Expenses",
+  "cell": "E25",
+  "printed": "2023 Restated",
+  "raw": "251921184.34999996",
+  "sheet": "F Performance",
+  "value": "251921184.35"
+ },
+ "92503/expenses/2024": {
+  "axis": "C7",
+  "caption": "Current Operating Expenses",
+  "cell": "C25",
+  "printed": "2024",
+  "raw": "291286551.5",
+  "sheet": "F Performance",
+  "value": "291286551.50"
+ },
+ "92503/liabilities/2023": {
+  "axis": "E7",
+  "caption": "Total Liabilities",
+  "cell": "E39",
+  "printed": "2023 Restated",
+  "raw": "53410391.45",
+  "sheet": "F Position",
+  "value": "53410391.45"
+ },
+ "92503/liabilities/2024": {
+  "axis": "C7",
+  "caption": "Total Liabilities",
+  "cell": "C39",
+  "printed": "2024",
+  "raw": "95625920.43",
+  "sheet": "F Position",
+  "value": "95625920.43"
+ },
+ "92503/revenue/2023": {
+  "axis": "E7",
+  "caption": "Total Revenue",
+  "cell": "E17",
+  "printed": "2023 Restated",
+  "raw": "230179684.31",
+  "sheet": "F Performance",
+  "value": "230179684.31"
+ },
+ "92503/revenue/2024": {
+  "axis": "C7",
+  "caption": "Total Revenue",
+  "cell": "C17",
+  "printed": "2024",
+  "raw": "344832031.1600001",
+  "sheet": "F Performance",
+  "value": "344832031.16"
+ },
+ "92505/assets/2023": {
+  "axis": "F6",
+  "caption": "Total Assets",
+  "cell": "F18",
+  "printed": "2023",
+  "raw": "1926664663.07",
+  "sheet": "Position",
+  "value": "1926664663.07"
+ },
+ "92505/assets/2024": {
+  "axis": "D6",
+  "caption": "Total Assets",
+  "cell": "D18",
+  "printed": "2024",
+  "raw": "2507031677.7599998",
+  "sheet": "Position",
+  "value": "2507031677.76"
+ },
+ "92505/equity/2023": {
+  "axis": "F6",
+  "caption": "Government Equity",
+  "cell": "F31",
+  "printed": "2023",
+  "raw": "1837148624.2100003",
+  "sheet": "Position",
+  "value": "1837148624.21"
+ },
+ "92505/equity/2024": {
+  "axis": "D6",
+  "caption": "Government Equity",
+  "cell": "D31",
+  "printed": "2024",
+  "raw": "2402061227.74",
+  "sheet": "Position",
+  "value": "2402061227.74"
+ },
+ "92505/expenses/2023": {
+  "axis": "F7",
+  "caption": "Current Operating Expenses",
+  "cell": "F23",
+  "printed": "2023",
+  "raw": "320577054.52",
+  "sheet": "Performance",
+  "value": "320577054.52"
+ },
+ "92505/expenses/2024": {
+  "axis": "D7",
+  "caption": "Current Operating Expenses",
+  "cell": "D23",
+  "printed": "2024",
+  "raw": "358328596.86",
+  "sheet": "Performance",
+  "value": "358328596.86"
+ },
+ "92505/liabilities/2023": {
+  "axis": "F6",
+  "caption": "Total Current Liabilities",
+  "cell": "F28",
+  "note": "Only current liabilities reported. The printed total liabilities and equity equals this subtotal plus government equity.",
+  "printed": "2023",
+  "raw": "89516038.85999998",
+  "sheet": "Position",
+  "value": "89516038.86"
+ },
+ "92505/liabilities/2024": {
+  "axis": "D6",
+  "caption": "Total Current Liabilities",
+  "cell": "D28",
+  "note": "Only current liabilities reported. The printed total liabilities and equity equals this subtotal plus government equity.",
+  "printed": "2024",
+  "raw": "104970450.02000004",
+  "sheet": "Position",
+  "value": "104970450.02"
+ },
+ "92505/revenue/2023": {
+  "axis": "F7",
+  "caption": "Total Revenue",
+  "cell": "F16",
+  "printed": "2023",
+  "raw": "261196401.97000003",
+  "sheet": "Performance",
+  "value": "261196401.97"
+ },
+ "92505/revenue/2024": {
+  "axis": "D7",
+  "caption": "Total Revenue",
+  "cell": "D16",
+  "printed": "2024",
+  "raw": "942902042.23",
+  "sheet": "Performance",
+  "value": "942902042.23"
+ },
+ "92507/assets/2023": {
+  "axis": "F6",
+  "caption": "TOTAL ASSETS",
+  "cell": "F21",
+  "printed": "2023",
+  "raw": "3191094984.460001",
+  "sheet": "FPosition",
+  "value": "3191094984.46"
+ },
+ "92507/assets/2024": {
+  "axis": "D6",
+  "caption": "TOTAL ASSETS",
+  "cell": "D21",
+  "printed": "2024",
+  "raw": "4115368930.74",
+  "sheet": "FPosition",
+  "value": "4115368930.74"
+ },
+ "92507/equity/2023": {
+  "axis": "F6",
+  "caption": "Government Equity",
+  "cell": "F39",
+  "printed": "2023",
+  "raw": "2387452888.69",
+  "sheet": "FPosition",
+  "value": "2387452888.69"
+ },
+ "92507/equity/2024": {
+  "axis": "D6",
+  "caption": "Government Equity",
+  "cell": "D39",
+  "printed": "2024",
+  "raw": "3260980886.6200004",
+  "sheet": "FPosition",
+  "value": "3260980886.62"
+ },
+ "92507/expenses/2023": {
+  "axis": "E7",
+  "caption": "Total Current Operating Expenses",
+  "cell": "E23",
+  "printed": "2023",
+  "raw": "1044753772.3599999",
+  "sheet": "FPerformance",
+  "value": "1044753772.36"
+ },
+ "92507/expenses/2024": {
+  "axis": "C7",
+  "caption": "Total Current Operating Expenses",
+  "cell": "C23",
+  "printed": "2024",
+  "raw": "586873404.0300001",
+  "sheet": "FPerformance",
+  "value": "586873404.03"
+ },
+ "92507/liabilities/2023": {
+  "axis": "F6",
+  "caption": "TOTAL LIABILITIES",
+  "cell": "F36",
+  "printed": "2023",
+  "raw": "803642095.77",
+  "sheet": "FPosition",
+  "value": "803642095.77"
+ },
+ "92507/liabilities/2024": {
+  "axis": "D6",
+  "caption": "TOTAL LIABILITIES",
+  "cell": "D36",
+  "printed": "2024",
+  "raw": "854388044.12",
+  "sheet": "FPosition",
+  "value": "854388044.12"
+ },
+ "92507/revenue/2023": {
+  "axis": "E7",
+  "caption": "Total Revenue",
+  "cell": "E16",
+  "printed": "2023",
+  "raw": "498411604.62999994",
+  "sheet": "FPerformance",
+  "value": "498411604.63"
+ },
+ "92507/revenue/2024": {
+  "axis": "C7",
+  "caption": "Total Revenue",
+  "cell": "C16",
+  "printed": "2024",
+  "raw": "1452801423.12",
+  "sheet": "FPerformance",
+  "value": "1452801423.12"
+ },
+ "92509/assets/2023": {
+  "axis": "E6",
+  "caption": "Total Assets",
+  "cell": "E18",
+  "printed": "2023",
+  "raw": "927122913.73",
+  "sheet": "FPosition",
+  "value": "927122913.73"
+ },
+ "92509/assets/2024": {
+  "axis": "C6",
+  "caption": "Total Assets",
+  "cell": "C18",
+  "printed": "2024",
+  "raw": "1093138322.64",
+  "sheet": "FPosition",
+  "value": "1093138322.64"
+ },
+ "92509/equity/2023": {
+  "axis": "E6",
+  "caption": "Government Equity",
+  "cell": "E30",
+  "printed": "2023",
+  "raw": "897174827.99",
+  "sheet": "FPosition",
+  "value": "897174827.99"
+ },
+ "92509/equity/2024": {
+  "axis": "C6",
+  "caption": "Government Equity",
+  "cell": "C30",
+  "printed": "2024",
+  "raw": "1057003283.65",
+  "sheet": "FPosition",
+  "value": "1057003283.65"
+ },
+ "92509/expenses/2023": {
+  "axis": "E6",
+  "caption": "Current Operating Expenses",
+  "cell": "E21",
+  "printed": "2023",
+  "raw": "137364575.14",
+  "sheet": "FPerformance",
+  "value": "137364575.14"
+ },
+ "92509/expenses/2024": {
+  "axis": "C6",
+  "caption": "Current Operating Expenses",
+  "cell": "C21",
+  "printed": "2024",
+  "raw": "136121997.5",
+  "sheet": "FPerformance",
+  "value": "136121997.50"
+ },
+ "92509/liabilities/2023": {
+  "axis": "E6",
+  "caption": "Total Current Liabilities",
+  "cell": "E27",
+  "note": "Only current liabilities reported. The printed total liabilities and equity equals this subtotal plus government equity.",
+  "printed": "2023",
+  "raw": "29948085.740000002",
+  "sheet": "FPosition",
+  "value": "29948085.74"
+ },
+ "92509/liabilities/2024": {
+  "axis": "C6",
+  "caption": "Total Current Liabilities",
+  "cell": "C27",
+  "note": "Only current liabilities reported. The printed total liabilities and equity equals this subtotal plus government equity.",
+  "printed": "2024",
+  "raw": "36135038.99",
+  "sheet": "FPosition",
+  "value": "36135038.99"
+ },
+ "92509/revenue/2023": {
+  "axis": "E6",
+  "caption": "Total Revenue",
+  "cell": "E15",
+  "printed": "2023",
+  "raw": "183642553.72",
+  "sheet": "FPerformance",
+  "value": "183642553.72"
+ },
+ "92509/revenue/2024": {
+  "axis": "C6",
+  "caption": "Total Revenue",
+  "cell": "C15",
+  "printed": "2024",
+  "raw": "293997308.44",
+  "sheet": "FPerformance",
+  "value": "293997308.44"
+ },
+ "92511/assets/2023": {
+  "axis": "G7",
+  "caption": "TOTAL ASSETS",
+  "cell": "G23",
+  "printed": "2023",
+  "raw": "1222495199.86",
+  "sheet": "Financial Position",
+  "value": "1222495199.86"
+ },
+ "92511/assets/2024": {
+  "axis": "E7",
+  "caption": "TOTAL ASSETS",
+  "cell": "E23",
+  "printed": "2024",
+  "raw": "1251261459.5899997",
+  "sheet": "Financial Position",
+  "value": "1251261459.59"
+ },
+ "92511/equity/2023": {
+  "axis": "G7",
+  "caption": "Government Equity",
+  "cell": "G40",
+  "printed": "2023",
+  "raw": "1168874230.71",
+  "sheet": "Financial Position",
+  "value": "1168874230.71"
+ },
+ "92511/equity/2024": {
+  "axis": "E7",
+  "caption": "Government Equity",
+  "cell": "E40",
+  "printed": "2024",
+  "raw": "1174904695.4900002",
+  "sheet": "Financial Position",
+  "value": "1174904695.49"
+ },
+ "92511/expenses/2023": {
+  "axis": "H7",
+  "caption": "Current Operating Expenses",
+  "cell": "H23",
+  "printed": "2023",
+  "raw": "376523323.4599999",
+  "sheet": "Financial Performance",
+  "value": "376523323.46"
+ },
+ "92511/expenses/2024": {
+  "axis": "F7",
+  "caption": "Current Operating Expenses",
+  "cell": "F23",
+  "printed": "2024",
+  "raw": "617836080.3599999",
+  "sheet": "Financial Performance",
+  "value": "617836080.36"
+ },
+ "92511/liabilities/2023": {
+  "axis": "G7",
+  "caption": "TOTAL LIABILITIES",
+  "cell": "G37",
+  "printed": "2023",
+  "raw": "53620969.15000002",
+  "sheet": "Financial Position",
+  "value": "53620969.15"
+ },
+ "92511/liabilities/2024": {
+  "axis": "E7",
+  "caption": "TOTAL LIABILITIES",
+  "cell": "E37",
+  "printed": "2024",
+  "raw": "76356764.1",
+  "sheet": "Financial Position",
+  "value": "76356764.10"
+ },
+ "92511/revenue/2023": {
+  "axis": "H7",
+  "caption": "Total Revenue",
+  "cell": "H16",
+  "printed": "2023",
+  "raw": "201880261.75999996",
+  "sheet": "Financial Performance",
+  "value": "201880261.76"
+ },
+ "92511/revenue/2024": {
+  "axis": "F7",
+  "caption": "Total Revenue",
+  "cell": "F16",
+  "printed": "2024",
+  "raw": "625114976.8499999",
+  "sheet": "Financial Performance",
+  "value": "625114976.85"
+ },
+ "92513/assets/2023": {
+  "axis": "H7",
+  "caption": "TOTAL ASSETS",
+  "cell": "H20",
+  "printed": "2023",
+  "raw": "1223726168.4100003",
+  "sheet": "Financial Position",
+  "value": "1223726168.41"
+ },
+ "92513/assets/2024": {
+  "axis": "F7",
+  "caption": "TOTAL ASSETS",
+  "cell": "F20",
+  "printed": "2024",
+  "raw": "1403639249.5300002",
+  "sheet": "Financial Position",
+  "value": "1403639249.53"
+ },
+ "92513/equity/2023": {
+  "axis": "H7",
+  "caption": "Government Equity",
+  "cell": "H37",
+  "printed": "2023",
+  "raw": "1174762122.1699998",
+  "sheet": "Financial Position",
+  "value": "1174762122.17"
+ },
+ "92513/equity/2024": {
+  "axis": "F7",
+  "caption": "Government Equity",
+  "cell": "F37",
+  "printed": "2024",
+  "raw": "1352001167.0939996",
+  "sheet": "Financial Position",
+  "value": "1352001167.09"
+ },
+ "92513/expenses/2023": {
+  "axis": "H7",
+  "caption": "Current Operating Expenses",
+  "cell": "H23",
+  "printed": "2023",
+  "raw": "127232174.97000001",
+  "sheet": "Financial Performance",
+  "value": "127232174.97"
+ },
+ "92513/expenses/2024": {
+  "axis": "F7",
+  "caption": "Current Operating Expenses",
+  "cell": "F23",
+  "printed": "2024",
+  "raw": "157396720.04000002",
+  "sheet": "Financial Performance",
+  "value": "157396720.04"
+ },
+ "92513/liabilities/2023": {
+  "axis": "H7",
+  "caption": "TOTAL LIABILITIES",
+  "cell": "H34",
+  "printed": "2023",
+  "raw": "48964046.24",
+  "sheet": "Financial Position",
+  "value": "48964046.24"
+ },
+ "92513/liabilities/2024": {
+  "axis": "F7",
+  "caption": "TOTAL LIABILITIES",
+  "cell": "F34",
+  "printed": "2024",
+  "raw": "51638082.436",
+  "sheet": "Financial Position",
+  "value": "51638082.44"
+ },
+ "92513/revenue/2023": {
+  "axis": "H7",
+  "caption": "Total Revenue",
+  "cell": "H16",
+  "printed": "2023",
+  "raw": "125944497.08000003",
+  "sheet": "Financial Performance",
+  "value": "125944497.08"
+ },
+ "92513/revenue/2024": {
+  "axis": "F7",
+  "caption": "Total Revenue",
+  "cell": "F16",
+  "printed": "2024",
+  "raw": "331000652.05399996",
+  "sheet": "Financial Performance",
+  "value": "331000652.05"
+ },
+ "92515/assets/2023": {
+  "axis": "G6",
+  "caption": "Total Assets",
+  "cell": "G24",
+  "printed": "2023",
+  "raw": "1011363794.25",
+  "sheet": "F Position",
+  "value": "1011363794.25"
+ },
+ "92515/assets/2024": {
+  "axis": "E6",
+  "caption": "Total Assets",
+  "cell": "E24",
+  "printed": "2024",
+  "raw": "1386011859.78",
+  "sheet": "F Position",
+  "value": "1386011859.78"
+ },
+ "92515/equity/2023": {
+  "axis": "G6",
+  "caption": "Government Equity",
+  "cell": "G42",
+  "printed": "2023",
+  "raw": "990456215.5000001",
+  "sheet": "F Position",
+  "value": "990456215.50"
+ },
+ "92515/equity/2024": {
+  "axis": "E6",
+  "caption": "Government Equity",
+  "cell": "E42",
+  "printed": "2024",
+  "raw": "1351218490.05",
+  "sheet": "F Position",
+  "value": "1351218490.05"
+ },
+ "92515/expenses/2023": {
+  "axis": "G6",
+  "caption": "Current Operating Expenses",
+  "cell": "G21",
+  "printed": "2023",
+  "raw": "116321929.91999999",
+  "sheet": "F Performance",
+  "value": "116321929.92"
+ },
+ "92515/expenses/2024": {
+  "axis": "E6",
+  "caption": "Current Operating Expenses",
+  "cell": "E21",
+  "printed": "2024",
+  "raw": "116975029.27000001",
+  "sheet": "F Performance",
+  "value": "116975029.27"
+ },
+ "92515/liabilities/2023": {
+  "axis": "G6",
+  "caption": "Total Liabilities",
+  "cell": "G39",
+  "printed": "2023",
+  "raw": "20907578.749999996",
+  "sheet": "F Position",
+  "value": "20907578.75"
+ },
+ "92515/liabilities/2024": {
+  "axis": "E6",
+  "caption": "Total Liabilities",
+  "cell": "E39",
+  "printed": "2024",
+  "raw": "34793369.73",
+  "sheet": "F Position",
+  "value": "34793369.73"
+ },
+ "92515/revenue/2023": {
+  "axis": "G6",
+  "caption": "Total Revenue",
+  "cell": "G15",
+  "printed": "2023",
+  "raw": "130545692.94999999",
+  "sheet": "F Performance",
+  "value": "130545692.95"
+ },
+ "92515/revenue/2024": {
+  "axis": "E6",
+  "caption": "Total Revenue",
+  "cell": "E15",
+  "printed": "2024",
+  "raw": "474698556.97",
+  "sheet": "F Performance",
+  "value": "474698556.97"
+ },
+ "92563/assets/2023": {
+  "axis": "D6",
+  "caption": "Total Assets",
+  "cell": "D20",
+  "printed": "2023",
+  "raw": "819273323.5299999",
+  "sheet": "SFPos",
+  "value": "819273323.53"
+ },
+ "92563/assets/2024": {
+  "axis": "C6",
+  "caption": "Total Assets",
+  "cell": "C20",
+  "printed": "2024",
+  "raw": "1024149508.3900001",
+  "sheet": "SFPos",
+  "value": "1024149508.39"
+ },
+ "92563/equity/2023": {
+  "axis": "D6",
+  "caption": "Government Equity",
+  "cell": "D37",
+  "printed": "2023",
+  "raw": "746509029.92",
+  "sheet": "SFPos",
+  "value": "746509029.92"
+ },
+ "92563/equity/2024": {
+  "axis": "C6",
+  "caption": "Government Equity",
+  "cell": "C37",
+  "printed": "2024",
+  "raw": "955080098.1500001",
+  "sheet": "SFPos",
+  "value": "955080098.15"
+ },
+ "92563/expenses/2023": {
+  "axis": "D7",
+  "caption": "Current Operating Expenses",
+  "cell": "D23",
+  "printed": "2023",
+  "raw": "237662063.66",
+  "sheet": "SFPer",
+  "value": "237662063.66"
+ },
+ "92563/expenses/2024": {
+  "axis": "C7",
+  "caption": "Current Operating Expenses",
+  "cell": "C23",
+  "printed": "2024",
+  "raw": "298561991.52",
+  "sheet": "SFPer",
+  "value": "298561991.52"
+ },
+ "92563/liabilities/2023": {
+  "axis": "D6",
+  "caption": "Total Liabilities",
+  "cell": "D34",
+  "printed": "2023",
+  "raw": "72764293.61",
+  "sheet": "SFPos",
+  "value": "72764293.61"
+ },
+ "92563/liabilities/2024": {
+  "axis": "C6",
+  "caption": "Total Liabilities",
+  "cell": "C34",
+  "printed": "2024",
+  "raw": "69069410.24000001",
+  "sheet": "SFPos",
+  "value": "69069410.24"
+ },
+ "92563/revenue/2023": {
+  "axis": "D7",
+  "caption": "Total Revenue",
+  "cell": "D16",
+  "printed": "2023",
+  "raw": "275879933.20000005",
+  "sheet": "SFPer",
+  "value": "275879933.20"
+ },
+ "92563/revenue/2024": {
+  "axis": "C7",
+  "caption": "Total Revenue",
+  "cell": "C16",
+  "printed": "2024",
+  "raw": "390279030.54",
+  "sheet": "SFPer",
+  "value": "390279030.54"
+ },
+ "92567/assets/2023": {
+  "axis": "H7",
+  "caption": "Total Assets",
+  "cell": "H18",
+  "printed": "2023 \n(Restated)",
+  "raw": "2588359967.910001",
+  "sheet": "Financial Position",
+  "value": "2588359967.91"
+ },
+ "92567/assets/2024": {
+  "axis": "F7",
+  "caption": "Total Assets",
+  "cell": "F18",
+  "printed": "2024",
+  "raw": "3595474537.34",
+  "sheet": "Financial Position",
+  "value": "3595474537.34"
+ },
+ "92567/equity/2023": {
+  "axis": "H7",
+  "caption": "Government Equity",
+  "cell": "H32",
+  "printed": "2023 \n(Restated)",
+  "raw": "2390633789.34",
+  "sheet": "Financial Position",
+  "value": "2390633789.34"
+ },
+ "92567/equity/2024": {
+  "axis": "F7",
+  "caption": "Government Equity",
+  "cell": "F32",
+  "printed": "2024",
+  "raw": "3336177461.85",
+  "sheet": "Financial Position",
+  "value": "3336177461.85"
+ },
+ "92567/expenses/2023": {
+  "axis": "E8",
+  "caption": "Current Operating Expenses",
+  "cell": "E22",
+  "printed": "2023",
+  "raw": "289764079.25",
+  "sheet": "Financial Performance",
+  "value": "289764079.25"
+ },
+ "92567/expenses/2024": {
+  "axis": "C8",
+  "caption": "Current Operating Expenses",
+  "cell": "C22",
+  "printed": "2024",
+  "raw": "354324806.65000004",
+  "sheet": "Financial Performance",
+  "value": "354324806.65"
+ },
+ "92567/liabilities/2023": {
+  "axis": "H7",
+  "caption": "Total Liabilities",
+  "cell": "H29",
+  "printed": "2023 \n(Restated)",
+  "raw": "197726178.57000002",
+  "sheet": "Financial Position",
+  "value": "197726178.57"
+ },
+ "92567/liabilities/2024": {
+  "axis": "F7",
+  "caption": "Total Liabilities",
+  "cell": "F29",
+  "printed": "2024",
+  "raw": "259297075.49",
+  "sheet": "Financial Position",
+  "value": "259297075.49"
+ },
+ "92567/revenue/2023": {
+  "axis": "E8",
+  "caption": "Total Revenue",
+  "cell": "E16",
+  "printed": "2023",
+  "raw": "465457149.8899999",
+  "sheet": "Financial Performance",
+  "value": "465457149.89"
+ },
+ "92567/revenue/2024": {
+  "axis": "C8",
+  "caption": "Total Revenue",
+  "cell": "C16",
+  "printed": "2024",
+  "raw": "1303648826.0600002",
+  "sheet": "Financial Performance",
+  "value": "1303648826.06"
+ },
+ "92569/assets/2023": {
+  "axis": "F10",
+  "caption": "Total Assets",
+  "cell": "F25",
+  "printed": "2023 (Restated)",
+  "raw": "1019807947.7899997",
+  "sheet": "SI",
+  "value": "1019807947.79"
+ },
+ "92569/assets/2024": {
+  "axis": "D10",
+  "caption": "Total Assets",
+  "cell": "D25",
+  "printed": "2024",
+  "raw": "1107475569.8599997",
+  "sheet": "SI",
+  "value": "1107475569.86"
+ },
+ "92569/equity/2023": {
+  "axis": "F10",
+  "caption": "Government Equity",
+  "cell": "F45",
+  "printed": "2023 (Restated)",
+  "raw": "813569575.75",
+  "sheet": "SI",
+  "value": "813569575.75"
+ },
+ "92569/equity/2024": {
+  "axis": "D10",
+  "caption": "Government Equity",
+  "cell": "D45",
+  "printed": "2024",
+  "raw": "844377541.18",
+  "sheet": "SI",
+  "value": "844377541.18"
+ },
+ "92569/expenses/2023": {
+  "axis": "F10",
+  "caption": "Current Operating Expenses",
+  "cell": "F24",
+  "printed": "2023 (Restated)",
+  "raw": "221089446.06",
+  "sheet": "SII",
+  "value": "221089446.06"
+ },
+ "92569/expenses/2024": {
+  "axis": "D10",
+  "caption": "Current Operating Expenses",
+  "cell": "D24",
+  "printed": "2024",
+  "raw": "240477259.55",
+  "sheet": "SII",
+  "value": "240477259.55"
+ },
+ "92569/liabilities/2023": {
+  "axis": "F10",
+  "caption": "Total Liabilities",
+  "cell": "F42",
+  "printed": "2023 (Restated)",
+  "raw": "206238372.04",
+  "sheet": "SI",
+  "value": "206238372.04"
+ },
+ "92569/liabilities/2024": {
+  "axis": "D10",
+  "caption": "Total Liabilities",
+  "cell": "D42",
+  "printed": "2024",
+  "raw": "263098028.68",
+  "sheet": "SI",
+  "value": "263098028.68"
+ },
+ "92569/revenue/2023": {
+  "axis": "F10",
+  "caption": "Total Revenue",
+  "cell": "F17",
+  "printed": "2023 (Restated)",
+  "raw": "195537602.15",
+  "sheet": "SII",
+  "value": "195537602.15"
+ },
+ "92569/revenue/2024": {
+  "axis": "D10",
+  "caption": "Total Revenue",
+  "cell": "D17",
+  "printed": "2024",
+  "raw": "263897521.14",
+  "sheet": "SII",
+  "value": "263897521.14"
+ },
+ "92595/assets/2023": {
+  "axis": "H7",
+  "caption": "Total Assets",
+  "cell": "H22",
+  "printed": "2023\n(As Restated)",
+  "raw": "599919816.39",
+  "sheet": "Statement of Fin Position",
+  "value": "599919816.39"
+ },
+ "92595/assets/2024": {
+  "axis": "F7",
+  "caption": "Total Assets",
+  "cell": "F22",
+  "printed": "2024",
+  "raw": "671893002.48",
+  "sheet": "Statement of Fin Position",
+  "value": "671893002.48"
+ },
+ "92595/equity/2023": {
+  "axis": "H7",
+  "caption": "Government Equity",
+  "cell": "H40",
+  "printed": "2023\n(As Restated)",
+  "raw": "564012627.2",
+  "sheet": "Statement of Fin Position",
+  "value": "564012627.20"
+ },
+ "92595/equity/2024": {
+  "axis": "F7",
+  "caption": "Government Equity",
+  "cell": "F40",
+  "printed": "2024",
+  "raw": "566267328.8599999",
+  "sheet": "Statement of Fin Position",
+  "value": "566267328.86"
+ },
+ "92595/expenses/2023": {
+  "axis": "F7",
+  "caption": "Total Current Operating Expenses",
+  "cell": "F21",
+  "printed": "2023\n(As Restated)",
+  "raw": "238268050.59999996",
+  "sheet": "Statement of Fin Performance",
+  "value": "238268050.60"
+ },
+ "92595/expenses/2024": {
+  "axis": "D7",
+  "caption": "Total Current Operating Expenses",
+  "cell": "D21",
+  "printed": "2024",
+  "raw": "248966151.11999997",
+  "sheet": "Statement of Fin Performance",
+  "value": "248966151.12"
+ },
+ "92595/liabilities/2023": {
+  "axis": "H7",
+  "caption": "Total Liabilities",
+  "cell": "H37",
+  "printed": "2023\n(As Restated)",
+  "raw": "35907189.19",
+  "sheet": "Statement of Fin Position",
+  "value": "35907189.19"
+ },
+ "92595/liabilities/2024": {
+  "axis": "F7",
+  "caption": "Total Liabilities",
+  "cell": "F37",
+  "printed": "2024",
+  "raw": "105625673.62",
+  "sheet": "Statement of Fin Position",
+  "value": "105625673.62"
+ },
+ "92595/revenue/2023": {
+  "axis": "F7",
+  "caption": "Total Revenue",
+  "cell": "F14",
+  "printed": "2023\n(As Restated)",
+  "raw": "212238049.38",
+  "sheet": "Statement of Fin Performance",
+  "value": "212238049.38"
+ },
+ "92595/revenue/2024": {
+  "axis": "D7",
+  "caption": "Total Revenue",
+  "cell": "D14",
+  "printed": "2024",
+  "raw": "227720184.9",
+  "sheet": "Statement of Fin Performance",
+  "value": "227720184.90"
+ },
+ "92597/assets/2023": {
+  "axis": "F7",
+  "caption": "Total Assets",
+  "cell": "F24",
+  "printed": "2023",
+  "raw": "706518714.52",
+  "sheet": "Statement of Financial Position",
+  "value": "706518714.52"
+ },
+ "92597/assets/2024": {
+  "axis": "E7",
+  "caption": "Total Assets",
+  "cell": "E24",
+  "printed": "2024",
+  "raw": "798116990.3699999",
+  "sheet": "Statement of Financial Position",
+  "value": "798116990.37"
+ },
+ "92597/equity/2023": {
+  "axis": "F7",
+  "caption": "Government Equity",
+  "cell": "F50",
+  "printed": "2023",
+  "raw": "643090194.4399999",
+  "sheet": "Statement of Financial Position",
+  "value": "643090194.44"
+ },
+ "92597/equity/2024": {
+  "axis": "E7",
+  "caption": "Government Equity",
+  "cell": "E50",
+  "printed": "2024",
+  "raw": "729481392.0500001",
+  "sheet": "Statement of Financial Position",
+  "value": "729481392.05"
+ },
+ "92597/expenses/2023": {
+  "axis": "F7",
+  "caption": "Current Operating Expenses",
+  "cell": "F23",
+  "printed": "2023",
+  "raw": "212543716.59",
+  "sheet": "Stmt of Financial Performance",
+  "value": "212543716.59"
+ },
+ "92597/expenses/2024": {
+  "axis": "E7",
+  "caption": "Current Operating Expenses",
+  "cell": "E23",
+  "printed": "2024",
+  "raw": "238983412.72",
+  "sheet": "Stmt of Financial Performance",
+  "value": "238983412.72"
+ },
+ "92597/liabilities/2023": {
+  "axis": "F7",
+  "caption": "Total Liabilities",
+  "cell": "F38",
+  "printed": "2023",
+  "raw": "63428520.08",
+  "sheet": "Statement of Financial Position",
+  "value": "63428520.08"
+ },
+ "92597/liabilities/2024": {
+  "axis": "E7",
+  "caption": "Total Liabilities",
+  "cell": "E38",
+  "printed": "2024",
+  "raw": "68635598.32",
+  "sheet": "Statement of Financial Position",
+  "value": "68635598.32"
+ },
+ "92597/revenue/2023": {
+  "axis": "F7",
+  "caption": "Total Revenue",
+  "cell": "F16",
+  "printed": "2023",
+  "raw": "224467499.73",
+  "sheet": "Stmt of Financial Performance",
+  "value": "224467499.73"
+ },
+ "92597/revenue/2024": {
+  "axis": "E7",
+  "caption": "Total Revenue",
+  "cell": "E16",
+  "printed": "2024",
+  "raw": "334943218.15000004",
+  "sheet": "Stmt of Financial Performance",
+  "value": "334943218.15"
+ },
+ "92599/assets/2023": {
+  "axis": "G7",
+  "caption": "TOTAL ASSETS",
+  "cell": "G22",
+  "printed": "2023\n(As Restated)",
+  "raw": "684836540.4199998",
+  "sheet": "Statement_of_Financial_Position",
+  "value": "684836540.42"
+ },
+ "92599/assets/2024": {
+  "axis": "E7",
+  "caption": "TOTAL ASSETS",
+  "cell": "E22",
+  "printed": "2024",
+  "raw": "734587102.4199998",
+  "sheet": "Statement_of_Financial_Position",
+  "value": "734587102.42"
+ },
+ "92599/equity/2023": {
+  "axis": "G7",
+  "caption": "Government Equity",
+  "cell": "G41",
+  "printed": "2023\n(As Restated)",
+  "raw": "624019831.45",
+  "sheet": "Statement_of_Financial_Position",
+  "value": "624019831.45"
+ },
+ "92599/equity/2024": {
+  "axis": "E7",
+  "caption": "Government Equity",
+  "cell": "E41",
+  "printed": "2024",
+  "raw": "682383196.02",
+  "sheet": "Statement_of_Financial_Position",
+  "value": "682383196.02"
+ },
+ "92599/expenses/2023": {
+  "axis": "G7",
+  "caption": "Current Operating Expenses",
+  "cell": "G21",
+  "printed": "2023\n(As Restated)",
+  "raw": "168046979.42999998",
+  "sheet": "Statement_of_Financial_Perf",
+  "value": "168046979.43"
+ },
+ "92599/expenses/2024": {
+  "axis": "E7",
+  "caption": "Current Operating Expenses",
+  "cell": "E21",
+  "printed": "2024",
+  "raw": "179607925.35000002",
+  "sheet": "Statement_of_Financial_Perf",
+  "value": "179607925.35"
+ },
+ "92599/liabilities/2023": {
+  "axis": "G7",
+  "caption": "TOTAL LIABILITIES",
+  "cell": "G38",
+  "printed": "2023\n(As Restated)",
+  "raw": "60816708.97",
+  "sheet": "Statement_of_Financial_Position",
+  "value": "60816708.97"
+ },
+ "92599/liabilities/2024": {
+  "axis": "E7",
+  "caption": "TOTAL LIABILITIES",
+  "cell": "E38",
+  "printed": "2024",
+  "raw": "52203906.39999999",
+  "sheet": "Statement_of_Financial_Position",
+  "value": "52203906.40"
+ },
+ "92599/revenue/2023": {
+  "axis": "G7",
+  "caption": "Total Revenue",
+  "cell": "G14",
+  "printed": "2023\n(As Restated)",
+  "raw": "250692625.37",
+  "sheet": "Statement_of_Financial_Perf",
+  "value": "250692625.37"
+ },
+ "92599/revenue/2024": {
+  "axis": "E7",
+  "caption": "Total Revenue",
+  "cell": "E14",
+  "printed": "2024",
+  "raw": "231560765.83999997",
+  "sheet": "Statement_of_Financial_Perf",
+  "value": "231560765.84"
+ },
+ "92601/assets/2023": {
+  "axis": "E8",
+  "caption": "Total Assets",
+  "cell": "E20",
+  "printed": "2023",
+  "raw": "567050977.4",
+  "sheet": "SF Position",
+  "value": "567050977.40"
+ },
+ "92601/assets/2024": {
+  "axis": "D8",
+  "caption": "Total Assets",
+  "cell": "D20",
+  "printed": "2024",
+  "raw": "781515111.2",
+  "sheet": "SF Position",
+  "value": "781515111.20"
+ },
+ "92601/equity/2023": {
+  "axis": "E8",
+  "caption": "Government Equity",
+  "cell": "E39",
+  "printed": "2023",
+  "raw": "457739667.06000006",
+  "sheet": "SF Position",
+  "value": "457739667.06"
+ },
+ "92601/equity/2024": {
+  "axis": "D8",
+  "caption": "Government Equity",
+  "cell": "D39",
+  "printed": "2024",
+  "raw": "553998642.5747619",
+  "sheet": "SF Position",
+  "value": "553998642.57"
+ },
+ "92601/expenses/2023": {
+  "axis": "F8",
+  "caption": "Total Current Operating Expenses",
+  "cell": "F25",
+  "printed": "2023",
+  "raw": "195468984.84999996",
+  "sheet": "SF Performance",
+  "value": "195468984.85"
+ },
+ "92601/expenses/2024": {
+  "axis": "E8",
+  "caption": "Total Current Operating Expenses",
+  "cell": "E25",
+  "printed": "2024",
+  "raw": "220075978.62",
+  "sheet": "SF Performance",
+  "value": "220075978.62"
+ },
+ "92601/liabilities/2023": {
+  "axis": "E8",
+  "caption": "Total Liabilities",
+  "cell": "E36",
+  "printed": "2023",
+  "raw": "109311310.34",
+  "sheet": "SF Position",
+  "value": "109311310.34"
+ },
+ "92601/liabilities/2024": {
+  "axis": "D8",
+  "caption": "Total Liabilities",
+  "cell": "D36",
+  "printed": "2024",
+  "raw": "227516468.62999997",
+  "sheet": "SF Position",
+  "value": "227516468.63"
+ },
+ "92601/revenue/2023": {
+  "axis": "F8",
+  "caption": "Total Revenue",
+  "cell": "F18",
+  "printed": "2023",
+  "raw": "227190683.35",
+  "sheet": "SF Performance",
+  "value": "227190683.35"
+ },
+ "92601/revenue/2024": {
+  "axis": "E8",
+  "caption": "Total Revenue",
+  "cell": "E18",
+  "printed": "2024",
+  "raw": "239756521.4",
+  "sheet": "SF Performance",
+  "value": "239756521.40"
+ },
+ "92603/assets/2023": {
+  "axis": "I9",
+  "caption": "Total Assets",
+  "cell": "I22",
+  "printed": "2023\n(As Restated)",
+  "raw": "768862219.17",
+  "sheet": "Financial Position",
+  "value": "768862219.17"
+ },
+ "92603/assets/2024": {
+  "axis": "G9",
+  "caption": "Total Assets",
+  "cell": "G22",
+  "printed": "2024",
+  "raw": "874357881.61",
+  "sheet": "Financial Position",
+  "value": "874357881.61"
+ },
+ "92603/equity/2023": {
+  "axis": "I9",
+  "caption": "Government Equity",
+  "cell": "I40",
+  "printed": "2023\n(As Restated)",
+  "raw": "702077905.82",
+  "sheet": "Financial Position",
+  "value": "702077905.82"
+ },
+ "92603/equity/2024": {
+  "axis": "G9",
+  "caption": "Government Equity",
+  "cell": "G40",
+  "printed": "2024",
+  "raw": "835419603.79",
+  "sheet": "Financial Position",
+  "value": "835419603.79"
+ },
+ "92603/expenses/2023": {
+  "axis": "I9",
+  "caption": "Current Operating Expenses",
+  "cell": "I24",
+  "printed": "2023",
+  "raw": "164096620.27999997",
+  "sheet": "Financial Performance",
+  "value": "164096620.28"
+ },
+ "92603/expenses/2024": {
+  "axis": "G9",
+  "caption": "Current Operating Expenses",
+  "cell": "G24",
+  "printed": "2024",
+  "raw": "174360145.63",
+  "sheet": "Financial Performance",
+  "value": "174360145.63"
+ },
+ "92603/liabilities/2023": {
+  "axis": "I9",
+  "caption": "Total Liabilities",
+  "cell": "I37",
+  "printed": "2023\n(As Restated)",
+  "raw": "66784313.35000002",
+  "sheet": "Financial Position",
+  "value": "66784313.35"
+ },
+ "92603/liabilities/2024": {
+  "axis": "G9",
+  "caption": "Total Liabilities",
+  "cell": "G37",
+  "printed": "2024",
+  "raw": "38938277.82",
+  "sheet": "Financial Position",
+  "value": "38938277.82"
+ },
+ "92603/revenue/2023": {
+  "axis": "I9",
+  "caption": "Total Revenue",
+  "cell": "I17",
+  "printed": "2023",
+  "raw": "172252133.17",
+  "sheet": "Financial Performance",
+  "value": "172252133.17"
+ },
+ "92603/revenue/2024": {
+  "axis": "G9",
+  "caption": "Total Revenue",
+  "cell": "G17",
+  "printed": "2024",
+  "raw": "235936600.58999997",
+  "sheet": "Financial Performance",
+  "value": "235936600.59"
+ },
+ "92605/assets/2023": {
+  "axis": "G7",
+  "caption": "TOTAL ASSETS",
+  "cell": "G19",
+  "printed": "2023",
+  "raw": "714710808.49",
+  "sheet": "Statement of Financial Position",
+  "value": "714710808.49"
+ },
+ "92605/assets/2024": {
+  "axis": "E7",
+  "caption": "TOTAL ASSETS",
+  "cell": "E19",
+  "printed": "2024",
+  "raw": "843256273.9699999",
+  "sheet": "Statement of Financial Position",
+  "value": "843256273.97"
+ },
+ "92605/equity/2023": {
+  "axis": "G7",
+  "caption": "Government Equity",
+  "cell": "G36",
+  "printed": "2023",
+  "raw": "652422563.25",
+  "sheet": "Statement of Financial Position",
+  "value": "652422563.25"
+ },
+ "92605/equity/2024": {
+  "axis": "E7",
+  "caption": "Government Equity",
+  "cell": "E36",
+  "printed": "2024",
+  "raw": "694114075.01",
+  "sheet": "Statement of Financial Position",
+  "value": "694114075.01"
+ },
+ "92605/expenses/2023": {
+  "axis": "F7",
+  "caption": "Current Operating Expenses",
+  "cell": "F19",
+  "printed": "2023",
+  "raw": "234820108.58",
+  "sheet": "Statement of Financial Perf",
+  "value": "234820108.58"
+ },
+ "92605/expenses/2024": {
+  "axis": "D7",
+  "caption": "Current Operating Expenses",
+  "cell": "D19",
+  "printed": "2024",
+  "raw": "246598081.27",
+  "sheet": "Statement of Financial Perf",
+  "value": "246598081.27"
+ },
+ "92605/liabilities/2023": {
+  "axis": "G7",
+  "caption": "TOTAL LIABILITIES",
+  "cell": "G33",
+  "printed": "2023",
+  "raw": "62288245.24",
+  "sheet": "Statement of Financial Position",
+  "value": "62288245.24"
+ },
+ "92605/liabilities/2024": {
+  "axis": "E7",
+  "caption": "TOTAL LIABILITIES",
+  "cell": "E33",
+  "printed": "2024",
+  "raw": "149142198.96",
+  "sheet": "Statement of Financial Position",
+  "value": "149142198.96"
+ },
+ "92605/revenue/2023": {
+  "axis": "F7",
+  "caption": "Total Revenue",
+  "cell": "F12",
+  "printed": "2023",
+  "raw": "233530503.42000002",
+  "sheet": "Statement of Financial Perf",
+  "value": "233530503.42"
+ },
+ "92605/revenue/2024": {
+  "axis": "D7",
+  "caption": "Total Revenue",
+  "cell": "D12",
+  "printed": "2024",
+  "raw": "250937845.60999998",
+  "sheet": "Statement of Financial Perf",
+  "value": "250937845.61"
+ },
+ "92607/assets/2023": {
+  "axis": "D8",
+  "caption": "Total Assets",
+  "cell": "D18",
+  "printed": "2023",
+  "raw": "219769460.93000007",
+  "sheet": "Financial Position",
+  "value": "219769460.93"
+ },
+ "92607/assets/2024": {
+  "axis": "C8",
+  "caption": "Total Assets",
+  "cell": "C18",
+  "printed": "2024",
+  "raw": "244473731.46000004",
+  "sheet": "Financial Position",
+  "value": "244473731.46"
+ },
+ "92607/equity/2023": {
+  "axis": "D8",
+  "caption": "Government Equity",
+  "cell": "D33",
+  "printed": "2023",
+  "raw": "191784236.51",
+  "sheet": "Financial Position",
+  "value": "191784236.51"
+ },
+ "92607/equity/2024": {
+  "axis": "C8",
+  "caption": "Government Equity",
+  "cell": "C33",
+  "printed": "2024",
+  "raw": "210152181.07999998",
+  "sheet": "Financial Position",
+  "value": "210152181.08"
+ },
+ "92607/expenses/2023": {
+  "axis": "E8",
+  "caption": "Total Current Operating Expenses",
+  "cell": "E21",
+  "printed": "2023",
+  "raw": "129620423.22999997",
+  "sheet": "Financial Performance",
+  "value": "129620423.23"
+ },
+ "92607/expenses/2024": {
+  "axis": "D8",
+  "caption": "Total Current Operating Expenses",
+  "cell": "D21",
+  "printed": "2024",
+  "raw": "139316094.19000003",
+  "sheet": "Financial Performance",
+  "value": "139316094.19"
+ },
+ "92607/liabilities/2023": {
+  "axis": "D8",
+  "caption": "Total Liabilities",
+  "cell": "D30",
+  "printed": "2023",
+  "raw": "27985224.419999998",
+  "sheet": "Financial Position",
+  "value": "27985224.42"
+ },
+ "92607/liabilities/2024": {
+  "axis": "C8",
+  "caption": "Total Liabilities",
+  "cell": "C30",
+  "printed": "2024",
+  "raw": "34321550.379999995",
+  "sheet": "Financial Position",
+  "value": "34321550.38"
+ },
+ "92607/revenue/2023": {
+  "axis": "E8",
+  "caption": "Total Revenue",
+  "cell": "E15",
+  "printed": "2023",
+  "raw": "149982093.15",
+  "sheet": "Financial Performance",
+  "value": "149982093.15"
+ },
+ "92607/revenue/2024": {
+  "axis": "D8",
+  "caption": "Total Revenue",
+  "cell": "D15",
+  "printed": "2024",
+  "raw": "161350869.98",
+  "sheet": "Financial Performance",
+  "value": "161350869.98"
+ },
+ "92609/assets/2023": {
+  "axis": "G7",
+  "caption": "Total Assets",
+  "cell": "G26",
+  "printed": "2023\n(As Restated)",
+  "raw": "285073317.56",
+  "sheet": "Statement of Financial Position",
+  "value": "285073317.56"
+ },
+ "92609/assets/2024": {
+  "axis": "F7",
+  "caption": "Total Assets",
+  "cell": "F26",
+  "printed": "2024",
+  "raw": "300599287.62",
+  "sheet": "Statement of Financial Position",
+  "value": "300599287.62"
+ },
+ "92609/equity/2023": {
+  "axis": "G7",
+  "caption": "Government Equity",
+  "cell": "G48",
+  "printed": "2023\n(As Restated)",
+  "raw": "238570182.21",
+  "sheet": "Statement of Financial Position",
+  "value": "238570182.21"
+ },
+ "92609/equity/2024": {
+  "axis": "F7",
+  "caption": "Government Equity",
+  "cell": "F48",
+  "printed": "2024",
+  "raw": "261691176.23",
+  "sheet": "Statement of Financial Position",
+  "value": "261691176.23"
+ },
+ "92609/expenses/2023": {
+  "axis": "F8",
+  "caption": "Current Operating Expenses",
+  "cell": "F24",
+  "printed": "2023 \n(As Restated)",
+  "raw": "116869485.01",
+  "sheet": "Stmt of Financial Performance",
+  "value": "116869485.01"
+ },
+ "92609/expenses/2024": {
+  "axis": "E8",
+  "caption": "Current Operating Expenses",
+  "cell": "E24",
+  "printed": "2024",
+  "raw": "132360719.57",
+  "sheet": "Stmt of Financial Performance",
+  "value": "132360719.57"
+ },
+ "92609/liabilities/2023": {
+  "axis": "G7",
+  "caption": "Total Liabilities",
+  "cell": "G45",
+  "printed": "2023\n(As Restated)",
+  "raw": "46503135.349999994",
+  "sheet": "Statement of Financial Position",
+  "value": "46503135.35"
+ },
+ "92609/liabilities/2024": {
+  "axis": "F7",
+  "caption": "Total Liabilities",
+  "cell": "F45",
+  "printed": "2024",
+  "raw": "38908111.38999999",
+  "sheet": "Statement of Financial Position",
+  "value": "38908111.39"
+ },
+ "92609/revenue/2023": {
+  "axis": "F8",
+  "caption": "Total Revenue",
+  "cell": "F17",
+  "printed": "2023 \n(As Restated)",
+  "raw": "147226649.68",
+  "sheet": "Stmt of Financial Performance",
+  "value": "147226649.68"
+ },
+ "92609/revenue/2024": {
+  "axis": "E8",
+  "caption": "Total Revenue",
+  "cell": "E17",
+  "printed": "2024",
+  "raw": "156928011.84",
+  "sheet": "Stmt of Financial Performance",
+  "value": "156928011.84"
+ },
+ "92611/assets/2023": {
+  "axis": "D8",
+  "caption": "Total Assets",
+  "cell": "D21",
+  "printed": "2023\n(Restated)",
+  "raw": "1884445686.95",
+  "sheet": "Financial Position",
+  "value": "1884445686.95"
+ },
+ "92611/assets/2024": {
+  "axis": "C8",
+  "caption": "Total Assets",
+  "cell": "C21",
+  "printed": "2024",
+  "raw": "2125058964.1",
+  "sheet": "Financial Position",
+  "value": "2125058964.10"
+ },
+ "92611/equity/2023": {
+  "axis": "D8",
+  "caption": "Government Equity",
+  "cell": "D39",
+  "printed": "2023\n(Restated)",
+  "raw": "1438237355.71",
+  "sheet": "Financial Position",
+  "value": "1438237355.71"
+ },
+ "92611/equity/2024": {
+  "axis": "C8",
+  "caption": "Government Equity",
+  "cell": "C39",
+  "printed": "2024",
+  "raw": "1634780930.54",
+  "sheet": "Financial Position",
+  "value": "1634780930.54"
+ },
+ "92611/expenses/2023": {
+  "axis": "E8",
+  "caption": "Total Current Operating Expenses",
+  "cell": "E23",
+  "printed": "2023\n(Restated)",
+  "raw": "518228379.96999997",
+  "sheet": "Financial Performance",
+  "value": "518228379.97"
+ },
+ "92611/expenses/2024": {
+  "axis": "D8",
+  "caption": "Total Current Operating Expenses",
+  "cell": "D23",
+  "printed": "2024",
+  "raw": "536575781.52",
+  "sheet": "Financial Performance",
+  "value": "536575781.52"
+ },
+ "92611/liabilities/2023": {
+  "axis": "D8",
+  "caption": "Total Liabilities",
+  "cell": "D36",
+  "printed": "2023\n(Restated)",
+  "raw": "446208331.24",
+  "sheet": "Financial Position",
+  "value": "446208331.24"
+ },
+ "92611/liabilities/2024": {
+  "axis": "C8",
+  "caption": "Total Liabilities",
+  "cell": "C36",
+  "printed": "2024",
+  "raw": "490278033.55999994",
+  "sheet": "Financial Position",
+  "value": "490278033.56"
+ },
+ "92611/revenue/2023": {
+  "axis": "E8",
+  "caption": "Total Revenue",
+  "cell": "E16",
+  "printed": "2023\n(Restated)",
+  "raw": "549783526.4800001",
+  "sheet": "Financial Performance",
+  "value": "549783526.48"
+ },
+ "92611/revenue/2024": {
+  "axis": "D8",
+  "caption": "Total Revenue",
+  "cell": "D16",
+  "printed": "2024",
+  "raw": "545298784.96",
+  "sheet": "Financial Performance",
+  "value": "545298784.96"
+ },
+ "94697/assets/2023": {
+  "axis": "W6",
+  "caption": "TOTAL ASSETS",
+  "cell": "W46",
+  "printed": "2023",
+  "raw": "707431476.45",
+  "sheet": "F Position",
+  "value": "707431476.45"
+ },
+ "94697/assets/2024": {
+  "axis": "U6",
+  "caption": "TOTAL ASSETS",
+  "cell": "U46",
+  "printed": "2024",
+  "raw": "830044959.87",
+  "sheet": "F Position",
+  "value": "830044959.87"
+ },
+ "94697/equity/2023": {
+  "alternate": "W73",
+  "axis": "W6",
+  "caption": "Total Equity",
+  "cell": "W74",
+  "printed": "2023",
+  "raw": "594832890.61",
+  "sheet": "F Position",
+  "value": "594832890.61"
+ },
+ "94697/equity/2024": {
+  "alternate": "U73",
+  "axis": "U6",
+  "caption": "Total Equity",
+  "cell": "U74",
+  "printed": "2024",
+  "raw": "729678150.13",
+  "sheet": "F Position",
+  "value": "729678150.13"
+ },
+ "94697/expenses/2023": {
+  "axis": "V9",
+  "caption": "Total Operating Expenses",
+  "cell": "V23",
+  "printed": "2023",
+  "raw": "140380169.43",
+  "sheet": "F Performance",
+  "value": "140380169.43"
+ },
+ "94697/expenses/2024": {
+  "axis": "T9",
+  "caption": "Total Operating Expenses",
+  "cell": "T23",
+  "printed": "2024",
+  "raw": "140306262.65",
+  "sheet": "F Performance",
+  "value": "140306262.65"
+ },
+ "94697/liabilities/2023": {
+  "axis": "W6",
+  "caption": "TOTAL LIABILITIES",
+  "cell": "W69",
+  "printed": "2023",
+  "raw": "112598585.84",
+  "sheet": "F Position",
+  "value": "112598585.84"
+ },
+ "94697/liabilities/2024": {
+  "axis": "U6",
+  "caption": "TOTAL LIABILITIES",
+  "cell": "U69",
+  "printed": "2024",
+  "raw": "100366809.74",
+  "sheet": "F Position",
+  "value": "100366809.74"
+ },
+ "94697/revenue/2023": {
+  "axis": "V9",
+  "caption": "Total Revenue",
+  "cell": "V16",
+  "printed": "2023",
+  "raw": "132812217.84",
+  "sheet": "F Performance",
+  "value": "132812217.84"
+ },
+ "94697/revenue/2024": {
+  "axis": "T9",
+  "caption": "Total Revenue",
+  "cell": "T16",
+  "printed": "2024",
+  "raw": "276281711.37",
+  "sheet": "F Performance",
+  "value": "276281711.37"
+ },
+ "94704/assets/2023": {
+  "axis": "G7",
+  "caption": "TOTAL ASSETS",
+  "cell": "G21",
+  "printed": "2023",
+  "raw": "420552339.27",
+  "sheet": "Statement of Financial Position",
+  "value": "420552339.27"
+ },
+ "94704/assets/2024": {
+  "axis": "E7",
+  "caption": "TOTAL ASSETS",
+  "cell": "E21",
+  "printed": "2024",
+  "raw": "436732401.47",
+  "sheet": "Statement of Financial Position",
+  "value": "436732401.47"
+ },
+ "94704/equity/2023": {
+  "axis": "G7",
+  "caption": "Government Equity",
+  "cell": "G40",
+  "printed": "2023",
+  "raw": "370300297.1",
+  "sheet": "Statement of Financial Position",
+  "value": "370300297.10"
+ },
+ "94704/equity/2024": {
+  "axis": "E7",
+  "caption": "Government Equity",
+  "cell": "E40",
+  "printed": "2024",
+  "raw": "388385878.71",
+  "sheet": "Statement of Financial Position",
+  "value": "388385878.71"
+ },
+ "94704/expenses/2023": {
+  "axis": "G7",
+  "caption": "Current Operating Expenses",
+  "cell": "G22",
+  "printed": "2023",
+  "raw": "154266178.29000002",
+  "sheet": "Statement of Financial Perf",
+  "value": "154266178.29"
+ },
+ "94704/expenses/2024": {
+  "axis": "E7",
+  "caption": "Current Operating Expenses",
+  "cell": "E22",
+  "printed": "2024",
+  "raw": "162083051.26",
+  "sheet": "Statement of Financial Perf",
+  "value": "162083051.26"
+ },
+ "94704/liabilities/2023": {
+  "axis": "G7",
+  "caption": "TOTAL LIABILITIES",
+  "cell": "G37",
+  "printed": "2023",
+  "raw": "50252042.17",
+  "sheet": "Statement of Financial Position",
+  "value": "50252042.17"
+ },
+ "94704/liabilities/2024": {
+  "axis": "E7",
+  "caption": "TOTAL LIABILITIES",
+  "cell": "E37",
+  "printed": "2024",
+  "raw": "48346522.760000005",
+  "sheet": "Statement of Financial Position",
+  "value": "48346522.76"
+ },
+ "94704/revenue/2023": {
+  "axis": "G7",
+  "caption": "Total Revenue",
+  "cell": "G15",
+  "printed": "2023",
+  "raw": "171671344.17999998",
+  "sheet": "Statement of Financial Perf",
+  "value": "171671344.18"
+ },
+ "94704/revenue/2024": {
+  "axis": "E7",
+  "caption": "Total Revenue",
+  "cell": "E15",
+  "printed": "2024",
+  "raw": "183264032.73999998",
+  "sheet": "Statement of Financial Perf",
+  "value": "183264032.74"
+ }
+}

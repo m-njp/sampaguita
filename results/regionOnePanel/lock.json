@@ -1,0 +1,8 @@
+{
+ "artifacts/phase4/xlrd-2.0.2.zip": "b0b7738104fbded6bc1f5f81e492410485a58825adcf71ec22c10e47d35fbcac",
+ "phase4.py": "ed6b99c2fe7f5bdcef6c03aa08a69c106b4b0bda163bf225d1c262dbe203dc53",
+ "results/08-v25/downloads.json": "2e391ccc71785292e7afe9a7df729141716f2b34e1318bf34a24cf396f90f61f",
+ "results/08-v25/inventory.json": "b6cb37761232a9c3edf22e7ece3e5f8f61a775e791f4f4a6ed5a9fbc268e002c",
+ "results/08-v25/panel.json": "7456b75d2691e947eecaa616665811ad8bd81b6beb25442bd1ca7f64ffb26caa",
+ "results/08-v25/protocol.md": "2e62543c6789367404f8b47e211e889e89b8d5c3e64097844cdf21697f436eff"
+}

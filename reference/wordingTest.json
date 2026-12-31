@@ -1,0 +1,132 @@
+{
+ "accounts": {
+  "assets": [
+   "Aggregate Assets",
+   "Sum of All Assets",
+   "Assets, Overall"
+  ],
+  "liabilities": [
+   "Aggregate Liabilities",
+   "Sum of All Liabilities",
+   "Overall Indebtedness"
+  ],
+  "current_assets": [
+   "Aggregate Current Assets",
+   "Sum of Liquid Assets",
+   "Assets Realizable Within One Year"
+  ],
+  "noncurrent_assets": [
+   "Aggregate Fixed and Other Long-Lived Assets",
+   "Sum of Long-Lived Assets",
+   "Assets Held Beyond One Year"
+  ],
+  "current_liabilities": [
+   "Aggregate Current Obligations",
+   "Sum of Obligations Due Within One Year",
+   "Liabilities Maturing This Year"
+  ],
+  "noncurrent_liabilities": [
+   "Aggregate Long-Term Debt",
+   "Sum of Obligations Due After One Year",
+   "Liabilities Maturing Later"
+  ],
+  "equity": [
+   "Shareholders' Equity",
+   "Residual Interest",
+   "Accumulated Fund Balance"
+  ],
+  "revenue": [
+   "Net Sales and Other Income",
+   "Gross Receipts",
+   "Aggregate Earnings"
+  ],
+  "expense": [
+   "Aggregate Spending",
+   "Sum of Costs Incurred",
+   "Overall Disbursed Costs"
+  ],
+  "cash": [
+   "Bank Deposits and Petty Cash",
+   "Money in Bank",
+   "Treasury Cash Holdings"
+  ],
+  "receivable": [
+   "Amounts Owed by Debtors",
+   "Collectibles",
+   "Claims Against Customers"
+  ],
+  "inventories": [
+   "Merchandise and Supplies",
+   "Goods Held for Consumption",
+   "Materials in Storage"
+  ],
+  "ppe": [
+   "Land, Buildings and Machinery",
+   "Tangible Capital Assets",
+   "Plant and Infrastructure, Net"
+  ],
+  "trust_liabilities": [
+   "Money Held on Behalf of Others",
+   "Fiduciary Obligations",
+   "Custodial Fund Payables"
+  ],
+  "personnel": [
+   "Salaries and Wages",
+   "Employee Compensation",
+   "Staff Costs"
+  ],
+  "mooe": [
+   "Supplies, Utilities and Upkeep",
+   "Day-to-Day Running Costs",
+   "General and Administrative Expenses"
+  ],
+  "financial_expenses": [
+   "Interest and Bank Charges",
+   "Borrowing Costs",
+   "Debt Servicing Charges"
+  ],
+  "noncash_expenses": [
+   "Depreciation and Amortization",
+   "Impairment and Depreciation",
+   "Wear and Tear Allowance"
+  ],
+  "tax": [
+   "Levies Collected",
+   "Real Property and Business Taxes",
+   "Taxation Receipts"
+  ],
+  "surplus": [
+   "Net Income for the Year",
+   "Bottom Line Result",
+   "Profit or Loss"
+  ],
+  "transfer_in": [
+   "Grants Obtained from Other Agencies",
+   "Aid Received from National Government",
+   "Subsidies Obtained"
+  ],
+  "transfer_out": [
+   "Grants Given to Barangays",
+   "Aid Released to Other Agencies",
+   "Subsidies Granted"
+  ]
+ },
+ "other_lines": {
+  "position": [
+   "Goodwill",
+   "Deferred Tax Assets",
+   "Lease Liabilities",
+   "Retained Earnings Appropriated",
+   "Investment in Associates",
+   "Treasury Shares"
+  ],
+  "performance": [
+   "Cost of Goods Sold",
+   "Income Tax Expense",
+   "Dividends Declared",
+   "Foreign Exchange Gain",
+   "Gain on Sale of Property",
+   "Earnings per Share"
+  ]
+ }
+}

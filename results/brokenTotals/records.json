@@ -1,0 +1,424 @@
+{
+ "workbooks": 271,
+ "equations_checked": 5408,
+ "broken": [
+  {
+   "region": "Cagayan",
+   "province": "Cagayan",
+   "town": "Lasam",
+   "report_year": 2014,
+   "file": "financial-statements/2014/Lasam/Lasam-Financial-Statements-2014.xlsx",
+   "sheet": "consol BS",
+   "role": "position",
+   "year": 2014,
+   "failed": [
+    {
+     "name": "lines add up to the total",
+     "total": {
+      "sheet": "consol BS",
+      "cell": "G31",
+      "row": 31,
+      "caption": "Total Liabilities",
+      "value": "17968731.92",
+      "exact": "17968731.920000002"
+     },
+     "parts": [
+      {
+       "sheet": "consol BS",
+       "cell": "G28",
+       "row": 28,
+       "caption": "Current Liabilities (Note 10)",
+       "value": "10425083.18",
+       "exact": "10425083.18"
+      },
+      {
+       "sheet": "consol BS",
+       "cell": "G29",
+       "row": 29,
+       "caption": "Long-Term Liabilities (Note 11)",
+       "value": "423333.00",
+       "exact": "423333"
+      },
+      {
+       "sheet": "consol BS",
+       "cell": "G30",
+       "row": 30,
+       "caption": "Deferred Credits (Note 12)",
+       "value": "7120315.84",
+       "exact": "7120315.8399999999"
+      }
+     ],
+     "evidence": "same lines add up in 2013",
+     "gap": "-0.10",
+     "holds": false
+    }
+   ],
+   "candidates": [
+    [
+     {
+      "sheet": "consol BS",
+      "cell": "G28",
+      "row": 28,
+      "caption": "Current Liabilities (Note 10)",
+      "value": "10425083.18",
+      "exact": "10425083.18",
+      "settles": "10425083.08",
+      "hint": "one digit different"
+     }
+    ],
+    [
+     {
+      "sheet": "consol BS",
+      "cell": "G30",
+      "row": 30,
+      "caption": "Deferred Credits (Note 12)",
+      "value": "7120315.84",
+      "exact": "7120315.8399999999",
+      "settles": "7120315.74",
+      "hint": "one digit different"
+     }
+    ],
+    [
+     {
+      "sheet": "consol BS",
+      "cell": "G29",
+      "row": 29,
+      "caption": "Long-Term Liabilities (Note 11)",
+      "value": "423333.00",
+      "exact": "423333",
+      "settles": "423332.90",
+      "hint": ""
+     }
+    ]
+   ],
+   "candidate_count": 3,
+   "line_hint": null
+  },
+  {
+   "region": "Cagayan",
+   "province": "Cagayan",
+   "town": "Santa Teresita",
+   "report_year": 2014,
+   "file": "financial-statements/2014/Santa-Teresita/Santa-Teresita-Financial-Statements-2014.xlsx",
+   "sheet": "BS",
+   "role": "position",
+   "year": 2014,
+   "failed": [
+    {
+     "name": "lines add up to the total",
+     "total": {
+      "sheet": "BS",
+      "cell": "E40",
+      "row": 40,
+      "caption": "TOTAL LIABILITIES & EQUITY",
+      "value": "80235502.28",
+      "exact": "80235502.280000001"
+     },
+     "parts": [
+      {
+       "sheet": "BS",
+       "cell": "E36",
+       "row": 36,
+       "caption": "Total Liabilities",
+       "value": "28352801.35",
+       "exact": "28352801.350000001"
+      },
+      {
+       "sheet": "BS",
+       "cell": "E39",
+       "row": 39,
+       "caption": "Government Equity",
+       "value": "51927700.93",
+       "exact": "51927700.93"
+      }
+     ],
+     "evidence": "same lines add up in 2013",
+     "gap": "-45000.00",
+     "holds": false
+    },
+    {
+     "name": "assets = liabilities + equity",
+     "total": {
+      "sheet": "BS",
+      "cell": "E25",
+      "row": 25,
+      "caption": "TOTAL ASSETS",
+      "value": "80235502.28",
+      "exact": "80235502.280000001"
+     },
+     "parts": [
+      {
+       "sheet": "BS",
+       "cell": "E36",
+       "row": 36,
+       "caption": "Total Liabilities",
+       "value": "28352801.35",
+       "exact": "28352801.350000001"
+      },
+      {
+       "sheet": "BS",
+       "cell": "E39",
+       "row": 39,
+       "caption": "Government Equity",
+       "value": "51927700.93",
+       "exact": "51927700.93"
+      }
+     ],
+     "evidence": "statement",
+     "gap": "-45000.00",
+     "holds": false
+    }
+   ],
+   "candidates": [
+    [
+     {
+      "sheet": "BS",
+      "cell": "E39",
+      "row": 39,
+      "caption": "Government Equity",
+      "value": "51927700.93",
+      "exact": "51927700.93",
+      "settles": "51882700.93",
+      "hint": ""
+     }
+    ]
+   ],
+   "candidate_count": 1,
+   "line_hint": null
+  },
+  {
+   "region": "Cagayan",
+   "province": "Cagayan",
+   "town": "Tuao",
+   "report_year": 2022,
+   "file": "financial-statements/2022/Tuao/Tuao-Financial-Statements-2022.xlsx",
+   "sheet": "Statement of Fin. Position",
+   "role": "position",
+   "year": 2022,
+   "failed": [
+    {
+     "name": "lines add up to the total",
+     "total": {
+      "sheet": "Statement of Fin. Position",
+      "cell": "F28",
+      "row": 28,
+      "caption": "Total Current Liabilities",
+      "value": "62582465.61",
+      "exact": "62582465.609999999"
+     },
+     "parts": [
+      {
+       "sheet": "Statement of Fin. Position",
+       "cell": "F23",
+       "row": 23,
+       "caption": "Financial Liabilities",
+       "value": "3186821.45",
+       "exact": "3186821.45"
+      },
+      {
+       "sheet": "Statement of Fin. Position",
+       "cell": "F24",
+       "row": 24,
+       "caption": "Inter-Agency Payables",
+       "value": "21982956.21",
+       "exact": "21982956.210000001"
+      },
+      {
+       "sheet": "Statement of Fin. Position",
+       "cell": "F25",
+       "row": 25,
+       "caption": "Intra-Agency Payables",
+       "value": "18341163.06",
+       "exact": "18341163.059999999"
+      },
+      {
+       "sheet": "Statement of Fin. Position",
+       "cell": "F26",
+       "row": 26,
+       "caption": "Trust Liabilities",
+       "value": "244653.37",
+       "exact": "244653.37"
+      },
+      {
+       "sheet": "Statement of Fin. Position",
+       "cell": "F27",
+       "row": 27,
+       "caption": "Deferred Credits/Unearned Income",
+       "value": "18826607.85",
+       "exact": "18826607.850000001"
+      }
+     ],
+     "evidence": "same lines add up in 2021",
+     "gap": "263.67",
+     "holds": false
+    },
+    {
+     "name": "lines add up to the total",
+     "total": {
+      "sheet": "Statement of Fin. Position",
+      "cell": "F34",
+      "row": 34,
+      "caption": "Total Liabilities",
+      "value": "92729291.49",
+      "exact": "92729291.489999995"
+     },
+     "parts": [
+      {
+       "sheet": "Statement of Fin. Position",
+       "cell": "F28",
+       "row": 28,
+       "caption": "Total Current Liabilities",
+       "value": "62582465.61",
+       "exact": "62582465.609999999"
+      },
+      {
+       "sheet": "Statement of Fin. Position",
+       "cell": "F33",
+       "row": 33,
+       "caption": "Total Non-Current Liabilities",
+       "value": "30147089.55",
+       "exact": "30147089.550000001"
+      }
+     ],
+     "evidence": "same lines add up in 2021",
+     "gap": "-263.67",
+     "holds": false
+    }
+   ],
+   "candidates": [
+    [
+     {
+      "sheet": "Statement of Fin. Position",
+      "cell": "F28",
+      "row": 28,
+      "caption": "Total Current Liabilities",
+      "value": "62582465.61",
+      "exact": "62582465.609999999",
+      "settles": "62582201.94",
+      "hint": ""
+     }
+    ]
+   ],
+   "candidate_count": 1,
+   "line_hint": null
+  },
+  {
+   "region": "Cagayan",
+   "province": "Cagayan",
+   "town": "Tuao",
+   "report_year": 2023,
+   "file": "financial-statements/2023/Tuao/Tuao-Financial-Statements-2023.xlsx",
+   "sheet": "Statement of Fin. Position",
+   "role": "position",
+   "year": 2022,
+   "failed": [
+    {
+     "name": "lines add up to the total",
+     "total": {
+      "sheet": "Statement of Fin. Position",
+      "cell": "I28",
+      "row": 28,
+      "caption": "Total Current Liabilities",
+      "value": "62582465.61",
+      "exact": "62582465.609999999"
+     },
+     "parts": [
+      {
+       "sheet": "Statement of Fin. Position",
+       "cell": "I23",
+       "row": 23,
+       "caption": "Financial Liabilities",
+       "value": "3186821.45",
+       "exact": "3186821.45"
+      },
+      {
+       "sheet": "Statement of Fin. Position",
+       "cell": "I24",
+       "row": 24,
+       "caption": "Inter-Agency Payables",
+       "value": "21982956.21",
+       "exact": "21982956.210000001"
+      },
+      {
+       "sheet": "Statement of Fin. Position",
+       "cell": "I25",
+       "row": 25,
+       "caption": "Intra-Agency Payables",
+       "value": "18341163.06",
+       "exact": "18341163.059999999"
+      },
+      {
+       "sheet": "Statement of Fin. Position",
+       "cell": "I26",
+       "row": 26,
+       "caption": "Trust Liabilities",
+       "value": "244653.37",
+       "exact": "244653.37"
+      },
+      {
+       "sheet": "Statement of Fin. Position",
+       "cell": "I27",
+       "row": 27,
+       "caption": "Deferred Credits/Unearned Income",
+       "value": "18826607.85",
+       "exact": "18826607.850000001"
+      }
+     ],
+     "evidence": "same lines add up in 2023",
+     "gap": "263.67",
+     "holds": false
+    },
+    {
+     "name": "lines add up to the total",
+     "total": {
+      "sheet": "Statement of Fin. Position",
+      "cell": "I35",
+      "row": 35,
+      "caption": "Total Liabilities",
+      "value": "92729291.49",
+      "exact": "92729291.489999995"
+     },
+     "parts": [
+      {
+       "sheet": "Statement of Fin. Position",
+       "cell": "I28",
+       "row": 28,
+       "caption": "Total Current Liabilities",
+       "value": "62582465.61",
+       "exact": "62582465.609999999"
+      },
+      {
+       "sheet": "Statement of Fin. Position",
+       "cell": "I33",
+       "row": 33,
+       "caption": "Total Non-Current Liabilities",
+       "value": "30147089.55",
+       "exact": "30147089.550000001"
+      }
+     ],
+     "evidence": "same lines add up in 2023",
+     "gap": "-263.67",
+     "holds": false
+    }
+   ],
+   "candidates": [
+    [
+     {
+      "sheet": "Statement of Fin. Position",
+      "cell": "I28",
+      "row": 28,
+      "caption": "Total Current Liabilities",
+      "value": "62582465.61",
+      "exact": "62582465.609999999",
+      "settles": "62582201.94",
+      "hint": ""
+     }
+    ]
+   ],
+   "candidate_count": 1,
+   "line_hint": null
+  }
+ ],
+ "reports_compared": 187,
+ "exchanged_years": []
+}

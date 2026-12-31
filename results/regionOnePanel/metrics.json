@@ -1,0 +1,170 @@
+{
+ "audit_n": 300,
+ "books": 33,
+ "correct_gain_pp": 0.0,
+ "deterministic": {
+  "audit": {
+   "classes": {
+    "assets": {
+     "actual": 51,
+     "f1": 1.0,
+     "returned": 51,
+     "tp": 51
+    },
+    "equity": {
+     "actual": 54,
+     "f1": 1.0,
+     "returned": 54,
+     "tp": 54
+    },
+    "expenses": {
+     "actual": 53,
+     "f1": 1.0,
+     "returned": 53,
+     "tp": 53
+    },
+    "liabilities": {
+     "actual": 53,
+     "f1": 1.0,
+     "returned": 53,
+     "tp": 53
+    },
+    "revenue": {
+     "actual": 58,
+     "f1": 1.0,
+     "returned": 58,
+     "tp": 58
+    }
+   },
+   "correct": 269,
+   "macro": 1.0,
+   "n": 269
+  },
+  "balance_checks": 55,
+  "balanced": 55,
+  "correct": 295,
+  "flagged": 42,
+  "pdf_checked": 214,
+  "pdf_different": 42,
+  "silent": 0,
+  "slots": 400,
+  "source_checked": 295,
+  "unflagged": 231,
+  "wrong": 0
+ },
+ "gain_pp": 1.5,
+ "gates": {
+  "audit": true,
+  "coverage": false,
+  "macro": true,
+  "panel": true,
+  "silent": true
+ },
+ "pages": 182,
+ "paired": {
+  "Ilocos Norte": 10,
+  "Ilocos Sur": 10,
+  "La Union": 2,
+  "Pangasinan": 10
+ },
+ "pdf_pairs": {
+  "no pair": 37,
+  "pair": 135,
+  "reader conflict": 3
+ },
+ "pdfs": 35,
+ "ranking": 362,
+ "replaced": 53,
+ "semantic_only": {
+  "classes": {
+   "assets": {
+    "actual": 57,
+    "f1": 0.9821428571428571,
+    "returned": 55,
+    "tp": 55
+   },
+   "equity": {
+    "actual": 0,
+    "f1": 0,
+    "returned": 0,
+    "tp": 0
+   },
+   "expenses": {
+    "actual": 52,
+    "f1": 1.0,
+    "returned": 52,
+    "tp": 52
+   },
+   "liabilities": {
+    "actual": 59,
+    "f1": 0.9649122807017544,
+    "returned": 55,
+    "tp": 55
+   },
+   "revenue": {
+    "actual": 60,
+    "f1": 1.0,
+    "returned": 60,
+    "tp": 60
+   }
+  },
+  "correct": 222,
+  "macro": 0.7894110275689223,
+  "n": 228
+ },
+ "topic": {
+  "abstained": 114,
+  "followup": 2,
+  "other": 66
+ },
+ "v25": {
+  "audit": {
+   "classes": {
+    "assets": {
+     "actual": 51,
+     "f1": 1.0,
+     "returned": 51,
+     "tp": 51
+    },
+    "equity": {
+     "actual": 54,
+     "f1": 1.0,
+     "returned": 54,
+     "tp": 54
+    },
+    "expenses": {
+     "actual": 53,
+     "f1": 1.0,
+     "returned": 53,
+     "tp": 53
+    },
+    "liabilities": {
+     "actual": 53,
+     "f1": 0.9636363636363636,
+     "returned": 57,
+     "tp": 53
+    },
+    "revenue": {
+     "actual": 58,
+     "f1": 0.9830508474576272,
+     "returned": 60,
+     "tp": 58
+    }
+   },
+   "correct": 269,
+   "macro": 0.9893374422187982,
+   "n": 275
+  },
+  "balance_checks": 59,
+  "balanced": 55,
+  "correct": 295,
+  "flagged": 56,
+  "pdf_checked": 220,
+  "pdf_different": 48,
+  "silent": 0,
+  "slots": 400,
+  "source_checked": 301,
+  "unflagged": 223,
+  "wrong": 6
+ }
+}

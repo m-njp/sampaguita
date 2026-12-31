@@ -1,0 +1,2183 @@
+[
+ {
+  "id": "St Albans|position",
+  "role": "position",
+  "group": "St Albans",
+  "fold": 0,
+  "url": "https://www.stalbans.gov.uk/sites/default/files/attachments/Statement%20of%20Accounts%202023-24%20-%20Audited.pdf",
+  "page": 18,
+  "lines": [
+   {
+    "id": "St Albans|position|0",
+    "caption": "Property Plant and Equipment",
+    "amount": true,
+    "level": "leaf",
+    "section": "assets",
+    "allowed": [
+     "cash",
+     "receivable",
+     "inventories",
+     "current_assets",
+     "ppe",
+     "noncurrent_assets",
+     "assets",
+     "none"
+    ],
+    "label": "ppe"
+   },
+   {
+    "id": "St Albans|position|1",
+    "caption": "Heritage Assets",
+    "amount": true,
+    "level": "leaf",
+    "section": "assets",
+    "allowed": [
+     "cash",
+     "receivable",
+     "inventories",
+     "current_assets",
+     "ppe",
+     "noncurrent_assets",
+     "assets",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "St Albans|position|2",
+    "caption": "Investment Properties",
+    "amount": true,
+    "level": "leaf",
+    "section": "assets",
+    "allowed": [
+     "cash",
+     "receivable",
+     "inventories",
+     "current_assets",
+     "ppe",
+     "noncurrent_assets",
+     "assets",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "St Albans|position|3",
+    "caption": "Intangible Assets",
+    "amount": true,
+    "level": "leaf",
+    "section": "assets",
+    "allowed": [
+     "cash",
+     "receivable",
+     "inventories",
+     "current_assets",
+     "ppe",
+     "noncurrent_assets",
+     "assets",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "St Albans|position|4",
+    "caption": "Long term debtors",
+    "amount": true,
+    "level": "leaf",
+    "section": "assets",
+    "allowed": [
+     "cash",
+     "receivable",
+     "inventories",
+     "current_assets",
+     "ppe",
+     "noncurrent_assets",
+     "assets",
+     "none"
+    ],
+    "label": null
+   },
+   {
+    "id": "St Albans|position|5",
+    "caption": "Long Term Assets",
+    "amount": true,
+    "level": "total, 3 children",
+    "section": "assets",
+    "allowed": [
+     "cash",
+     "receivable",
+     "inventories",
+     "current_assets",
+     "ppe",
+     "noncurrent_assets",
+     "assets",
+     "none"
+    ],
+    "label": "noncurrent_assets"
+   },
+   {
+    "id": "St Albans|position|6",
+    "caption": "Assets Held for Sale",
+    "amount": true,
+    "level": "leaf",
+    "section": "assets",
+    "allowed": [
+     "cash",
+     "receivable",
+     "inventories",
+     "current_assets",
+     "ppe",
+     "noncurrent_assets",
+     "assets",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "St Albans|position|7",
+    "caption": "Short Term Investments",
+    "amount": true,
+    "level": "leaf",
+    "section": "assets",
+    "allowed": [
+     "cash",
+     "receivable",
+     "inventories",
+     "current_assets",
+     "ppe",
+     "noncurrent_assets",
+     "assets",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "St Albans|position|8",
+    "caption": "Inventories",
+    "amount": true,
+    "level": "leaf",
+    "section": "assets",
+    "allowed": [
+     "cash",
+     "receivable",
+     "inventories",
+     "current_assets",
+     "ppe",
+     "noncurrent_assets",
+     "assets",
+     "none"
+    ],
+    "label": "inventories"
+   },
+   {
+    "id": "St Albans|position|9",
+    "caption": "Short Term Debtors",
+    "amount": true,
+    "level": "leaf",
+    "section": "assets",
+    "allowed": [
+     "cash",
+     "receivable",
+     "inventories",
+     "current_assets",
+     "ppe",
+     "noncurrent_assets",
+     "assets",
+     "none"
+    ],
+    "label": null
+   },
+   {
+    "id": "St Albans|position|10",
+    "caption": "Cash and Cash Equivalents",
+    "amount": true,
+    "level": "leaf",
+    "section": "assets",
+    "allowed": [
+     "cash",
+     "receivable",
+     "inventories",
+     "current_assets",
+     "ppe",
+     "noncurrent_assets",
+     "assets",
+     "none"
+    ],
+    "label": "cash"
+   },
+   {
+    "id": "St Albans|position|11",
+    "caption": "Current Assets",
+    "amount": true,
+    "level": "total, 3 children",
+    "section": "assets",
+    "allowed": [
+     "cash",
+     "receivable",
+     "inventories",
+     "current_assets",
+     "ppe",
+     "noncurrent_assets",
+     "assets",
+     "none"
+    ],
+    "label": "current_assets"
+   },
+   {
+    "id": "St Albans|position|12",
+    "caption": "Short Term Borrowing",
+    "amount": true,
+    "level": "leaf",
+    "section": "liabilities",
+    "allowed": [
+     "trust_liabilities",
+     "current_liabilities",
+     "noncurrent_liabilities",
+     "liabilities",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "St Albans|position|13",
+    "caption": "Short Term Creditors",
+    "amount": true,
+    "level": "leaf",
+    "section": "liabilities",
+    "allowed": [
+     "trust_liabilities",
+     "current_liabilities",
+     "noncurrent_liabilities",
+     "liabilities",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "St Albans|position|14",
+    "caption": "Short term provisions",
+    "amount": true,
+    "level": "leaf",
+    "section": "liabilities",
+    "allowed": [
+     "trust_liabilities",
+     "current_liabilities",
+     "noncurrent_liabilities",
+     "liabilities",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "St Albans|position|15",
+    "caption": "Current Liabilities",
+    "amount": true,
+    "level": "total, 3 children",
+    "section": "liabilities",
+    "allowed": [
+     "trust_liabilities",
+     "current_liabilities",
+     "noncurrent_liabilities",
+     "liabilities",
+     "none"
+    ],
+    "label": "current_liabilities"
+   },
+   {
+    "id": "St Albans|position|16",
+    "caption": "Pension Liability",
+    "amount": true,
+    "level": "leaf",
+    "section": "liabilities",
+    "allowed": [
+     "trust_liabilities",
+     "current_liabilities",
+     "noncurrent_liabilities",
+     "liabilities",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "St Albans|position|17",
+    "caption": "Long term borrowing",
+    "amount": true,
+    "level": "leaf",
+    "section": "liabilities",
+    "allowed": [
+     "trust_liabilities",
+     "current_liabilities",
+     "noncurrent_liabilities",
+     "liabilities",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "St Albans|position|18",
+    "caption": "Other Long term Liabilities and Provisions",
+    "amount": true,
+    "level": "leaf",
+    "section": "liabilities",
+    "allowed": [
+     "trust_liabilities",
+     "current_liabilities",
+     "noncurrent_liabilities",
+     "liabilities",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "St Albans|position|19",
+    "caption": "Capital Grants Receipts in Advance",
+    "amount": true,
+    "level": "leaf",
+    "section": "liabilities",
+    "allowed": [
+     "trust_liabilities",
+     "current_liabilities",
+     "noncurrent_liabilities",
+     "liabilities",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "St Albans|position|20",
+    "caption": "Long Term Liabilities",
+    "amount": true,
+    "level": "total, 3 children",
+    "section": "liabilities",
+    "allowed": [
+     "trust_liabilities",
+     "current_liabilities",
+     "noncurrent_liabilities",
+     "liabilities",
+     "none"
+    ],
+    "label": "noncurrent_liabilities"
+   },
+   {
+    "id": "St Albans|position|21",
+    "caption": "Net Assets",
+    "amount": true,
+    "level": "leaf",
+    "section": "equity",
+    "allowed": [
+     "equity",
+     "none"
+    ],
+    "label": null
+   },
+   {
+    "id": "St Albans|position|22",
+    "caption": "Usable Reserves",
+    "amount": true,
+    "level": "leaf",
+    "section": "equity",
+    "allowed": [
+     "equity",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "St Albans|position|23",
+    "caption": "Unusable reserves",
+    "amount": true,
+    "level": "leaf",
+    "section": "equity",
+    "allowed": [
+     "equity",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "St Albans|position|24",
+    "caption": "Total reserves",
+    "amount": true,
+    "level": "total, 3 children",
+    "section": "equity",
+    "allowed": [
+     "equity",
+     "none"
+    ],
+    "label": "equity"
+   }
+  ]
+ },
+ {
+  "id": "St Albans|performance",
+  "role": "performance",
+  "group": "St Albans",
+  "fold": 0,
+  "url": "https://www.stalbans.gov.uk/sites/default/files/attachments/Statement%20of%20Accounts%202023-24%20-%20Audited.pdf",
+  "page": 17,
+  "lines": [
+   {
+    "id": "St Albans|performance|0",
+    "caption": "Directorates",
+    "amount": false,
+    "level": "heading",
+    "section": "expenses",
+    "allowed": null,
+    "label": null
+   },
+   {
+    "id": "St Albans|performance|1",
+    "caption": "Customer, Business and Corporate",
+    "amount": true,
+    "level": "leaf",
+    "section": "expenses",
+    "allowed": [
+     "personnel",
+     "mooe",
+     "financial_expenses",
+     "noncash_expenses",
+     "expense",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "St Albans|performance|2",
+    "caption": "Community and Place Delivery",
+    "amount": true,
+    "level": "leaf",
+    "section": "expenses",
+    "allowed": [
+     "personnel",
+     "mooe",
+     "financial_expenses",
+     "noncash_expenses",
+     "expense",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "St Albans|performance|3",
+    "caption": "Strategy Policy and Transformation",
+    "amount": true,
+    "level": "leaf",
+    "section": "expenses",
+    "allowed": [
+     "personnel",
+     "mooe",
+     "financial_expenses",
+     "noncash_expenses",
+     "expense",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "St Albans|performance|4",
+    "caption": "Housing Revenue Account",
+    "amount": true,
+    "level": "leaf",
+    "section": "expenses",
+    "allowed": [
+     "personnel",
+     "mooe",
+     "financial_expenses",
+     "noncash_expenses",
+     "expense",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "St Albans|performance|5",
+    "caption": "Cost of Services",
+    "amount": true,
+    "level": "leaf",
+    "section": "expenses",
+    "allowed": [
+     "personnel",
+     "mooe",
+     "financial_expenses",
+     "noncash_expenses",
+     "expense",
+     "none"
+    ],
+    "label": null
+   },
+   {
+    "id": "St Albans|performance|6",
+    "caption": "Other operating expenditure",
+    "amount": true,
+    "level": "leaf",
+    "section": "expenses",
+    "allowed": [
+     "personnel",
+     "mooe",
+     "financial_expenses",
+     "noncash_expenses",
+     "expense",
+     "none"
+    ],
+    "label": null
+   },
+   {
+    "id": "St Albans|performance|7",
+    "caption": "Financing and investment income and expenditure",
+    "amount": true,
+    "level": "leaf",
+    "section": "expenses",
+    "allowed": [
+     "personnel",
+     "mooe",
+     "financial_expenses",
+     "noncash_expenses",
+     "expense",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "St Albans|performance|8",
+    "caption": "Taxation and non-specific grant income",
+    "amount": true,
+    "level": "leaf",
+    "section": "expenses",
+    "allowed": [
+     "personnel",
+     "mooe",
+     "financial_expenses",
+     "noncash_expenses",
+     "expense",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "St Albans|performance|9",
+    "caption": "(Surplus)/deficit on Provision of Services",
+    "amount": true,
+    "level": "leaf",
+    "section": null,
+    "allowed": [
+     "transfer_in",
+     "transfer_out",
+     "surplus",
+     "none"
+    ],
+    "label": "surplus"
+   },
+   {
+    "id": "St Albans|performance|10",
+    "caption": "(Surplus)/Deficit on revaluation of PPE",
+    "amount": true,
+    "level": "leaf",
+    "section": null,
+    "allowed": [
+     "transfer_in",
+     "transfer_out",
+     "surplus",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "St Albans|performance|11",
+    "caption": "Actuarial (gains)/losses on pension assets/liabilities",
+    "amount": true,
+    "level": "leaf",
+    "section": null,
+    "allowed": [
+     "transfer_in",
+     "transfer_out",
+     "surplus",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "St Albans|performance|12",
+    "caption": "Other Comprehensive Income and Expenditure",
+    "amount": true,
+    "level": "leaf",
+    "section": null,
+    "allowed": [
+     "transfer_in",
+     "transfer_out",
+     "surplus",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "St Albans|performance|13",
+    "caption": "Total Comprehensive Income and Expenditure",
+    "amount": true,
+    "level": "leaf",
+    "section": null,
+    "allowed": [
+     "transfer_in",
+     "transfer_out",
+     "surplus",
+     "none"
+    ],
+    "label": null
+   }
+  ]
+ },
+ {
+  "id": "Reading|position",
+  "role": "position",
+  "group": "Reading",
+  "fold": 0,
+  "url": "https://images.reading.gov.uk/2025/02/Statement-of-Accounts-2023-24.pdf",
+  "page": 37,
+  "lines": [
+   {
+    "id": "Reading|position|0",
+    "caption": "Property, Plant & Equipment",
+    "amount": true,
+    "level": "leaf",
+    "section": "assets",
+    "allowed": [
+     "cash",
+     "receivable",
+     "inventories",
+     "current_assets",
+     "ppe",
+     "noncurrent_assets",
+     "assets",
+     "none"
+    ],
+    "label": "ppe"
+   },
+   {
+    "id": "Reading|position|1",
+    "caption": "Infrastructure",
+    "amount": true,
+    "level": "leaf",
+    "section": "assets",
+    "allowed": [
+     "cash",
+     "receivable",
+     "inventories",
+     "current_assets",
+     "ppe",
+     "noncurrent_assets",
+     "assets",
+     "none"
+    ],
+    "label": null
+   },
+   {
+    "id": "Reading|position|2",
+    "caption": "Heritage Assets",
+    "amount": true,
+    "level": "leaf",
+    "section": "assets",
+    "allowed": [
+     "cash",
+     "receivable",
+     "inventories",
+     "current_assets",
+     "ppe",
+     "noncurrent_assets",
+     "assets",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Reading|position|3",
+    "caption": "Investment Property",
+    "amount": true,
+    "level": "leaf",
+    "section": "assets",
+    "allowed": [
+     "cash",
+     "receivable",
+     "inventories",
+     "current_assets",
+     "ppe",
+     "noncurrent_assets",
+     "assets",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Reading|position|4",
+    "caption": "Intangible Assets",
+    "amount": true,
+    "level": "leaf",
+    "section": "assets",
+    "allowed": [
+     "cash",
+     "receivable",
+     "inventories",
+     "current_assets",
+     "ppe",
+     "noncurrent_assets",
+     "assets",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Reading|position|5",
+    "caption": "Long-term Investments",
+    "amount": true,
+    "level": "leaf",
+    "section": "assets",
+    "allowed": [
+     "cash",
+     "receivable",
+     "inventories",
+     "current_assets",
+     "ppe",
+     "noncurrent_assets",
+     "assets",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Reading|position|6",
+    "caption": "Long-term Debtors",
+    "amount": true,
+    "level": "leaf",
+    "section": "assets",
+    "allowed": [
+     "cash",
+     "receivable",
+     "inventories",
+     "current_assets",
+     "ppe",
+     "noncurrent_assets",
+     "assets",
+     "none"
+    ],
+    "label": null
+   },
+   {
+    "id": "Reading|position|7",
+    "caption": "Non-Current Assets",
+    "amount": true,
+    "level": "total, 3 children",
+    "section": "assets",
+    "allowed": [
+     "cash",
+     "receivable",
+     "inventories",
+     "current_assets",
+     "ppe",
+     "noncurrent_assets",
+     "assets",
+     "none"
+    ],
+    "label": "noncurrent_assets"
+   },
+   {
+    "id": "Reading|position|8",
+    "caption": "Assets held for sale",
+    "amount": true,
+    "level": "leaf",
+    "section": "assets",
+    "allowed": [
+     "cash",
+     "receivable",
+     "inventories",
+     "current_assets",
+     "ppe",
+     "noncurrent_assets",
+     "assets",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Reading|position|9",
+    "caption": "Inventories",
+    "amount": true,
+    "level": "leaf",
+    "section": "assets",
+    "allowed": [
+     "cash",
+     "receivable",
+     "inventories",
+     "current_assets",
+     "ppe",
+     "noncurrent_assets",
+     "assets",
+     "none"
+    ],
+    "label": "inventories"
+   },
+   {
+    "id": "Reading|position|10",
+    "caption": "Short-term Debtors",
+    "amount": true,
+    "level": "leaf",
+    "section": "assets",
+    "allowed": [
+     "cash",
+     "receivable",
+     "inventories",
+     "current_assets",
+     "ppe",
+     "noncurrent_assets",
+     "assets",
+     "none"
+    ],
+    "label": null
+   },
+   {
+    "id": "Reading|position|11",
+    "caption": "Cash and Cash Equivalents",
+    "amount": true,
+    "level": "leaf",
+    "section": "assets",
+    "allowed": [
+     "cash",
+     "receivable",
+     "inventories",
+     "current_assets",
+     "ppe",
+     "noncurrent_assets",
+     "assets",
+     "none"
+    ],
+    "label": "cash"
+   },
+   {
+    "id": "Reading|position|12",
+    "caption": "Current Assets",
+    "amount": true,
+    "level": "total, 3 children",
+    "section": "assets",
+    "allowed": [
+     "cash",
+     "receivable",
+     "inventories",
+     "current_assets",
+     "ppe",
+     "noncurrent_assets",
+     "assets",
+     "none"
+    ],
+    "label": "current_assets"
+   },
+   {
+    "id": "Reading|position|13",
+    "caption": "Short-term Borrowing",
+    "amount": true,
+    "level": "leaf",
+    "section": "liabilities",
+    "allowed": [
+     "trust_liabilities",
+     "current_liabilities",
+     "noncurrent_liabilities",
+     "liabilities",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Reading|position|14",
+    "caption": "Short-Term Creditors",
+    "amount": true,
+    "level": "leaf",
+    "section": "liabilities",
+    "allowed": [
+     "trust_liabilities",
+     "current_liabilities",
+     "noncurrent_liabilities",
+     "liabilities",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Reading|position|15",
+    "caption": "Revenue Receipts in Advance",
+    "amount": true,
+    "level": "leaf",
+    "section": "liabilities",
+    "allowed": [
+     "trust_liabilities",
+     "current_liabilities",
+     "noncurrent_liabilities",
+     "liabilities",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Reading|position|16",
+    "caption": "Short-Term Provisions",
+    "amount": true,
+    "level": "leaf",
+    "section": "liabilities",
+    "allowed": [
+     "trust_liabilities",
+     "current_liabilities",
+     "noncurrent_liabilities",
+     "liabilities",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Reading|position|17",
+    "caption": "PFI Short-Term Liabilities and Deferred Income",
+    "amount": true,
+    "level": "leaf",
+    "section": "liabilities",
+    "allowed": [
+     "trust_liabilities",
+     "current_liabilities",
+     "noncurrent_liabilities",
+     "liabilities",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Reading|position|18",
+    "caption": "Deferred Income",
+    "amount": true,
+    "level": "leaf",
+    "section": "liabilities",
+    "allowed": [
+     "trust_liabilities",
+     "current_liabilities",
+     "noncurrent_liabilities",
+     "liabilities",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Reading|position|19",
+    "caption": "Current Liabilities",
+    "amount": true,
+    "level": "total, 3 children",
+    "section": "liabilities",
+    "allowed": [
+     "trust_liabilities",
+     "current_liabilities",
+     "noncurrent_liabilities",
+     "liabilities",
+     "none"
+    ],
+    "label": "current_liabilities"
+   },
+   {
+    "id": "Reading|position|20",
+    "caption": "Long-Term Borrowing",
+    "amount": true,
+    "level": "leaf",
+    "section": "liabilities",
+    "allowed": [
+     "trust_liabilities",
+     "current_liabilities",
+     "noncurrent_liabilities",
+     "liabilities",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Reading|position|21",
+    "caption": "Liability relating to defined benefit pension scheme",
+    "amount": true,
+    "level": "leaf",
+    "section": "liabilities",
+    "allowed": [
+     "trust_liabilities",
+     "current_liabilities",
+     "noncurrent_liabilities",
+     "liabilities",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Reading|position|22",
+    "caption": "PFI Long-Term Liabilities and Deferred Income",
+    "amount": true,
+    "level": "leaf",
+    "section": "liabilities",
+    "allowed": [
+     "trust_liabilities",
+     "current_liabilities",
+     "noncurrent_liabilities",
+     "liabilities",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Reading|position|23",
+    "caption": "Other Long Term Liabilities",
+    "amount": true,
+    "level": "leaf",
+    "section": "liabilities",
+    "allowed": [
+     "trust_liabilities",
+     "current_liabilities",
+     "noncurrent_liabilities",
+     "liabilities",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Reading|position|24",
+    "caption": "Long Term Liabilities",
+    "amount": true,
+    "level": "total, 3 children",
+    "section": "liabilities",
+    "allowed": [
+     "trust_liabilities",
+     "current_liabilities",
+     "noncurrent_liabilities",
+     "liabilities",
+     "none"
+    ],
+    "label": "noncurrent_liabilities"
+   },
+   {
+    "id": "Reading|position|25",
+    "caption": "Net Assets",
+    "amount": true,
+    "level": "leaf",
+    "section": "equity",
+    "allowed": [
+     "equity",
+     "none"
+    ],
+    "label": null
+   },
+   {
+    "id": "Reading|position|26",
+    "caption": "Usable Reserves",
+    "amount": true,
+    "level": "leaf",
+    "section": "equity",
+    "allowed": [
+     "equity",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Reading|position|27",
+    "caption": "Unusable reserves",
+    "amount": true,
+    "level": "leaf",
+    "section": "equity",
+    "allowed": [
+     "equity",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Reading|position|28",
+    "caption": "Total Reserves",
+    "amount": true,
+    "level": "total, 3 children",
+    "section": "equity",
+    "allowed": [
+     "equity",
+     "none"
+    ],
+    "label": "equity"
+   }
+  ]
+ },
+ {
+  "id": "FMO|position",
+  "role": "position",
+  "group": "FMO",
+  "fold": 0,
+  "url": "https://annualreport.fmo.nl/2023/annual-report-2023/consolidated-financial-statements",
+  "page": 0,
+  "lines": [
+   {
+    "id": "FMO|position|0",
+    "caption": "Assets",
+    "amount": false,
+    "level": "heading",
+    "section": "assets",
+    "allowed": null,
+    "label": null
+   },
+   {
+    "id": "FMO|position|1",
+    "caption": "Banks",
+    "amount": true,
+    "level": "leaf",
+    "section": "assets",
+    "allowed": [
+     "cash",
+     "receivable",
+     "inventories",
+     "current_assets",
+     "ppe",
+     "noncurrent_assets",
+     "assets",
+     "none"
+    ],
+    "label": null
+   },
+   {
+    "id": "FMO|position|2",
+    "caption": "Current accounts with State funds and other programs",
+    "amount": true,
+    "level": "leaf",
+    "section": "assets",
+    "allowed": [
+     "cash",
+     "receivable",
+     "inventories",
+     "current_assets",
+     "ppe",
+     "noncurrent_assets",
+     "assets",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "FMO|position|3",
+    "caption": "Short-term deposits",
+    "amount": false,
+    "level": "heading",
+    "section": "assets",
+    "allowed": null,
+    "label": null
+   },
+   {
+    "id": "FMO|position|4",
+    "caption": "-of which: amortized cost",
+    "amount": true,
+    "level": "leaf",
+    "section": "assets",
+    "allowed": [
+     "cash",
+     "receivable",
+     "inventories",
+     "current_assets",
+     "ppe",
+     "noncurrent_assets",
+     "assets",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "FMO|position|5",
+    "caption": "-of which: fair value through profit or loss",
+    "amount": true,
+    "level": "leaf",
+    "section": "assets",
+    "allowed": [
+     "cash",
+     "receivable",
+     "inventories",
+     "current_assets",
+     "ppe",
+     "noncurrent_assets",
+     "assets",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "FMO|position|6",
+    "caption": "Other receivables",
+    "amount": true,
+    "level": "leaf",
+    "section": "assets",
+    "allowed": [
+     "cash",
+     "receivable",
+     "inventories",
+     "current_assets",
+     "ppe",
+     "noncurrent_assets",
+     "assets",
+     "none"
+    ],
+    "label": null
+   },
+   {
+    "id": "FMO|position|7",
+    "caption": "Derivative financial instruments",
+    "amount": true,
+    "level": "leaf",
+    "section": "assets",
+    "allowed": [
+     "cash",
+     "receivable",
+     "inventories",
+     "current_assets",
+     "ppe",
+     "noncurrent_assets",
+     "assets",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "FMO|position|8",
+    "caption": "Loans to the private sector",
+    "amount": false,
+    "level": "heading",
+    "section": "assets",
+    "allowed": null,
+    "label": null
+   },
+   {
+    "id": "FMO|position|9",
+    "caption": "-of which: amortized cost",
+    "amount": true,
+    "level": "leaf",
+    "section": "assets",
+    "allowed": [
+     "cash",
+     "receivable",
+     "inventories",
+     "current_assets",
+     "ppe",
+     "noncurrent_assets",
+     "assets",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "FMO|position|10",
+    "caption": "Current tax receivables",
+    "amount": true,
+    "level": "leaf",
+    "section": "assets",
+    "allowed": [
+     "cash",
+     "receivable",
+     "inventories",
+     "current_assets",
+     "ppe",
+     "noncurrent_assets",
+     "assets",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "FMO|position|11",
+    "caption": "Equity investments",
+    "amount": false,
+    "level": "heading",
+    "section": "assets",
+    "allowed": null,
+    "label": null
+   },
+   {
+    "id": "FMO|position|12",
+    "caption": "-of which: fair value through OCI",
+    "amount": true,
+    "level": "leaf",
+    "section": "assets",
+    "allowed": [
+     "cash",
+     "receivable",
+     "inventories",
+     "current_assets",
+     "ppe",
+     "noncurrent_assets",
+     "assets",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "FMO|position|13",
+    "caption": "Investments in associates and joint ventures",
+    "amount": true,
+    "level": "leaf",
+    "section": "assets",
+    "allowed": [
+     "cash",
+     "receivable",
+     "inventories",
+     "current_assets",
+     "ppe",
+     "noncurrent_assets",
+     "assets",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "FMO|position|14",
+    "caption": "Property, plant and equipment",
+    "amount": true,
+    "level": "leaf",
+    "section": "assets",
+    "allowed": [
+     "cash",
+     "receivable",
+     "inventories",
+     "current_assets",
+     "ppe",
+     "noncurrent_assets",
+     "assets",
+     "none"
+    ],
+    "label": "ppe"
+   },
+   {
+    "id": "FMO|position|15",
+    "caption": "Intangible assets",
+    "amount": true,
+    "level": "leaf",
+    "section": "assets",
+    "allowed": [
+     "cash",
+     "receivable",
+     "inventories",
+     "current_assets",
+     "ppe",
+     "noncurrent_assets",
+     "assets",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "FMO|position|16",
+    "caption": "Deferred income tax assets",
+    "amount": true,
+    "level": "leaf",
+    "section": "assets",
+    "allowed": [
+     "cash",
+     "receivable",
+     "inventories",
+     "current_assets",
+     "ppe",
+     "noncurrent_assets",
+     "assets",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "FMO|position|17",
+    "caption": "Total assets",
+    "amount": true,
+    "level": "total, 3 children",
+    "section": "assets",
+    "allowed": [
+     "cash",
+     "receivable",
+     "inventories",
+     "current_assets",
+     "ppe",
+     "noncurrent_assets",
+     "assets",
+     "none"
+    ],
+    "label": "assets"
+   },
+   {
+    "id": "FMO|position|18",
+    "caption": "Liabilities",
+    "amount": false,
+    "level": "heading",
+    "section": "liabilities",
+    "allowed": null,
+    "label": null
+   },
+   {
+    "id": "FMO|position|19",
+    "caption": "Short-term credits",
+    "amount": true,
+    "level": "leaf",
+    "section": "liabilities",
+    "allowed": [
+     "trust_liabilities",
+     "current_liabilities",
+     "noncurrent_liabilities",
+     "liabilities",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "FMO|position|20",
+    "caption": "Current accounts with State funds and other programs",
+    "amount": true,
+    "level": "leaf",
+    "section": "liabilities",
+    "allowed": [
+     "trust_liabilities",
+     "current_liabilities",
+     "noncurrent_liabilities",
+     "liabilities",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "FMO|position|21",
+    "caption": "Derivative financial instruments",
+    "amount": true,
+    "level": "leaf",
+    "section": "liabilities",
+    "allowed": [
+     "trust_liabilities",
+     "current_liabilities",
+     "noncurrent_liabilities",
+     "liabilities",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "FMO|position|22",
+    "caption": "Debentures and notes",
+    "amount": true,
+    "level": "leaf",
+    "section": "liabilities",
+    "allowed": [
+     "trust_liabilities",
+     "current_liabilities",
+     "noncurrent_liabilities",
+     "liabilities",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "FMO|position|23",
+    "caption": "Wage tax liabilities",
+    "amount": true,
+    "level": "leaf",
+    "section": "liabilities",
+    "allowed": [
+     "trust_liabilities",
+     "current_liabilities",
+     "noncurrent_liabilities",
+     "liabilities",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "FMO|position|24",
+    "caption": "Accrued liabilities",
+    "amount": true,
+    "level": "leaf",
+    "section": "liabilities",
+    "allowed": [
+     "trust_liabilities",
+     "current_liabilities",
+     "noncurrent_liabilities",
+     "liabilities",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "FMO|position|25",
+    "caption": "Other liabilities",
+    "amount": true,
+    "level": "leaf",
+    "section": "liabilities",
+    "allowed": [
+     "trust_liabilities",
+     "current_liabilities",
+     "noncurrent_liabilities",
+     "liabilities",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "FMO|position|26",
+    "caption": "Provisions",
+    "amount": true,
+    "level": "leaf",
+    "section": "liabilities",
+    "allowed": [
+     "trust_liabilities",
+     "current_liabilities",
+     "noncurrent_liabilities",
+     "liabilities",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "FMO|position|27",
+    "caption": "Deferred income tax liabilities",
+    "amount": true,
+    "level": "leaf",
+    "section": "liabilities",
+    "allowed": [
+     "trust_liabilities",
+     "current_liabilities",
+     "noncurrent_liabilities",
+     "liabilities",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "FMO|position|28",
+    "caption": "Total liabilities",
+    "amount": true,
+    "level": "total, 3 children",
+    "section": "liabilities",
+    "allowed": [
+     "trust_liabilities",
+     "current_liabilities",
+     "noncurrent_liabilities",
+     "liabilities",
+     "none"
+    ],
+    "label": "liabilities"
+   },
+   {
+    "id": "FMO|position|29",
+    "caption": "Shareholders’ equity",
+    "amount": false,
+    "level": "heading",
+    "section": "equity",
+    "allowed": null,
+    "label": null
+   },
+   {
+    "id": "FMO|position|30",
+    "caption": "Share capital",
+    "amount": true,
+    "level": "leaf",
+    "section": "equity",
+    "allowed": [
+     "equity",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "FMO|position|31",
+    "caption": "Share premium reserve",
+    "amount": true,
+    "level": "leaf",
+    "section": "equity",
+    "allowed": [
+     "equity",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "FMO|position|32",
+    "caption": "Contractual reserve",
+    "amount": true,
+    "level": "leaf",
+    "section": "equity",
+    "allowed": [
+     "equity",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "FMO|position|33",
+    "caption": "Development fund",
+    "amount": true,
+    "level": "leaf",
+    "section": "equity",
+    "allowed": [
+     "equity",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "FMO|position|34",
+    "caption": "Fair value reserve",
+    "amount": true,
+    "level": "leaf",
+    "section": "equity",
+    "allowed": [
+     "equity",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "FMO|position|35",
+    "caption": "Actuarial result pensions",
+    "amount": true,
+    "level": "leaf",
+    "section": "equity",
+    "allowed": [
+     "equity",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "FMO|position|36",
+    "caption": "Translation reserve",
+    "amount": true,
+    "level": "leaf",
+    "section": "equity",
+    "allowed": [
+     "equity",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "FMO|position|37",
+    "caption": "Other reserves",
+    "amount": true,
+    "level": "leaf",
+    "section": "equity",
+    "allowed": [
+     "equity",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "FMO|position|38",
+    "caption": "Undistributed result",
+    "amount": true,
+    "level": "leaf",
+    "section": "equity",
+    "allowed": [
+     "equity",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "FMO|position|39",
+    "caption": "Shareholders’ equity (parent)",
+    "amount": true,
+    "level": "leaf",
+    "section": "equity",
+    "allowed": [
+     "equity",
+     "none"
+    ],
+    "label": null
+   },
+   {
+    "id": "FMO|position|40",
+    "caption": "Total shareholders’ equity",
+    "amount": true,
+    "level": "total, 3 children",
+    "section": "equity",
+    "allowed": [
+     "equity",
+     "none"
+    ],
+    "label": "equity"
+   },
+   {
+    "id": "FMO|position|41",
+    "caption": "Total liabilities and shareholders’ equity",
+    "amount": true,
+    "level": "leaf",
+    "section": null,
+    "allowed": [
+     "none"
+    ],
+    "label": "none"
+   }
+  ]
+ },
+ {
+  "id": "FMO|performance",
+  "role": "performance",
+  "group": "FMO",
+  "fold": 0,
+  "url": "https://annualreport.fmo.nl/2023/annual-report-2023/consolidated-financial-statements",
+  "page": 0,
+  "lines": [
+   {
+    "id": "FMO|performance|0",
+    "caption": "Income",
+    "amount": false,
+    "level": "heading",
+    "section": "revenue",
+    "allowed": null,
+    "label": null
+   },
+   {
+    "id": "FMO|performance|1",
+    "caption": "Interest income from financial instruments measured at AC",
+    "amount": true,
+    "level": "leaf",
+    "section": "revenue",
+    "allowed": [
+     "tax",
+     "revenue",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "FMO|performance|2",
+    "caption": "Interest income from financial instruments measured at FVPL",
+    "amount": true,
+    "level": "leaf",
+    "section": "revenue",
+    "allowed": [
+     "tax",
+     "revenue",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "FMO|performance|3",
+    "caption": "Interest expenses from financial instruments measured at AC",
+    "amount": true,
+    "level": "leaf",
+    "section": "revenue",
+    "allowed": [
+     "tax",
+     "revenue",
+     "none"
+    ],
+    "label": null
+   },
+   {
+    "id": "FMO|performance|4",
+    "caption": "Interest expenses on leases",
+    "amount": true,
+    "level": "leaf",
+    "section": "revenue",
+    "allowed": [
+     "tax",
+     "revenue",
+     "none"
+    ],
+    "label": null
+   },
+   {
+    "id": "FMO|performance|5",
+    "caption": "Net interest income",
+    "amount": true,
+    "level": "leaf",
+    "section": "revenue",
+    "allowed": [
+     "tax",
+     "revenue",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "FMO|performance|6",
+    "caption": "Dividend income",
+    "amount": true,
+    "level": "leaf",
+    "section": "revenue",
+    "allowed": [
+     "tax",
+     "revenue",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "FMO|performance|7",
+    "caption": "Results from equity investments",
+    "amount": true,
+    "level": "leaf",
+    "section": "revenue",
+    "allowed": [
+     "tax",
+     "revenue",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "FMO|performance|8",
+    "caption": "Total results from equity investments",
+    "amount": true,
+    "level": "leaf",
+    "section": "revenue",
+    "allowed": [
+     "tax",
+     "revenue",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "FMO|performance|9",
+    "caption": "Fee and commission income",
+    "amount": true,
+    "level": "leaf",
+    "section": "revenue",
+    "allowed": [
+     "tax",
+     "revenue",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "FMO|performance|10",
+    "caption": "Fee and commission expense",
+    "amount": true,
+    "level": "leaf",
+    "section": "revenue",
+    "allowed": [
+     "tax",
+     "revenue",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "FMO|performance|11",
+    "caption": "Net fee and commission income",
+    "amount": true,
+    "level": "leaf",
+    "section": "revenue",
+    "allowed": [
+     "tax",
+     "revenue",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "FMO|performance|12",
+    "caption": "Net results from financial transactions",
+    "amount": true,
+    "level": "leaf",
+    "section": "revenue",
+    "allowed": [
+     "tax",
+     "revenue",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "FMO|performance|13",
+    "caption": "Remuneration for services rendered",
+    "amount": true,
+    "level": "leaf",
+    "section": "revenue",
+    "allowed": [
+     "tax",
+     "revenue",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "FMO|performance|14",
+    "caption": "Gains and losses due to derecognition",
+    "amount": true,
+    "level": "leaf",
+    "section": "revenue",
+    "allowed": [
+     "tax",
+     "revenue",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "FMO|performance|15",
+    "caption": "Other operating income",
+    "amount": true,
+    "level": "leaf",
+    "section": "revenue",
+    "allowed": [
+     "tax",
+     "revenue",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "FMO|performance|16",
+    "caption": "Total other income",
+    "amount": true,
+    "level": "leaf",
+    "section": "revenue",
+    "allowed": [
+     "tax",
+     "revenue",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "FMO|performance|17",
+    "caption": "Total income",
+    "amount": true,
+    "level": "total, 3 children",
+    "section": "revenue",
+    "allowed": [
+     "tax",
+     "revenue",
+     "none"
+    ],
+    "label": "revenue"
+   },
+   {
+    "id": "FMO|performance|18",
+    "caption": "Operating expenses",
+    "amount": false,
+    "level": "heading",
+    "section": "expenses",
+    "allowed": null,
+    "label": null
+   },
+   {
+    "id": "FMO|performance|19",
+    "caption": "Staff costs",
+    "amount": true,
+    "level": "leaf",
+    "section": "expenses",
+    "allowed": [
+     "personnel",
+     "mooe",
+     "financial_expenses",
+     "noncash_expenses",
+     "expense",
+     "none"
+    ],
+    "label": "personnel"
+   },
+   {
+    "id": "FMO|performance|20",
+    "caption": "Administrative expenses",
+    "amount": true,
+    "level": "leaf",
+    "section": "expenses",
+    "allowed": [
+     "personnel",
+     "mooe",
+     "financial_expenses",
+     "noncash_expenses",
+     "expense",
+     "none"
+    ],
+    "label": "mooe"
+   },
+   {
+    "id": "FMO|performance|21",
+    "caption": "Depreciation and impairment of PP&E and intangible assets",
+    "amount": true,
+    "level": "leaf",
+    "section": "expenses",
+    "allowed": [
+     "personnel",
+     "mooe",
+     "financial_expenses",
+     "noncash_expenses",
+     "expense",
+     "none"
+    ],
+    "label": "noncash_expenses"
+   },
+   {
+    "id": "FMO|performance|22",
+    "caption": "Other operating expenses",
+    "amount": true,
+    "level": "leaf",
+    "section": "expenses",
+    "allowed": [
+     "personnel",
+     "mooe",
+     "financial_expenses",
+     "noncash_expenses",
+     "expense",
+     "none"
+    ],
+    "label": null
+   },
+   {
+    "id": "FMO|performance|23",
+    "caption": "Total operating expenses",
+    "amount": true,
+    "level": "total, 3 children",
+    "section": "expenses",
+    "allowed": [
+     "personnel",
+     "mooe",
+     "financial_expenses",
+     "noncash_expenses",
+     "expense",
+     "none"
+    ],
+    "label": "expense"
+   },
+   {
+    "id": "FMO|performance|24",
+    "caption": "Impairments on",
+    "amount": false,
+    "level": "heading",
+    "section": "expenses",
+    "allowed": null,
+    "label": null
+   },
+   {
+    "id": "FMO|performance|25",
+    "caption": "Interest-bearing instruments",
+    "amount": true,
+    "level": "leaf",
+    "section": "expenses",
+    "allowed": [
+     "personnel",
+     "mooe",
+     "financial_expenses",
+     "noncash_expenses",
+     "expense",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "FMO|performance|26",
+    "caption": "Loans",
+    "amount": true,
+    "level": "leaf",
+    "section": "expenses",
+    "allowed": [
+     "personnel",
+     "mooe",
+     "financial_expenses",
+     "noncash_expenses",
+     "expense",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "FMO|performance|27",
+    "caption": "Loan commitments",
+    "amount": true,
+    "level": "leaf",
+    "section": "expenses",
+    "allowed": [
+     "personnel",
+     "mooe",
+     "financial_expenses",
+     "noncash_expenses",
+     "expense",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "FMO|performance|28",
+    "caption": "Guarantees issued",
+    "amount": true,
+    "level": "leaf",
+    "section": "expenses",
+    "allowed": [
+     "personnel",
+     "mooe",
+     "financial_expenses",
+     "noncash_expenses",
+     "expense",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "FMO|performance|29",
+    "caption": "Total impairments",
+    "amount": true,
+    "level": "leaf",
+    "section": "expenses",
+    "allowed": [
+     "personnel",
+     "mooe",
+     "financial_expenses",
+     "noncash_expenses",
+     "expense",
+     "none"
+    ],
+    "label": null
+   },
+   {
+    "id": "FMO|performance|30",
+    "caption": "Share in the result of associates/joint ventures",
+    "amount": true,
+    "level": "leaf",
+    "section": null,
+    "allowed": [
+     "transfer_in",
+     "transfer_out",
+     "surplus",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "FMO|performance|31",
+    "caption": "Profit/(loss) before taxation",
+    "amount": true,
+    "level": "leaf",
+    "section": null,
+    "allowed": [
+     "transfer_in",
+     "transfer_out",
+     "surplus",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "FMO|performance|32",
+    "caption": "Income tax",
+    "amount": true,
+    "level": "leaf",
+    "section": null,
+    "allowed": [
+     "transfer_in",
+     "transfer_out",
+     "surplus",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "FMO|performance|33",
+    "caption": "Net profit/(loss)",
+    "amount": true,
+    "level": "leaf",
+    "section": null,
+    "allowed": [
+     "transfer_in",
+     "transfer_out",
+     "surplus",
+     "none"
+    ],
+    "label": "surplus"
+   }
+  ]
+ }
+]

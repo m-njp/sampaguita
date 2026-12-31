@@ -1,0 +1,235 @@
+id,side,year,method,expected,expected_page,amount,page,outcome
+Pamplona 2015 liabilities,current,2014,second reader,20971748.79,1,20971748.79,1,match
+Pamplona 2015 liabilities,prior,2015,second reader,51687714.29,1,51687714.29,1,match
+Gattaran 2016 expenses,current,2015,second reader,0.00,2,0.00,2,match
+Gattaran 2016 expenses,prior,2016,second reader,139027038.47,1,139027038.47,1,match
+Gonzaga 2016 assets,current,2015,second reader,312534113.55,1,312534113.55,1,match
+Gonzaga 2016 assets,prior,2016,second reader,312544058.92,1,312544058.92,1,match
+Gonzaga 2016 equity,current,2015,second reader,264325700.96,1,264325700.96,1,match
+Gonzaga 2016 equity,prior,2016,second reader,264335646.33,1,264335646.33,1,match
+Pamplona 2016 liabilities,current,2015,second reader,58155727.25,1,58155727.25,1,match
+Pamplona 2016 liabilities,prior,2016,second reader,58155737.25,1,58155737.25,1,match
+Pamplona 2016 revenue,current,2015,second reader,74061819.48,1,74061819.48,1,match
+Pamplona 2016 revenue,prior,2016,second reader,74006154.56,1,74006154.56,1,match
+Pamplona 2016 expenses,current,2015,second reader,50618449.32,1,50618449.32,1,match
+Pamplona 2016 expenses,prior,2016,second reader,50562784.40,1,50562784.40,1,match
+Sanchez Mira 2016 expenses,current,2015,second reader,65588576.68,1,65588576.68,1,match
+Sanchez Mira 2016 expenses,prior,2016,second reader,65372576.88,1,65372576.88,1,match
+Santo Niño 2016 assets,current,2015,second reader,183330058.14,1,183330058.14,1,match
+Santo Niño 2016 assets,prior,2016,second reader,186330058.14,1,186330058.14,1,match
+Abulug 2017 expenses,current,2016,second reader,77647053.70,1,77647053.70,1,match
+Abulug 2017 expenses,prior,2017,second reader,77647053.05,1,77647053.05,1,match
+Allacapan 2017 equity,current,2016,second reader,148952276.68,1,148952276.68,1,match
+Allacapan 2017 equity,prior,2017,second reader,119725958.75,1,119725958.75,1,match
+Amulung 2017 revenue,current,2016,second reader,121540905.92,1,121540905.92,1,match
+Amulung 2017 revenue,prior,2017,second reader,110736401.40,1,110736401.40,1,match
+Amulung 2017 expenses,current,2016,second reader,91830976.55,1,91830976.55,1,match
+Amulung 2017 expenses,prior,2017,second reader,67347617.05,1,67347617.05,1,match
+Aparri 2017 liabilities,current,2016,second reader,96233448.22,2,96233448.22,2,match
+Aparri 2017 liabilities,prior,2017,second reader,93313326.71,2,93313326.71,2,match
+Aparri 2017 equity,current,2016,second reader,415578456.23,2,415578456.23,2,match
+Aparri 2017 equity,prior,2017,second reader,418498577.74,2,418498577.74,2,match
+Aparri 2017 revenue,current,2016,second reader,180564851.93,2,180564851.93,2,match
+Aparri 2017 revenue,prior,2017,second reader,176419851.93,2,176419851.93,2,match
+Aparri 2017 expenses,current,2016,second reader,119976852.71,2,119976852.71,2,match
+Aparri 2017 expenses,prior,2017,second reader,117826852.71,2,117826852.71,2,match
+Ballesteros 2017 revenue,current,2016,second reader,91768740.49,1,91768740.49,1,match
+Ballesteros 2017 revenue,prior,2017,second reader,92742413.30,1,92742413.30,1,match
+Ballesteros 2017 expenses,current,2016,second reader,66903648.22,1,66903648.22,1,match
+Ballesteros 2017 expenses,prior,2017,second reader,72307460.13,1,72307460.13,1,match
+Buguey 2017 revenue,current,2016,second reader,92729377.71,1,92729377.71,1,match
+Buguey 2017 revenue,prior,2017,second reader,110948353.42,1,110948353.42,1,match
+Buguey 2017 expenses,current,2016,second reader,85314257.02,1,85314257.02,1,match
+Buguey 2017 expenses,prior,2017,second reader,103471139.79,1,103471139.79,1,match
+Gonzaga 2017 expenses,current,2016,second reader,134258239.06,1,134258239.06,1,match
+Gonzaga 2017 expenses,prior,2017,second reader,128653985.16,1,128653985.16,1,match
+Pamplona 2017 revenue,current,2016,second reader,81733240.13,1,81733240.13,1,match
+Pamplona 2017 revenue,prior,2017,second reader,81733240.12,1,81733240.12,1,match
+Peñablanca 2017 assets,current,2016,second reader,291469507.38,1,291469507.38,1,match
+Peñablanca 2017 assets,prior,2017,visual,291558798.30,1,291558798.30,1,match
+Peñablanca 2017 liabilities,current,2016,second reader,19682270.24,1,19682270.24,1,match
+Peñablanca 2017 liabilities,prior,2017,visual,19569891.72,1,19569891.72,1,match
+Peñablanca 2017 equity,current,2016,second reader,271787237.14,1,271787237.14,1,match
+Peñablanca 2017 equity,prior,2017,visual,271988906.58,1,271988906.58,1,match
+Peñablanca 2017 revenue,current,2016,second reader,231383047.64,1,231383047.64,1,match
+Peñablanca 2017 revenue,prior,2017,visual,231584717.08,2,231584717.08,2,match
+Santa Ana 2017 expenses,current,2016,second reader,115248703.82,1,115248703.82,1,match
+Santa Ana 2017 expenses,prior,2017,second reader,108357302.42,1,108357302.42,1,match
+Santa Teresita 2017 expenses,current,2016,second reader,67031539.93,2,67031539.93,2,match
+Santa Teresita 2017 expenses,prior,2017,second reader,67018539.93,2,67018539.93,2,match
+Tuguegarao City 2017 expenses,current,2016,second reader,522806566.73,1,522806566.73,1,match
+Tuguegarao City 2017 expenses,prior,2017,second reader,522806576.73,1,522806576.73,1,match
+Enrile 2018 expenses,current,2017,second reader,117331872.48,1,117331872.48,1,match
+Enrile 2018 expenses,prior,2018,second reader,116959102.39,1,116959102.39,1,match
+Santa Ana 2018 liabilities,current,2017,second reader,101988492.69,1,101988492.69,1,match
+Santa Ana 2018 liabilities,prior,2018,second reader,105332563.12,1,105332563.12,1,match
+Santa Ana 2018 revenue,current,2017,second reader,161123318.30,1,161123318.30,1,match
+Santa Ana 2018 revenue,prior,2018,second reader,162299070.87,1,162299070.87,1,match
+Santa Ana 2018 expenses,current,2017,second reader,122202352.02,1,122202352.02,1,match
+Santa Ana 2018 expenses,prior,2018,second reader,122946321.64,1,122946321.64,1,match
+Santo Niño 2018 revenue,current,2017,second reader,140411033.17,2,140411033.17,2,match
+Santo Niño 2018 revenue,prior,2018,second reader,140305910.17,1,140305910.17,1,match
+Solana 2018 assets,current,2017,second reader,487601961.51,1,487601961.51,1,match
+Solana 2018 assets,prior,2018,second reader,546555883.49,1,546555883.49,1,match
+Solana 2018 liabilities,current,2017,second reader,153696486.06,1,153696486.06,1,match
+Solana 2018 liabilities,prior,2018,second reader,209112714.58,1,209112714.58,1,match
+Solana 2018 equity,current,2017,visual,487499202.78,1,487499202.78,1,match
+Solana 2018 equity,prior,2018,visual,337443168.91,1,337443168.91,1,match
+Lal-Lo 2019 assets,current,2018,second reader,563412180.60,2,563412180.60,2,match
+Lal-Lo 2019 assets,prior,2019,second reader,600212180.60,2,600212180.60,2,match
+Lal-Lo 2019 equity,current,2018,second reader,178085522.43,2,178085522.43,2,match
+Lal-Lo 2019 equity,prior,2019,second reader,214885522.43,2,214885522.43,2,match
+Pamplona 2019 expenses,current,2018,second reader,76595094.37,1,76595094.37,1,match
+Pamplona 2019 expenses,prior,2019,second reader,75477094.37,1,75477094.37,1,match
+Amulung 2020 liabilities,current,2019,second reader,167807940.76,1,167807940.76,1,match
+Amulung 2020 liabilities,prior,2020,second reader,167807940.78,1,167807940.78,1,match
+Amulung 2020 equity,current,2019,second reader,448421955.82,1,448421955.82,1,match
+Amulung 2020 equity,prior,2020,second reader,448421955.81,1,448421955.81,1,match
+Aparri 2020 assets,current,2019,second reader,834103956.02,2,834103956.02,2,match
+Aparri 2020 assets,prior,2020,second reader,872162118.70,2,872162118.70,2,match
+Aparri 2020 liabilities,current,2019,second reader,120580856.18,2,120580856.18,2,match
+Aparri 2020 liabilities,prior,2020,second reader,158639018.86,2,158639018.86,2,match
+Ballesteros 2020 expenses,current,2019,second reader,90225478.78,1,90225478.78,1,match
+Ballesteros 2020 expenses,prior,2020,second reader,100580803.46,1,100580803.46,1,match
+Enrile 2020 revenue,current,2019,second reader,149096323.88,1,149096323.88,1,match
+Enrile 2020 revenue,prior,2020,second reader,147456637.28,1,147456637.28,1,match
+Enrile 2020 expenses,current,2019,second reader,139601753.05,1,139601753.05,1,match
+Enrile 2020 expenses,prior,2020,second reader,139161679.44,1,139161679.44,1,match
+Lal-Lo 2020 revenue,current,2019,second reader,255315652.54,2,255315652.54,2,match
+Lal-Lo 2020 revenue,prior,2020,second reader,366273676.51,2,366273676.51,2,match
+Lal-Lo 2020 expenses,current,2019,second reader,222883426.67,2,222883426.67,2,match
+Lal-Lo 2020 expenses,prior,2020,second reader,286659102.27,2,286659102.27,2,match
+Rizal 2020 expenses,current,2019,second reader,74474304.38,1,74474304.38,1,match
+Rizal 2020 expenses,prior,2020,second reader,71474304.38,1,71474304.38,1,match
+Santa Teresita 2020 assets,current,2019,second reader,192393296.24,2,192393296.24,2,match
+Santa Teresita 2020 assets,prior,2020,second reader,190827131.57,2,190827131.57,2,match
+Santa Teresita 2020 liabilities,current,2019,second reader,51005241.83,2,51005241.83,2,match
+Santa Teresita 2020 liabilities,prior,2020,second reader,56402080.95,2,56402080.95,2,match
+Santa Teresita 2020 equity,current,2019,second reader,141388054.41,2,141388054.41,2,match
+Santa Teresita 2020 equity,prior,2020,second reader,134425050.62,2,134425050.62,2,match
+Santa Teresita 2020 revenue,current,2019,second reader,113302362.56,2,113302362.56,2,match
+Santa Teresita 2020 revenue,prior,2020,second reader,113339601.06,2,113339601.06,2,match
+Santa Teresita 2020 expenses,current,2019,second reader,81739813.18,2,81739813.18,2,match
+Santa Teresita 2020 expenses,prior,2020,second reader,88740055.47,2,88740055.47,2,match
+Aparri 2021 revenue,current,2020,second reader,256215540.18,2,256215540.18,2,match
+Aparri 2021 revenue,prior,2021,second reader,256215540.81,2,256215540.81,2,match
+Camalaniugan 2021 revenue,current,2020,second reader,129755046.99,2,129755046.99,2,match
+Camalaniugan 2021 revenue,prior,2021,second reader,121718046.99,2,121718046.99,2,match
+Camalaniugan 2021 expenses,current,2020,second reader,106548599.27,2,106548599.27,2,match
+Camalaniugan 2021 expenses,prior,2021,second reader,106126802.27,2,106126802.27,2,match
+Santa Ana 2021 revenue,current,2020,second reader,232527270.99,1,232527270.99,1,match
+Santa Ana 2021 revenue,prior,2021,second reader,209742462.64,1,209742462.64,1,match
+Tuao 2021 expenses,current,2020,second reader,192711549.26,1,192711549.26,1,match
+Tuao 2021 expenses,prior,2021,second reader,190827008.64,1,190827008.64,1,match
+Amulung 2022 revenue,current,2021,second reader,267296433.15,4,267296433.15,4,match
+Amulung 2022 revenue,prior,2022,second reader,267413883.15,1,267413883.15,1,match
+Amulung 2022 expenses,current,2021,second reader,187435247.77,4,187435247.77,4,match
+Amulung 2022 expenses,prior,2022,second reader,200906953.80,1,200906953.80,1,match
+Enrile 2022 revenue,current,2021,second reader,180960936.28,2,180960936.28,2,match
+Enrile 2022 revenue,prior,2022,second reader,232214788.95,2,232214788.95,2,match
+Enrile 2022 expenses,current,2021,second reader,147465006.24,2,147465006.24,2,match
+Enrile 2022 expenses,prior,2022,second reader,157030745.24,2,157030745.24,2,match
+Piat 2022 expenses,current,2021,second reader,124337318.85,1,124337318.85,1,match
+Piat 2022 expenses,prior,2022,second reader,120638108.05,1,120638108.05,1,match
+Santa Ana 2022 revenue,current,2021,second reader,225805950.90,1,225805950.90,1,match
+Santa Ana 2022 revenue,prior,2022,second reader,225907032.33,1,225907032.33,1,match
+Santa Ana 2022 expenses,current,2021,second reader,190601755.80,1,190601755.80,1,match
+Santa Ana 2022 expenses,prior,2022,second reader,190601586.73,1,190601586.73,1,match
+Tuao 2022 assets,current,2021,second reader,726167377.87,1,726167377.87,1,match
+Tuao 2022 assets,prior,2022,second reader,726465150.41,1,726465150.41,1,match
+Tuao 2022 equity,current,2021,second reader,630534341.63,1,630534341.63,1,match
+Tuao 2022 equity,prior,2022,second reader,630832114.17,1,630832114.17,1,match
+Amulung 2023 revenue,current,2022,second reader,403490440.93,1,403490440.93,1,match
+Amulung 2023 revenue,prior,2023,second reader,403990440.93,2,403990440.93,2,match
+Amulung 2023 expenses,current,2022,second reader,317410297.16,1,317410297.16,1,match
+Amulung 2023 expenses,prior,2023,second reader,317910297.16,2,317910297.16,2,match
+Buguey 2023 expenses,current,2022,second reader,156190740.62,1,156190740.62,1,match
+Buguey 2023 expenses,prior,2023,second reader,161628041.79,1,161628041.79,1,match
+Calayan 2023 assets,current,2022,second reader,789913165.77,1,789913165.77,1,match
+Calayan 2023 assets,prior,2023,second reader,789908288.55,1,789908288.55,1,match
+Calayan 2023 liabilities,current,2022,second reader,179636880.87,1,179636880.87,1,match
+Calayan 2023 liabilities,prior,2023,second reader,179632003.65,1,179632003.65,1,match
+Calayan 2023 revenue,current,2022,second reader,244865921.96,1,244865921.96,1,match
+Calayan 2023 revenue,prior,2023,second reader,246710793.85,1,246710793.85,1,match
+Calayan 2023 expenses,current,2022,second reader,152969080.86,1,152969080.86,1,match
+Calayan 2023 expenses,prior,2023,second reader,170687549.51,1,170687549.51,1,match
+Claveria 2023 expenses,current,2022,second reader,144585912.00,1,144585912.00,1,match
+Claveria 2023 expenses,prior,2023,second reader,150278761.84,1,150278761.84,1,match
+Gonzaga 2023 expenses,current,2022,second reader,270479149.83,1,270479149.83,1,match
+Gonzaga 2023 expenses,prior,2023,second reader,276534500.19,1,276534500.19,1,match
+Lal-Lo 2023 liabilities,current,2022,second reader,344980792.89,1,344980792.89,1,match
+Lal-Lo 2023 liabilities,prior,2023,second reader,344980792.88,1,344980792.88,1,match
+Lasam 2023 revenue,current,2022,second reader,233314810.32,1,233314810.32,1,match
+Lasam 2023 revenue,prior,2023,second reader,244550098.03,1,244550098.03,1,match
+Lasam 2023 expenses,current,2022,second reader,193237695.84,1,193237695.84,1,match
+Lasam 2023 expenses,prior,2023,second reader,204472983.55,1,204472983.55,1,match
+Pamplona 2023 expenses,current,2022,second reader,133534894.28,1,133534894.28,1,match
+Pamplona 2023 expenses,prior,2023,second reader,134899630.65,1,134899630.65,1,match
+Piat 2023 expenses,current,2022,second reader,142898365.28,1,142898365.28,1,match
+Piat 2023 expenses,prior,2023,second reader,144080365.28,2,144080365.28,2,match
+Rizal 2023 assets,current,2022,second reader,299901040.55,1,299901040.55,1,match
+Rizal 2023 assets,prior,2023,second reader,299901040.54,1,299901040.54,1,match
+Rizal 2023 liabilities,current,2022,second reader,130365225.36,1,130365225.36,1,match
+Rizal 2023 liabilities,prior,2023,second reader,130365225.35,1,130365225.35,1,match
+Sanchez Mira 2023 revenue,current,2022,second reader,195361038.44,1,195361038.44,1,match
+Sanchez Mira 2023 revenue,prior,2023,second reader,195244038.44,1,195244038.44,1,match
+Sanchez Mira 2023 expenses,current,2022,second reader,165903883.25,1,165903883.25,1,match
+Sanchez Mira 2023 expenses,prior,2023,second reader,171279183.95,1,171279183.95,1,match
+Santa Ana 2023 revenue,current,2022,second reader,304238539.70,1,304238539.70,1,match
+Santa Ana 2023 revenue,prior,2023,second reader,305128195.78,1,305128195.78,1,match
+Santa Ana 2023 expenses,current,2022,second reader,221854405.79,1,221854405.79,1,match
+Santa Ana 2023 expenses,prior,2023,second reader,228497818.86,1,228497818.86,1,match
+Santa Praxedes 2023 liabilities,current,2022,second reader,36519873.53,1,36519873.53,1,match
+Santa Praxedes 2023 liabilities,prior,2023,second reader,36519873.54,1,36519873.54,1,match
+Santa Praxedes 2023 expenses,current,2022,second reader,75646378.94,1,75646378.94,1,match
+Santa Praxedes 2023 expenses,prior,2023,second reader,79651958.97,1,79651958.97,1,match
+Ballesteros 2024 expenses,current,2023,second reader,156202813.88,1,156202813.88,1,match
+Ballesteros 2024 expenses,prior,2024,second reader,156202813.87,1,156202813.87,1,match
+Gonzaga 2024 revenue,current,2023,second reader,300707898.28,1,300707898.28,1,match
+Gonzaga 2024 revenue,prior,2024,second reader,300720731.61,1,300720731.61,1,match
+Gonzaga 2024 expenses,current,2023,second reader,334875276.97,1,334875276.97,1,match
+Gonzaga 2024 expenses,prior,2024,second reader,334888110.30,1,334888110.30,1,match
+Alcala 2025 assets,current,2024,second reader,574936973.17,1,574936973.17,1,match
+Alcala 2025 assets,prior,2025,second reader,574679455.47,1,574679455.47,1,match
+Alcala 2025 liabilities,current,2024,second reader,45471718.87,1,45471718.87,1,match
+Alcala 2025 liabilities,prior,2025,second reader,45214201.17,1,45214201.17,1,match
+Amulung 2025 revenue,current,2024,second reader,258235144.32,1,258235144.32,1,match
+Amulung 2025 revenue,prior,2025,second reader,256735144.32,1,256735144.32,1,match
+Amulung 2025 expenses,current,2024,second reader,264823443.57,1,264823443.57,1,match
+Amulung 2025 expenses,prior,2025,second reader,250478152.24,1,250478152.24,1,match
+Baggao 2025 assets,current,2024,second reader,1543432411.59,2,1543432411.59,2,match
+Baggao 2025 assets,prior,2025,second reader,1542784868.15,2,1542784868.15,2,match
+Baggao 2025 liabilities,current,2024,second reader,305882834.80,2,305882834.80,2,match
+Baggao 2025 liabilities,prior,2025,second reader,305235291.37,2,305235291.37,2,match
+Lal-Lo 2025 revenue,current,2024,second reader,480346235.57,1,480346235.57,1,match
+Lal-Lo 2025 revenue,prior,2025,second reader,392532447.18,1,392532447.18,1,match
+Lal-Lo 2025 expenses,current,2024,second reader,479059043.44,1,479059043.44,1,match
+Lal-Lo 2025 expenses,prior,2025,second reader,362039777.54,1,362039777.54,1,match
+Peñablanca 2025 assets,current,2024,second reader,836497286.53,1,836497286.53,1,match
+Peñablanca 2025 assets,prior,2025,second reader,836497286.52,1,836497286.52,1,match
+Piat 2025 assets,current,2024,second reader,376184298.61,1,376184298.61,1,match
+Piat 2025 assets,prior,2025,second reader,367773314.73,1,367773314.73,1,match
+Piat 2025 liabilities,current,2024,second reader,76338966.99,1,76338966.99,1,match
+Piat 2025 liabilities,prior,2025,second reader,67927983.11,1,67927983.11,1,match
+Rizal 2025 revenue,current,2024,second reader,128489291.14,2,128489291.14,2,match
+Rizal 2025 revenue,prior,2025,second reader,128803462.38,2,128803462.38,2,match
+Rizal 2025 expenses,current,2024,second reader,162027018.04,2,162027018.04,2,match
+Rizal 2025 expenses,prior,2025,second reader,131334171.45,2,131334171.45,2,match
+Santa Praxedes 2025 assets,current,2024,second reader,309916874.86,1,309916874.86,1,match
+Santa Praxedes 2025 assets,prior,2025,second reader,308607112.89,1,308607112.89,1,match
+Santa Praxedes 2025 liabilities,current,2024,second reader,53443099.82,1,53443099.82,1,match
+Santa Praxedes 2025 liabilities,prior,2025,second reader,52697882.31,1,52697882.31,1,match
+Santa Praxedes 2025 equity,current,2024,second reader,256473775.04,1,256473775.04,1,match
+Santa Praxedes 2025 equity,prior,2025,second reader,255909230.58,1,255909230.58,1,match
+Santa Praxedes 2025 revenue,current,2024,second reader,100013210.05,1,100013210.05,1,match
+Santa Praxedes 2025 revenue,prior,2025,second reader,101039917.25,1,101039917.25,1,match
+Santo Niño 2025 revenue,current,2024,second reader,254577873.74,1,254577873.74,1,match
+Santo Niño 2025 revenue,prior,2025,second reader,254556078.94,1,254556078.94,1,match
+Santo Niño 2025 expenses,current,2024,second reader,199587749.35,1,199587749.35,1,match
+Santo Niño 2025 expenses,prior,2025,second reader,199565954.55,1,199565954.55,1,match
+Solana 2025 assets,current,2024,second reader,1159443854.72,1,1159443854.72,1,match
+Solana 2025 assets,prior,2025,second reader,1146475237.91,1,1146475237.91,1,match
+Solana 2025 liabilities,current,2024,second reader,289706710.96,1,289706710.96,1,match
+Solana 2025 liabilities,prior,2025,second reader,276738094.15,1,276738094.15,1,match
+Tuao 2025 expenses,current,2024,second reader,269606127.57,1,269606127.57,1,match
+Tuao 2025 expenses,prior,2025,second reader,277751737.57,1,277751737.57,1,match
