@@ -1,0 +1,10 @@
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "SHA-256 of tokenizer files, and the name of a benchmark gate"
+regexTarget = "match"
+regexes = [
+  '''^(?:tokenizer|tokenizer_config|special_tokens_map)\.json": "[0-9a-f]{64}"$''',
+  '''^key == "G4_section_ablation"$''',
+]

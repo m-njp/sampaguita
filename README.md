@@ -10,50 +10,97 @@
   <img src="docs/assets/landscape.svg" width="600" alt="">
 </p>
 
-Sampaguita reads COA statement workbooks and Executive Summary PDFs, classifies every statement row with a
-multi-task Qwen3-0.6B head, accepts a figure only when an exact Decimal accounting identity or a raw-XML
-re-read proves it, and reports the gaps it cannot explain. Everything runs offline against pinned, hashed inputs.
+Sampaguita reads COA statement workbooks and Executive Summary PDFs and looks for figures that do not add up. A small
+language model (Qwen3-0.6B) proposes what each line means. Exact arithmetic or a second reading of the cell must support
+a figure before it is accepted, and anything unsupported stays blank. The model never receives a peso amount.
 
-## Quick start
+**This is a development preview.** It works on the Cagayan and Region I statements it was built on. It has not been
+tested on any other region, and no accountant or auditor has checked its answer key yet.
+
+**A finding needs an explanation. It is not proof of wrongdoing.** Check the original COA report before drawing any
+conclusion. Sampaguita is independent and is not affiliated with the Commission on Audit.
+
+## What is known so far
+
+| Check | Result |
+|---|---|
+| Audited figures, Region I development set | 298 of 308 right, the other 10 rightly left blank, 0 wrong |
+| Two digits swapped on purpose, typed numbers only | 234 of 247 found |
+| False alarms on 33 clean workbooks | 0 |
+| Reworded lines the model accepts | 73 of 528, so it misses figures in unfamiliar statements |
+| Company wording | 634 of 1,347 figures read, the rest left blank. Not ready |
+| Two lines exchanged in one group | About 3 in 10 noticed |
+
+The answer key was reviewed by AI only, and the errors were planted by us. A newer reader was built and refused because
+it failed a safety check. [Findings and next plans](docs/findings-and-next-plans.md) has the full list, including what
+does not work.
+
+## Set up
+
+You need Windows and Python 3.13.
 
 ```powershell
-$py = ".\.venv\Scripts\python.exe"
-& $py -B run.py --check        # verify the BGE baseline archive, the expanded gold seal, the model weights
-& $py -B run.py --dashboard    # rebuild the offline HTML reports
-& $py -B run.py                # run the verification tests
-& $py -B run.py --help         # every command
+git clone https://github.com/m-njp/sampaguita.git
+cd sampaguita
+py -3.13 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -B run.py
 ```
 
-GPU steps (`run.py classifier ...`) run in `.venv-neural`. Always run Python with `-B`.
+The last command runs the tests. Tests that need files outside the repository are skipped and say which file is missing.
+Always run Python with `-B`.
+
+### Add the COA files
+
+COA's website does not accept automatic downloads, so this step uses your browser. List the official links, download the
+files, then let Sampaguita recognise each one by its hash and put it in place.
+
+```powershell
+.\.venv\Scripts\python.exe -B run.py add-data --town Alcala --year 2015
+.\.venv\Scripts\python.exe -B run.py add-data --town Alcala --year 2015 --from "$HOME\Downloads"
+```
+
+### Add the model
+
+Only needed to classify new statements or to train. It takes an NVIDIA GPU with 6 GB of memory and about 6 GB of disk.
+
+```powershell
+py -3.13 -m venv .venv-neural
+.\.venv-neural\Scripts\python.exe -m pip install --no-cache-dir --no-compile -r requirements-neural.txt
+.\.venv\Scripts\python.exe -B run.py fetch-model
+```
+
+`fetch-model` downloads Qwen3-0.6B (1.5 GB) from Hugging Face at a fixed revision and checks every file. The heads
+trained for Sampaguita are attached to the [releases](https://github.com/m-njp/sampaguita/releases). Unpack them in the
+project folder.
 
 ## Reports
 
-Open in a browser, no server needed:
-
-- [Discrepancy Review](results/dashboard/index.html) and [Municipality Profile](results/dashboard/Profile.html)
-- Findings: [Extraction](results/dashboard/Extraction.html), [Audit Explanations](results/dashboard/Explanations.html), [Cagayan Anomalies](results/dashboard/Anomalies.html), [Region I](results/dashboard/Region1-Unsupervised.html)
-- Model: [Comparison](results/dashboard/Comparison.html), [Benchmarks](results/dashboard/Benchmarks.html), [Proofs](results/dashboard/Proofs.html), [Gates and Freeze](results/dashboard/Gates.html)
-- Project: [Blueprint](results/dashboard/Architecture.html), [Timeline](results/dashboard/Timeline.html), [Runbook](results/dashboard/Runbook.html)
-
-Every report page lives in `results/dashboard`. Pages from earlier versions are retired into
-`results/archive/legacyReports.zip`; `run.py --check` verifies it.
+Open [results/dashboard/index.html](results/dashboard/index.html) from your copy in a browser. No server is needed. Links
+from a finding to its COA file work once you have added that file.
 
 ## Layout
 
 ```
-run.py              the command line
-sampaguita/         the engine (see docs/architecture.md)
-verification/       tests, checks, portable package verifiers
-docs/               architecture, runbook, conventions, protocols
-results/            generated reports and recorded evidence
-artifacts/          model weights, freezes, trained heads
+run.py              the command line, run.py --help lists every command
+sampaguita/         the engine
+verification/       tests and checks
+docs/               architecture, runbook, conventions, plans
 reference/          reviewed reference tables
-pathMap.json        every path moved in the naming cleanup, old to new
+results/            reports and recorded results
+data/               links and hashes of the COA files
+pathMap.json        where files named in sealed records live now
 ```
 
 ## Docs
 
+- [Findings and next plans](docs/findings-and-next-plans.md)
 - [Architecture](docs/architecture.md)
 - [Runbook](docs/runbook.md)
 - [Conventions](docs/conventions.md)
-- [Blind validation protocol](docs/blind-validation-protocol.md)
+- [What is not in the repository](docs/evidence.md)
+- [How to contribute](CONTRIBUTING.md)
+
+## License
+
+[Apache 2.0](LICENSE). Credits are in [NOTICE](NOTICE).

@@ -1,0 +1,93 @@
+{
+ "balance_in_doubt": {
+  "name": "Account balance in doubt",
+  "visible": "no",
+  "meanings": [
+   "An account balance is unreliable, unsupported, unreconciled or not backed by records, a ledger, a physical count or a bank reconciliation."
+  ]
+ },
+ "wrong_entry": {
+  "name": "Wrong or missing accounting entry",
+  "visible": "maybe",
+  "meanings": [
+   "A transaction was recorded in the wrong account or year or not recorded at all, such as missing depreciation, errors in the books, or an understated or overstated expense, asset or liability."
+  ]
+ },
+ "funds_do_not_match": {
+  "name": "Balances between funds do not match",
+  "visible": "yes",
+  "meanings": [
+   "Due from Other Funds and Due to Other Funds or other reciprocal accounts do not agree between the General Fund, Special Education Fund and Trust Fund."
+  ]
+ },
+ "disaster_fund": {
+  "name": "Disaster fund not transferred or not used",
+  "visible": "maybe",
+  "meanings": [
+   "The unspent disaster risk reduction fund, LDRRMF, was not transferred to the trust fund, was recorded wrongly, or was poorly used."
+  ]
+ },
+ "cash_advances": {
+  "name": "Unliquidated cash advances",
+  "visible": "no",
+  "meanings": [
+   "Cash advances given to officers and employees were not liquidated, settled or bonded on time."
+  ]
+ },
+ "collections": {
+  "name": "Uncollected or undeposited money",
+  "visible": "no",
+  "meanings": [
+   "Taxes, fees, rents, loans or receivables were not collected, or collections were not deposited on time or in full."
+  ]
+ },
+ "unpaid_remittances": {
+  "name": "Deductions or debts not remitted",
+  "visible": "no",
+  "meanings": [
+   "Taxes withheld, GSIS, Pag-IBIG, PhilHealth contributions, fund balances or old payables were not remitted, returned or paid."
+  ]
+ },
+ "unspent_programs": {
+  "name": "Programs or funds not carried out",
+  "visible": "no",
+  "meanings": [
+   "Budgeted programs, projects or funds, such as the 20 percent development fund, gender and development, senior citizens or tobacco funds, were delayed, unused or used for other purposes."
+  ]
+ },
+ "procurement": {
+  "name": "Procurement or project rules not followed",
+  "visible": "no",
+  "meanings": [
+   "Bidding, purchasing, contracts, infrastructure projects or fuel use did not follow procurement law or lacked documents."
+  ]
+ },
+ "pay_and_staff": {
+  "name": "Pay, benefits or hiring problems",
+  "visible": "no",
+  "meanings": [
+   "Salaries, allowances, honoraria, bonuses, job order workers or personnel limits did not follow the rules."
+  ]
+ },
+ "property_records": {
+  "name": "Property not counted, insured or titled",
+  "visible": "no",
+  "meanings": [
+   "Land, buildings, vehicles or equipment were not physically counted, insured, titled, tagged, kept in good order or disposed of."
+  ]
+ },
+ "reports_and_rules": {
+  "name": "Late reports or other rules not followed",
+  "visible": "no",
+  "meanings": [
+   "Reports, vouchers or contracts were submitted late or not at all, or another law, permit or environmental rule was not followed."
+  ]
+ },
+ "not_a_problem": {
+  "name": "Not a problem",
+  "visible": "no",
+  "meanings": [
+   "Only an instruction or recommendation to officials, or praise for good work, without describing a problem that was found."
+  ]
+ }
+}

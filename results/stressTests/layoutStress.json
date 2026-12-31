@@ -1,0 +1,94 @@
+{
+ "passed": true,
+ "problems": [],
+ "counts": {
+  "layout: values only, no formulas": {
+   "right": 1345,
+   "blank": 2
+  },
+  "layout: moved three columns right": {
+   "right": 1345,
+   "blank": 2
+  },
+  "layout: title block twelve rows taller": {
+   "right": 1345,
+   "blank": 2
+  },
+  "layout: prior year printed first": {
+   "right": 1345,
+   "blank": 2
+  },
+  "layout: headings say This Year and Last Year": {
+   "right": 1325,
+   "blank": 22
+  },
+  "layout: headings say 31 December": {
+   "right": 1345,
+   "blank": 2
+  },
+  "layout: no statement titles, plain tab names": {
+   "blank": 1281,
+   "right": 66
+  },
+  "layout: private company wording": {
+   "right": 634,
+   "blank": 713
+  },
+  "title: (in thousand pesos)": {
+   "blank": 1347
+  },
+  "title: (Amounts in '000)": {
+   "blank": 1347
+  },
+  "title: (000 omitted)": {
+   "blank": 1347
+  },
+  "title: - GF": {
+   "blank": 1347
+  },
+  "title: - SEF": {
+   "blank": 1347
+  },
+  "title: - General Fund": {
+   "blank": 1347
+  },
+  "untouched workbooks, with formulas": {
+   "workbooks": 33,
+   "alarms": 0
+  },
+  "untouched workbooks, typed only": {
+   "workbooks": 33,
+   "alarms": 0
+  },
+  "planted: two digits swapped in a line, with formulas": {
+   "planted": 123,
+   "reported": 123,
+   "changed_cell_listed": 123
+  },
+  "planted: two digits swapped in a line, typed only": {
+   "planted": 123,
+   "reported": 112,
+   "changed_cell_listed": 112
+  },
+  "planted: two digits swapped in a total, with formulas": {
+   "planted": 124,
+   "reported": 124,
+   "changed_cell_listed": 124
+  },
+  "planted: two digits swapped in a total, typed only": {
+   "planted": 124,
+   "reported": 122,
+   "changed_cell_listed": 122
+  },
+  "planted: two lines exchanged in one group, with formulas": {
+   "planted": 116,
+   "reported": 35,
+   "changed_cell_listed": 0
+  },
+  "planted: two lines exchanged in one group, typed only": {
+   "planted": 116,
+   "reported": 32,
+   "changed_cell_listed": 1
+  }
+ }
+}

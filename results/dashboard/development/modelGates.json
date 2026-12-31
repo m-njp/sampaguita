@@ -1,0 +1,156 @@
+{
+ "G1": {
+  "passed": true,
+  "rule": "330/330 highlights, 0 wrong, 0 silent",
+  "value": {
+   "audit_macro": 1.0,
+   "available": null,
+   "correct": 330,
+   "silent": 0,
+   "source_checked": 330,
+   "unflagged": 280,
+   "wrong": 0
+  }
+ },
+ "G2": {
+  "passed": true,
+  "rule": "named captions right at every development occurrence",
+  "value": {
+   "cash and cah equivalents": "1/1",
+   "cash and cash equivalents": "31/31",
+   "personal services": "10/10",
+   "personnel services": "23/23",
+   "prepayments and deferred charges": "21/21",
+   "receivables": "33/33",
+   "shares, grants and donations": "21/21"
+  }
+ },
+ "G3": {
+  "passed": true,
+  "rule": "filled > 1,221/1,452 and audited wrong-value rate < 1%",
+  "value": {
+   "cp_upper": 0.010002,
+   "filled": 1391,
+   "filled_audited": 298,
+   "rate": 0.0,
+   "wrong": 0
+  }
+ },
+ "G4": {
+  "passed": true,
+  "rule": "out-of-fold Macro-F1 at least 0.971 on position rows and 0.968 on performance rows",
+  "value": {
+   "performance": 0.994774,
+   "position": 0.983246
+  }
+ },
+ "G4_section_ablation": {
+  "passed": false,
+  "rule": "leak-free 6-class Section Head on 100% masked Statement+Section rows",
+  "value": {
+   "answered": 8686,
+   "ece": 0.003002,
+   "macro_f1": 0.816246,
+   "wrong": 15,
+   "wrong_upper": 0.002658
+  }
+ },
+ "G5": {
+  "passed": true,
+  "rule": "Macro-F1 above 0.4504 on captions never seen in training; no wrong answer on the unseen rows",
+  "value": {
+   "unseen_correct": 6,
+   "unseen_wrong": 0,
+   "v25p": 0.9
+  }
+ },
+ "G6": {
+  "passed": true,
+  "rule": "every unrelated sheet and caption is refused",
+  "value": {
+   "captions": 300,
+   "placed": 300,
+   "sheets": "40/40"
+  }
+ },
+ "G6_title_rescue": {
+  "passed": true,
+  "rule": "exact binomial rescue of untitled Region I sheets with 0/40 OOD false rescues",
+  "value": {
+   "dev_rescued": "66/66",
+   "dev_wrong": 0,
+   "ood_false_rescues": "0/40"
+  }
+ },
+ "G7": {
+  "passed": true,
+  "rule": "0 wrong accepted on every perturbation",
+  "value": {
+   "clean": {
+    "abstained": 7,
+    "answered": 60,
+    "correct": 60
+   },
+   "combined": {
+    "abstained": 6,
+    "answered": 61,
+    "correct": 61,
+    "same as clean": 60
+   },
+   "flip": {
+    "abstained": 2,
+    "answered": 13,
+    "changed from clean": 12,
+    "correct": 13
+   },
+   "layout": {
+    "abstained": 7,
+    "answered": 60,
+    "correct": 60,
+    "same as clean": 60
+   },
+   "paraphrase": {
+    "abstained": 6,
+    "answered": 61,
+    "correct": 61,
+    "same as clean": 60
+   },
+   "typo": {
+    "abstained": 6,
+    "answered": 61,
+    "correct": 61,
+    "same as clean": 60
+   }
+  }
+ },
+ "G7_split": {
+  "passed": true,
+  "rule": "captions split over two rows: 0 wrong",
+  "value": {
+   "v25p": {
+    "abstained": 26,
+    "answered": 166,
+    "correct": 166,
+    "total": 192
+   }
+  }
+ },
+ "G8": {
+  "passed": true,
+  "rule": "peak VRAM <= 4.5 GB and disk <= 8 GB",
+  "value": {
+   "disk": 5694063464,
+   "vram_gb": 3.802
+  }
+ },
+ "G9": {
+  "passed": true,
+  "rule": "every published explanation quotes the COA page word for word",
+  "value": {
+   "claims dropped": 0,
+   "claims published": 52,
+   "no page retrieved": 22,
+   "schema valid": 44
+  }
+ }
+}

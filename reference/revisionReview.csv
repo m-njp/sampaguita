@@ -1,0 +1,16 @@
+town,publication,from_page,to_page,scope,anchor,decision,why,affected_ids
+Aparri,2019,3,3,2019 intra-agency balances,"38,058,162.68",amount match,Auditor says supporting schedules or subsidiary ledgers were absent and recommends tracing transfers. Neither comparative total is attributed to an adjustment.,Aparri 2020 assets | Aparri 2020 liabilities
+Aparri,2020,3,3,Road network,"Road Network",different subject,The recommendation to restate road balances does not document the reason for the two comparative changes.,
+Rizal,2025,3,3,2025 trust liabilities,"377,615.12",documented effect,The table lists the trust liability understatement. It provides no corresponding revenue or expense adjustment on that line.,
+Rizal,2025,4,5,2025 trust liabilities,"understatement of Trust Liabilities-DRRMF",documented effect,Observation 3 attributes the understatement to an unrecognized transfer of unused QRF and mitigation funds. The same amount occurs in the net check but that causal link is unconfirmed.,
+Rizal,2024,4,4,2024 lot acquisition,"3.0 million",different subject,This later purchase cannot explain the equal-sized 2019 expense revision printed in 2020.,
+Santa Teresita,2019,2,2,Interfund accounts,"1,424,589.15",different amount,The auditor identifies a reciprocal account variance. It does not equal the five revised lines or their implied change in net income.,
+Santo Niño,2016,3,3,Consolidated interfund accounts,"11,060,960.12",different amount,Interfund difference is distinct from the three million peso 2015 asset change.,
+Santo Niño,2019,2,2,Transfer table,"3,000,000.00",different period,An equal transfer years later does not account for the 2015 asset revision.,
+Lal-Lo,2024,2,2,Interfund accounts,"32,688,870.12",different amount,Reported reciprocal discrepancy does not equal either 2024 comparative change.,
+Lal-Lo,2025,3,3,Accounts payable,"Correct prior erroneous accounting entries",recommendation,Proposed corrections for earlier expenses do not confirm an entry or a link to the revised amounts.,
+Tuao,2024,3,3,Inventory and expenses,"12,110,966.50",different amount,The auditor discusses supplies recorded as expenses. No exact bridge to the 2024 expense revision is stated.,
+Amulung,2022,2,3,Prior period adjustments,"4,248,635.07",different amount,The adjustment schedule does not connect the 2021 reprinted income and expenses to this item.,
+Amulung,2025,1,1,Comparative caption,"comparative figures for CY 2025",caption conflict,Prose repeats 2025. The year headings say 2025 and 2024. The trace uses the printed table order conditionally.,
+Baggao,2024,2,2,Comparative caption,"comparative figures for CY 2024",caption conflict,The prose repeats 2024 but the table says 2024 and 2023. This concerns the older comparative and leaves the 2024 current heading intact.,
+Santa Ana,2022,5,5,Image-only errata,"",different subject,Visual reading. The notice corrects prior audit recommendation counts on page 4 rather than financial amounts.,
