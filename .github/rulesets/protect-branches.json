@@ -25,6 +25,14 @@
         "strict_required_status_checks_policy": false,
         "required_status_checks": [{ "context": "CI result", "integration_id": 15368 }]
       }
+    },
+    {
+      "type": "code_scanning",
+      "parameters": {
+        "code_scanning_tools": [
+          { "tool": "CodeQL", "security_alerts_threshold": "all", "alerts_threshold": "all" }
+        ]
+      }
     }
   ],
   "bypass_actors": []
