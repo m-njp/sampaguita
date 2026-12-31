@@ -1,0 +1,24 @@
+{
+ "purpose": "Where files named in sealed records live now, recorded path to current path.",
+ "files": {
+  "reference/sample/2014-2.png": "reference/visualSamples/2014-2.png",
+  "reference/sample/2015-1.png": "reference/visualSamples/2015-1.png",
+  "reference/sample/2016-2.png": "reference/visualSamples/2016-2.png",
+  "reference/sample/2017-1.png": "reference/visualSamples/2017-1.png",
+  "reference/sample/2018-1.png": "reference/visualSamples/2018-1.png",
+  "reference/sample/2019-1.png": "reference/visualSamples/2019-1.png",
+  "reference/sample/2020-1.png": "reference/visualSamples/2020-1.png",
+  "reference/sample/2021-1.png": "reference/visualSamples/2021-1.png",
+  "reference/sample/2022-1.png": "reference/visualSamples/2022-1.png",
+  "reference/sample/2023-1.png": "reference/visualSamples/2023-1.png",
+  "reference/sample/2023-2.png": "reference/visualSamples/2023-2.png",
+  "reference/sample/2024-1.png": "reference/visualSamples/2024-1.png",
+  "reference/sample/2025-1.png": "reference/visualSamples/2025-1.png",
+  "reference/visual.csv": "reference/visualChecks.csv",
+  "results/13-v25p/development/audit-package/AUDIT.md": "results/dashboard/development/auditPackage/AUDIT.md",
+  "results/13-v25p/development/audit-package/slots.json": "results/dashboard/development/auditPackage/slots.json",
+  "results/13-v25p/development/expanded_gold.json": "results/dashboard/development/expanded_gold.json",
+  "results/13-v25p/development/expanded_gold_submitted.json": "results/dashboard/development/expanded_gold_submitted.json",
+  "results/13-v25p/development/expanded_reread.json": "results/dashboard/development/expanded_reread.json"
+ }
+}

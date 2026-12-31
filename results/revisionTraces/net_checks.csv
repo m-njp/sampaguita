@@ -1,0 +1,163 @@
+town,year,side,file,page,raw,income,expense,printed,computed,residual
+Tuguegarao City,2017,current,executive-summaries/2017/Tuguegarao-City/Tuguegarao-City-Executive-Summary-2017.pdf,1,"Net Income 261,092,982.99 250,167,494.88",856337298.89,595244315.90,261092982.99,261092982.99,0.00
+Tuguegarao City,2017,prior,executive-summaries/2017/Tuguegarao-City/Tuguegarao-City-Executive-Summary-2017.pdf,1,"Net Income 261,092,982.99 250,167,494.88",772974071.61,522806576.73,250167494.88,250167494.88,0.00
+Tuguegarao City,2018,current,executive-summaries/2018/Tuguegarao-City/Tuguegarao-City-Executive-Summary-2018.pdf,1,"Net Income 189,492,762.06 261,092,982.99",947752963.95,758260201.89,189492762.06,189492762.06,0.00
+Tuguegarao City,2018,prior,executive-summaries/2018/Tuguegarao-City/Tuguegarao-City-Executive-Summary-2018.pdf,1,"Net Income 189,492,762.06 261,092,982.99",856337298.89,595244315.90,261092982.99,261092982.99,0.00
+Tuguegarao City,2019,current,executive-summaries/2019/Tuguegarao-City/Tuguegarao-City-Executive-Summary-2019.pdf,1,"Net Income 176,610,570.86 189,492,762.06",1048262291.06,871651720.20,176610570.86,176610570.86,0.00
+Tuguegarao City,2019,prior,executive-summaries/2019/Tuguegarao-City/Tuguegarao-City-Executive-Summary-2019.pdf,1,"Net Income 176,610,570.86 189,492,762.06",947752963.95,758260201.89,189492762.06,189492762.06,0.00
+Tuguegarao City,2020,current,executive-summaries/2020/Tuguegarao-City/Tuguegarao-City-Executive-Summary-2020.pdf,1,"Net Income 203,730,754.34 176,610,570.86",1126713464.15,922982709.81,203730754.34,203730754.34,0.00
+Tuguegarao City,2020,prior,executive-summaries/2020/Tuguegarao-City/Tuguegarao-City-Executive-Summary-2020.pdf,1,"Net Income 203,730,754.34 176,610,570.86",1048262291.06,871651720.20,176610570.86,176610570.86,0.00
+Tuguegarao City,2021,current,executive-summaries/2021/Tuguegarao-City/Tuguegarao-City-Executive-Summary-2021.pdf,3,"Net Income P 117,832,041.10 P 203,730,754.34",1158279956.23,1040447915.13,117832041.10,117832041.10,0.00
+Tuguegarao City,2021,prior,executive-summaries/2021/Tuguegarao-City/Tuguegarao-City-Executive-Summary-2021.pdf,3,"Net Income P 117,832,041.10 P 203,730,754.34",1126713464.15,922982709.81,203730754.34,203730754.34,0.00
+Tuguegarao City,2022,current,executive-summaries/2022/Tuguegarao-City/Tuguegarao-City-Executive-Summary-2022.pdf,3,"Net Income ₱ 310,323,931.79 ₱ 117,832,041.10",1455908021.29,1145584089.50,310323931.79,310323931.79,0.00
+Tuguegarao City,2022,prior,executive-summaries/2022/Tuguegarao-City/Tuguegarao-City-Executive-Summary-2022.pdf,3,"Net Income ₱ 310,323,931.79 ₱ 117,832,041.10",1158279956.23,1040447915.13,117832041.10,117832041.10,0.00
+Alcala,2023,current,executive-summaries/2023/Alcala/Alcala-Executive-Summary-2023.pdf,1,"Net Income P4,100,516.84 P59,238,172.12",201133940.76,197033423.92,4100516.84,4100516.84,0.00
+Alcala,2023,prior,executive-summaries/2023/Alcala/Alcala-Executive-Summary-2023.pdf,1,"Net Income P4,100,516.84 P59,238,172.12",246348606.41,187110434.29,59238172.12,59238172.12,0.00
+Allacapan,2023,current,executive-summaries/2023/Allacapan/Allacapan-Executive-Summary-2023.pdf,1,"Net Income 8,615,381.04 55,838,793.72",219341779.03,210726397.99,8615381.04,8615381.04,0.00
+Allacapan,2023,prior,executive-summaries/2023/Allacapan/Allacapan-Executive-Summary-2023.pdf,1,"Net Income 8,615,381.04 55,838,793.72",250763855.18,194925061.46,55838793.72,55838793.72,0.00
+Amulung,2023,current,executive-summaries/2023/Amulung/Amulung-Executive-Summary-2023.pdf,2,"Net Income (57,734,493.39) 86,080,143.77",240372275.13,298106768.52,-57734493.39,-57734493.39,0.00
+Amulung,2023,prior,executive-summaries/2023/Amulung/Amulung-Executive-Summary-2023.pdf,2,"Net Income (57,734,493.39) 86,080,143.77",403990440.93,317910297.16,86080143.77,86080143.77,0.00
+Aparri,2023,current,executive-summaries/2023/Aparri/Aparri-Executive-Summary-2023.pdf,2,"Net Income 21,894,449.75 82,559,842.52",311734391.26,289839941.51,21894449.75,21894449.75,0.00
+Aparri,2023,prior,executive-summaries/2023/Aparri/Aparri-Executive-Summary-2023.pdf,2,"Net Income 21,894,449.75 82,559,842.52",353141505.58,270581663.06,82559842.52,82559842.52,0.00
+Buguey,2023,current,executive-summaries/2023/Buguey/Buguey-Executive-Summary-2023.pdf,1,"Net Income 53,196,536.67 41,895,107.41",223725544.47,170529007.80,53196536.67,53196536.67,0.00
+Buguey,2023,prior,executive-summaries/2023/Buguey/Buguey-Executive-Summary-2023.pdf,1,"Net Income 53,196,536.67 41,895,107.41",203523149.20,161628041.79,41895107.41,41895107.41,0.00
+Calayan,2023,current,executive-summaries/2023/Calayan/Calayan-Executive-Summary-2023.pdf,1,"Net Income 25,916,908.64 76,023,244.34",223675640.80,197758732.16,25916908.64,25916908.64,0.00
+Calayan,2023,prior,executive-summaries/2023/Calayan/Calayan-Executive-Summary-2023.pdf,1,"Net Income 25,916,908.64 76,023,244.34",246710793.85,170687549.51,76023244.34,76023244.34,0.00
+Camalaniugan,2023,current,executive-summaries/2023/Camalaniugan/Camalaniugan-Executive-Summary-2023.pdf,1,"Net Income 2,048,662.43 27,477,120.13",148651742.76,146603080.33,2048662.43,2048662.43,0.00
+Camalaniugan,2023,prior,executive-summaries/2023/Camalaniugan/Camalaniugan-Executive-Summary-2023.pdf,1,"Net Income 2,048,662.43 27,477,120.13",167808788.43,140331668.30,27477120.13,27477120.13,0.00
+Claveria,2023,current,executive-summaries/2023/Claveria/Claveria-Executive-Summary-2023.pdf,1,"Net Income 22,636,489.98 60,466,846.91",185219939.58,162583449.60,22636489.98,22636489.98,0.00
+Claveria,2023,prior,executive-summaries/2023/Claveria/Claveria-Executive-Summary-2023.pdf,1,"Net Income 22,636,489.98 60,466,846.91",210745608.75,150278761.84,60466846.91,60466846.91,0.00
+Enrile,2023,current,executive-summaries/2023/Enrile/Enrile-Executive-Summary-2023.pdf,2,"Net Income 44,186,051.54 52,279,009.10",301517992.52,257331940.98,44186051.54,44186051.54,0.00
+Enrile,2023,prior,executive-summaries/2023/Enrile/Enrile-Executive-Summary-2023.pdf,2,"Net Income 44,186,051.54 52,279,009.10",234011570.97,181732561.87,52279009.10,52279009.10,0.00
+Gattaran,2023,current,executive-summaries/2023/Gattaran/Gattaran-Executive-Summary-2023.pdf,2,"Net Income ₱69,314,520.74 ₱101,944,239.29",382786319.24,313471798.50,69314520.74,69314520.74,0.00
+Gattaran,2023,prior,executive-summaries/2023/Gattaran/Gattaran-Executive-Summary-2023.pdf,2,"Net Income ₱69,314,520.74 ₱101,944,239.29",430016667.91,328072428.62,101944239.29,101944239.29,0.00
+Gonzaga,2023,current,executive-summaries/2023/Gonzaga/Gonzaga-Executive-Summary-2023.pdf,1,"Net Income (34,167,378.69) 71,178,258.31",300707898.28,334875276.97,-34167378.69,-34167378.69,0.00
+Gonzaga,2023,prior,executive-summaries/2023/Gonzaga/Gonzaga-Executive-Summary-2023.pdf,1,"Net Income (34,167,378.69) 71,178,258.31",347712758.50,276534500.19,71178258.31,71178258.31,0.00
+Iguig,2023,current,executive-summaries/2023/Iguig/Iguig-Executive-Summary-2023.pdf,1,"Net Income 5,140,733.93 16,917,825.77",169835059.80,164694325.87,5140733.93,5140733.93,0.00
+Iguig,2023,prior,executive-summaries/2023/Iguig/Iguig-Executive-Summary-2023.pdf,1,"Net Income 5,140,733.93 16,917,825.77",191523568.15,174605742.38,16917825.77,16917825.77,0.00
+Lal-Lo,2023,current,executive-summaries/2023/Lal-lo/Lal-lo-Executive-Summary-2023.pdf,1,"Net Income 16,403,889.63 103,098,097.64",441416231.91,425012342.28,16403889.63,16403889.63,0.00
+Lal-Lo,2023,prior,executive-summaries/2023/Lal-lo/Lal-lo-Executive-Summary-2023.pdf,1,"Net Income 16,403,889.63 103,098,097.64",517387281.23,414289183.59,103098097.64,103098097.64,0.00
+Lasam,2023,current,executive-summaries/2023/Lasam/Lasam-Executive-Summary-2023.pdf,1,"Net Income 27,647,594.54 40,077,114.48",214083506.97,186435912.43,27647594.54,27647594.54,0.00
+Lasam,2023,prior,executive-summaries/2023/Lasam/Lasam-Executive-Summary-2023.pdf,1,"Net Income 27,647,594.54 40,077,114.48",244550098.03,204472983.55,40077114.48,40077114.48,0.00
+Pamplona,2023,current,executive-summaries/2023/Pamplona/Pamplona-Executive-Summary-2023.pdf,1,"Net Income 15,149,769.32 40,180,201.38",152477503.83,137327734.51,15149769.32,15149769.32,0.00
+Pamplona,2023,prior,executive-summaries/2023/Pamplona/Pamplona-Executive-Summary-2023.pdf,1,"Net Income 15,149,769.32 40,180,201.38",175079832.03,134899630.65,40180201.38,40180201.38,0.00
+Peñablanca,2023,current,executive-summaries/2023/Penablanca/Penablanca-Executive-Summary-2023.pdf,2,"Net Income 14,681,657.54 136,529,193.52",449222267.96,434540610.42,14681657.54,14681657.54,0.00
+Peñablanca,2023,prior,executive-summaries/2023/Penablanca/Penablanca-Executive-Summary-2023.pdf,2,"Net Income 14,681,657.54 136,529,193.52",522797550.13,386268356.61,136529193.52,136529193.52,0.00
+Piat,2023,current,executive-summaries/2023/Piat/Piat-Executive-Summary-2023.pdf,2,"Net Income P 24,091,715.28 P 28,838,650.61",148284869.78,124193154.50,24091715.28,24091715.28,0.00
+Piat,2023,prior,executive-summaries/2023/Piat/Piat-Executive-Summary-2023.pdf,2,"Net Income P 24,091,715.28 P 28,838,650.61",172919015.89,144080365.28,28838650.61,28838650.61,0.00
+Rizal,2023,current,executive-summaries/2023/Rizal/Rizal-Executive-Summary-2023.pdf,2,"Net Income P 16,615,028.54 P 23,625,441.70",136842656.46,120227627.92,16615028.54,16615028.54,0.00
+Rizal,2023,prior,executive-summaries/2023/Rizal/Rizal-Executive-Summary-2023.pdf,2,"Net Income P 16,615,028.54 P 23,625,441.70",143289819.88,119664378.18,23625441.70,23625441.70,0.00
+Sanchez Mira,2023,current,executive-summaries/2023/Sanchez-Mira/Sanchez-Mira-Executive-Summary-2023.pdf,1,"Net Income (264,858.87) 23,964,854.49",173253578.66,173518437.53,-264858.87,-264858.87,0.00
+Sanchez Mira,2023,prior,executive-summaries/2023/Sanchez-Mira/Sanchez-Mira-Executive-Summary-2023.pdf,1,"Net Income (264,858.87) 23,964,854.49",195244038.44,171279183.95,23964854.49,23964854.49,0.00
+Santa Ana,2023,current,executive-summaries/2023/Santa-Ana/Santa-Ana-Executive-Summary-2023.pdf,1,"Net Income 24,451,028.94 76,630,376.92",271422911.75,246971882.81,24451028.94,24451028.94,0.00
+Santa Ana,2023,prior,executive-summaries/2023/Santa-Ana/Santa-Ana-Executive-Summary-2023.pdf,1,"Net Income 24,451,028.94 76,630,376.92",305128195.78,228497818.86,76630376.92,76630376.92,0.00
+Santa Praxedes,2023,current,executive-summaries/2023/Sta.-Praxedes/Sta.-Praxedes-Executive-Summary-2023.pdf,1,"Net Income 537,816.66 20,695,916.25",86321829.65,85784012.99,537816.66,537816.66,0.00
+Santa Praxedes,2023,prior,executive-summaries/2023/Sta.-Praxedes/Sta.-Praxedes-Executive-Summary-2023.pdf,1,"Net Income 537,816.66 20,695,916.25",100347875.22,79651958.97,20695916.25,20695916.25,0.00
+Santa Teresita,2023,current,executive-summaries/2023/Sta.-Teresita/Sta.-Teresita-Executive-Summary-2023.pdf,1,"Net Income 39,693,700.20 40,043,072.04",180968176.05,141274475.85,39693700.20,39693700.20,0.00
+Santa Teresita,2023,prior,executive-summaries/2023/Sta.-Teresita/Sta.-Teresita-Executive-Summary-2023.pdf,1,"Net Income 39,693,700.20 40,043,072.04",174123307.54,134080235.50,40043072.04,40043072.04,0.00
+Tuguegarao City,2023,current,executive-summaries/2023/Tuguegarao-City/Tuguegarao-City-Executive-Summary-2023.pdf,2,"Net Income ₱166,669,261.71 ₱310,323,931.79",1328465373.08,1161796111.37,166669261.71,166669261.71,0.00
+Tuguegarao City,2023,prior,executive-summaries/2023/Tuguegarao-City/Tuguegarao-City-Executive-Summary-2023.pdf,2,"Net Income ₱166,669,261.71 ₱310,323,931.79",1455908021.29,1145584089.50,310323931.79,310323931.79,0.00
+Abulug,2024,current,executive-summaries/2024/Abulug/Abulug-Executive-Summary-2024.pdf,1,"Net Income 17,652,977.38 23,509,639.13",196960688.39,179307711.01,17652977.38,17652977.38,0.00
+Abulug,2024,prior,executive-summaries/2024/Abulug/Abulug-Executive-Summary-2024.pdf,1,"Net Income 17,652,977.38 23,509,639.13",186633272.63,163123633.50,23509639.13,23509639.13,0.00
+Alcala,2024,current,executive-summaries/2024/Alcala/Alcala-Executive-Summary-2024.pdf,1,"Net Income P 23,733,601.95 P 4,100,516.84",224744176.27,201010574.32,23733601.95,23733601.95,0.00
+Alcala,2024,prior,executive-summaries/2024/Alcala/Alcala-Executive-Summary-2024.pdf,1,"Net Income P 23,733,601.95 P 4,100,516.84",201133940.76,197033423.92,4100516.84,4100516.84,0.00
+Allacapan,2024,current,executive-summaries/2024/Allacapan/Allacapan-Executive-Summary-2024.pdf,1,"Net Income 2,652,746.54 8,615,381.04",232465478.52,229812731.98,2652746.54,2652746.54,0.00
+Allacapan,2024,prior,executive-summaries/2024/Allacapan/Allacapan-Executive-Summary-2024.pdf,1,"Net Income 2,652,746.54 8,615,381.04",219341779.03,210726397.99,8615381.04,8615381.04,0.00
+Amulung,2024,current,executive-summaries/2024/Amulung/Amulung-Executive-Summary-2024.pdf,1,"Net Income (6,588,299.25) (57,734,493.39)",258235144.32,264823443.57,-6588299.25,-6588299.25,0.00
+Amulung,2024,prior,executive-summaries/2024/Amulung/Amulung-Executive-Summary-2024.pdf,1,"Net Income (6,588,299.25) (57,734,493.39)",240372275.13,298106768.52,-57734493.39,-57734493.39,0.00
+Aparri,2024,current,executive-summaries/2024/Aparri/Aparri-Executive-Summary-2024.pdf,2,"Net Income 10,251,395.86 21,894,449.75",337806539.43,327555143.57,10251395.86,10251395.86,0.00
+Aparri,2024,prior,executive-summaries/2024/Aparri/Aparri-Executive-Summary-2024.pdf,2,"Net Income 10,251,395.86 21,894,449.75",311734391.26,289839941.51,21894449.75,21894449.75,0.00
+Ballesteros,2024,current,executive-summaries/2024/Ballesteros/Ballesteros-Executive-Summary-2024.pdf,1,"Net Income 1,645,372.18 8,082,475.04",174113508.33,172468136.15,1645372.18,1645372.18,0.00
+Ballesteros,2024,prior,executive-summaries/2024/Ballesteros/Ballesteros-Executive-Summary-2024.pdf,1,"Net Income 1,645,372.18 8,082,475.04",164285288.91,156202813.87,8082475.04,8082475.04,0.00
+Buguey,2024,current,executive-summaries/2024/Buguey/Buguey-Executive-Summary-2024.pdf,1,"Net Income 835,840.77 53,196,536.67",190870554.15,190034713.38,835840.77,835840.77,0.00
+Buguey,2024,prior,executive-summaries/2024/Buguey/Buguey-Executive-Summary-2024.pdf,1,"Net Income 835,840.77 53,196,536.67",223725544.47,170529007.80,53196536.67,53196536.67,0.00
+Calayan,2024,current,executive-summaries/2024/Calayan/Calayan-Executive-Summary-2024.pdf,1,"Net Income 1,856,312.66 25,916,908.64",236422260.82,234565948.16,1856312.66,1856312.66,0.00
+Calayan,2024,prior,executive-summaries/2024/Calayan/Calayan-Executive-Summary-2024.pdf,1,"Net Income 1,856,312.66 25,916,908.64",223675640.80,197758732.16,25916908.64,25916908.64,0.00
+Camalaniugan,2024,current,executive-summaries/2024/Camalaniugan/Camalaniugan-Executive-Summary-2024.pdf,1,"Net Income 11,867,061.68 2,048,662.43",159447568.34,147580506.66,11867061.68,11867061.68,0.00
+Camalaniugan,2024,prior,executive-summaries/2024/Camalaniugan/Camalaniugan-Executive-Summary-2024.pdf,1,"Net Income 11,867,061.68 2,048,662.43",148651742.76,146603080.33,2048662.43,2048662.43,0.00
+Claveria,2024,current,executive-summaries/2024/Claveria/Claveria-Executive-Summary-2024.pdf,1,"Net Income (1,871,011.88) 22,636,489.98",201120864.71,202991876.59,-1871011.88,-1871011.88,0.00
+Claveria,2024,prior,executive-summaries/2024/Claveria/Claveria-Executive-Summary-2024.pdf,1,"Net Income (1,871,011.88) 22,636,489.98",185219939.58,162583449.60,22636489.98,22636489.98,0.00
+Enrile,2024,current,executive-summaries/2024/Enrile/Enrile-Executive-Summary-2024.pdf,2,"Net Income 15,689,892.35 44,186,051.54",272011996.86,256322104.51,15689892.35,15689892.35,0.00
+Enrile,2024,prior,executive-summaries/2024/Enrile/Enrile-Executive-Summary-2024.pdf,2,"Net Income 15,689,892.35 44,186,051.54",301517992.52,257331940.98,44186051.54,44186051.54,0.00
+Gattaran,2024,current,executive-summaries/2024/Gattaran/Gattaran-Executive-Summary-2024.pdf,2,"Net Income 69,314,520.74 (6,542,951.65)",382786319.24,313471798.50,69314520.74,69314520.74,0.00
+Gattaran,2024,prior,executive-summaries/2024/Gattaran/Gattaran-Executive-Summary-2024.pdf,2,"Net Income 69,314,520.74 (6,542,951.65)",401727932.51,408270884.16,-6542951.65,-6542951.65,0.00
+Gonzaga,2024,current,executive-summaries/2024/Gonzaga/Gonzaga-Executive-Summary-2024.pdf,1,"Net Income 40,707,084.87 (34,167,378.69)",315854775.67,275147690.80,40707084.87,40707084.87,0.00
+Gonzaga,2024,prior,executive-summaries/2024/Gonzaga/Gonzaga-Executive-Summary-2024.pdf,1,"Net Income 40,707,084.87 (34,167,378.69)",300720731.61,334888110.30,-34167378.69,-34167378.69,0.00
+Iguig,2024,current,executive-summaries/2024/Iguig/Iguig-Executive-Summary-2024.pdf,1,"Net Income 5,941,840.19 5,140,733.93",178201695.25,172259855.06,5941840.19,5941840.19,0.00
+Iguig,2024,prior,executive-summaries/2024/Iguig/Iguig-Executive-Summary-2024.pdf,1,"Net Income 5,941,840.19 5,140,733.93",169835059.80,164694325.87,5140733.93,5140733.93,0.00
+Lal-Lo,2024,current,executive-summaries/2024/Lal-lo/Lal-lo-Executive-Summary-2024.pdf,1,"Net Income 1,287,192.13 16,403,889.63",480346235.57,479059043.44,1287192.13,1287192.13,0.00
+Lal-Lo,2024,prior,executive-summaries/2024/Lal-lo/Lal-lo-Executive-Summary-2024.pdf,1,"Net Income 1,287,192.13 16,403,889.63",441416231.91,425012342.28,16403889.63,16403889.63,0.00
+Lasam,2024,current,executive-summaries/2024/Lasam/Lasam-Executive-Summary-2024.pdf,1,"Net Income 15,224,521.91 27,647,594.54",225463816.44,210239294.53,15224521.91,15224521.91,0.00
+Lasam,2024,prior,executive-summaries/2024/Lasam/Lasam-Executive-Summary-2024.pdf,1,"Net Income 15,224,521.91 27,647,594.54",214083506.97,186435912.43,27647594.54,27647594.54,0.00
+Pamplona,2024,current,executive-summaries/2024/Pamplona/Pamplona-Executive-Summary-2024.pdf,1,"Net Income 10,611,823.87 15,149,769.32",162032469.53,151420645.66,10611823.87,10611823.87,0.00
+Pamplona,2024,prior,executive-summaries/2024/Pamplona/Pamplona-Executive-Summary-2024.pdf,1,"Net Income 10,611,823.87 15,149,769.32",152477503.83,137327734.51,15149769.32,15149769.32,0.00
+Peñablanca,2024,current,executive-summaries/2024/Penablanca/Penablanca-Executive-Summary-2024.pdf,2,"Net Income 60,711,607.47 14,681,657.54",483674062.93,422962455.46,60711607.47,60711607.47,0.00
+Peñablanca,2024,prior,executive-summaries/2024/Penablanca/Penablanca-Executive-Summary-2024.pdf,2,"Net Income 60,711,607.47 14,681,657.54",449222267.96,434540610.42,14681657.54,14681657.54,0.00
+Piat,2024,current,executive-summaries/2024/Piat/Piat-Executive-Summary-2024.pdf,2,"Net Income P 36,740,371.10 P 24,091,715.28",164101970.71,127361599.61,36740371.10,36740371.10,0.00
+Piat,2024,prior,executive-summaries/2024/Piat/Piat-Executive-Summary-2024.pdf,2,"Net Income P 36,740,371.10 P 24,091,715.28",148284869.78,124193154.50,24091715.28,24091715.28,0.00
+Rizal,2024,current,executive-summaries/2024/Rizal/Rizal-Executive-Summary-2024.pdf,2,"Net Income (33,537,726.90) 16,615,028.54",128489291.14,162027018.04,-33537726.90,-33537726.90,0.00
+Rizal,2024,prior,executive-summaries/2024/Rizal/Rizal-Executive-Summary-2024.pdf,2,"Net Income (33,537,726.90) 16,615,028.54",136842656.46,120227627.92,16615028.54,16615028.54,0.00
+Sanchez Mira,2024,current,executive-summaries/2024/Sanchez-Mira/Sanchez-Mira-Executive-Summary-2024.pdf,1,"Net Income (5,964,820.85) (264,858.87)",185873426.12,191838246.97,-5964820.85,-5964820.85,0.00
+Sanchez Mira,2024,prior,executive-summaries/2024/Sanchez-Mira/Sanchez-Mira-Executive-Summary-2024.pdf,1,"Net Income (5,964,820.85) (264,858.87)",173253578.66,173518437.53,-264858.87,-264858.87,0.00
+Santa Ana,2024,current,executive-summaries/2024/Santa-Ana/Santa-Ana-Executive-Summary-2024.pdf,1,"Net Income 14,584,641.16 24,451,028.94",295272894.28,280688253.12,14584641.16,14584641.16,0.00
+Santa Ana,2024,prior,executive-summaries/2024/Santa-Ana/Santa-Ana-Executive-Summary-2024.pdf,1,"Net Income 14,584,641.16 24,451,028.94",271422911.75,246971882.81,24451028.94,24451028.94,0.00
+Santa Praxedes,2024,current,executive-summaries/2024/Sta.-Praxedes/Sta.-Praxedes-Executive-Summary-2024.pdf,1,"Net Income (276,556.77) 537,816.66",100013210.05,100289766.82,-276556.77,-276556.77,0.00
+Santa Praxedes,2024,prior,executive-summaries/2024/Sta.-Praxedes/Sta.-Praxedes-Executive-Summary-2024.pdf,1,"Net Income (276,556.77) 537,816.66",86321829.65,85784012.99,537816.66,537816.66,0.00
+Santa Teresita,2024,current,executive-summaries/2024/Sta.-Teresita/Sta.-Teresita-Executive-Summary-2024.pdf,1,"Net Income 22,321,057.49 39,693,700.20",161432408.92,139111351.43,22321057.49,22321057.49,0.00
+Santa Teresita,2024,prior,executive-summaries/2024/Sta.-Teresita/Sta.-Teresita-Executive-Summary-2024.pdf,1,"Net Income 22,321,057.49 39,693,700.20",180968176.05,141274475.85,39693700.20,39693700.20,0.00
+Tuguegarao City,2024,current,executive-summaries/2024/Tuguegarao-City/Tuguegarao-City-Executive-Summary-2024.pdf,2,"Net Income ₱281,080,033.01 ₱166,669,261.71",1465722146.22,1184642113.21,281080033.01,281080033.01,0.00
+Tuguegarao City,2024,prior,executive-summaries/2024/Tuguegarao-City/Tuguegarao-City-Executive-Summary-2024.pdf,2,"Net Income ₱281,080,033.01 ₱166,669,261.71",1328465373.08,1161796111.37,166669261.71,166669261.71,0.00
+Abulug,2025,current,executive-summaries/2025/Abulug/Abulug-Executive-Summary-2025.pdf,1,"Net Income 27,826,032.81 17,652,977.38",235214818.90,207388786.09,27826032.81,27826032.81,0.00
+Abulug,2025,prior,executive-summaries/2025/Abulug/Abulug-Executive-Summary-2025.pdf,1,"Net Income 27,826,032.81 17,652,977.38",196960688.39,179307711.01,17652977.38,17652977.38,0.00
+Alcala,2025,current,executive-summaries/2025/Alcala/Alcala-Executive-Summary-2025.pdf,1,"Net Income (P 34,917,500.01) P 23,733,601.95",245651940.81,280569440.82,-34917500.01,-34917500.01,0.00
+Alcala,2025,prior,executive-summaries/2025/Alcala/Alcala-Executive-Summary-2025.pdf,1,"Net Income (P 34,917,500.01) P 23,733,601.95",224744176.27,201010574.32,23733601.95,23733601.95,0.00
+Allacapan,2025,current,executive-summaries/2025/Allacapan/Allacapan-Executive-Summary-2025.pdf,1,"Net Income 11,901,843.50 2,652,746.54",271508545.87,259606702.37,11901843.50,11901843.50,0.00
+Allacapan,2025,prior,executive-summaries/2025/Allacapan/Allacapan-Executive-Summary-2025.pdf,1,"Net Income 11,901,843.50 2,652,746.54",232465478.52,229812731.98,2652746.54,2652746.54,0.00
+Amulung,2025,current,executive-summaries/2025/Amulung/Amulung-Executive-Summary-2025.pdf,1,"Net Income 32,021,821.31 (6,588,299.25)",328126509.34,282275424.76,32021821.31,45851084.58,13829263.27
+Amulung,2025,prior,executive-summaries/2025/Amulung/Amulung-Executive-Summary-2025.pdf,1,"Net Income 32,021,821.31 (6,588,299.25)",256735144.32,250478152.24,-6588299.25,6256992.08,12845291.33
+Aparri,2025,current,executive-summaries/2025/Aparri/Aparri-Executive-Summary-2025.pdf,2,"Net Income 6,730,160.04 10,251,395.86",388606216.64,381876056.60,6730160.04,6730160.04,0.00
+Aparri,2025,prior,executive-summaries/2025/Aparri/Aparri-Executive-Summary-2025.pdf,2,"Net Income 6,730,160.04 10,251,395.86",337806539.43,327555143.57,10251395.86,10251395.86,0.00
+Baggao,2025,current,executive-summaries/2025/Baggao/Baggao-Executive-Summary-2025.pdf,2,"Net Income 79,502,955.17 17,838,486.20",617744144.41,538241189.24,79502955.17,79502955.17,0.00
+Baggao,2025,prior,executive-summaries/2025/Baggao/Baggao-Executive-Summary-2025.pdf,2,"Net Income 79,502,955.17 17,838,486.20",537294661.04,519456174.84,17838486.20,17838486.20,0.00
+Ballesteros,2025,current,executive-summaries/2025/Ballesteros/Ballesteros-Executive-Summary-2025.pdf,1,"Net Income 16,321,719.32 1,645,372.18",202037512.04,185715792.72,16321719.32,16321719.32,0.00
+Ballesteros,2025,prior,executive-summaries/2025/Ballesteros/Ballesteros-Executive-Summary-2025.pdf,1,"Net Income 16,321,719.32 1,645,372.18",174113508.33,172468136.15,1645372.18,1645372.18,0.00
+Buguey,2025,current,executive-summaries/2025/Buguey/Buguey-Executive-Summary-2025.pdf,1,"Net Income 22,571,114.34 835,840.77",219169697.02,196598582.68,22571114.34,22571114.34,0.00
+Buguey,2025,prior,executive-summaries/2025/Buguey/Buguey-Executive-Summary-2025.pdf,1,"Net Income 22,571,114.34 835,840.77",190870554.15,190034713.38,835840.77,835840.77,0.00
+Calayan,2025,current,executive-summaries/2025/Calayan/Calayan-Executive-Summary-2025.pdf,1,"Net Income 35,142,893.81 1,856,312.66",272413038.35,237270144.54,35142893.81,35142893.81,0.00
+Calayan,2025,prior,executive-summaries/2025/Calayan/Calayan-Executive-Summary-2025.pdf,1,"Net Income 35,142,893.81 1,856,312.66",236422260.82,234565948.16,1856312.66,1856312.66,0.00
+Camalaniugan,2025,current,executive-summaries/2025/Camalaniugan/Camalaniugan-Executive-Summary-2025.pdf,1,"Net Income 19,986,001.92 11,867,061.68",187828643.63,167842641.71,19986001.92,19986001.92,0.00
+Camalaniugan,2025,prior,executive-summaries/2025/Camalaniugan/Camalaniugan-Executive-Summary-2025.pdf,1,"Net Income 19,986,001.92 11,867,061.68",159447568.34,147580506.66,11867061.68,11867061.68,0.00
+Claveria,2025,current,executive-summaries/2025/Claveria/Claveria-Executive-Summary-2025.pdf,1,"Net Income 28,367,585.61 (1,871,011.88)",230137431.32,201769845.71,28367585.61,28367585.61,0.00
+Claveria,2025,prior,executive-summaries/2025/Claveria/Claveria-Executive-Summary-2025.pdf,1,"Net Income 28,367,585.61 (1,871,011.88)",201120864.71,202991876.59,-1871011.88,-1871011.88,0.00
+Enrile,2025,current,executive-summaries/2025/Enrile/Enrile-Executive-Summary-2025.pdf,2,"Net Income 32,822,110.53 15,689,892.35",320926560.17,288104449.64,32822110.53,32822110.53,0.00
+Enrile,2025,prior,executive-summaries/2025/Enrile/Enrile-Executive-Summary-2025.pdf,2,"Net Income 32,822,110.53 15,689,892.35",272011996.86,256322104.51,15689892.35,15689892.35,0.00
+Gattaran,2025,current,executive-summaries/2025/Gattaran/Gattaran-Executive-Summary-2025.pdf,2,"Net Income 47,599,920.11 (6,542,951.65)",482695413.29,435095493.18,47599920.11,47599920.11,0.00
+Gattaran,2025,prior,executive-summaries/2025/Gattaran/Gattaran-Executive-Summary-2025.pdf,2,"Net Income 47,599,920.11 (6,542,951.65)",401727932.51,408270884.16,-6542951.65,-6542951.65,0.00
+Gonzaga,2025,current,executive-summaries/2025/Gonzaga/Gonzaga-Executive-Summary-2025.pdf,1,"Net Income 37,841,974.76 40,707,084.87",370487142.12,332645167.36,37841974.76,37841974.76,0.00
+Gonzaga,2025,prior,executive-summaries/2025/Gonzaga/Gonzaga-Executive-Summary-2025.pdf,1,"Net Income 37,841,974.76 40,707,084.87",315854775.67,275147690.80,40707084.87,40707084.87,0.00
+Iguig,2025,current,executive-summaries/2025/Iguig/Iguig-Executive-Summary-2025.pdf,1,"Net Income 43,225,172.02 5,941,840.19",203676880.29,160451708.27,43225172.02,43225172.02,0.00
+Iguig,2025,prior,executive-summaries/2025/Iguig/Iguig-Executive-Summary-2025.pdf,1,"Net Income 43,225,172.02 5,941,840.19",178201695.25,172259855.06,5941840.19,5941840.19,0.00
+Lal-Lo,2025,current,executive-summaries/2025/Lal-lo/Lal-lo-Executive-Summary-2025.pdf,1,"Net Income 29,146,681.80 30,492,669.64",459266139.43,430119457.63,29146681.80,29146681.80,0.00
+Lal-Lo,2025,prior,executive-summaries/2025/Lal-lo/Lal-lo-Executive-Summary-2025.pdf,1,"Net Income 29,146,681.80 30,492,669.64",392532447.18,362039777.54,30492669.64,30492669.64,0.00
+Lasam,2025,current,executive-summaries/2025/Lasam/Lasam-Executive-Summary-2025.pdf,1,"Net Income 18,393,584.73 15,224,521.91",261644326.15,243250741.42,18393584.73,18393584.73,0.00
+Lasam,2025,prior,executive-summaries/2025/Lasam/Lasam-Executive-Summary-2025.pdf,1,"Net Income 18,393,584.73 15,224,521.91",225463816.44,210239294.53,15224521.91,15224521.91,0.00
+Pamplona,2025,current,executive-summaries/2025/Pamplona/Pamplona-Executive-Summary-2025.pdf,1,"Net Income 26,949,806.33 10,611,823.87",188941423.43,161991617.10,26949806.33,26949806.33,0.00
+Pamplona,2025,prior,executive-summaries/2025/Pamplona/Pamplona-Executive-Summary-2025.pdf,1,"Net Income 26,949,806.33 10,611,823.87",162032469.53,151420645.66,10611823.87,10611823.87,0.00
+Peñablanca,2025,current,executive-summaries/2025/Penablanca/Penablanca-Executive-Summary-2025.pdf,2,"Net Income 123,673,281.25 60,711,607.47",564598504.68,440925223.43,123673281.25,123673281.25,0.00
+Peñablanca,2025,prior,executive-summaries/2025/Penablanca/Penablanca-Executive-Summary-2025.pdf,2,"Net Income 123,673,281.25 60,711,607.47",483674062.93,422962455.46,60711607.47,60711607.47,0.00
+Piat,2025,current,executive-summaries/2025/Piat/Piat-Executive-Summary-2025.pdf,2,"Net Income P 37, 772,396.40 P 36,740,371.10",184288736.38,146516339.98,37772396.40,37772396.40,0.00
+Piat,2025,prior,executive-summaries/2025/Piat/Piat-Executive-Summary-2025.pdf,2,"Net Income P 37, 772,396.40 P 36,740,371.10",164101970.71,127361599.61,36740371.10,36740371.10,0.00
+Rizal,2025,current,executive-summaries/2025/Rizal/Rizal-Executive-Summary-2025.pdf,2,"Net Income 3,704,295.45 (33,543,300.08)",151455946.55,147374035.98,3704295.45,4081910.57,377615.12
+Rizal,2025,prior,executive-summaries/2025/Rizal/Rizal-Executive-Summary-2025.pdf,2,"Net Income 3,704,295.45 (33,543,300.08)",128803462.38,131334171.45,-33543300.08,-2530709.07,31012591.01
+Sanchez Mira,2025,current,executive-summaries/2025/Sanchez-Mira/Sanchez-Mira-Executive-Summary-2025.pdf,1,"Net Income 18,627,460.10 (5,964,820.85)",219190155.81,200562695.71,18627460.10,18627460.10,0.00
+Sanchez Mira,2025,prior,executive-summaries/2025/Sanchez-Mira/Sanchez-Mira-Executive-Summary-2025.pdf,1,"Net Income 18,627,460.10 (5,964,820.85)",185873426.12,191838246.97,-5964820.85,-5964820.85,0.00
+Santa Ana,2025,current,executive-summaries/2025/Santa-Ana/Sta.-Ana-Executive-Summary-2025.pdf,1,"Net Income (906,265.24) 14,584,641.16",334416612.72,335322877.96,-906265.24,-906265.24,0.00
+Santa Ana,2025,prior,executive-summaries/2025/Santa-Ana/Sta.-Ana-Executive-Summary-2025.pdf,1,"Net Income (906,265.24) 14,584,641.16",295272894.28,280688253.12,14584641.16,14584641.16,0.00
+Santa Praxedes,2025,current,executive-summaries/2025/Sta.-Praxedes/Sta-Praxedes-Executive-Summary-2025.pdf,1,"Net Income 32,500,406.65 750,150.43",132030057.33,99529650.68,32500406.65,32500406.65,0.00
+Santa Praxedes,2025,prior,executive-summaries/2025/Sta.-Praxedes/Sta-Praxedes-Executive-Summary-2025.pdf,1,"Net Income 32,500,406.65 750,150.43",101039917.25,100289766.82,750150.43,750150.43,0.00
+Santa Teresita,2025,current,executive-summaries/2025/Sta.-Teresita/Santa-Teresita-Executive-Summary-2025.pdf,1,"Net Income 58,733,454.65 22,321,057.49",217347074.80,158613620.15,58733454.65,58733454.65,0.00
+Santa Teresita,2025,prior,executive-summaries/2025/Sta.-Teresita/Santa-Teresita-Executive-Summary-2025.pdf,1,"Net Income 58,733,454.65 22,321,057.49",161432408.92,139111351.43,22321057.49,22321057.49,0.00
+Tuao,2025,current,executive-summaries/2025/Tuao/Tuao-Executive-Summary-2025.pdf,2,"Surplus(Deficit) ₱ 83,747,419.92 ₱ 23,143,065.02",405366050.15,321618630.23,83747419.92,83747419.92,0.00
+Tuao,2025,prior,executive-summaries/2025/Tuao/Tuao-Executive-Summary-2025.pdf,2,"Surplus(Deficit) ₱ 83,747,419.92 ₱ 23,143,065.02",300894802.59,277751737.57,23143065.02,23143065.02,0.00
+Tuguegarao City,2025,current,executive-summaries/2025/Tuguegarao-City/Tuguegarao-City-Executive-Summary-2025.pdf,2,"Net Income 275,749,956.23 281,080,033.01",1679019473.60,1403269517.37,275749956.23,275749956.23,0.00
+Tuguegarao City,2025,prior,executive-summaries/2025/Tuguegarao-City/Tuguegarao-City-Executive-Summary-2025.pdf,2,"Net Income 275,749,956.23 281,080,033.01",1465722146.22,1184642113.21,281080033.01,281080033.01,0.00

@@ -1,0 +1,57 @@
+{
+  "drrmf_workbook": {
+    "GF_to_TF": {
+      "CLOSING_BELOW_SENDER": 5,
+      "CONFLICT": 1,
+      "INCOMPLETE": 22,
+      "NO_SHORTFALL": 36
+    }
+  },
+  "output_sha256": {
+    "drrmf_workbook.jsonl": "9feaef2ccef2b57dc57d2c276264fac621df92cd5ea6dfb3c321b808827de4e5",
+    "range_review.csv": "9840089597f870b1e49824e7856b5731377d3a58513273d56c7b7eeaa926f4f6",
+    "reciprocal.jsonl": "f76b6d80c0bc881db55b4bfc45ac3fac60e371190908c9358eaf4ff593135fa4",
+    "static_rollup.jsonl": "db4609795bec26d37c7a2c0d08242be670e9b5c30622c43544282a9f185389de"
+  },
+  "reciprocal": {
+    "CONSOLIDATED": {
+      "IMBALANCE": 13,
+      "INCOMPLETE": 4,
+      "PARTIAL_IMBALANCE": 28,
+      "PARTIAL_WITHIN_TOLERANCE": 16,
+      "WITHIN_TOLERANCE": 18
+    },
+    "GF": {
+      "INCOMPLETE": 17,
+      "NET_POSITION": 60,
+      "WITHIN_TOLERANCE": 2
+    },
+    "SEF": {
+      "INCOMPLETE": 44,
+      "NET_POSITION": 28,
+      "WITHIN_TOLERANCE": 2
+    },
+    "TF": {
+      "INCOMPLETE": 21,
+      "NET_POSITION": 51
+    }
+  },
+  "structure": {
+    "ARITHMETIC_DISCREPANCY": 13,
+    "FORMULA_RANGE_ASYMMETRY": 352,
+    "VERIFIED_ROLLUP": 15622,
+    "formula_sheets": 2304,
+    "nonzero_range_rows": 17,
+    "recalculated_range_rows": 15,
+    "rows_with_two_exact_rollups": 1600,
+    "source_cells": 1204822,
+    "source_workbooks": 520,
+    "static_sheets": 3168,
+    "visible_arithmetic_discrepancy": 2,
+    "visible_formula_range_asymmetry": 229,
+    "visible_recalculated_range_rows": 14,
+    "visible_verified_rollup": 15568,
+    "zero_residual_rollups": 5166
+  },
+  "workbook_cache_sha256": "da5349a24b3e60bff343247b3495e7aae439607e9df8230e44fd88728edbe288"
+}

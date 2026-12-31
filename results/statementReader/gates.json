@@ -1,0 +1,406 @@
+{
+ "bar": 0.997404,
+ "phrases": 802,
+ "challenges": {
+  "printed": {
+   "reader": {
+    "as printed": {
+     "lines": 8918,
+     "accepted right": 5048,
+     "accepted wrong": 0,
+     "account called none": 0
+    }
+   }
+  },
+  "perturb": {
+   "reader": {
+    "clean": {
+     "lines": 67,
+     "accepted right": 53,
+     "accepted wrong": 0,
+     "account called none": 0
+    },
+    "combined": {
+     "lines": 67,
+     "accepted right": 20,
+     "accepted wrong": 0,
+     "account called none": 0
+    },
+    "flip": {
+     "lines": 15,
+     "accepted right": 4,
+     "accepted wrong": 0,
+     "account called none": 0
+    },
+    "layout": {
+     "lines": 67,
+     "accepted right": 53,
+     "accepted wrong": 0,
+     "account called none": 0
+    },
+    "paraphrase": {
+     "lines": 67,
+     "accepted right": 30,
+     "accepted wrong": 0,
+     "account called none": 0
+    },
+    "typo": {
+     "lines": 67,
+     "accepted right": 46,
+     "accepted wrong": 0,
+     "account called none": 0
+    }
+   },
+   "deployed": {
+    "clean": {
+     "lines": 67,
+     "accepted right": 59,
+     "accepted wrong": 0,
+     "account called none": 0
+    },
+    "combined": {
+     "lines": 67,
+     "accepted right": 60,
+     "accepted wrong": 0,
+     "account called none": 0
+    },
+    "flip": {
+     "lines": 15,
+     "accepted right": 12,
+     "accepted wrong": 0,
+     "account called none": 0
+    },
+    "layout": {
+     "lines": 67,
+     "accepted right": 59,
+     "accepted wrong": 0,
+     "account called none": 0
+    },
+    "paraphrase": {
+     "lines": 67,
+     "accepted right": 60,
+     "accepted wrong": 0,
+     "account called none": 0
+    },
+    "typo": {
+     "lines": 67,
+     "accepted right": 60,
+     "accepted wrong": 0,
+     "account called none": 0
+    }
+   },
+   "reader_wrong": []
+  },
+  "ood": {
+   "reader": {
+    "all": {
+     "lines": 300,
+     "accepted right": 0,
+     "accepted wrong": 2,
+     "account called none": 0
+    }
+   },
+   "deployed": {
+    "all": {
+     "lines": 300,
+     "accepted right": 0,
+     "accepted wrong": 0,
+     "account called none": 0
+    }
+   },
+   "reader_wrong": [
+    {
+     "caption": "Bake sourdough bread at medium heat",
+     "expect": null,
+     "answer": "surplus"
+    },
+    {
+     "caption": "The telescope tracked Saturn and its rings",
+     "expect": null,
+     "answer": "surplus"
+    }
+   ]
+  },
+  "unseen": {
+   "reader": {
+    "real": {
+     "lines": 8,
+     "accepted right": 2,
+     "accepted wrong": 0,
+     "account called none": 1
+    }
+   },
+   "deployed": {
+    "real": {
+     "lines": 8,
+     "accepted right": 5,
+     "accepted wrong": 0,
+     "account called none": 0
+    }
+   },
+   "reader_wrong": []
+  },
+  "split_adversarial": {
+   "reader": {
+    "forward_split": {
+     "lines": 64,
+     "accepted right": 15,
+     "accepted wrong": 0,
+     "account called none": 0
+    },
+    "split_typo": {
+     "lines": 64,
+     "accepted right": 16,
+     "accepted wrong": 0,
+     "account called none": 0
+    },
+    "trailing_split": {
+     "lines": 64,
+     "accepted right": 21,
+     "accepted wrong": 0,
+     "account called none": 0
+    }
+   },
+   "deployed": {
+    "forward_split": {
+     "lines": 64,
+     "accepted right": 55,
+     "accepted wrong": 0,
+     "account called none": 0
+    },
+    "split_typo": {
+     "lines": 64,
+     "accepted right": 53,
+     "accepted wrong": 0,
+     "account called none": 0
+    },
+    "trailing_split": {
+     "lines": 64,
+     "accepted right": 56,
+     "accepted wrong": 0,
+     "account called none": 0
+    }
+   },
+   "reader_wrong": []
+  },
+  "wording": {
+   "reader": {
+    "one line reworded": {
+     "lines": 528,
+     "accepted right": 156,
+     "accepted wrong": 0,
+     "account called none": 8
+    },
+    "unrelated line": {
+     "lines": 96,
+     "accepted right": 0,
+     "accepted wrong": 0,
+     "account called none": 0
+    }
+   },
+   "deployed": {
+    "one line reworded": {
+     "lines": 528,
+     "accepted right": 73,
+     "accepted wrong": 0,
+     "account called none": 16
+    },
+    "unrelated line": {
+     "lines": 96,
+     "accepted right": 0,
+     "accepted wrong": 0,
+     "account called none": 0
+    }
+   },
+   "reader_wrong": []
+  },
+  "outside": {
+   "reader": {
+    "either way": {
+     "lines": 30,
+     "accepted right": 0,
+     "accepted wrong": 2,
+     "account called none": 0
+    },
+    "outside account": {
+     "lines": 46,
+     "accepted right": 13,
+     "accepted wrong": 0,
+     "account called none": 4
+    },
+    "outside unrelated line": {
+     "lines": 99,
+     "accepted right": 0,
+     "accepted wrong": 0,
+     "account called none": 0
+    }
+   },
+   "deployed": {
+    "either way": {
+     "lines": 30,
+     "accepted right": 0,
+     "accepted wrong": 0,
+     "account called none": 0
+    },
+    "outside account": {
+     "lines": 46,
+     "accepted right": 17,
+     "accepted wrong": 0,
+     "account called none": 0
+    },
+    "outside unrelated line": {
+     "lines": 99,
+     "accepted right": 0,
+     "accepted wrong": 1,
+     "account called none": 0
+    }
+   },
+   "reader_wrong": [
+    {
+     "caption": "Accumulated surplus",
+     "expect": null,
+     "answer": "equity"
+    },
+    {
+     "caption": "Accumulated Surplus",
+     "expect": null,
+     "answer": "equity"
+    }
+   ]
+  },
+  "outside_final": {
+   "reader": {
+    "either way": {
+     "lines": 17,
+     "accepted right": 0,
+     "accepted wrong": 0,
+     "account called none": 0
+    },
+    "outside account": {
+     "lines": 27,
+     "accepted right": 0,
+     "accepted wrong": 0,
+     "account called none": 3
+    },
+    "outside unrelated line": {
+     "lines": 90,
+     "accepted right": 0,
+     "accepted wrong": 0,
+     "account called none": 0
+    }
+   },
+   "deployed": {
+    "either way": {
+     "lines": 17,
+     "accepted right": 0,
+     "accepted wrong": 0,
+     "account called none": 0
+    },
+    "outside account": {
+     "lines": 27,
+     "accepted right": 7,
+     "accepted wrong": 0,
+     "account called none": 0
+    },
+    "outside unrelated line": {
+     "lines": 90,
+     "accepted right": 0,
+     "accepted wrong": 0,
+     "account called none": 0
+    }
+   },
+   "reader_wrong": []
+  }
+ },
+ "audited": {
+  "highlights": {
+   "correct": 330,
+   "silent": 0,
+   "wrong": 0,
+   "unflagged": 280,
+   "available": null,
+   "audit_macro": 1.0,
+   "source_checked": 330
+  },
+  "answer_key": {
+   "correct": 294,
+   "correct abstention": 10,
+   "silent (abstained, value available)": 4
+  },
+  "filled": {
+   "total": 1377,
+   "slots": 1452,
+   "by_class": {
+    "assets": 66,
+    "cash": 66,
+    "current_assets": 66,
+    "current_liabilities": 66,
+    "equity": 66,
+    "expense": 66,
+    "financial_expenses": 49,
+    "inventories": 56,
+    "liabilities": 66,
+    "mooe": 62,
+    "noncash_expenses": 66,
+    "noncurrent_assets": 66,
+    "noncurrent_liabilities": 46,
+    "personnel": 66,
+    "ppe": 66,
+    "receivable": 66,
+    "revenue": 66,
+    "surplus": 64,
+    "tax": 66,
+    "transfer_in": 48,
+    "transfer_out": 62,
+    "trust_liabilities": 66
+   },
+   "by_evidence": {
+    "Proven (Exact Math)": 548,
+    "High-Confidence Semantic (Decimal Cell Verified)": 529,
+    "Exact Math, Scope Not Stated": 300
+   },
+   "learned": 30,
+   "unverified": 0
+  },
+  "eligible": [
+   "assets",
+   "cash",
+   "current_assets",
+   "current_liabilities",
+   "equity",
+   "expense",
+   "financial_expenses",
+   "inventories",
+   "liabilities",
+   "mooe",
+   "noncash_expenses",
+   "noncurrent_assets",
+   "noncurrent_liabilities",
+   "personnel",
+   "ppe",
+   "receivable",
+   "revenue",
+   "surplus",
+   "tax",
+   "transfer_in",
+   "transfer_out",
+   "trust_liabilities"
+  ],
+  "same_as_recorded": {
+   "highlights changed": 0,
+   "expanded changed": 14
+  }
+ },
+ "gates": {
+  "no_more_wrong_acceptances": {
+   "perturb": true,
+   "ood": false,
+   "unseen": true,
+   "split_adversarial": true,
+   "wording": true,
+   "outside_final": true
+  },
+  "printed_lines_without_error": true,
+  "accepts_more_new_wording": true
+ }
+}

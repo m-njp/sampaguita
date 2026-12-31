@@ -1,0 +1,4462 @@
+{
+ "rules": {
+  "abstentions": {},
+  "eligible": [],
+  "expanded": {
+   "by_class": {
+    "assets": 66,
+    "cash": 62,
+    "current_assets": 66,
+    "current_liabilities": 66,
+    "equity": 66,
+    "expense": 66,
+    "financial_expenses": 49,
+    "inventories": 56,
+    "liabilities": 66,
+    "mooe": 50,
+    "noncash_expenses": 66,
+    "noncurrent_assets": 66,
+    "noncurrent_liabilities": 46,
+    "personnel": 66,
+    "ppe": 62,
+    "receivable": 66,
+    "revenue": 66,
+    "surplus": 62,
+    "tax": 66,
+    "transfer_in": 46,
+    "transfer_out": 56,
+    "trust_liabilities": 66
+   },
+   "by_evidence": {
+    "Exact Math, Scope Not Stated": 290,
+    "High-Confidence Semantic (Decimal Cell Verified)": 548,
+    "Proven (Exact Math)": 509
+   },
+   "learned": 0,
+   "slots": 1452,
+   "total": 1347,
+   "unverified": 0
+  },
+  "expanded_audit": {
+   "audited": 308,
+   "counts": {
+    "correct": 288,
+    "correct abstention": 10,
+    "silent (abstained, value available)": 10
+   },
+   "filled": 288,
+   "rows": {
+    "92457/mooe/2023": {
+     "cell_match": false,
+     "evidence": null,
+     "filled": false,
+     "tier": null,
+     "verdict": "silent (abstained, value available)"
+    },
+    "92457/mooe/2024": {
+     "cell_match": false,
+     "evidence": null,
+     "filled": false,
+     "tier": null,
+     "verdict": "silent (abstained, value available)"
+    },
+    "92457/noncash_expenses/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92457/personnel/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92457/receivable/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92457/tax/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92457/transfer_in/2024": {
+     "cell_match": false,
+     "evidence": null,
+     "filled": false,
+     "tier": null,
+     "verdict": "silent (abstained, value available)"
+    },
+    "92459/current_assets/2023": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92459/expense/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92459/financial_expenses/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92459/inventories/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92459/noncurrent_assets/2023": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92459/personnel/2023": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92459/tax/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92459/transfer_in/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92459/transfer_out/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92461/assets/2023": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92461/current_assets/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92461/current_liabilities/2023": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92461/expense/2023": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92461/expense/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92461/financial_expenses/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92461/inventories/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92461/mooe/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92461/noncash_expenses/2023": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92461/noncurrent_assets/2023": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92461/noncurrent_liabilities/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92461/ppe/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92461/revenue/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92461/surplus/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92461/surplus/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92463/current_assets/2023": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92463/current_liabilities/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92463/inventories/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92463/liabilities/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92463/mooe/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92463/receivable/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92463/revenue/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92463/tax/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92463/trust_liabilities/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92465/assets/2023": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92465/equity/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92465/inventories/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92465/noncurrent_assets/2023": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92465/ppe/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92465/receivable/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92465/revenue/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92465/tax/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92465/transfer_in/2023": {
+     "cell_match": false,
+     "evidence": null,
+     "filled": false,
+     "tier": null,
+     "verdict": "correct abstention"
+    },
+    "92467/current_assets/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92467/current_liabilities/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92467/equity/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92467/financial_expenses/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92467/noncurrent_assets/2023": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92467/noncurrent_assets/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92467/receivable/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92467/surplus/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92467/transfer_out/2023": {
+     "cell_match": false,
+     "evidence": null,
+     "filled": false,
+     "tier": null,
+     "verdict": "silent (abstained, value available)"
+    },
+    "92467/transfer_out/2024": {
+     "cell_match": false,
+     "evidence": null,
+     "filled": false,
+     "tier": null,
+     "verdict": "silent (abstained, value available)"
+    },
+    "92469/assets/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92469/cash/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92469/current_assets/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92469/expense/2023": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92469/mooe/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92469/noncurrent_liabilities/2024": {
+     "cell_match": false,
+     "evidence": null,
+     "filled": false,
+     "tier": null,
+     "verdict": "correct abstention"
+    },
+    "92469/ppe/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92469/revenue/2023": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92471/current_assets/2023": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92471/current_assets/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92471/current_liabilities/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92471/liabilities/2023": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92471/liabilities/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92471/revenue/2023": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92473/cash/2023": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92473/current_liabilities/2023": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92473/financial_expenses/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92473/noncurrent_liabilities/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92473/ppe/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92473/transfer_out/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92475/current_assets/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92475/current_liabilities/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92475/inventories/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92475/noncurrent_liabilities/2024": {
+     "cell_match": false,
+     "evidence": null,
+     "filled": false,
+     "tier": null,
+     "verdict": "correct abstention"
+    },
+    "92475/ppe/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92475/receivable/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92475/revenue/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92475/surplus/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92475/tax/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92475/tax/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92475/transfer_in/2023": {
+     "cell_match": false,
+     "evidence": null,
+     "filled": false,
+     "tier": null,
+     "verdict": "silent (abstained, value available)"
+    },
+    "92475/transfer_out/2024": {
+     "cell_match": false,
+     "evidence": null,
+     "filled": false,
+     "tier": null,
+     "verdict": "silent (abstained, value available)"
+    },
+    "92499/assets/2023": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92499/cash/2023": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92499/cash/2024": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92499/current_liabilities/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92499/current_liabilities/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92499/inventories/2024": {
+     "cell_match": false,
+     "evidence": null,
+     "filled": false,
+     "tier": null,
+     "verdict": "correct abstention"
+    },
+    "92499/liabilities/2023": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92499/noncash_expenses/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92499/surplus/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92499/transfer_in/2023": {
+     "cell_match": false,
+     "evidence": null,
+     "filled": false,
+     "tier": null,
+     "verdict": "correct abstention"
+    },
+    "92501/equity/2023": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92501/equity/2024": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92501/expense/2023": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92501/financial_expenses/2023": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92501/mooe/2023": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92501/noncash_expenses/2023": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92501/personnel/2023": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92501/trust_liabilities/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92503/equity/2023": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "pattern",
+     "verdict": "correct"
+    },
+    "92503/financial_expenses/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92503/financial_expenses/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92503/mooe/2024": {
+     "cell_match": false,
+     "evidence": null,
+     "filled": false,
+     "tier": null,
+     "verdict": "silent (abstained, value available)"
+    },
+    "92503/noncash_expenses/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92503/noncurrent_liabilities/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92503/ppe/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92503/revenue/2023": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92503/tax/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92503/trust_liabilities/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92505/assets/2023": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92505/current_liabilities/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92505/inventories/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92505/noncurrent_assets/2023": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92505/noncurrent_liabilities/2023": {
+     "cell_match": false,
+     "evidence": null,
+     "filled": false,
+     "tier": null,
+     "verdict": "correct abstention"
+    },
+    "92505/personnel/2023": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92505/personnel/2024": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92505/ppe/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92505/receivable/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92505/receivable/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92505/transfer_in/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92507/assets/2024": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92507/cash/2023": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92507/equity/2023": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92507/financial_expenses/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92507/inventories/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92507/liabilities/2024": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92507/noncash_expenses/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92507/personnel/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92507/personnel/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92507/ppe/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92507/tax/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92507/trust_liabilities/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92509/cash/2024": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92509/equity/2023": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92509/expense/2023": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92509/revenue/2023": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92509/tax/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92509/transfer_in/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92509/transfer_out/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92511/cash/2023": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92511/current_assets/2023": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92511/current_liabilities/2023": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92511/equity/2023": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92511/expense/2024": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92511/inventories/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92511/liabilities/2024": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92511/mooe/2023": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92511/mooe/2024": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92511/noncurrent_assets/2023": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92511/noncurrent_liabilities/2024": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "promoted",
+     "verdict": "correct"
+    },
+    "92511/receivable/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92511/surplus/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92511/transfer_in/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92513/assets/2023": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92513/expense/2023": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92513/liabilities/2024": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92513/noncurrent_assets/2024": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92513/noncurrent_liabilities/2023": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92513/ppe/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92513/tax/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92513/transfer_out/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92513/transfer_out/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92513/trust_liabilities/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92515/current_assets/2024": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92515/equity/2023": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92515/expense/2023": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92515/financial_expenses/2023": {
+     "cell_match": false,
+     "evidence": null,
+     "filled": false,
+     "tier": null,
+     "verdict": "correct abstention"
+    },
+    "92515/financial_expenses/2024": {
+     "cell_match": false,
+     "evidence": null,
+     "filled": false,
+     "tier": null,
+     "verdict": "correct abstention"
+    },
+    "92515/liabilities/2023": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92515/noncash_expenses/2023": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92515/noncurrent_assets/2024": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92515/personnel/2024": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92515/receivable/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92515/receivable/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92515/surplus/2024": {
+     "cell_match": false,
+     "evidence": null,
+     "filled": false,
+     "tier": null,
+     "verdict": "silent (abstained, value available)"
+    },
+    "92515/trust_liabilities/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92563/equity/2024": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92563/expense/2023": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92563/expense/2024": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92563/trust_liabilities/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92567/cash/2023": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92567/inventories/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92567/liabilities/2023": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92567/personnel/2024": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92567/receivable/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92567/revenue/2023": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92567/tax/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92567/transfer_in/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92567/transfer_out/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92567/trust_liabilities/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92569/assets/2023": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92569/assets/2024": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92569/cash/2024": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92569/current_assets/2024": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92569/mooe/2024": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92569/surplus/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92569/transfer_out/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92569/trust_liabilities/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92595/cash/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92595/current_assets/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92595/equity/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92595/expense/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92595/inventories/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92595/liabilities/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92595/noncash_expenses/2023": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92595/personnel/2023": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92595/revenue/2023": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92595/transfer_in/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92595/trust_liabilities/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92597/assets/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92597/liabilities/2023": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92597/mooe/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92597/noncurrent_liabilities/2023": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92597/personnel/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92597/revenue/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92597/surplus/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92597/surplus/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92599/financial_expenses/2023": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92599/financial_expenses/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92599/noncash_expenses/2023": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92599/noncash_expenses/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92599/noncurrent_assets/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92599/noncurrent_liabilities/2023": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92599/surplus/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92599/trust_liabilities/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92601/assets/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92601/noncash_expenses/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92601/ppe/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92601/receivable/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92601/revenue/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92601/surplus/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92601/tax/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92601/transfer_in/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92601/transfer_in/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92601/transfer_out/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92603/current_liabilities/2023": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92603/expense/2023": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92603/financial_expenses/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92603/liabilities/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92603/noncash_expenses/2023": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92603/noncurrent_assets/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92603/noncurrent_liabilities/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92603/personnel/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92603/ppe/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92603/ppe/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92603/revenue/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92603/surplus/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92603/transfer_out/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92605/assets/2023": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92605/current_liabilities/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92605/noncurrent_assets/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92605/noncurrent_liabilities/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92605/ppe/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92605/receivable/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92605/transfer_in/2024": {
+     "cell_match": false,
+     "evidence": null,
+     "filled": false,
+     "tier": null,
+     "verdict": "correct abstention"
+    },
+    "92605/trust_liabilities/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92605/trust_liabilities/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92607/cash/2023": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92607/current_assets/2023": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92607/equity/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92607/expense/2023": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92607/liabilities/2023": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92607/mooe/2023": {
+     "cell_match": false,
+     "evidence": null,
+     "filled": false,
+     "tier": null,
+     "verdict": "silent (abstained, value available)"
+    },
+    "92607/noncash_expenses/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92607/noncurrent_assets/2023": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92607/noncurrent_assets/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92609/assets/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92609/cash/2023": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92609/current_assets/2023": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92609/current_liabilities/2023": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92609/inventories/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92609/inventories/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92609/noncurrent_liabilities/2023": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92609/personnel/2023": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92609/transfer_in/2024": {
+     "cell_match": false,
+     "evidence": null,
+     "filled": false,
+     "tier": null,
+     "verdict": "correct abstention"
+    },
+    "92611/cash/2023": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92611/current_liabilities/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92611/equity/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92611/financial_expenses/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92611/personnel/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92611/ppe/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92611/revenue/2023": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92611/surplus/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92611/tax/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92611/trust_liabilities/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "94697/mooe/2023": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "94697/noncurrent_liabilities/2023": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "94697/tax/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "94697/transfer_out/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "94697/transfer_out/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "94704/assets/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "94704/cash/2023": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "94704/equity/2023": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "94704/inventories/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "94704/liabilities/2023": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "94704/mooe/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "94704/noncash_expenses/2023": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "94704/receivable/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    }
+   },
+   "wrong": 0,
+   "wrong_rate_of_filled": 0.0,
+   "wrong_upper": 0.010348
+  },
+  "highlights": {
+   "audit_macro": 1.0,
+   "available": null,
+   "correct": 330,
+   "silent": 0,
+   "source_checked": 330,
+   "unflagged": 280,
+   "wrong": 0
+  },
+  "seconds": 12.9
+ },
+ "v25p": {
+  "abstentions": {},
+  "eligible": [
+   "assets",
+   "cash",
+   "current_assets",
+   "current_liabilities",
+   "equity",
+   "expense",
+   "financial_expenses",
+   "inventories",
+   "liabilities",
+   "mooe",
+   "noncash_expenses",
+   "noncurrent_assets",
+   "noncurrent_liabilities",
+   "personnel",
+   "ppe",
+   "receivable",
+   "revenue",
+   "surplus",
+   "tax",
+   "transfer_in",
+   "transfer_out",
+   "trust_liabilities"
+  ],
+  "expanded": {
+   "by_class": {
+    "assets": 66,
+    "cash": 66,
+    "current_assets": 66,
+    "current_liabilities": 66,
+    "equity": 66,
+    "expense": 66,
+    "financial_expenses": 49,
+    "inventories": 56,
+    "liabilities": 66,
+    "mooe": 66,
+    "noncash_expenses": 66,
+    "noncurrent_assets": 66,
+    "noncurrent_liabilities": 46,
+    "personnel": 66,
+    "ppe": 66,
+    "receivable": 66,
+    "revenue": 66,
+    "surplus": 66,
+    "tax": 66,
+    "transfer_in": 52,
+    "transfer_out": 66,
+    "trust_liabilities": 66
+   },
+   "by_evidence": {
+    "Exact Math, Scope Not Stated": 314,
+    "High-Confidence Semantic (Decimal Cell Verified)": 529,
+    "Proven (Exact Math)": 548
+   },
+   "learned": 44,
+   "slots": 1452,
+   "total": 1391,
+   "unverified": 0
+  },
+  "expanded_audit": {
+   "audited": 308,
+   "counts": {
+    "correct": 298,
+    "correct abstention": 10
+   },
+   "filled": 298,
+   "rows": {
+    "92457/mooe/2023": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "model",
+     "verdict": "correct"
+    },
+    "92457/mooe/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "model",
+     "verdict": "correct"
+    },
+    "92457/noncash_expenses/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92457/personnel/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92457/receivable/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92457/tax/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92457/transfer_in/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "model",
+     "verdict": "correct"
+    },
+    "92459/current_assets/2023": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92459/expense/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92459/financial_expenses/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92459/inventories/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92459/noncurrent_assets/2023": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92459/personnel/2023": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92459/tax/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92459/transfer_in/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92459/transfer_out/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92461/assets/2023": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92461/current_assets/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92461/current_liabilities/2023": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92461/expense/2023": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92461/expense/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92461/financial_expenses/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92461/inventories/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92461/mooe/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92461/noncash_expenses/2023": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92461/noncurrent_assets/2023": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92461/noncurrent_liabilities/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92461/ppe/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92461/revenue/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92461/surplus/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92461/surplus/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92463/current_assets/2023": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92463/current_liabilities/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92463/inventories/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92463/liabilities/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92463/mooe/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92463/receivable/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92463/revenue/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92463/tax/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92463/trust_liabilities/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92465/assets/2023": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92465/equity/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92465/inventories/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92465/noncurrent_assets/2023": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92465/ppe/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92465/receivable/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92465/revenue/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92465/tax/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92465/transfer_in/2023": {
+     "cell_match": false,
+     "evidence": null,
+     "filled": false,
+     "tier": null,
+     "verdict": "correct abstention"
+    },
+    "92467/current_assets/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92467/current_liabilities/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92467/equity/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92467/financial_expenses/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92467/noncurrent_assets/2023": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92467/noncurrent_assets/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92467/receivable/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92467/surplus/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92467/transfer_out/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "model",
+     "verdict": "correct"
+    },
+    "92467/transfer_out/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "model",
+     "verdict": "correct"
+    },
+    "92469/assets/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92469/cash/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92469/current_assets/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92469/expense/2023": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92469/mooe/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92469/noncurrent_liabilities/2024": {
+     "cell_match": false,
+     "evidence": null,
+     "filled": false,
+     "tier": null,
+     "verdict": "correct abstention"
+    },
+    "92469/ppe/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92469/revenue/2023": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92471/current_assets/2023": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92471/current_assets/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92471/current_liabilities/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92471/liabilities/2023": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92471/liabilities/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92471/revenue/2023": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92473/cash/2023": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92473/current_liabilities/2023": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92473/financial_expenses/2023": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92473/noncurrent_liabilities/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92473/ppe/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92473/transfer_out/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92475/current_assets/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92475/current_liabilities/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92475/inventories/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92475/noncurrent_liabilities/2024": {
+     "cell_match": false,
+     "evidence": null,
+     "filled": false,
+     "tier": null,
+     "verdict": "correct abstention"
+    },
+    "92475/ppe/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92475/receivable/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92475/revenue/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92475/surplus/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92475/tax/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92475/tax/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92475/transfer_in/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "model",
+     "verdict": "correct"
+    },
+    "92475/transfer_out/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "model",
+     "verdict": "correct"
+    },
+    "92499/assets/2023": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92499/cash/2023": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92499/cash/2024": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92499/current_liabilities/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92499/current_liabilities/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92499/inventories/2024": {
+     "cell_match": false,
+     "evidence": null,
+     "filled": false,
+     "tier": null,
+     "verdict": "correct abstention"
+    },
+    "92499/liabilities/2023": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92499/noncash_expenses/2024": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92499/surplus/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92499/transfer_in/2023": {
+     "cell_match": false,
+     "evidence": null,
+     "filled": false,
+     "tier": null,
+     "verdict": "correct abstention"
+    },
+    "92501/equity/2023": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92501/equity/2024": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92501/expense/2023": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92501/financial_expenses/2023": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92501/mooe/2023": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92501/noncash_expenses/2023": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92501/personnel/2023": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92501/trust_liabilities/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92503/equity/2023": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "pattern",
+     "verdict": "correct"
+    },
+    "92503/financial_expenses/2023": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92503/financial_expenses/2024": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92503/mooe/2024": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "model",
+     "verdict": "correct"
+    },
+    "92503/noncash_expenses/2023": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92503/noncurrent_liabilities/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92503/ppe/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92503/revenue/2023": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92503/tax/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92503/trust_liabilities/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92505/assets/2023": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92505/current_liabilities/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92505/inventories/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92505/noncurrent_assets/2023": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92505/noncurrent_liabilities/2023": {
+     "cell_match": false,
+     "evidence": null,
+     "filled": false,
+     "tier": null,
+     "verdict": "correct abstention"
+    },
+    "92505/personnel/2023": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92505/personnel/2024": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92505/ppe/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92505/receivable/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92505/receivable/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92505/transfer_in/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92507/assets/2024": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92507/cash/2023": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92507/equity/2023": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92507/financial_expenses/2023": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92507/inventories/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92507/liabilities/2024": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92507/noncash_expenses/2024": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92507/personnel/2023": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92507/personnel/2024": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92507/ppe/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92507/tax/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92507/trust_liabilities/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92509/cash/2024": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92509/equity/2023": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92509/expense/2023": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92509/revenue/2023": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92509/tax/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92509/transfer_in/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92509/transfer_out/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92511/cash/2023": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92511/current_assets/2023": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92511/current_liabilities/2023": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92511/equity/2023": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92511/expense/2024": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92511/inventories/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92511/liabilities/2024": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92511/mooe/2023": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92511/mooe/2024": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92511/noncurrent_assets/2023": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92511/noncurrent_liabilities/2024": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "promoted",
+     "verdict": "correct"
+    },
+    "92511/receivable/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92511/surplus/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92511/transfer_in/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92513/assets/2023": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92513/expense/2023": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92513/liabilities/2024": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92513/noncurrent_assets/2024": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92513/noncurrent_liabilities/2023": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92513/ppe/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92513/tax/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92513/transfer_out/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92513/transfer_out/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92513/trust_liabilities/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92515/current_assets/2024": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92515/equity/2023": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92515/expense/2023": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92515/financial_expenses/2023": {
+     "cell_match": false,
+     "evidence": null,
+     "filled": false,
+     "tier": null,
+     "verdict": "correct abstention"
+    },
+    "92515/financial_expenses/2024": {
+     "cell_match": false,
+     "evidence": null,
+     "filled": false,
+     "tier": null,
+     "verdict": "correct abstention"
+    },
+    "92515/liabilities/2023": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92515/noncash_expenses/2023": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92515/noncurrent_assets/2024": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92515/personnel/2024": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92515/receivable/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92515/receivable/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92515/surplus/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "model",
+     "verdict": "correct"
+    },
+    "92515/trust_liabilities/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92563/equity/2024": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92563/expense/2023": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92563/expense/2024": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92563/trust_liabilities/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92567/cash/2023": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92567/inventories/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92567/liabilities/2023": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92567/personnel/2024": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92567/receivable/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92567/revenue/2023": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92567/tax/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92567/transfer_in/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92567/transfer_out/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92567/trust_liabilities/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92569/assets/2023": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92569/assets/2024": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92569/cash/2024": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92569/current_assets/2024": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92569/mooe/2024": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92569/surplus/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92569/transfer_out/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92569/trust_liabilities/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92595/cash/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92595/current_assets/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92595/equity/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92595/expense/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92595/inventories/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92595/liabilities/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92595/noncash_expenses/2023": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92595/personnel/2023": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92595/revenue/2023": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92595/transfer_in/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92595/trust_liabilities/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92597/assets/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92597/liabilities/2023": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92597/mooe/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92597/noncurrent_liabilities/2023": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92597/personnel/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92597/revenue/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92597/surplus/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92597/surplus/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92599/financial_expenses/2023": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92599/financial_expenses/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92599/noncash_expenses/2023": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92599/noncash_expenses/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92599/noncurrent_assets/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92599/noncurrent_liabilities/2023": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92599/surplus/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92599/trust_liabilities/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92601/assets/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92601/noncash_expenses/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92601/ppe/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92601/receivable/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92601/revenue/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92601/surplus/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92601/tax/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92601/transfer_in/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92601/transfer_in/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92601/transfer_out/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92603/current_liabilities/2023": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92603/expense/2023": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92603/financial_expenses/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92603/liabilities/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92603/noncash_expenses/2023": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92603/noncurrent_assets/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92603/noncurrent_liabilities/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92603/personnel/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92603/ppe/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92603/ppe/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92603/revenue/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92603/surplus/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92603/transfer_out/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92605/assets/2023": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92605/current_liabilities/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92605/noncurrent_assets/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92605/noncurrent_liabilities/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92605/ppe/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92605/receivable/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92605/transfer_in/2024": {
+     "cell_match": false,
+     "evidence": null,
+     "filled": false,
+     "tier": null,
+     "verdict": "correct abstention"
+    },
+    "92605/trust_liabilities/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92605/trust_liabilities/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92607/cash/2023": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92607/current_assets/2023": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92607/equity/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92607/expense/2023": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92607/liabilities/2023": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92607/mooe/2023": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "model",
+     "verdict": "correct"
+    },
+    "92607/noncash_expenses/2023": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92607/noncurrent_assets/2023": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92607/noncurrent_assets/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92609/assets/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92609/cash/2023": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92609/current_assets/2023": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92609/current_liabilities/2023": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92609/inventories/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92609/inventories/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92609/noncurrent_liabilities/2023": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92609/personnel/2023": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92609/transfer_in/2024": {
+     "cell_match": false,
+     "evidence": null,
+     "filled": false,
+     "tier": null,
+     "verdict": "correct abstention"
+    },
+    "92611/cash/2023": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92611/current_liabilities/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92611/equity/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "92611/financial_expenses/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92611/personnel/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92611/ppe/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92611/revenue/2023": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92611/surplus/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92611/tax/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "92611/trust_liabilities/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "94697/mooe/2023": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "94697/noncurrent_liabilities/2023": {
+     "cell_match": true,
+     "evidence": "Exact Math, Scope Not Stated",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "94697/tax/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "94697/transfer_out/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "94697/transfer_out/2024": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "94704/assets/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "94704/cash/2023": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "94704/equity/2023": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "94704/inventories/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "94704/liabilities/2023": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "first_pass",
+     "verdict": "correct"
+    },
+    "94704/mooe/2024": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "94704/noncash_expenses/2023": {
+     "cell_match": true,
+     "evidence": "Proven (Exact Math)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    },
+    "94704/receivable/2023": {
+     "cell_match": true,
+     "evidence": "High-Confidence Semantic (Decimal Cell Verified)",
+     "filled": true,
+     "tier": "alias",
+     "verdict": "correct"
+    }
+   },
+   "wrong": 0,
+   "wrong_rate_of_filled": 0.0,
+   "wrong_upper": 0.010002
+  },
+  "highlights": {
+   "audit_macro": 1.0,
+   "available": null,
+   "correct": 330,
+   "silent": 0,
+   "source_checked": 330,
+   "unflagged": 280,
+   "wrong": 0
+  },
+  "seconds": 14.5
+ }
+}

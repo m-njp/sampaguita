@@ -1,0 +1,370 @@
+[
+  {
+    "group": "balance",
+    "account": "assets",
+    "formula": "(assets-liabilities-equity)/assets",
+    "operands": [
+      "assets",
+      "equity",
+      "liabilities"
+    ]
+  },
+  {
+    "group": "balance",
+    "account": "liabilities",
+    "formula": "liabilities/assets",
+    "operands": [
+      "assets",
+      "liabilities"
+    ]
+  },
+  {
+    "group": "balance",
+    "account": "equity",
+    "formula": "equity/assets",
+    "operands": [
+      "assets",
+      "equity"
+    ]
+  },
+  {
+    "group": "balance",
+    "account": "current_assets",
+    "formula": "current_assets/assets",
+    "operands": [
+      "assets",
+      "current_assets"
+    ]
+  },
+  {
+    "group": "balance",
+    "account": "cash",
+    "formula": "cash/assets",
+    "operands": [
+      "assets",
+      "cash"
+    ]
+  },
+  {
+    "group": "balance",
+    "account": "inventory",
+    "formula": "inventory/assets",
+    "operands": [
+      "assets",
+      "inventory"
+    ]
+  },
+  {
+    "group": "balance",
+    "account": "ppe",
+    "formula": "ppe/assets",
+    "operands": [
+      "assets",
+      "ppe"
+    ]
+  },
+  {
+    "group": "balance",
+    "account": "current_liabilities",
+    "formula": "current_liabilities/liabilities",
+    "operands": [
+      "current_liabilities",
+      "liabilities"
+    ]
+  },
+  {
+    "group": "performance",
+    "account": "revenue",
+    "formula": "revenue/assets",
+    "operands": [
+      "assets",
+      "revenue"
+    ]
+  },
+  {
+    "group": "performance",
+    "account": "expenses",
+    "formula": "expenses/revenue",
+    "operands": [
+      "expenses",
+      "revenue"
+    ]
+  },
+  {
+    "group": "performance",
+    "account": "tax",
+    "formula": "tax/revenue",
+    "operands": [
+      "revenue",
+      "tax"
+    ]
+  },
+  {
+    "group": "performance",
+    "account": "national",
+    "formula": "national/revenue",
+    "operands": [
+      "national",
+      "revenue"
+    ]
+  },
+  {
+    "group": "performance",
+    "account": "personnel",
+    "formula": "personnel/expenses",
+    "operands": [
+      "expenses",
+      "personnel"
+    ]
+  },
+  {
+    "group": "performance",
+    "account": "mooe",
+    "formula": "mooe/expenses",
+    "operands": [
+      "expenses",
+      "mooe"
+    ]
+  },
+  {
+    "group": "performance",
+    "account": "finance",
+    "formula": "finance/expenses",
+    "operands": [
+      "expenses",
+      "finance"
+    ]
+  },
+  {
+    "group": "performance",
+    "account": "noncash",
+    "formula": "noncash/expenses",
+    "operands": [
+      "expenses",
+      "noncash"
+    ]
+  },
+  {
+    "group": "performance",
+    "account": "transfer_in",
+    "formula": "transfer_in/revenue",
+    "operands": [
+      "revenue",
+      "transfer_in"
+    ]
+  },
+  {
+    "group": "performance",
+    "account": "transfer_out",
+    "formula": "abs(transfer_out)/expenses",
+    "operands": [
+      "expenses",
+      "transfer_out"
+    ]
+  },
+  {
+    "group": "funds",
+    "account": "due_from",
+    "formula": "(due_from-due_to)/(abs(due_from)+abs(due_to))",
+    "operands": [
+      "due_from",
+      "due_to"
+    ]
+  },
+  {
+    "group": "funds",
+    "account": "due_to",
+    "formula": "due_to/liabilities",
+    "operands": [
+      "due_to",
+      "liabilities"
+    ]
+  },
+  {
+    "group": "funds",
+    "account": "GF_due_from",
+    "formula": "(GF_due_from-GF_due_to)/(abs(GF_due_from)+abs(GF_due_to))",
+    "operands": [
+      "GF_due_from",
+      "GF_due_to"
+    ]
+  },
+  {
+    "group": "funds",
+    "account": "SEF_due_from",
+    "formula": "(SEF_due_from-SEF_due_to)/(abs(SEF_due_from)+abs(SEF_due_to))",
+    "operands": [
+      "SEF_due_from",
+      "SEF_due_to"
+    ]
+  },
+  {
+    "group": "funds",
+    "account": "TF_due_from",
+    "formula": "(TF_due_from-TF_due_to)/(abs(TF_due_from)+abs(TF_due_to))",
+    "operands": [
+      "TF_due_from",
+      "TF_due_to"
+    ]
+  },
+  {
+    "group": "funds",
+    "account": "GF_assets",
+    "formula": "GF_assets/(GF_assets+SEF_assets+TF_assets)",
+    "operands": [
+      "GF_assets",
+      "SEF_assets",
+      "TF_assets"
+    ]
+  },
+  {
+    "group": "funds",
+    "account": "SEF_assets",
+    "formula": "SEF_assets/(GF_assets+SEF_assets+TF_assets)",
+    "operands": [
+      "GF_assets",
+      "SEF_assets",
+      "TF_assets"
+    ]
+  },
+  {
+    "group": "funds",
+    "account": "TF_assets",
+    "formula": "TF_assets/(GF_assets+SEF_assets+TF_assets)",
+    "operands": [
+      "GF_assets",
+      "SEF_assets",
+      "TF_assets"
+    ]
+  },
+  {
+    "group": "articulation",
+    "account": "sender",
+    "formula": "sender/expenses",
+    "operands": [
+      "expenses",
+      "sender"
+    ]
+  },
+  {
+    "group": "articulation",
+    "account": "closing",
+    "formula": "closing/assets",
+    "operands": [
+      "assets",
+      "closing"
+    ]
+  },
+  {
+    "group": "articulation",
+    "account": "sender",
+    "formula": "sender/(abs(sender)+abs(closing))",
+    "operands": [
+      "closing",
+      "sender"
+    ]
+  },
+  {
+    "group": "articulation",
+    "account": "closing",
+    "formula": "positive(sender-closing)/(abs(sender)+abs(closing))",
+    "operands": [
+      "closing",
+      "sender"
+    ]
+  },
+  {
+    "group": "articulation",
+    "account": "equity",
+    "formula": "abs(equity-prior_equity-surplus)/assets",
+    "operands": [
+      "assets",
+      "equity",
+      "prior_equity",
+      "surplus"
+    ]
+  },
+  {
+    "group": "articulation",
+    "account": "operating_surplus",
+    "formula": "(operating_surplus-revenue+expenses)/revenue",
+    "operands": [
+      "expenses",
+      "operating_surplus",
+      "revenue"
+    ]
+  },
+  {
+    "group": "velocity",
+    "account": "assets",
+    "formula": "(assets-prior_assets)/abs(prior_assets)",
+    "operands": [
+      "assets",
+      "prior_assets"
+    ]
+  },
+  {
+    "group": "velocity",
+    "account": "liabilities",
+    "formula": "(liabilities-prior_liabilities)/abs(prior_liabilities)",
+    "operands": [
+      "liabilities",
+      "prior_liabilities"
+    ]
+  },
+  {
+    "group": "velocity",
+    "account": "equity",
+    "formula": "(equity-prior_equity)/abs(prior_equity)",
+    "operands": [
+      "equity",
+      "prior_equity"
+    ]
+  },
+  {
+    "group": "velocity",
+    "account": "revenue",
+    "formula": "(revenue-prior_revenue)/abs(prior_revenue)",
+    "operands": [
+      "prior_revenue",
+      "revenue"
+    ]
+  },
+  {
+    "group": "velocity",
+    "account": "expenses",
+    "formula": "(expenses-prior_expenses)/abs(prior_expenses)",
+    "operands": [
+      "expenses",
+      "prior_expenses"
+    ]
+  },
+  {
+    "group": "velocity",
+    "account": "expenses",
+    "formula": "(prior_expenses-original_expenses)/abs(original_expenses)",
+    "operands": [
+      "original_expenses",
+      "prior_expenses"
+    ]
+  },
+  {
+    "group": "velocity",
+    "account": "mooe",
+    "formula": "(prior_mooe-original_mooe)/abs(original_mooe)",
+    "operands": [
+      "original_mooe",
+      "prior_mooe"
+    ]
+  },
+  {
+    "group": "velocity",
+    "account": "transfer_out",
+    "formula": "(abs(prior_transfer_out)-abs(original_transfer_out))/abs(original_expenses)",
+    "operands": [
+      "original_expenses",
+      "original_transfer_out",
+      "prior_transfer_out"
+    ]
+  }
+]

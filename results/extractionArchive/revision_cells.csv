@@ -1,0 +1,760 @@
+workbook,sheet,cell,expected,reread
+financial-statements/2015/Santa-Teresita/Santa-Teresita-Financial-Statements-2015.xlsx,Net Assets,B12,51927700.93,51927700.93
+financial-statements/2015/Santa-Teresita/Santa-Teresita-Financial-Statements-2015.xlsx,Net Assets,B13,0.00,0.00
+financial-statements/2015/Santa-Teresita/Santa-Teresita-Financial-Statements-2015.xlsx,Net Assets,B14,0.00,0.00
+financial-statements/2015/Santa-Teresita/Santa-Teresita-Financial-Statements-2015.xlsx,Net Assets,B15,1081025.67,1081025.67
+financial-statements/2015/Santa-Teresita/Santa-Teresita-Financial-Statements-2015.xlsx,Net Assets,B16,53008726.60,53008726.60
+financial-statements/2015/Santa-Teresita/Santa-Teresita-Financial-Statements-2015.xlsx,Performance,C20,32630958.39,32630958.39
+financial-statements/2016/Ballesteros/Ballesteros-Financial-Statements-2016.xlsx,Changes in Equity,C9,71419815.26,71419815.26
+financial-statements/2016/Ballesteros/Ballesteros-Financial-Statements-2016.xlsx,Changes in Equity,C10,,
+financial-statements/2016/Ballesteros/Ballesteros-Financial-Statements-2016.xlsx,Changes in Equity,C11,46587422.98,46587422.98
+financial-statements/2016/Ballesteros/Ballesteros-Financial-Statements-2016.xlsx,Changes in Equity,C12,-2090585.27,-2090585.27
+financial-statements/2016/Ballesteros/Ballesteros-Financial-Statements-2016.xlsx,Changes in Equity,C13,115916652.97,115916652.97
+financial-statements/2016/Calayan/Calayan-Financial-Statements-2016.xlsx,Changes Net assets equity,C9,127565871.89,127565871.89
+financial-statements/2016/Calayan/Calayan-Financial-Statements-2016.xlsx,Changes Net assets equity,C10,,
+financial-statements/2016/Calayan/Calayan-Financial-Statements-2016.xlsx,Changes Net assets equity,C11,0.00,0.00
+financial-statements/2016/Calayan/Calayan-Financial-Statements-2016.xlsx,Changes Net assets equity,C12,-398493.66,-398493.66
+financial-statements/2016/Calayan/Calayan-Financial-Statements-2016.xlsx,Changes Net assets equity,C13,127167378.23,127167378.23
+financial-statements/2016/Santa-Ana/Santa-Ana-Financial-Statements-2016.xlsx,Changes Net Assets Equity ,C9,165065431.67,165065431.67
+financial-statements/2016/Santa-Ana/Santa-Ana-Financial-Statements-2016.xlsx,Changes Net Assets Equity ,C10,,
+financial-statements/2016/Santa-Ana/Santa-Ana-Financial-Statements-2016.xlsx,Changes Net Assets Equity ,C12,-27750.99,-27750.99
+financial-statements/2016/Santa-Ana/Santa-Ana-Financial-Statements-2016.xlsx,Changes Net Assets Equity ,C13,165037680.68,165037680.68
+financial-statements/2017/Abulug/Abulug-Financial-Statements-2017.xlsx,Net Assets,D11,141136760.11,141136760.11
+financial-statements/2017/Abulug/Abulug-Financial-Statements-2017.xlsx,Net Assets,D12,,
+financial-statements/2017/Abulug/Abulug-Financial-Statements-2017.xlsx,Net Assets,D13,0.00,0.00
+financial-statements/2017/Abulug/Abulug-Financial-Statements-2017.xlsx,Net Assets,D14,-20975463.00,-20975463.00
+financial-statements/2017/Abulug/Abulug-Financial-Statements-2017.xlsx,Net Assets,D15,120161297.11,120161297.11
+financial-statements/2017/Aparri/Aparri-Financial-Statements-2017.xlsx,Changes,B10,418498577.74,418498577.74
+financial-statements/2017/Aparri/Aparri-Financial-Statements-2017.xlsx,Changes,B11,,
+financial-statements/2017/Aparri/Aparri-Financial-Statements-2017.xlsx,Changes,B12,0.00,0.00
+financial-statements/2017/Aparri/Aparri-Financial-Statements-2017.xlsx,Changes,B13,-748545.62,-748545.62
+financial-statements/2017/Aparri/Aparri-Financial-Statements-2017.xlsx,Changes,B14,417750032.12,417750032.12
+financial-statements/2017/Aparri/Aparri-Financial-Statements-2017.xlsx,Performance,D21,52322884.38,52322884.38
+financial-statements/2017/Camalaniugan/Camalaniugan-Financial-Statements-2017.xlsx,Net Assets,D11,36605905.68,36605905.68
+financial-statements/2017/Camalaniugan/Camalaniugan-Financial-Statements-2017.xlsx,Net Assets,D12,,
+financial-statements/2017/Camalaniugan/Camalaniugan-Financial-Statements-2017.xlsx,Net Assets,D13,0.00,0.00
+financial-statements/2017/Camalaniugan/Camalaniugan-Financial-Statements-2017.xlsx,Net Assets,D14,607413.41,607413.41
+financial-statements/2017/Camalaniugan/Camalaniugan-Financial-Statements-2017.xlsx,Net Assets,D15,37213319.09,37213319.09
+financial-statements/2017/Lal-Lo/Lal-Lo-Financial-Statements-2017.xlsx,Changes in Equity,C9,141562750.50,141562750.50
+financial-statements/2017/Lal-Lo/Lal-Lo-Financial-Statements-2017.xlsx,Changes in Equity,C10,,
+financial-statements/2017/Lal-Lo/Lal-Lo-Financial-Statements-2017.xlsx,Changes in Equity,C11,0.00,0.00
+financial-statements/2017/Lal-Lo/Lal-Lo-Financial-Statements-2017.xlsx,Changes in Equity,C12,-11268326.43,-11268326.43
+financial-statements/2017/Lal-Lo/Lal-Lo-Financial-Statements-2017.xlsx,Changes in Equity,C13,130294424.07,130294424.07
+financial-statements/2017/Lal-Lo/Lal-Lo-Financial-Statements-2017.xlsx,Performance,D21,80094294.41,80094294.41
+financial-statements/2018/Allacapan/Allacapan-Financial-Statements-2018.xlsx,Changes in Net Asset_Equity,C11,157503588.00,157503588.00
+financial-statements/2018/Allacapan/Allacapan-Financial-Statements-2018.xlsx,Changes in Net Asset_Equity,C12,,
+financial-statements/2018/Allacapan/Allacapan-Financial-Statements-2018.xlsx,Changes in Net Asset_Equity,C13,0.00,0.00
+financial-statements/2018/Allacapan/Allacapan-Financial-Statements-2018.xlsx,Changes in Net Asset_Equity,C14,500000.00,500000.00
+financial-statements/2018/Allacapan/Allacapan-Financial-Statements-2018.xlsx,Changes in Net Asset_Equity,C15,158003588.00,158003588.00
+financial-statements/2018/Aparri/Aparri-Financial-Statements-2018.xlsx,Changes,B10,505371141.71,505371141.71
+financial-statements/2018/Aparri/Aparri-Financial-Statements-2018.xlsx,Changes,B11,,
+financial-statements/2018/Aparri/Aparri-Financial-Statements-2018.xlsx,Changes,B12,30541412.99,30541412.99
+financial-statements/2018/Aparri/Aparri-Financial-Statements-2018.xlsx,Changes,B13,-518366.18,-518366.18
+financial-statements/2018/Aparri/Aparri-Financial-Statements-2018.xlsx,Changes,B14,535394188.52,535394188.52
+financial-statements/2018/Aparri/Aparri-Financial-Statements-2018.xlsx,Performance,F21,45964187.91,45964187.91
+financial-statements/2018/Buguey/Buguey-Financial-Statements-2018.xlsx,Conso Netassets,I9,121065205.40,121065205.40
+financial-statements/2018/Buguey/Buguey-Financial-Statements-2018.xlsx,Conso Netassets,I10,,
+financial-statements/2018/Buguey/Buguey-Financial-Statements-2018.xlsx,Conso Netassets,I11,237740.05,237740.05
+financial-statements/2018/Buguey/Buguey-Financial-Statements-2018.xlsx,Conso Netassets,I12,121302945.45,121302945.45
+financial-statements/2018/Camalaniugan/Camalaniugan-Financial-Statements-2018.xlsx,Net Assets,D11,55750723.39,55750723.39
+financial-statements/2018/Camalaniugan/Camalaniugan-Financial-Statements-2018.xlsx,Net Assets,D12,,
+financial-statements/2018/Camalaniugan/Camalaniugan-Financial-Statements-2018.xlsx,Net Assets,D13,0.00,0.00
+financial-statements/2018/Camalaniugan/Camalaniugan-Financial-Statements-2018.xlsx,Net Assets,D14,-6792322.99,-6792322.99
+financial-statements/2018/Camalaniugan/Camalaniugan-Financial-Statements-2018.xlsx,Net Assets,D15,48958400.40,48958400.40
+financial-statements/2018/Camalaniugan/Camalaniugan-Financial-Statements-2018.xlsx,Position,E18,422000.00,422000.00
+financial-statements/2018/Gonzaga/Gonzaga-Financial-Statements-2018.xlsx,Changes in Net Assets Equity,E9,408046105.71,408046105.71
+financial-statements/2018/Gonzaga/Gonzaga-Financial-Statements-2018.xlsx,Changes in Net Assets Equity,E10,,
+financial-statements/2018/Gonzaga/Gonzaga-Financial-Statements-2018.xlsx,Changes in Net Assets Equity,E11,-2067696.81,-2067696.81
+financial-statements/2018/Gonzaga/Gonzaga-Financial-Statements-2018.xlsx,Changes in Net Assets Equity,E12,405978408.90,405978408.90
+financial-statements/2018/Lal-Lo/Lal-Lo-Financial-Statements-2018.xlsx,Changes in Equity,C9,168178518.11,168178518.11
+financial-statements/2018/Lal-Lo/Lal-Lo-Financial-Statements-2018.xlsx,Changes in Equity,C10,,
+financial-statements/2018/Lal-Lo/Lal-Lo-Financial-Statements-2018.xlsx,Changes in Equity,C11,0.00,0.00
+financial-statements/2018/Lal-Lo/Lal-Lo-Financial-Statements-2018.xlsx,Changes in Equity,C12,8197944.48,8197944.48
+financial-statements/2018/Lal-Lo/Lal-Lo-Financial-Statements-2018.xlsx,Changes in Equity,C13,176376462.59,176376462.59
+financial-statements/2018/Lal-Lo/Lal-Lo-Financial-Statements-2018.xlsx,Performance,F20,87724270.16,87724270.16
+financial-statements/2018/Lasam/Lasam-Financial-Statements-2018.xlsx,Changes in Net Asset_Equity,D10,167121629.13,167121629.13
+financial-statements/2018/Lasam/Lasam-Financial-Statements-2018.xlsx,Changes in Net Asset_Equity,D11,0.00,0.00
+financial-statements/2018/Lasam/Lasam-Financial-Statements-2018.xlsx,Changes in Net Asset_Equity,D12,0.00,0.00
+financial-statements/2018/Lasam/Lasam-Financial-Statements-2018.xlsx,Changes in Net Asset_Equity,D13,599570.73,599570.73
+financial-statements/2018/Lasam/Lasam-Financial-Statements-2018.xlsx,Changes in Net Asset_Equity,D14,167721199.86,167721199.86
+financial-statements/2018/Santa-Praxedes/Santa-Praxedes-Financial-Statements-2018.xlsx,Changes,C9,83304069.93,83304069.93
+financial-statements/2018/Santa-Praxedes/Santa-Praxedes-Financial-Statements-2018.xlsx,Changes,C10,,
+financial-statements/2018/Santa-Praxedes/Santa-Praxedes-Financial-Statements-2018.xlsx,Changes,C11,0.00,0.00
+financial-statements/2018/Santa-Praxedes/Santa-Praxedes-Financial-Statements-2018.xlsx,Changes,C12,-489760.08,-489760.08
+financial-statements/2018/Santa-Praxedes/Santa-Praxedes-Financial-Statements-2018.xlsx,Changes,C13,82814309.85,82814309.85
+financial-statements/2018/Santa-Teresita/Santa-Teresita-Financial-Statements-2018.xlsx,Net Assets,B13,92793184.30,92793184.30
+financial-statements/2018/Santa-Teresita/Santa-Teresita-Financial-Statements-2018.xlsx,Net Assets,B14,,
+financial-statements/2018/Santa-Teresita/Santa-Teresita-Financial-Statements-2018.xlsx,Net Assets,B15,-14378.04,-14378.04
+financial-statements/2018/Santa-Teresita/Santa-Teresita-Financial-Statements-2018.xlsx,Net Assets,B16,92778806.26,92778806.26
+financial-statements/2018/Santo-Niño/Santo-Niño-Financial-Statements-2018.xlsx,Changes in Equity,F7,203077285.32,203077285.32
+financial-statements/2018/Santo-Niño/Santo-Niño-Financial-Statements-2018.xlsx,Changes in Equity,F8,0.00,0.00
+financial-statements/2018/Santo-Niño/Santo-Niño-Financial-Statements-2018.xlsx,Changes in Equity,F9,0.00,0.00
+financial-statements/2018/Santo-Niño/Santo-Niño-Financial-Statements-2018.xlsx,Changes in Equity,F10,-236176.00,-236176.00
+financial-statements/2018/Santo-Niño/Santo-Niño-Financial-Statements-2018.xlsx,Changes in Equity,F11,202841109.32,202841109.32
+financial-statements/2019/Allacapan/Allacapan-Financial-Statements-2019.xlsx,Changes in Net Asset_Equity,C11,275866392.48,275866392.48
+financial-statements/2019/Allacapan/Allacapan-Financial-Statements-2019.xlsx,Changes in Net Asset_Equity,C12,,
+financial-statements/2019/Allacapan/Allacapan-Financial-Statements-2019.xlsx,Changes in Net Asset_Equity,C13,22556.38,22556.38
+financial-statements/2019/Allacapan/Allacapan-Financial-Statements-2019.xlsx,Changes in Net Asset_Equity,C14,-1671121.90,-1671121.90
+financial-statements/2019/Allacapan/Allacapan-Financial-Statements-2019.xlsx,Changes in Net Asset_Equity,C15,274217826.96,274217826.96
+financial-statements/2019/Allacapan/Allacapan-Financial-Statements-2019.xlsx,Financial Performance,D20,54109650.45,54109650.45
+financial-statements/2019/Aparri/Aparri-Financial-Statements-2019.xlsx,Changes,B10,613363166.52,613363166.52
+financial-statements/2019/Aparri/Aparri-Financial-Statements-2019.xlsx,Changes,B11,,
+financial-statements/2019/Aparri/Aparri-Financial-Statements-2019.xlsx,Changes,B12,17309799.56,17309799.56
+financial-statements/2019/Aparri/Aparri-Financial-Statements-2019.xlsx,Changes,B13,4684426.94,4684426.94
+financial-statements/2019/Aparri/Aparri-Financial-Statements-2019.xlsx,Changes,B14,635357393.02,635357393.02
+financial-statements/2019/Camalaniugan/Camalaniugan-Financial-Statements-2019.xlsx,Net Assets,D11,64817115.89,64817115.89
+financial-statements/2019/Camalaniugan/Camalaniugan-Financial-Statements-2019.xlsx,Net Assets,D12,,
+financial-statements/2019/Camalaniugan/Camalaniugan-Financial-Statements-2019.xlsx,Net Assets,D13,0.00,0.00
+financial-statements/2019/Camalaniugan/Camalaniugan-Financial-Statements-2019.xlsx,Net Assets,D14,-2132855.45,-2132855.45
+financial-statements/2019/Camalaniugan/Camalaniugan-Financial-Statements-2019.xlsx,Net Assets,D15,62684260.44,62684260.44
+financial-statements/2019/Camalaniugan/Camalaniugan-Financial-Statements-2019.xlsx,Performance,D19,32036819.89,32036819.89
+financial-statements/2019/Gonzaga/Gonzaga-Financial-Statements-2019.xlsx,Changes in Net Assets Equity,E9,446869582.30,446869582.30
+financial-statements/2019/Gonzaga/Gonzaga-Financial-Statements-2019.xlsx,Changes in Net Assets Equity,E10,,
+financial-statements/2019/Gonzaga/Gonzaga-Financial-Statements-2019.xlsx,Changes in Net Assets Equity,E11,1098808.85,1098808.85
+financial-statements/2019/Gonzaga/Gonzaga-Financial-Statements-2019.xlsx,Changes in Net Assets Equity,E12,447968391.15,447968391.15
+financial-statements/2019/Iguig/Iguig-Financial-Statements-2019.xlsx,EQUITY 2019,C9,125607698.55,125607698.55
+financial-statements/2019/Iguig/Iguig-Financial-Statements-2019.xlsx,EQUITY 2019,C10,,
+financial-statements/2019/Iguig/Iguig-Financial-Statements-2019.xlsx,EQUITY 2019,C11,0.00,0.00
+financial-statements/2019/Iguig/Iguig-Financial-Statements-2019.xlsx,EQUITY 2019,C12,-8854223.47,-8854223.47
+financial-statements/2019/Iguig/Iguig-Financial-Statements-2019.xlsx,EQUITY 2019,C13,116753475.08,116753475.08
+financial-statements/2019/Lasam/Lasam-Financial-Statements-2019.xlsx,Changes in Net Asset_Equity,D10,200909083.28,200909083.28
+financial-statements/2019/Lasam/Lasam-Financial-Statements-2019.xlsx,Changes in Net Asset_Equity,D11,0.00,0.00
+financial-statements/2019/Lasam/Lasam-Financial-Statements-2019.xlsx,Changes in Net Asset_Equity,D12,0.00,0.00
+financial-statements/2019/Lasam/Lasam-Financial-Statements-2019.xlsx,Changes in Net Asset_Equity,D13,99334546.18,99334546.18
+financial-statements/2019/Lasam/Lasam-Financial-Statements-2019.xlsx,Changes in Net Asset_Equity,D14,300243629.46,300243629.46
+financial-statements/2019/Peñablanca/Peñablanca-Financial-Statements-2019.xlsx,CONSO ASSETS,E9,383948346.92,383948346.92
+financial-statements/2019/Peñablanca/Peñablanca-Financial-Statements-2019.xlsx,CONSO ASSETS,E10,,
+financial-statements/2019/Peñablanca/Peñablanca-Financial-Statements-2019.xlsx,CONSO ASSETS,E11,0.00,0.00
+financial-statements/2019/Peñablanca/Peñablanca-Financial-Statements-2019.xlsx,CONSO ASSETS,E12,112677.39,112677.39
+financial-statements/2019/Peñablanca/Peñablanca-Financial-Statements-2019.xlsx,CONSO ASSETS,E13,384061024.31,384061024.31
+financial-statements/2019/Sanchez-Mira/Sanchez-Mira-Financial-Statements-2019.xlsx,Changes,C9,187858129.44,187858129.44
+financial-statements/2019/Sanchez-Mira/Sanchez-Mira-Financial-Statements-2019.xlsx,Changes,C10,,
+financial-statements/2019/Sanchez-Mira/Sanchez-Mira-Financial-Statements-2019.xlsx,Changes,C11,7430.00,7430.00
+financial-statements/2019/Sanchez-Mira/Sanchez-Mira-Financial-Statements-2019.xlsx,Changes,C12,4231797.58,4231797.58
+financial-statements/2019/Sanchez-Mira/Sanchez-Mira-Financial-Statements-2019.xlsx,Changes,C13,192097357.02,192097357.02
+financial-statements/2019/Santa-Praxedes/Santa-Praxedes-Financial-Statements-2019.xlsx,Changes,C9,88983614.71,88983614.71
+financial-statements/2019/Santa-Praxedes/Santa-Praxedes-Financial-Statements-2019.xlsx,Changes,C10,,
+financial-statements/2019/Santa-Praxedes/Santa-Praxedes-Financial-Statements-2019.xlsx,Changes,C11,0.00,0.00
+financial-statements/2019/Santa-Praxedes/Santa-Praxedes-Financial-Statements-2019.xlsx,Changes,C12,461020.15,461020.15
+financial-statements/2019/Santa-Praxedes/Santa-Praxedes-Financial-Statements-2019.xlsx,Changes,C13,89444634.86,89444634.86
+financial-statements/2019/Santa-Teresita/Santa-Teresita-Financial-Statements-2019.xlsx,Net Assets,B12,110130237.94,110130237.94
+financial-statements/2019/Santa-Teresita/Santa-Teresita-Financial-Statements-2019.xlsx,Net Assets,B13,,
+financial-statements/2019/Santa-Teresita/Santa-Teresita-Financial-Statements-2019.xlsx,Net Assets,B14,-304732.91,-304732.91
+financial-statements/2019/Santa-Teresita/Santa-Teresita-Financial-Statements-2019.xlsx,Net Assets,B15,109825505.03,109825505.03
+financial-statements/2019/Santo-Niño/Santo-Niño-Financial-Statements-2019.xlsx,Changes in Equity,G7,242694918.71,242694918.71
+financial-statements/2019/Santo-Niño/Santo-Niño-Financial-Statements-2019.xlsx,Changes in Equity,G8,0.00,0.00
+financial-statements/2019/Santo-Niño/Santo-Niño-Financial-Statements-2019.xlsx,Changes in Equity,G9,0.00,0.00
+financial-statements/2019/Santo-Niño/Santo-Niño-Financial-Statements-2019.xlsx,Changes in Equity,G10,-213125.96,-213125.96
+financial-statements/2019/Santo-Niño/Santo-Niño-Financial-Statements-2019.xlsx,Changes in Equity,G11,242481792.75,242481792.75
+financial-statements/2020/Allacapan/Allacapan-Financial-Statements-2020.xlsx,Changes in Net Asset_Equity,C11,301479985.62,301479985.62
+financial-statements/2020/Allacapan/Allacapan-Financial-Statements-2020.xlsx,Changes in Net Asset_Equity,C12,,
+financial-statements/2020/Allacapan/Allacapan-Financial-Statements-2020.xlsx,Changes in Net Asset_Equity,C13,0.00,0.00
+financial-statements/2020/Allacapan/Allacapan-Financial-Statements-2020.xlsx,Changes in Net Asset_Equity,C14,-532639.78,-532639.78
+financial-statements/2020/Allacapan/Allacapan-Financial-Statements-2020.xlsx,Changes in Net Asset_Equity,C15,300947345.84,300947345.84
+financial-statements/2020/Allacapan/Allacapan-Financial-Statements-2020.xlsx,Financial Performance,F20,53076263.45,53076263.45
+financial-statements/2020/Aparri/Aparri-Financial-Statements-2020.xlsx,Changes,B10,713523099.84,713523099.84
+financial-statements/2020/Aparri/Aparri-Financial-Statements-2020.xlsx,Changes,B11,,
+financial-statements/2020/Aparri/Aparri-Financial-Statements-2020.xlsx,Changes,B12,8533254.67,8533254.67
+financial-statements/2020/Aparri/Aparri-Financial-Statements-2020.xlsx,Changes,B13,-29920848.28,-29920848.28
+financial-statements/2020/Aparri/Aparri-Financial-Statements-2020.xlsx,Changes,B14,692135506.23,692135506.23
+financial-statements/2020/Ballesteros/Ballesteros-Financial-Statements-2020.xlsx,Net Assets,C11,217022802.41,217022802.41
+financial-statements/2020/Ballesteros/Ballesteros-Financial-Statements-2020.xlsx,Net Assets,C12,,
+financial-statements/2020/Ballesteros/Ballesteros-Financial-Statements-2020.xlsx,Net Assets,C13,15638757.30,15638757.30
+financial-statements/2020/Ballesteros/Ballesteros-Financial-Statements-2020.xlsx,Net Assets,C14,-9043282.27,-9043282.27
+financial-statements/2020/Ballesteros/Ballesteros-Financial-Statements-2020.xlsx,Net Assets,C15,223618277.44,223618277.44
+financial-statements/2020/Buguey/Buguey-Financial-Statements-2020.xlsx,Conso Netassets,I10,129020398.90,129020398.90
+financial-statements/2020/Buguey/Buguey-Financial-Statements-2020.xlsx,Conso Netassets,I11,,
+financial-statements/2020/Buguey/Buguey-Financial-Statements-2020.xlsx,Conso Netassets,I12,3490157.48,3490157.48
+financial-statements/2020/Buguey/Buguey-Financial-Statements-2020.xlsx,Conso Netassets,I13,132510556.38,132510556.38
+financial-statements/2020/Camalaniugan/Camalaniugan-Financial-Statements-2020.xlsx,Net Assets,D12,76222580.44,76222580.44
+financial-statements/2020/Camalaniugan/Camalaniugan-Financial-Statements-2020.xlsx,Net Assets,D13,,
+financial-statements/2020/Camalaniugan/Camalaniugan-Financial-Statements-2020.xlsx,Net Assets,D14,0.00,0.00
+financial-statements/2020/Camalaniugan/Camalaniugan-Financial-Statements-2020.xlsx,Net Assets,D15,-9108132.52,-9108132.52
+financial-statements/2020/Camalaniugan/Camalaniugan-Financial-Statements-2020.xlsx,Net Assets,D16,67114447.92,67114447.92
+financial-statements/2020/Camalaniugan/Camalaniugan-Financial-Statements-2020.xlsx,Performance,F19,31901819.89,31901819.89
+financial-statements/2020/Gonzaga/Gonzaga-Financial-Statements-2020.xlsx,Changes in Net Assets Equity,E9,468132692.35,468132692.35
+financial-statements/2020/Gonzaga/Gonzaga-Financial-Statements-2020.xlsx,Changes in Net Assets Equity,E10,,
+financial-statements/2020/Gonzaga/Gonzaga-Financial-Statements-2020.xlsx,Changes in Net Assets Equity,E11,-7004647.84,-7004647.84
+financial-statements/2020/Gonzaga/Gonzaga-Financial-Statements-2020.xlsx,Changes in Net Assets Equity,E12,461128044.51,461128044.51
+financial-statements/2020/Iguig/Iguig-Financial-Statements-2020.xlsx,EQUITY,C9,124884841.11,124884841.11
+financial-statements/2020/Iguig/Iguig-Financial-Statements-2020.xlsx,EQUITY,C10,,
+financial-statements/2020/Iguig/Iguig-Financial-Statements-2020.xlsx,EQUITY,C11,-10718937.94,-10718937.94
+financial-statements/2020/Iguig/Iguig-Financial-Statements-2020.xlsx,EQUITY,C12,-55725211.50,-55725211.50
+financial-statements/2020/Iguig/Iguig-Financial-Statements-2020.xlsx,EQUITY,C13,58440691.67,58440691.67
+financial-statements/2020/Lal-Lo/Lal-Lo-Financial-Statements-2020.xlsx,Changes in Equity,C9,305201436.63,305201436.63
+financial-statements/2020/Lal-Lo/Lal-Lo-Financial-Statements-2020.xlsx,Changes in Equity,C10,,
+financial-statements/2020/Lal-Lo/Lal-Lo-Financial-Statements-2020.xlsx,Changes in Equity,C11,0.00,0.00
+financial-statements/2020/Lal-Lo/Lal-Lo-Financial-Statements-2020.xlsx,Changes in Equity,C12,-7105598.64,-7105598.64
+financial-statements/2020/Lal-Lo/Lal-Lo-Financial-Statements-2020.xlsx,Changes in Equity,C13,298095837.99,298095837.99
+financial-statements/2020/Lal-Lo/Lal-Lo-Financial-Statements-2020.xlsx,Performance,F15,37521.41,37521.41
+financial-statements/2020/Lal-Lo/Lal-Lo-Financial-Statements-2020.xlsx,Performance,F21,27177162.09,27177162.09
+financial-statements/2020/Lasam/Lasam-Financial-Statements-2020.xlsx,Changes in Net Asset_Equity,D9,335764950.75,335764950.75
+financial-statements/2020/Lasam/Lasam-Financial-Statements-2020.xlsx,Changes in Net Asset_Equity,D10,0.00,0.00
+financial-statements/2020/Lasam/Lasam-Financial-Statements-2020.xlsx,Changes in Net Asset_Equity,D11,0.00,0.00
+financial-statements/2020/Lasam/Lasam-Financial-Statements-2020.xlsx,Changes in Net Asset_Equity,D12,-295207.36,-295207.36
+financial-statements/2020/Lasam/Lasam-Financial-Statements-2020.xlsx,Changes in Net Asset_Equity,D13,335469743.39,335469743.39
+financial-statements/2020/Peñablanca/Peñablanca-Financial-Statements-2020.xlsx,CONSO ASSETS,E9,429107777.43,429107777.43
+financial-statements/2020/Peñablanca/Peñablanca-Financial-Statements-2020.xlsx,CONSO ASSETS,E10,,
+financial-statements/2020/Peñablanca/Peñablanca-Financial-Statements-2020.xlsx,CONSO ASSETS,E11,0.00,0.00
+financial-statements/2020/Peñablanca/Peñablanca-Financial-Statements-2020.xlsx,CONSO ASSETS,E12,8288430.95,8288430.95
+financial-statements/2020/Peñablanca/Peñablanca-Financial-Statements-2020.xlsx,CONSO ASSETS,E13,437396208.38,437396208.38
+financial-statements/2020/Sanchez-Mira/Sanchez-Mira-Financial-Statements-2020.xlsx,Changes,C9,213482270.08,213482270.08
+financial-statements/2020/Sanchez-Mira/Sanchez-Mira-Financial-Statements-2020.xlsx,Changes,C10,,
+financial-statements/2020/Sanchez-Mira/Sanchez-Mira-Financial-Statements-2020.xlsx,Changes,C11,211216682.26,211216682.26
+financial-statements/2020/Sanchez-Mira/Sanchez-Mira-Financial-Statements-2020.xlsx,Changes,C12,-41632931.55,-41632931.55
+financial-statements/2020/Sanchez-Mira/Sanchez-Mira-Financial-Statements-2020.xlsx,Changes,C13,383066020.79,383066020.79
+financial-statements/2020/Santa-Praxedes/Santa-Praxedes-Financial-Statements-2020.xlsx,Changes,C9,90356045.39,90356045.39
+financial-statements/2020/Santa-Praxedes/Santa-Praxedes-Financial-Statements-2020.xlsx,Changes,C10,,
+financial-statements/2020/Santa-Praxedes/Santa-Praxedes-Financial-Statements-2020.xlsx,Changes,C11,111812660.75,111812660.75
+financial-statements/2020/Santa-Praxedes/Santa-Praxedes-Financial-Statements-2020.xlsx,Changes,C12,0.00,0.00
+financial-statements/2020/Santa-Praxedes/Santa-Praxedes-Financial-Statements-2020.xlsx,Changes,C13,202168706.14,202168706.14
+financial-statements/2020/Santa-Teresita/Santa-Teresita-Financial-Statements-2020.xlsx,Net Assets,B12,134425050.62,134425050.62
+financial-statements/2020/Santa-Teresita/Santa-Teresita-Financial-Statements-2020.xlsx,Net Assets,B13,,
+financial-statements/2020/Santa-Teresita/Santa-Teresita-Financial-Statements-2020.xlsx,Net Assets,B14,0.00,0.00
+financial-statements/2020/Santa-Teresita/Santa-Teresita-Financial-Statements-2020.xlsx,Net Assets,B15,78549189.86,78549189.86
+financial-statements/2020/Santa-Teresita/Santa-Teresita-Financial-Statements-2020.xlsx,Net Assets,B16,212974240.48,212974240.48
+financial-statements/2020/Santo-Niño/Santo-Niño-Financial-Statements-2020.xlsx,Changes in Equity,G7,283257715.09,283257715.09
+financial-statements/2020/Santo-Niño/Santo-Niño-Financial-Statements-2020.xlsx,Changes in Equity,G8,0.00,0.00
+financial-statements/2020/Santo-Niño/Santo-Niño-Financial-Statements-2020.xlsx,Changes in Equity,G9,0.00,0.00
+financial-statements/2020/Santo-Niño/Santo-Niño-Financial-Statements-2020.xlsx,Changes in Equity,G10,3362739.31,3362739.31
+financial-statements/2020/Santo-Niño/Santo-Niño-Financial-Statements-2020.xlsx,Changes in Equity,G11,286620454.40,286620454.40
+financial-statements/2021/Allacapan/Allacapan-Financial-Statements-2021.xlsx,Changes in Net Asset_Equity,C11,340438892.10,340438892.10
+financial-statements/2021/Allacapan/Allacapan-Financial-Statements-2021.xlsx,Changes in Net Asset_Equity,C12,,
+financial-statements/2021/Allacapan/Allacapan-Financial-Statements-2021.xlsx,Changes in Net Asset_Equity,C13,0.00,0.00
+financial-statements/2021/Allacapan/Allacapan-Financial-Statements-2021.xlsx,Changes in Net Asset_Equity,C14,-706639.84,-706639.84
+financial-statements/2021/Allacapan/Allacapan-Financial-Statements-2021.xlsx,Changes in Net Asset_Equity,C15,339732252.26,339732252.26
+financial-statements/2021/Aparri/Aparri-Financial-Statements-2021.xlsx,Changes,B10,746227752.15,746227752.15
+financial-statements/2021/Aparri/Aparri-Financial-Statements-2021.xlsx,Changes,B11,,
+financial-statements/2021/Aparri/Aparri-Financial-Statements-2021.xlsx,Changes,B12,0.00,0.00
+financial-statements/2021/Aparri/Aparri-Financial-Statements-2021.xlsx,Changes,B13,-816733.15,-816733.15
+financial-statements/2021/Aparri/Aparri-Financial-Statements-2021.xlsx,Changes,B14,745411019.00,745411019.00
+financial-statements/2021/Baggao/Baggao-Financial-Statements-2021.xlsx,8 SC Net Asset,E9,693704494.90,693704494.90
+financial-statements/2021/Baggao/Baggao-Financial-Statements-2021.xlsx,8 SC Net Asset,E10,0.00,0.00
+financial-statements/2021/Baggao/Baggao-Financial-Statements-2021.xlsx,8 SC Net Asset,E11,-113920.65,-113920.65
+financial-statements/2021/Baggao/Baggao-Financial-Statements-2021.xlsx,8 SC Net Asset,E12,693590574.25,693590574.25
+financial-statements/2021/Baggao/Baggao-Financial-Statements-2021.xlsx,6 SF Performance,F18,127089894.49,127089894.49
+financial-statements/2021/Ballesteros/Ballesteros-Financial-Statements-2021.xlsx,Net Assets,C11,240094897.30,240094897.30
+financial-statements/2021/Ballesteros/Ballesteros-Financial-Statements-2021.xlsx,Net Assets,C12,,
+financial-statements/2021/Ballesteros/Ballesteros-Financial-Statements-2021.xlsx,Net Assets,C13,598265.30,598265.30
+financial-statements/2021/Ballesteros/Ballesteros-Financial-Statements-2021.xlsx,Net Assets,C14,-6107457.73,-6107457.73
+financial-statements/2021/Ballesteros/Ballesteros-Financial-Statements-2021.xlsx,Net Assets,C15,234585704.87,234585704.87
+financial-statements/2021/Camalaniugan/Camalaniugan-Financial-Statements-2021.xlsx,Net Assets,D11,208375168.43,208375168.43
+financial-statements/2021/Camalaniugan/Camalaniugan-Financial-Statements-2021.xlsx,Net Assets,D12,,
+financial-statements/2021/Camalaniugan/Camalaniugan-Financial-Statements-2021.xlsx,Net Assets,D13,0.00,0.00
+financial-statements/2021/Camalaniugan/Camalaniugan-Financial-Statements-2021.xlsx,Net Assets,D14,-49293.14,-49293.14
+financial-statements/2021/Camalaniugan/Camalaniugan-Financial-Statements-2021.xlsx,Net Assets,D15,208325875.29,208325875.29
+financial-statements/2021/Gonzaga/Gonzaga-Financial-Statements-2021.xlsx,Changes in Net Assets Equity,D9,518425302.97,518425302.97
+financial-statements/2021/Gonzaga/Gonzaga-Financial-Statements-2021.xlsx,Changes in Net Assets Equity,D10,,
+financial-statements/2021/Gonzaga/Gonzaga-Financial-Statements-2021.xlsx,Changes in Net Assets Equity,D11,5197926.66,5197926.66
+financial-statements/2021/Gonzaga/Gonzaga-Financial-Statements-2021.xlsx,Changes in Net Assets Equity,D12,523623229.63,523623229.63
+financial-statements/2021/Lal-Lo/Lal-Lo-Financial-Statements-2021.xlsx,Net Assets,D11,352623425.33,352623425.33
+financial-statements/2021/Lal-Lo/Lal-Lo-Financial-Statements-2021.xlsx,Net Assets,D12,,
+financial-statements/2021/Lal-Lo/Lal-Lo-Financial-Statements-2021.xlsx,Net Assets,D13,0.00,0.00
+financial-statements/2021/Lal-Lo/Lal-Lo-Financial-Statements-2021.xlsx,Net Assets,D14,2471366.16,2471366.16
+financial-statements/2021/Lal-Lo/Lal-Lo-Financial-Statements-2021.xlsx,Net Assets,D15,355094791.49,355094791.49
+financial-statements/2021/Lasam/Lasam-Financial-Statements-2021.xlsx,Changes in Net Asset_Equity,D9,410033651.45,410033651.45
+financial-statements/2021/Lasam/Lasam-Financial-Statements-2021.xlsx,Changes in Net Asset_Equity,D10,,
+financial-statements/2021/Lasam/Lasam-Financial-Statements-2021.xlsx,Changes in Net Asset_Equity,D11,0.00,0.00
+financial-statements/2021/Lasam/Lasam-Financial-Statements-2021.xlsx,Changes in Net Asset_Equity,D12,-449289.75,-449289.75
+financial-statements/2021/Lasam/Lasam-Financial-Statements-2021.xlsx,Changes in Net Asset_Equity,D13,409584361.70,409584361.70
+financial-statements/2021/Peñablanca/Peñablanca-Financial-Statements-2021.xlsx,SCNAE,K10,523464400.10,523464400.10
+financial-statements/2021/Peñablanca/Peñablanca-Financial-Statements-2021.xlsx,SCNAE,K11,,
+financial-statements/2021/Peñablanca/Peñablanca-Financial-Statements-2021.xlsx,SCNAE,K12,0.00,0.00
+financial-statements/2021/Peñablanca/Peñablanca-Financial-Statements-2021.xlsx,SCNAE,K13,118979.42,118979.42
+financial-statements/2021/Peñablanca/Peñablanca-Financial-Statements-2021.xlsx,SCNAE,K14,523583379.52,523583379.52
+financial-statements/2021/Sanchez-Mira/Sanchez-Mira-Financial-Statements-2021.xlsx,Changes,C9,410444993.53,410444993.53
+financial-statements/2021/Sanchez-Mira/Sanchez-Mira-Financial-Statements-2021.xlsx,Changes,C10,,
+financial-statements/2021/Sanchez-Mira/Sanchez-Mira-Financial-Statements-2021.xlsx,Changes,C11,0.00,0.00
+financial-statements/2021/Sanchez-Mira/Sanchez-Mira-Financial-Statements-2021.xlsx,Changes,C12,1257325.87,1257325.87
+financial-statements/2021/Sanchez-Mira/Sanchez-Mira-Financial-Statements-2021.xlsx,Changes,C13,411702319.40,411702319.40
+financial-statements/2021/Santa-Praxedes/Santa-Praxedes-Financial-Statements-2021.xlsx,Changes,C9,216709740.46,216709740.46
+financial-statements/2021/Santa-Praxedes/Santa-Praxedes-Financial-Statements-2021.xlsx,Changes,C10,,
+financial-statements/2021/Santa-Praxedes/Santa-Praxedes-Financial-Statements-2021.xlsx,Changes,C11,20693957.18,20693957.18
+financial-statements/2021/Santa-Praxedes/Santa-Praxedes-Financial-Statements-2021.xlsx,Changes,C12,-171179.43,-171179.43
+financial-statements/2021/Santa-Praxedes/Santa-Praxedes-Financial-Statements-2021.xlsx,Changes,C13,237232518.21,237232518.21
+financial-statements/2021/Santa-Teresita/Santa-Teresita-Financial-Statements-2021.xlsx,Net Assets,B12,281968221.35,281968221.35
+financial-statements/2021/Santa-Teresita/Santa-Teresita-Financial-Statements-2021.xlsx,Net Assets,B13,,
+financial-statements/2021/Santa-Teresita/Santa-Teresita-Financial-Statements-2021.xlsx,Net Assets,B14,0.00,0.00
+financial-statements/2021/Santa-Teresita/Santa-Teresita-Financial-Statements-2021.xlsx,Net Assets,B15,4884681.35,4884681.35
+financial-statements/2021/Santa-Teresita/Santa-Teresita-Financial-Statements-2021.xlsx,Net Assets,B16,286852902.70,286852902.70
+financial-statements/2021/Santo-Niño/Santo-Niño-Financial-Statements-2021.xlsx,Changes in Equity,G7,349107340.82,349107340.82
+financial-statements/2021/Santo-Niño/Santo-Niño-Financial-Statements-2021.xlsx,Changes in Equity,G8,0.00,0.00
+financial-statements/2021/Santo-Niño/Santo-Niño-Financial-Statements-2021.xlsx,Changes in Equity,G9,0.00,0.00
+financial-statements/2021/Santo-Niño/Santo-Niño-Financial-Statements-2021.xlsx,Changes in Equity,G10,-3298097.01,-3298097.01
+financial-statements/2021/Santo-Niño/Santo-Niño-Financial-Statements-2021.xlsx,Changes in Equity,G11,345809243.81,345809243.81
+financial-statements/2021/Tuguegarao-City/Tuguegarao-City-Financial-Statements-2021.xlsx,Net Assets,C10,3156759029.52,3156759029.52
+financial-statements/2021/Tuguegarao-City/Tuguegarao-City-Financial-Statements-2021.xlsx,Net Assets,C11,,
+financial-statements/2021/Tuguegarao-City/Tuguegarao-City-Financial-Statements-2021.xlsx,Net Assets,C12,-158439427.34,-158439427.34
+financial-statements/2021/Tuguegarao-City/Tuguegarao-City-Financial-Statements-2021.xlsx,Net Assets,C13,-430831.71,-430831.71
+financial-statements/2021/Tuguegarao-City/Tuguegarao-City-Financial-Statements-2021.xlsx,Net Assets,C14,2997888770.47,2997888770.47
+financial-statements/2021/Tuguegarao-City/Tuguegarao-City-Financial-Statements-2021.xlsx,Financial Position,H9,737626351.64,737626351.64
+financial-statements/2021/Tuguegarao-City/Tuguegarao-City-Financial-Statements-2021.xlsx,Financial Position,H16,506696443.58,506696443.58
+financial-statements/2021/Tuguegarao-City/Tuguegarao-City-Financial-Statements-2021.xlsx,Financial Position,H17,2351434311.33,2351434311.33
+financial-statements/2021/Tuguegarao-City/Tuguegarao-City-Financial-Statements-2021.xlsx,Financial Position,H10,26453229.21,26453229.21
+financial-statements/2022/Abulug/Abulug-Financial-Statements-2022.xlsx,Net Assets,C11,375025776.49,375025776.49
+financial-statements/2022/Abulug/Abulug-Financial-Statements-2022.xlsx,Net Assets,C12,,
+financial-statements/2022/Abulug/Abulug-Financial-Statements-2022.xlsx,Net Assets,C13,-8581325.90,-8581325.90
+financial-statements/2022/Abulug/Abulug-Financial-Statements-2022.xlsx,Net Assets,C14,366444450.59,366444450.59
+financial-statements/2022/Allacapan/Allacapan-Financial-Statements-2022.xlsx,Changes in Net Asset_Equity,C11,361788038.00,361788038.00
+financial-statements/2022/Allacapan/Allacapan-Financial-Statements-2022.xlsx,Changes in Net Asset_Equity,C12,,
+financial-statements/2022/Allacapan/Allacapan-Financial-Statements-2022.xlsx,Changes in Net Asset_Equity,C13,1337671.37,1337671.37
+financial-statements/2022/Allacapan/Allacapan-Financial-Statements-2022.xlsx,Changes in Net Asset_Equity,C14,363125709.37,363125709.37
+financial-statements/2022/Amulung/Amulung-Financial-Statements-2022.xlsx,SCNAE,B9,522363833.88,522363833.88
+financial-statements/2022/Amulung/Amulung-Financial-Statements-2022.xlsx,SCNAE,B10,,
+financial-statements/2022/Amulung/Amulung-Financial-Statements-2022.xlsx,SCNAE,B11,0.00,0.00
+financial-statements/2022/Amulung/Amulung-Financial-Statements-2022.xlsx,SCNAE,B12,-54494087.91,-54494087.91
+financial-statements/2022/Amulung/Amulung-Financial-Statements-2022.xlsx,SCNAE,B13,467869745.97,467869745.97
+financial-statements/2022/Amulung/Amulung-Financial-Statements-2022.xlsx,SFPerformance,G19,33598194.82,33598194.82
+financial-statements/2022/Aparri/Aparri-Financial-Statements-2022.xlsx,Changes,B10,799175243.62,799175243.62
+financial-statements/2022/Aparri/Aparri-Financial-Statements-2022.xlsx,Changes,B11,,
+financial-statements/2022/Aparri/Aparri-Financial-Statements-2022.xlsx,Changes,B12,0.00,0.00
+financial-statements/2022/Aparri/Aparri-Financial-Statements-2022.xlsx,Changes,B13,-2645549.25,-2645549.25
+financial-statements/2022/Aparri/Aparri-Financial-Statements-2022.xlsx,Changes,B14,796529694.37,796529694.37
+financial-statements/2022/Baggao/Baggao-Financial-Statements-2022.xlsx,7 SC Net Asset,E9,785267992.00,785267992.00
+financial-statements/2022/Baggao/Baggao-Financial-Statements-2022.xlsx,7 SC Net Asset,E10,0.00,0.00
+financial-statements/2022/Baggao/Baggao-Financial-Statements-2022.xlsx,7 SC Net Asset,E11,45904988.06,45904988.06
+financial-statements/2022/Baggao/Baggao-Financial-Statements-2022.xlsx,7 SC Net Asset,E12,831172980.06,831172980.06
+financial-statements/2022/Baggao/Baggao-Financial-Statements-2022.xlsx,6 SF Performance,H20,135101752.56,135101752.56
+financial-statements/2022/Ballesteros/Ballesteros-Financial-Statements-2022.xlsx,Net Assets,C11,229086387.25,229086387.25
+financial-statements/2022/Ballesteros/Ballesteros-Financial-Statements-2022.xlsx,Net Assets,C12,,
+financial-statements/2022/Ballesteros/Ballesteros-Financial-Statements-2022.xlsx,Net Assets,C13,-6357481.18,-6357481.18
+financial-statements/2022/Ballesteros/Ballesteros-Financial-Statements-2022.xlsx,Net Assets,C14,0.00,0.00
+financial-statements/2022/Ballesteros/Ballesteros-Financial-Statements-2022.xlsx,Net Assets,C15,222728906.07,222728906.07
+financial-statements/2022/Camalaniugan/Camalaniugan-Financial-Statements-2022.xlsx,Net Assets,D11,258710333.46,258710333.46
+financial-statements/2022/Camalaniugan/Camalaniugan-Financial-Statements-2022.xlsx,Net Assets,D12,,
+financial-statements/2022/Camalaniugan/Camalaniugan-Financial-Statements-2022.xlsx,Net Assets,D13,57719295.48,57719295.48
+financial-statements/2022/Camalaniugan/Camalaniugan-Financial-Statements-2022.xlsx,Net Assets,D14,-14694353.90,-14694353.90
+financial-statements/2022/Camalaniugan/Camalaniugan-Financial-Statements-2022.xlsx,Net Assets,D15,301735275.04,301735275.04
+financial-statements/2022/Claveria/Claveria-Financial-Statements-2022.xlsx,Changes,C9,351034025.62,351034025.62
+financial-statements/2022/Claveria/Claveria-Financial-Statements-2022.xlsx,Changes,C10,,
+financial-statements/2022/Claveria/Claveria-Financial-Statements-2022.xlsx,Changes,C11,0.00,0.00
+financial-statements/2022/Claveria/Claveria-Financial-Statements-2022.xlsx,Changes,C12,-1408586.18,-1408586.18
+financial-statements/2022/Claveria/Claveria-Financial-Statements-2022.xlsx,Changes,C13,349625439.44,349625439.44
+financial-statements/2022/Enrile/Enrile-Financial-Statements-2022.xlsx,Consolidated Net Assets,C10,277952260.13,277952260.13
+financial-statements/2022/Enrile/Enrile-Financial-Statements-2022.xlsx,Consolidated Net Assets,C11,,
+financial-statements/2022/Enrile/Enrile-Financial-Statements-2022.xlsx,Consolidated Net Assets,C12,577464.16,577464.16
+financial-statements/2022/Enrile/Enrile-Financial-Statements-2022.xlsx,Consolidated Net Assets,C13,-229.67,-229.67
+financial-statements/2022/Enrile/Enrile-Financial-Statements-2022.xlsx,Consolidated Net Assets,C14,278529494.62,278529494.62
+financial-statements/2022/Gonzaga/Gonzaga-Financial-Statements-2022.xlsx,Changes in Net Assets Equity,E9,546125352.07,546125352.07
+financial-statements/2022/Gonzaga/Gonzaga-Financial-Statements-2022.xlsx,Changes in Net Assets Equity,E10,,
+financial-statements/2022/Gonzaga/Gonzaga-Financial-Statements-2022.xlsx,Changes in Net Assets Equity,E11,-5929242.85,-5929242.85
+financial-statements/2022/Gonzaga/Gonzaga-Financial-Statements-2022.xlsx,Changes in Net Assets Equity,E12,540196109.22,540196109.22
+financial-statements/2022/Iguig/Iguig-Financial-Statements-2022.xlsx,SCNAE,C10,195511101.36,195511101.36
+financial-statements/2022/Iguig/Iguig-Financial-Statements-2022.xlsx,SCNAE,C11,,
+financial-statements/2022/Iguig/Iguig-Financial-Statements-2022.xlsx,SCNAE,C12,8997678.98,8997678.98
+financial-statements/2022/Iguig/Iguig-Financial-Statements-2022.xlsx,SCNAE,C13,31078104.87,31078104.87
+financial-statements/2022/Iguig/Iguig-Financial-Statements-2022.xlsx,SCNAE,C14,235586885.21,235586885.21
+financial-statements/2022/Iguig/Iguig-Financial-Statements-2022.xlsx,SFPerformance,D13,1546.88,1546.88
+financial-statements/2022/Iguig/Iguig-Financial-Statements-2022.xlsx,SFPerformance,D11,160788813.00,160788813.00
+financial-statements/2022/Lal-Lo/Lal-Lo-Financial-Statements-2022.xlsx,Net Assets,D11,426239336.37,426239336.37
+financial-statements/2022/Lal-Lo/Lal-Lo-Financial-Statements-2022.xlsx,Net Assets,D12,,
+financial-statements/2022/Lal-Lo/Lal-Lo-Financial-Statements-2022.xlsx,Net Assets,D13,0.00,0.00
+financial-statements/2022/Lal-Lo/Lal-Lo-Financial-Statements-2022.xlsx,Net Assets,D14,-4225364.33,-4225364.33
+financial-statements/2022/Lal-Lo/Lal-Lo-Financial-Statements-2022.xlsx,Net Assets,D15,422013972.04,422013972.04
+financial-statements/2022/Lal-Lo/Lal-Lo-Financial-Statements-2022.xlsx,Position,E32,9855775.46,9855775.46
+financial-statements/2022/Lal-Lo/Lal-Lo-Financial-Statements-2022.xlsx,Position,E37,0.00,0.00
+financial-statements/2022/Lasam/Lasam-Financial-Statements-2022.xlsx,Changes in Net Asset_Equity,D9,476327779.41,476327779.41
+financial-statements/2022/Lasam/Lasam-Financial-Statements-2022.xlsx,Changes in Net Asset_Equity,D10,,
+financial-statements/2022/Lasam/Lasam-Financial-Statements-2022.xlsx,Changes in Net Asset_Equity,D11,-12994070.90,-12994070.90
+financial-statements/2022/Lasam/Lasam-Financial-Statements-2022.xlsx,Changes in Net Asset_Equity,D12,463333708.51,463333708.51
+financial-statements/2022/Rizal/Rizal-Financial-Statements-2022.xlsx,Changes in Equity,G7,143640542.01,143640542.01
+financial-statements/2022/Rizal/Rizal-Financial-Statements-2022.xlsx,Changes in Equity,G8,0.00,0.00
+financial-statements/2022/Rizal/Rizal-Financial-Statements-2022.xlsx,Changes in Equity,G9,0.00,0.00
+financial-statements/2022/Rizal/Rizal-Financial-Statements-2022.xlsx,Changes in Equity,G10,269831.48,269831.48
+financial-statements/2022/Rizal/Rizal-Financial-Statements-2022.xlsx,Changes in Equity,G11,143910373.49,143910373.49
+financial-statements/2022/Sanchez-Mira/Sanchez-Mira-Financial-Statements-2022.xlsx,Changes,C9,415094809.98,415094809.98
+financial-statements/2022/Sanchez-Mira/Sanchez-Mira-Financial-Statements-2022.xlsx,Changes,C10,,
+financial-statements/2022/Sanchez-Mira/Sanchez-Mira-Financial-Statements-2022.xlsx,Changes,C11,0.00,0.00
+financial-statements/2022/Sanchez-Mira/Sanchez-Mira-Financial-Statements-2022.xlsx,Changes,C12,407112.08,407112.08
+financial-statements/2022/Sanchez-Mira/Sanchez-Mira-Financial-Statements-2022.xlsx,Changes,C13,415501922.06,415501922.06
+financial-statements/2022/Santa-Ana/Santa-Ana-Financial-Statements-2022.xlsx,Changes ,C9,483161739.47,483161739.47
+financial-statements/2022/Santa-Ana/Santa-Ana-Financial-Statements-2022.xlsx,Changes ,C10,,
+financial-statements/2022/Santa-Ana/Santa-Ana-Financial-Statements-2022.xlsx,Changes ,C11,8639101.91,8639101.91
+financial-statements/2022/Santa-Ana/Santa-Ana-Financial-Statements-2022.xlsx,Changes ,C12,3603745.54,3603745.54
+financial-statements/2022/Santa-Ana/Santa-Ana-Financial-Statements-2022.xlsx,Changes ,C13,495404586.92,495404586.92
+financial-statements/2022/Santa-Teresita/Santa-Teresita-Financial-Statements-2022.xlsx,Net Assets,B12,321727979.49,321727979.49
+financial-statements/2022/Santa-Teresita/Santa-Teresita-Financial-Statements-2022.xlsx,Net Assets,B13,,
+financial-statements/2022/Santa-Teresita/Santa-Teresita-Financial-Statements-2022.xlsx,Net Assets,B14,0.00,0.00
+financial-statements/2022/Santa-Teresita/Santa-Teresita-Financial-Statements-2022.xlsx,Net Assets,B15,38296424.67,38296424.67
+financial-statements/2022/Santa-Teresita/Santa-Teresita-Financial-Statements-2022.xlsx,Net Assets,B16,360024404.16,360024404.16
+financial-statements/2022/Santo-Niño/Santo-Niño-Financial-Statements-2022.xlsx,Changes in Equity,G7,404095815.12,404095815.12
+financial-statements/2022/Santo-Niño/Santo-Niño-Financial-Statements-2022.xlsx,Changes in Equity,G8,0.00,0.00
+financial-statements/2022/Santo-Niño/Santo-Niño-Financial-Statements-2022.xlsx,Changes in Equity,G9,0.00,0.00
+financial-statements/2022/Santo-Niño/Santo-Niño-Financial-Statements-2022.xlsx,Changes in Equity,G10,-2293875.28,-2293875.28
+financial-statements/2022/Santo-Niño/Santo-Niño-Financial-Statements-2022.xlsx,Changes in Equity,G11,401801939.84,401801939.84
+financial-statements/2022/Tuguegarao-City/Tuguegarao-City-Financial-Statements-2022.xlsx,Net Assets,C10,3142042798.83,3142042798.83
+financial-statements/2022/Tuguegarao-City/Tuguegarao-City-Financial-Statements-2022.xlsx,Net Assets,C11,,
+financial-statements/2022/Tuguegarao-City/Tuguegarao-City-Financial-Statements-2022.xlsx,Net Assets,C12,-284247503.88,-284247503.88
+financial-statements/2022/Tuguegarao-City/Tuguegarao-City-Financial-Statements-2022.xlsx,Net Assets,C13,0.00,0.00
+financial-statements/2022/Tuguegarao-City/Tuguegarao-City-Financial-Statements-2022.xlsx,Net Assets,C14,2857795294.95,2857795294.95
+financial-statements/2023/Abulug/Abulug-Financial-Statements-2023.xlsx,Net Assets,C11,421169998.75,421169998.75
+financial-statements/2023/Abulug/Abulug-Financial-Statements-2023.xlsx,Net Assets,C12,,
+financial-statements/2023/Abulug/Abulug-Financial-Statements-2023.xlsx,Net Assets,C13,3451301.28,3451301.28
+financial-statements/2023/Abulug/Abulug-Financial-Statements-2023.xlsx,Net Assets,C14,424621300.03,424621300.03
+financial-statements/2023/Allacapan/Allacapan-Financial-Statements-2023.xlsx,Changes in Net Asset_Equity,C11,519990343.02,519990343.02
+financial-statements/2023/Allacapan/Allacapan-Financial-Statements-2023.xlsx,Changes in Net Asset_Equity,C12,,
+financial-statements/2023/Allacapan/Allacapan-Financial-Statements-2023.xlsx,Changes in Net Asset_Equity,C13,325561.10,325561.10
+financial-statements/2023/Allacapan/Allacapan-Financial-Statements-2023.xlsx,Changes in Net Asset_Equity,C14,520315904.12,520315904.12
+financial-statements/2023/Aparri/Aparri-Financial-Statements-2023.xlsx,Net Assets,B12,905087702.56,905087702.56
+financial-statements/2023/Aparri/Aparri-Financial-Statements-2023.xlsx,Net Assets,B13,,
+financial-statements/2023/Aparri/Aparri-Financial-Statements-2023.xlsx,Net Assets,B14,0.00,0.00
+financial-statements/2023/Aparri/Aparri-Financial-Statements-2023.xlsx,Net Assets,B15,-31076850.06,-31076850.06
+financial-statements/2023/Aparri/Aparri-Financial-Statements-2023.xlsx,Net Assets,B16,874010852.50,874010852.50
+financial-statements/2023/Ballesteros/Ballesteros-Financial-Statements-2023.xlsx,Net Assets,C11,312242588.38,312242588.38
+financial-statements/2023/Ballesteros/Ballesteros-Financial-Statements-2023.xlsx,Net Assets,C12,,
+financial-statements/2023/Ballesteros/Ballesteros-Financial-Statements-2023.xlsx,Net Assets,C13,0.00,0.00
+financial-statements/2023/Ballesteros/Ballesteros-Financial-Statements-2023.xlsx,Net Assets,C14,-4110893.35,-4110893.35
+financial-statements/2023/Ballesteros/Ballesteros-Financial-Statements-2023.xlsx,Net Assets,C15,308131695.03,308131695.03
+financial-statements/2023/Ballesteros/Ballesteros-Financial-Statements-2023.xlsx,Performance,D18,57489519.68,57489519.68
+financial-statements/2023/Buguey/Buguey-Financial-Statements-2023.xlsx,Changes ,C9,227419818.08,227419818.08
+financial-statements/2023/Buguey/Buguey-Financial-Statements-2023.xlsx,Changes ,C10,,
+financial-statements/2023/Buguey/Buguey-Financial-Statements-2023.xlsx,Changes ,C11,0.00,0.00
+financial-statements/2023/Buguey/Buguey-Financial-Statements-2023.xlsx,Changes ,C12,0.00,0.00
+financial-statements/2023/Buguey/Buguey-Financial-Statements-2023.xlsx,Changes ,C13,227419818.08,227419818.08
+financial-statements/2023/Camalaniugan/Camalaniugan-Financial-Statements-2023.xlsx,Net Assets,D11,329212395.17,329212395.17
+financial-statements/2023/Camalaniugan/Camalaniugan-Financial-Statements-2023.xlsx,Net Assets,D12,,
+financial-statements/2023/Camalaniugan/Camalaniugan-Financial-Statements-2023.xlsx,Net Assets,D13,0.00,0.00
+financial-statements/2023/Camalaniugan/Camalaniugan-Financial-Statements-2023.xlsx,Net Assets,D14,1312074.71,1312074.71
+financial-statements/2023/Camalaniugan/Camalaniugan-Financial-Statements-2023.xlsx,Net Assets,D15,330524469.88,330524469.88
+financial-statements/2023/Claveria/Claveria-Financial-Statements-2023.xlsx,Changes,C9,410092286.35,410092286.35
+financial-statements/2023/Claveria/Claveria-Financial-Statements-2023.xlsx,Changes,C10,,
+financial-statements/2023/Claveria/Claveria-Financial-Statements-2023.xlsx,Changes,C11,0.00,0.00
+financial-statements/2023/Claveria/Claveria-Financial-Statements-2023.xlsx,Changes,C12,-61772172.53,-61772172.53
+financial-statements/2023/Claveria/Claveria-Financial-Statements-2023.xlsx,Changes,C13,348320113.82,348320113.82
+financial-statements/2023/Enrile/Enrile-Financial-Statements-2023.xlsx,Consolidated Net Assets,C10,330808503.72,330808503.72
+financial-statements/2023/Enrile/Enrile-Financial-Statements-2023.xlsx,Consolidated Net Assets,C11,,
+financial-statements/2023/Enrile/Enrile-Financial-Statements-2023.xlsx,Consolidated Net Assets,C12,12040973.26,12040973.26
+financial-statements/2023/Enrile/Enrile-Financial-Statements-2023.xlsx,Consolidated Net Assets,C13,-5000000.00,-5000000.00
+financial-statements/2023/Enrile/Enrile-Financial-Statements-2023.xlsx,Consolidated Net Assets,C14,337849476.98,337849476.98
+financial-statements/2023/Gonzaga/Gonzaga-Financial-Statements-2023.xlsx,Changes in Net Assets Equity,E9,611961067.53,611961067.53
+financial-statements/2023/Gonzaga/Gonzaga-Financial-Statements-2023.xlsx,Changes in Net Assets Equity,E10,,
+financial-statements/2023/Gonzaga/Gonzaga-Financial-Statements-2023.xlsx,Changes in Net Assets Equity,E11,-34480412.33,-34480412.33
+financial-statements/2023/Gonzaga/Gonzaga-Financial-Statements-2023.xlsx,Changes in Net Assets Equity,E12,577480655.20,577480655.20
+financial-statements/2023/Iguig/Iguig-Financial-Statements-2023.xlsx,SCNAE,D11,306225486.88,306225486.88
+financial-statements/2023/Iguig/Iguig-Financial-Statements-2023.xlsx,SCNAE,D12,,
+financial-statements/2023/Iguig/Iguig-Financial-Statements-2023.xlsx,SCNAE,D13,-10765430.10,-10765430.10
+financial-statements/2023/Iguig/Iguig-Financial-Statements-2023.xlsx,SCNAE,D14,-4479866.72,-4479866.72
+financial-statements/2023/Iguig/Iguig-Financial-Statements-2023.xlsx,SCNAE,D15,290980190.06,290980190.06
+financial-statements/2023/Iguig/Iguig-Financial-Statements-2023.xlsx,SFPerformance,G14,0.00,0.00
+financial-statements/2023/Iguig/Iguig-Financial-Statements-2023.xlsx,SFPerformance,G12,463227.00,463227.00
+financial-statements/2023/Iguig/Iguig-Financial-Statements-2023.xlsx,SFPerformance,G11,160325586.00,160325586.00
+financial-statements/2023/Lal-Lo/Lal-Lo-Financial-Statements-2023.xlsx,Net Assets,D11,830856093.78,830856093.78
+financial-statements/2023/Lal-Lo/Lal-Lo-Financial-Statements-2023.xlsx,Net Assets,D12,,
+financial-statements/2023/Lal-Lo/Lal-Lo-Financial-Statements-2023.xlsx,Net Assets,D13,0.00,0.00
+financial-statements/2023/Lal-Lo/Lal-Lo-Financial-Statements-2023.xlsx,Net Assets,D14,-19890072.25,-19890072.25
+financial-statements/2023/Lal-Lo/Lal-Lo-Financial-Statements-2023.xlsx,Net Assets,D15,810966021.53,810966021.53
+financial-statements/2023/Lal-Lo/Lal-Lo-Financial-Statements-2023.xlsx,Position,G32,9855775.45,9855775.45
+financial-statements/2023/Lasam/Lasam-Financial-Statements-2023.xlsx,Changes in Net Asset_Equity,D9,495683863.90,495683863.90
+financial-statements/2023/Lasam/Lasam-Financial-Statements-2023.xlsx,Changes in Net Asset_Equity,D10,,
+financial-statements/2023/Lasam/Lasam-Financial-Statements-2023.xlsx,Changes in Net Asset_Equity,D11,-923957.71,-923957.71
+financial-statements/2023/Lasam/Lasam-Financial-Statements-2023.xlsx,Changes in Net Asset_Equity,D12,494759906.19,494759906.19
+financial-statements/2023/Peñablanca/Peñablanca-Financial-Statements-2023.xlsx,SCNAE,K10,721252208.79,721252208.79
+financial-statements/2023/Peñablanca/Peñablanca-Financial-Statements-2023.xlsx,SCNAE,K11,,
+financial-statements/2023/Peñablanca/Peñablanca-Financial-Statements-2023.xlsx,SCNAE,K12,0.00,0.00
+financial-statements/2023/Peñablanca/Peñablanca-Financial-Statements-2023.xlsx,SCNAE,K13,-20382587.52,-20382587.52
+financial-statements/2023/Peñablanca/Peñablanca-Financial-Statements-2023.xlsx,SCNAE,K14,700869621.27,700869621.27
+financial-statements/2023/Sanchez-Mira/Sanchez-Mira-Financial-Statements-2023.xlsx,Changes,C8,439465626.55,439465626.55
+financial-statements/2023/Sanchez-Mira/Sanchez-Mira-Financial-Statements-2023.xlsx,Changes,C9,,
+financial-statements/2023/Sanchez-Mira/Sanchez-Mira-Financial-Statements-2023.xlsx,Changes,C10,0.00,0.00
+financial-statements/2023/Sanchez-Mira/Sanchez-Mira-Financial-Statements-2023.xlsx,Changes,C11,33119410.50,33119410.50
+financial-statements/2023/Sanchez-Mira/Sanchez-Mira-Financial-Statements-2023.xlsx,Changes,C12,472585037.05,472585037.05
+financial-statements/2023/Santa-Ana/Santa-Ana-Financial-Statements-2023.xlsx,Changes ,C9,554713216.90,554713216.90
+financial-statements/2023/Santa-Ana/Santa-Ana-Financial-Statements-2023.xlsx,Changes ,C10,,
+financial-statements/2023/Santa-Ana/Santa-Ana-Financial-Statements-2023.xlsx,Changes ,C11,21760521.12,21760521.12
+financial-statements/2023/Santa-Ana/Santa-Ana-Financial-Statements-2023.xlsx,Changes ,C12,-2347918.91,-2347918.91
+financial-statements/2023/Santa-Ana/Santa-Ana-Financial-Statements-2023.xlsx,Changes ,C13,574125819.11,574125819.11
+financial-statements/2023/Santa-Teresita/Santa-Teresita-Financial-Statements-2023.xlsx,Net Assets,B12,400067476.20,400067476.20
+financial-statements/2023/Santa-Teresita/Santa-Teresita-Financial-Statements-2023.xlsx,Net Assets,B13,,
+financial-statements/2023/Santa-Teresita/Santa-Teresita-Financial-Statements-2023.xlsx,Net Assets,B14,0.00,0.00
+financial-statements/2023/Santa-Teresita/Santa-Teresita-Financial-Statements-2023.xlsx,Net Assets,B15,699562.64,699562.64
+financial-statements/2023/Santa-Teresita/Santa-Teresita-Financial-Statements-2023.xlsx,Net Assets,B16,400767038.84,400767038.84
+financial-statements/2023/Tuguegarao-City/Tuguegarao-City-Financial-Statements-2023.xlsx,Net Assets 2023,C10,3186793831.98,3186793831.98
+financial-statements/2023/Tuguegarao-City/Tuguegarao-City-Financial-Statements-2023.xlsx,Net Assets 2023,C11,,
+financial-statements/2023/Tuguegarao-City/Tuguegarao-City-Financial-Statements-2023.xlsx,Net Assets 2023,C12,-824481.77,-824481.77
+financial-statements/2023/Tuguegarao-City/Tuguegarao-City-Financial-Statements-2023.xlsx,Net Assets 2023,C14,3185969350.21,3185969350.21
+financial-statements/2024/Abulug/Abulug-FS-2024.xlsx,Changes,C8,475593190.00,475593190.00
+financial-statements/2024/Abulug/Abulug-FS-2024.xlsx,Changes,C9,,
+financial-statements/2024/Abulug/Abulug-FS-2024.xlsx,Changes,C10,0.00,0.00
+financial-statements/2024/Abulug/Abulug-FS-2024.xlsx,Changes,C11,5140197.58,5140197.58
+financial-statements/2024/Abulug/Abulug-FS-2024.xlsx,Changes,C12,480733387.58,480733387.58
+financial-statements/2024/Allacapan/Allacapan-FS-2024.xlsx,Changes in Net Asset_Equity,C11,560965936.79,560965936.79
+financial-statements/2024/Allacapan/Allacapan-FS-2024.xlsx,Changes in Net Asset_Equity,C12,,
+financial-statements/2024/Allacapan/Allacapan-FS-2024.xlsx,Changes in Net Asset_Equity,C13,0.00,0.00
+financial-statements/2024/Allacapan/Allacapan-FS-2024.xlsx,Changes in Net Asset_Equity,C14,560965936.79,560965936.79
+financial-statements/2024/Aparri/Aparri-Financial-Statements-2024.xlsx,Net Assets,B12,905872863.98,905872863.98
+financial-statements/2024/Aparri/Aparri-Financial-Statements-2024.xlsx,Net Assets,B13,,
+financial-statements/2024/Aparri/Aparri-Financial-Statements-2024.xlsx,Net Assets,B14,13127842.92,13127842.92
+financial-statements/2024/Aparri/Aparri-Financial-Statements-2024.xlsx,Net Assets,B15,-76280.00,-76280.00
+financial-statements/2024/Aparri/Aparri-Financial-Statements-2024.xlsx,Net Assets,B16,918924426.90,918924426.90
+financial-statements/2024/Baggao/Baggao-Financial-Statements-2024.xlsx,7 SC Net Asset,E9,1225247222.15,1225247222.15
+financial-statements/2024/Baggao/Baggao-Financial-Statements-2024.xlsx,7 SC Net Asset,E10,0.00,0.00
+financial-statements/2024/Baggao/Baggao-Financial-Statements-2024.xlsx,7 SC Net Asset,E11,-14224188.56,-14224188.56
+financial-statements/2024/Baggao/Baggao-Financial-Statements-2024.xlsx,7 SC Net Asset,E12,1211023033.59,1211023033.59
+financial-statements/2024/Baggao/Baggao-Financial-Statements-2024.xlsx,5 SF Position,G19,993495597.61,993495597.61
+financial-statements/2024/Baggao/Baggao-Financial-Statements-2024.xlsx,5 SF Position,G13,19196833.99,19196833.99
+financial-statements/2024/Baggao/Baggao-Financial-Statements-2024.xlsx,5 SF Position,G25,105727173.86,105727173.86
+financial-statements/2024/Baggao/Baggao-Financial-Statements-2024.xlsx,5 SF Position,G33,0.00,0.00
+financial-statements/2024/Baggao/Baggao-Financial-Statements-2024.xlsx,5 SF Position,G27,647543.43,647543.43
+financial-statements/2024/Baggao/Baggao-Financial-Statements-2024.xlsx,6 SF Performance,F20,257506279.63,257506279.63
+financial-statements/2024/Baggao/Baggao-Financial-Statements-2024.xlsx,6 SF Performance,F19,163612575.79,163612575.79
+financial-statements/2024/Ballesteros/Ballesteros-Financial-Statements-2024.xlsx,Net Assets,C11,331281487.35,331281487.35
+financial-statements/2024/Ballesteros/Ballesteros-Financial-Statements-2024.xlsx,Net Assets,C12,,
+financial-statements/2024/Ballesteros/Ballesteros-Financial-Statements-2024.xlsx,Net Assets,C13,0.00,0.00
+financial-statements/2024/Ballesteros/Ballesteros-Financial-Statements-2024.xlsx,Net Assets,C14,-6058920.41,-6058920.41
+financial-statements/2024/Ballesteros/Ballesteros-Financial-Statements-2024.xlsx,Net Assets,C15,325222566.94,325222566.94
+financial-statements/2024/Ballesteros/Ballesteros-Financial-Statements-2024.xlsx,Performance,F18,57489519.67,57489519.67
+financial-statements/2024/Claveria/Claveria-Financial-Statements-2024.xlsx,Changes,C9,370956603.80,370956603.80
+financial-statements/2024/Claveria/Claveria-Financial-Statements-2024.xlsx,Changes,C10,,
+financial-statements/2024/Claveria/Claveria-Financial-Statements-2024.xlsx,Changes,C11,0.00,0.00
+financial-statements/2024/Claveria/Claveria-Financial-Statements-2024.xlsx,Changes,C12,-39454010.01,-39454010.01
+financial-statements/2024/Claveria/Claveria-Financial-Statements-2024.xlsx,Changes,C13,331502593.79,331502593.79
+financial-statements/2024/Enrile/Enrile-Financial-Statements-2024.xlsx,7 - Consolidated Net Assets,C10,382035528.52,382035528.52
+financial-statements/2024/Enrile/Enrile-Financial-Statements-2024.xlsx,7 - Consolidated Net Assets,C11,,
+financial-statements/2024/Enrile/Enrile-Financial-Statements-2024.xlsx,7 - Consolidated Net Assets,C12,-4436839.21,-4436839.21
+financial-statements/2024/Enrile/Enrile-Financial-Statements-2024.xlsx,7 - Consolidated Net Assets,C13,-2006833.03,-2006833.03
+financial-statements/2024/Enrile/Enrile-Financial-Statements-2024.xlsx,7 - Consolidated Net Assets,C14,375591856.28,375591856.28
+financial-statements/2024/Enrile/Enrile-Financial-Statements-2024.xlsx,6 - Consolidated Fin Per,E17,92274685.91,92274685.91
+financial-statements/2024/Gonzaga/Gonzaga-Financial-Statements-2024.xlsx,Changes in Net Assets Equity,E9,544311047.31,544311047.31
+financial-statements/2024/Gonzaga/Gonzaga-Financial-Statements-2024.xlsx,Changes in Net Assets Equity,E10,,
+financial-statements/2024/Gonzaga/Gonzaga-Financial-Statements-2024.xlsx,Changes in Net Assets Equity,E11,-3709208.94,-3709208.94
+financial-statements/2024/Gonzaga/Gonzaga-Financial-Statements-2024.xlsx,Changes in Net Assets Equity,E12,4496606.66,4496606.66
+financial-statements/2024/Gonzaga/Gonzaga-Financial-Statements-2024.xlsx,Changes in Net Assets Equity,E13,545098445.03,545098445.03
+financial-statements/2024/Gonzaga/Gonzaga-Financial-Statements-2024.xlsx,Financial Performance,G12,119928.70,119928.70
+financial-statements/2024/Iguig/Iguig-Financial-Statements-2024.xlsx,SCNAE,D11,435068453.51,435068453.51
+financial-statements/2024/Iguig/Iguig-Financial-Statements-2024.xlsx,SCNAE,D12,,
+financial-statements/2024/Iguig/Iguig-Financial-Statements-2024.xlsx,SCNAE,D13,-6597968.48,-6597968.48
+financial-statements/2024/Iguig/Iguig-Financial-Statements-2024.xlsx,SCNAE,D14,-1318155.14,-1318155.14
+financial-statements/2024/Iguig/Iguig-Financial-Statements-2024.xlsx,SCNAE,D15,427152329.89,427152329.89
+financial-statements/2024/Lal-Lo/Lal-Lo-Financial-Statements-2024.xlsx,Net Assets,D11,825567386.71,825567386.71
+financial-statements/2024/Lal-Lo/Lal-Lo-Financial-Statements-2024.xlsx,Net Assets,D12,,
+financial-statements/2024/Lal-Lo/Lal-Lo-Financial-Statements-2024.xlsx,Net Assets,D13,0.00,0.00
+financial-statements/2024/Lal-Lo/Lal-Lo-Financial-Statements-2024.xlsx,Net Assets,D14,-956280.67,-956280.67
+financial-statements/2024/Lal-Lo/Lal-Lo-Financial-Statements-2024.xlsx,Net Assets,D15,824611106.04,824611106.04
+financial-statements/2024/Lasam/Lasam-Financial-Statements-2024.xlsx,Changes in Net Asset_Equity,D9,577336803.13,577336803.13
+financial-statements/2024/Lasam/Lasam-Financial-Statements-2024.xlsx,Changes in Net Asset_Equity,D10,,
+financial-statements/2024/Lasam/Lasam-Financial-Statements-2024.xlsx,Changes in Net Asset_Equity,D11,-614629.52,-614629.52
+financial-statements/2024/Lasam/Lasam-Financial-Statements-2024.xlsx,Changes in Net Asset_Equity,D12,576722173.61,576722173.61
+financial-statements/2024/Pamplona/Pamplona-Financial-Statements-2024.xlsx,Changes,C8,379602373.89,379602373.89
+financial-statements/2024/Pamplona/Pamplona-Financial-Statements-2024.xlsx,Changes,C9,,
+financial-statements/2024/Pamplona/Pamplona-Financial-Statements-2024.xlsx,Changes,C10,0.00,0.00
+financial-statements/2024/Pamplona/Pamplona-Financial-Statements-2024.xlsx,Changes,C11,-1456219.66,-1456219.66
+financial-statements/2024/Pamplona/Pamplona-Financial-Statements-2024.xlsx,Changes,C12,378146154.23,378146154.23
+financial-statements/2024/Peñablanca/Peñablanca-Financial-Statements-2024.xlsx,SCNAE,E10,715551278.81,715551278.81
+financial-statements/2024/Peñablanca/Peñablanca-Financial-Statements-2024.xlsx,SCNAE,E11,,
+financial-statements/2024/Peñablanca/Peñablanca-Financial-Statements-2024.xlsx,SCNAE,E12,0.00,0.00
+financial-statements/2024/Peñablanca/Peñablanca-Financial-Statements-2024.xlsx,SCNAE,E13,324495.99,324495.99
+financial-statements/2024/Peñablanca/Peñablanca-Financial-Statements-2024.xlsx,SCNAE,E14,715875774.80,715875774.80
+financial-statements/2024/Peñablanca/Peñablanca-Financial-Statements-2024.xlsx,SFPosition,E17,363260.52,363260.52
+financial-statements/2024/Peñablanca/Peñablanca-Financial-Statements-2024.xlsx,SFPosition,E11,0.00,0.00
+financial-statements/2024/Peñablanca/Peñablanca-Financial-Statements-2024.xlsx,SFPosition,E16,693640297.86,693640297.86
+financial-statements/2024/Sanchez-Mira/Sanchez-Mira-Financial-Statements-2024.xlsx,Changes,C8,477320178.18,477320178.18
+financial-statements/2024/Sanchez-Mira/Sanchez-Mira-Financial-Statements-2024.xlsx,Changes,C9,,
+financial-statements/2024/Sanchez-Mira/Sanchez-Mira-Financial-Statements-2024.xlsx,Changes,C10,0.00,0.00
+financial-statements/2024/Sanchez-Mira/Sanchez-Mira-Financial-Statements-2024.xlsx,Changes,C11,8170043.59,8170043.59
+financial-statements/2024/Sanchez-Mira/Sanchez-Mira-Financial-Statements-2024.xlsx,Changes,C12,485490221.77,485490221.77
+financial-statements/2024/Santa-Ana/Santa-Ana-Financial-Statements-2024.xlsx,Changes ,C8,605517606.05,605517606.05
+financial-statements/2024/Santa-Ana/Santa-Ana-Financial-Statements-2024.xlsx,Changes ,C9,,
+financial-statements/2024/Santa-Ana/Santa-Ana-Financial-Statements-2024.xlsx,Changes ,C10,2095913.96,2095913.96
+financial-statements/2024/Santa-Ana/Santa-Ana-Financial-Statements-2024.xlsx,Changes ,C11,7857972.71,7857972.71
+financial-statements/2024/Santa-Ana/Santa-Ana-Financial-Statements-2024.xlsx,Changes ,C12,615471492.72,615471492.72
+financial-statements/2024/Santa-Ana/Santa-Ana-Financial-Statements-2024.xlsx,FPerp,D13,13725.68,13725.68
+financial-statements/2024/Santa-Ana/Santa-Ana-Financial-Statements-2024.xlsx,FPerp,D14,1443578.15,1443578.15
+financial-statements/2024/Santa-Praxedes/Santa-Praxedes-Financial-Statements-2024.xlsx,Changes,C9,265529752.75,265529752.75
+financial-statements/2024/Santa-Praxedes/Santa-Praxedes-Financial-Statements-2024.xlsx,Changes,C10,,
+financial-statements/2024/Santa-Praxedes/Santa-Praxedes-Financial-Statements-2024.xlsx,Changes,C11,0.00,0.00
+financial-statements/2024/Santa-Praxedes/Santa-Praxedes-Financial-Statements-2024.xlsx,Changes,C12,-9146447.84,-9146447.84
+financial-statements/2024/Santa-Praxedes/Santa-Praxedes-Financial-Statements-2024.xlsx,Changes,C13,256383304.91,256383304.91
+financial-statements/2024/Santa-Praxedes/Santa-Praxedes-Financial-Statements-2024.xlsx,Position,D11,3884993.64,3884993.64
+financial-statements/2024/Santa-Praxedes/Santa-Praxedes-Financial-Statements-2024.xlsx,Position,D19,217949867.41,217949867.41
+financial-statements/2024/Santa-Praxedes/Santa-Praxedes-Financial-Statements-2024.xlsx,Position,D10,8610013.18,8610013.18
+financial-statements/2024/Santa-Praxedes/Santa-Praxedes-Financial-Statements-2024.xlsx,Position,D28,9562507.07,9562507.07
+financial-statements/2024/Santa-Praxedes/Santa-Praxedes-Financial-Statements-2024.xlsx,Position,D29,29809458.13,29809458.13
+financial-statements/2024/Santa-Praxedes/Santa-Praxedes-Financial-Statements-2024.xlsx,Position,D30,1437045.50,1437045.50
+financial-statements/2024/Santa-Praxedes/Santa-Praxedes-Financial-Statements-2024.xlsx,Position,D31,8098433.33,8098433.33
+financial-statements/2024/Santa-Praxedes/Santa-Praxedes-Financial-Statements-2024.xlsx,Performance,D9,1555382.88,1555382.88
+financial-statements/2024/Santa-Teresita/Santa-Teresita-Financial-Statements-2024.xlsx,Net Assets,B12,440460739.04,440460739.04
+financial-statements/2024/Santa-Teresita/Santa-Teresita-Financial-Statements-2024.xlsx,Net Assets,B13,,
+financial-statements/2024/Santa-Teresita/Santa-Teresita-Financial-Statements-2024.xlsx,Net Assets,B14,0.00,0.00
+financial-statements/2024/Santa-Teresita/Santa-Teresita-Financial-Statements-2024.xlsx,Net Assets,B15,-160738721.32,-160738721.32
+financial-statements/2024/Santa-Teresita/Santa-Teresita-Financial-Statements-2024.xlsx,Net Assets,B16,279722017.72,279722017.72
+financial-statements/2025/Alcala/Alcala-FS-2025.xlsx,C-1 (Consolidated SCNAE),D9,529465254.30,529465254.30
+financial-statements/2025/Alcala/Alcala-FS-2025.xlsx,C-1 (Consolidated SCNAE),D10,,
+financial-statements/2025/Alcala/Alcala-FS-2025.xlsx,C-1 (Consolidated SCNAE),D11,0.00,0.00
+financial-statements/2025/Alcala/Alcala-FS-2025.xlsx,C-1 (Consolidated SCNAE),D12,-2112203.66,-2112203.66
+financial-statements/2025/Alcala/Alcala-FS-2025.xlsx,C-1 (Consolidated SCNAE),D13,527353050.64,527353050.64
+financial-statements/2025/Alcala/Alcala-FS-2025.xlsx,A-1 (Consolidated SFPos),F21,0.00,0.00
+financial-statements/2025/Alcala/Alcala-FS-2025.xlsx,A-1 (Consolidated SFPos),F22,0.00,0.00
+financial-statements/2025/Alcala/Alcala-FS-2025.xlsx,A-1 (Consolidated SFPos),F19,0.00,0.00
+financial-statements/2025/Alcala/Alcala-FS-2025.xlsx,A-1 (Consolidated SFPos),F10,0.00,0.00
+financial-statements/2025/Alcala/Alcala-FS-2025.xlsx,A-1 (Consolidated SFPos),F17,0.00,0.00
+financial-statements/2025/Alcala/Alcala-FS-2025.xlsx,A-1 (Consolidated SFPos),F13,1574942.57,1574942.57
+financial-statements/2025/Alcala/Alcala-FS-2025.xlsx,A-1 (Consolidated SFPos),F11,25569998.00,25569998.00
+financial-statements/2025/Alcala/Alcala-FS-2025.xlsx,A-1 (Consolidated SFPos),F18,0.00,0.00
+financial-statements/2025/Alcala/Alcala-FS-2025.xlsx,A-1 (Consolidated SFPos),F38,0.00,0.00
+financial-statements/2025/Alcala/Alcala-FS-2025.xlsx,A-1 (Consolidated SFPos),F37,0.00,0.00
+financial-statements/2025/Alcala/Alcala-FS-2025.xlsx,A-1 (Consolidated SFPos),F33,2429393.14,2429393.14
+financial-statements/2025/Alcala/Alcala-FS-2025.xlsx,A-1 (Consolidated SFPos),F40,956987.23,956987.23
+financial-statements/2025/Alcala/Alcala-FS-2025.xlsx,A-1 (Consolidated SFPos),F39,0.00,0.00
+financial-statements/2025/Allacapan/Allacapan-Financial-Statements-2025.xlsx,Changes in Net Asset_Equity,C11,575918894.01,575918894.01
+financial-statements/2025/Allacapan/Allacapan-Financial-Statements-2025.xlsx,Changes in Net Asset_Equity,C12,,
+financial-statements/2025/Allacapan/Allacapan-Financial-Statements-2025.xlsx,Changes in Net Asset_Equity,C13,-5005421.92,-5005421.92
+financial-statements/2025/Allacapan/Allacapan-Financial-Statements-2025.xlsx,Changes in Net Asset_Equity,C14,570913472.09,570913472.09
+financial-statements/2025/Aparri/Aparri-Financial-Statements-2025.xlsx,Net Assets,C12,947054848.13,947054848.13
+financial-statements/2025/Aparri/Aparri-Financial-Statements-2025.xlsx,Net Assets,C13,,
+financial-statements/2025/Aparri/Aparri-Financial-Statements-2025.xlsx,Net Assets,C14,0.00,0.00
+financial-statements/2025/Aparri/Aparri-Financial-Statements-2025.xlsx,Net Assets,C15,-10008964.46,-10008964.46
+financial-statements/2025/Aparri/Aparri-Financial-Statements-2025.xlsx,Net Assets,C16,937045883.67,937045883.67
+financial-statements/2025/Baggao/Baggao-FS-2025.xlsx,C-1 (Consolidated SCNAE),D9,1237549576.78,1237549576.78
+financial-statements/2025/Baggao/Baggao-FS-2025.xlsx,C-1 (Consolidated SCNAE),D10,,
+financial-statements/2025/Baggao/Baggao-FS-2025.xlsx,C-1 (Consolidated SCNAE),D11,0.00,0.00
+financial-statements/2025/Baggao/Baggao-FS-2025.xlsx,C-1 (Consolidated SCNAE),D12,-20311403.06,-20311403.06
+financial-statements/2025/Baggao/Baggao-FS-2025.xlsx,C-1 (Consolidated SCNAE),D13,1217238173.72,1217238173.72
+financial-statements/2025/Baggao/Baggao-FS-2025.xlsx,A-1 (Consolidated SFPos),F16,993495597.60,993495597.60
+financial-statements/2025/Baggao/Baggao-FS-2025.xlsx,A-1 (Consolidated SFPos),F10,18549290.56,18549290.56
+financial-statements/2025/Baggao/Baggao-FS-2025.xlsx,A-1 (Consolidated SFPos),F23,58515928.97,58515928.97
+financial-statements/2025/Baggao/Baggao-FS-2025.xlsx,A-1 (Consolidated SFPos),F30,47211244.89,47211244.89
+financial-statements/2025/Baggao/Baggao-FS-2025.xlsx,B-1 (Consolidated SFPerf),F18,240832899.63,240832899.63
+financial-statements/2025/Baggao/Baggao-FS-2025.xlsx,B-1 (Consolidated SFPerf),F17,163612575.79,163612575.79
+financial-statements/2025/Ballesteros/Ballesteros-Financial-Statements-2025.xlsx,Net Assets,C11,334617939.12,334617939.12
+financial-statements/2025/Ballesteros/Ballesteros-Financial-Statements-2025.xlsx,Net Assets,C12,,
+financial-statements/2025/Ballesteros/Ballesteros-Financial-Statements-2025.xlsx,Net Assets,C13,0.00,0.00
+financial-statements/2025/Ballesteros/Ballesteros-Financial-Statements-2025.xlsx,Net Assets,C14,-3863780.06,-3863780.06
+financial-statements/2025/Ballesteros/Ballesteros-Financial-Statements-2025.xlsx,Net Assets,C15,330754159.06,330754159.06
+financial-statements/2025/Buguey/Buguey-Financial-Statements-2025.xlsx,Changes ,C9,306426791.89,306426791.89
+financial-statements/2025/Buguey/Buguey-Financial-Statements-2025.xlsx,Changes ,C10,,
+financial-statements/2025/Buguey/Buguey-Financial-Statements-2025.xlsx,Changes ,C11,0.00,0.00
+financial-statements/2025/Buguey/Buguey-Financial-Statements-2025.xlsx,Changes ,C12,0.00,0.00
+financial-statements/2025/Buguey/Buguey-Financial-Statements-2025.xlsx,Changes ,C13,306426791.89,306426791.89
+financial-statements/2025/Claveria/Claveria-Financial-Statements-2025.xlsx,Changes,C9,329631581.91,329631581.91
+financial-statements/2025/Claveria/Claveria-Financial-Statements-2025.xlsx,Changes,C10,,
+financial-statements/2025/Claveria/Claveria-Financial-Statements-2025.xlsx,Changes,C11,0.00,0.00
+financial-statements/2025/Claveria/Claveria-Financial-Statements-2025.xlsx,Changes,C12,6246284.22,6246284.22
+financial-statements/2025/Claveria/Claveria-Financial-Statements-2025.xlsx,Changes,C13,335877866.13,335877866.13
+financial-statements/2025/Enrile/Enrile-FS-2025.xlsx,9. Consolidated Net Assets,C10,391281748.63,391281748.63
+financial-statements/2025/Enrile/Enrile-FS-2025.xlsx,9. Consolidated Net Assets,C11,,
+financial-statements/2025/Enrile/Enrile-FS-2025.xlsx,9. Consolidated Net Assets,C12,-114511.38,-114511.38
+financial-statements/2025/Enrile/Enrile-FS-2025.xlsx,9. Consolidated Net Assets,C13,0.00,0.00
+financial-statements/2025/Enrile/Enrile-FS-2025.xlsx,9. Consolidated Net Assets,C14,391167237.25,391167237.25
+financial-statements/2025/Enrile/Enrile-FS-2025.xlsx,8. Consolidated Fin Per,F17,89574267.89,89574267.89
+financial-statements/2025/Gonzaga/Gonzaga-Financial-Statements-2025.xlsx,Changes in Net Assets Equity,D9,585858751.90,585858751.90
+financial-statements/2025/Gonzaga/Gonzaga-Financial-Statements-2025.xlsx,Changes in Net Assets Equity,D10,,
+financial-statements/2025/Gonzaga/Gonzaga-Financial-Statements-2025.xlsx,Changes in Net Assets Equity,D11,0.00,0.00
+financial-statements/2025/Gonzaga/Gonzaga-Financial-Statements-2025.xlsx,Changes in Net Assets Equity,D12,-189141.78,-189141.78
+financial-statements/2025/Gonzaga/Gonzaga-Financial-Statements-2025.xlsx,Changes in Net Assets Equity,D13,585669610.12,585669610.12
+financial-statements/2025/Iguig/Iguig-FS-2025.xlsx,SCNAE,D10,439702138.57,439702138.57
+financial-statements/2025/Iguig/Iguig-FS-2025.xlsx,SCNAE,D11,,
+financial-statements/2025/Iguig/Iguig-FS-2025.xlsx,SCNAE,D12,-15243421.04,-15243421.04
+financial-statements/2025/Iguig/Iguig-FS-2025.xlsx,SCNAE,D13,-825474.65,-825474.65
+financial-statements/2025/Iguig/Iguig-FS-2025.xlsx,SCNAE,D14,423633242.88,423633242.88
+financial-statements/2025/Lal-Lo/Lal-Lo-Financial-Statements-2025.xlsx,Net Assets,D11,824420206.51,824420206.51
+financial-statements/2025/Lal-Lo/Lal-Lo-Financial-Statements-2025.xlsx,Net Assets,D12,,
+financial-statements/2025/Lal-Lo/Lal-Lo-Financial-Statements-2025.xlsx,Net Assets,D13,0.00,0.00
+financial-statements/2025/Lal-Lo/Lal-Lo-Financial-Statements-2025.xlsx,Net Assets,D14,17567364.88,17567364.88
+financial-statements/2025/Lal-Lo/Lal-Lo-Financial-Statements-2025.xlsx,Net Assets,D15,841987571.39,841987571.39
+financial-statements/2025/Lasam/Lasam-Financial-Statements-2025.xlsx,Changes in Net Asset_Equity,D9,594757501.66,594757501.66
+financial-statements/2025/Lasam/Lasam-Financial-Statements-2025.xlsx,Changes in Net Asset_Equity,D10,,
+financial-statements/2025/Lasam/Lasam-Financial-Statements-2025.xlsx,Changes in Net Asset_Equity,D11,-2323524.56,-2323524.56
+financial-statements/2025/Lasam/Lasam-Financial-Statements-2025.xlsx,Changes in Net Asset_Equity,D12,592433977.10,592433977.10
+financial-statements/2025/Pamplona/Pamplona-Financial-Statements-2025.xlsx,Changes,C8,393484160.75,393484160.75
+financial-statements/2025/Pamplona/Pamplona-Financial-Statements-2025.xlsx,Changes,C9,,
+financial-statements/2025/Pamplona/Pamplona-Financial-Statements-2025.xlsx,Changes,C10,-479949.40,-479949.40
+financial-statements/2025/Pamplona/Pamplona-Financial-Statements-2025.xlsx,Changes,C11,-450719.39,-450719.39
+financial-statements/2025/Pamplona/Pamplona-Financial-Statements-2025.xlsx,Changes,C12,392553491.96,392553491.96
+financial-statements/2025/Penablanca/Penablanca-FS-2025.xlsx,SCNAE,E10,802441683.24,802441683.24
+financial-statements/2025/Penablanca/Penablanca-FS-2025.xlsx,SCNAE,E11,,
+financial-statements/2025/Penablanca/Penablanca-FS-2025.xlsx,SCNAE,E12,0.00,0.00
+financial-statements/2025/Penablanca/Penablanca-FS-2025.xlsx,SCNAE,E13,149529.52,149529.52
+financial-statements/2025/Penablanca/Penablanca-FS-2025.xlsx,SCNAE,E14,802591212.76,802591212.76
+financial-statements/2025/Penablanca/Penablanca-FS-2025.xlsx,SFPosition,H11,363260.52,363260.52
+financial-statements/2025/Penablanca/Penablanca-FS-2025.xlsx,SFPosition,H16,693640297.85,693640297.85
+financial-statements/2025/Sanchez-Mira/Sanchez-Mira-Financial-Statements-2025.xlsx,Changes,C8,479525400.92,479525400.92
+financial-statements/2025/Sanchez-Mira/Sanchez-Mira-Financial-Statements-2025.xlsx,Changes,C9,,
+financial-statements/2025/Sanchez-Mira/Sanchez-Mira-Financial-Statements-2025.xlsx,Changes,C10,0.00,0.00
+financial-statements/2025/Sanchez-Mira/Sanchez-Mira-Financial-Statements-2025.xlsx,Changes,C11,6918823.05,6918823.05
+financial-statements/2025/Sanchez-Mira/Sanchez-Mira-Financial-Statements-2025.xlsx,Changes,C12,486444223.97,486444223.97
+financial-statements/2025/Santa-Ana/Santa-Ana-Financial-Statements-2025.xlsx,Changes ,C9,631574133.88,631574133.88
+financial-statements/2025/Santa-Ana/Santa-Ana-Financial-Statements-2025.xlsx,Changes ,C10,,
+financial-statements/2025/Santa-Ana/Santa-Ana-Financial-Statements-2025.xlsx,Changes ,C11,0.00,0.00
+financial-statements/2025/Santa-Ana/Santa-Ana-Financial-Statements-2025.xlsx,Changes ,C12,-815687.98,-815687.98
+financial-statements/2025/Santa-Ana/Santa-Ana-Financial-Statements-2025.xlsx,Changes ,C13,630758445.90,630758445.90
+financial-statements/2025/Santa-Praxedes/Santa-Praxedes-Financial-Statements-2025.xlsx,Changes,C9,255909230.58,255909230.58
+financial-statements/2025/Santa-Praxedes/Santa-Praxedes-Financial-Statements-2025.xlsx,Changes,C10,,
+financial-statements/2025/Santa-Praxedes/Santa-Praxedes-Financial-Statements-2025.xlsx,Changes,C11,0.00,0.00
+financial-statements/2025/Santa-Praxedes/Santa-Praxedes-Financial-Statements-2025.xlsx,Changes,C12,-251652.32,-251652.32
+financial-statements/2025/Santa-Praxedes/Santa-Praxedes-Financial-Statements-2025.xlsx,Changes,C13,255657578.26,255657578.26
+financial-statements/2025/Santa-Praxedes/Santa-Praxedes-Financial-Statements-2025.xlsx,Position,F11,1725587.00,1725587.00
+financial-statements/2025/Santa-Praxedes/Santa-Praxedes-Financial-Statements-2025.xlsx,Position,F17,218167667.43,218167667.43
+financial-statements/2025/Santa-Praxedes/Santa-Praxedes-Financial-Statements-2025.xlsx,Position,F10,9241857.83,9241857.83
+financial-statements/2025/Santa-Praxedes/Santa-Praxedes-Financial-Statements-2025.xlsx,Position,F24,8864875.31,8864875.31
+financial-statements/2025/Santa-Praxedes/Santa-Praxedes-Financial-Statements-2025.xlsx,Position,F25,27417830.95,27417830.95
+financial-statements/2025/Santa-Praxedes/Santa-Praxedes-Financial-Statements-2025.xlsx,Position,F26,2068890.15,2068890.15
+financial-statements/2025/Santa-Praxedes/Santa-Praxedes-Financial-Statements-2025.xlsx,Position,F27,9810630.11,9810630.11
+financial-statements/2025/Santa-Praxedes/Santa-Praxedes-Financial-Statements-2025.xlsx,Performance,F9,1579307.88,1579307.88
+financial-statements/2025/Santa-Teresita/Santa-Teresita-Financial-Statements-2025.xlsx,Changes,C9,302043075.21,302043075.21
+financial-statements/2025/Santa-Teresita/Santa-Teresita-Financial-Statements-2025.xlsx,Changes,C10,,
+financial-statements/2025/Santa-Teresita/Santa-Teresita-Financial-Statements-2025.xlsx,Changes,C11,2576335.93,2576335.93
+financial-statements/2025/Santa-Teresita/Santa-Teresita-Financial-Statements-2025.xlsx,Changes,C12,304619411.14,304619411.14
+financial-statements/2025/Tuguegarao-City/Tuguegarao-City-FS-2025.xlsx,9 - Net Assets 2025,C11,3585896040.64,3585896040.64
+financial-statements/2025/Tuguegarao-City/Tuguegarao-City-FS-2025.xlsx,9 - Net Assets 2025,C12,,
+financial-statements/2025/Tuguegarao-City/Tuguegarao-City-FS-2025.xlsx,9 - Net Assets 2025,C13,-191650998.29,-191650998.29
+financial-statements/2025/Tuguegarao-City/Tuguegarao-City-FS-2025.xlsx,9 - Net Assets 2025,C14,266000.00,266000.00
+financial-statements/2025/Tuguegarao-City/Tuguegarao-City-FS-2025.xlsx,9 - Net Assets 2025,C15,3394511042.35,3394511042.35
+financial-statements/2018/Abulug/Abulug-Financial-Statements-2018.xlsx,Performance,D20,44056218.69,44056218.69
+financial-statements/2019/Abulug/Abulug-Financial-Statements-2019.xlsx,Performance,F20,44055261.39,44055261.39
+financial-statements/2024/Alcala/Alcala-FS-2024.xlsx,Position,G14,1574942.57,1574942.57
+financial-statements/2024/Alcala/Alcala-FS-2024.xlsx,Position,G12,25827515.70,25827515.70
+financial-statements/2024/Alcala/Alcala-FS-2024.xlsx,Position,G25,257517.70,257517.70
+financial-statements/2024/Alcala/Alcala-FS-2024.xlsx,Position,G32,3386380.37,3386380.37
+financial-statements/2021/Amulung/Amulung-Financial-Statements-2021.xlsx,SFPerformance,D20,33398409.89,33398409.89
+financial-statements/2024/Amulung/Amulung-Financial-Statements-2024.xlsx,SFPosition,D26,28882291.56,28882291.56
+financial-statements/2024/Amulung/Amulung-Financial-Statements-2024.xlsx,SFPosition,D27,331640.64,331640.64
+financial-statements/2025/Amulung/Amulung-FS-2025.xlsx,SFPosition,F26,28882291.57,28882291.57
+financial-statements/2025/Amulung/Amulung-FS-2025.xlsx,SFPosition,F27,331640.65,331640.65
+financial-statements/2016/Gonzaga/Gonzaga-Financial-Statements-2016.xlsx,Financial Position,H8,96216605.97,96216605.97
+financial-statements/2016/Gonzaga/Gonzaga-Financial-Statements-2016.xlsx,Financial Position,H10,323451.14,323451.14
+financial-statements/2016/Gonzaga/Gonzaga-Financial-Statements-2016.xlsx,Financial Position,H14,57977059.95,57977059.95
+financial-statements/2016/Gonzaga/Gonzaga-Financial-Statements-2016.xlsx,Financial Position,H15,131033600.94,131033600.94
+financial-statements/2016/Gonzaga/Gonzaga-Financial-Statements-2016.xlsx,Financial Position,H9,26993340.92,26993340.92
+financial-statements/2019/Lal-Lo/Lal-Lo-Financial-Statements-2019.xlsx,Performance,D15,84521.31,84521.31
+financial-statements/2019/Lal-Lo/Lal-Lo-Financial-Statements-2019.xlsx,Performance,D21,27224161.99,27224161.99
+financial-statements/2022/Santa-Praxedes/Santa-Praxedes-Financial-Statements-2022.xlsx,Position,D31,13561526.36,13561526.36
+financial-statements/2022/Santa-Praxedes/Santa-Praxedes-Financial-Statements-2022.xlsx,Performance,D21,7581289.90,7581289.90
+financial-statements/2023/Santa-Praxedes/Santa-Praxedes-Financial-Statements-2023.xlsx,Position,F31,13561526.37,13561526.37
+financial-statements/2023/Santa-Praxedes/Santa-Praxedes-Financial-Statements-2023.xlsx,Performance,F21,7581289.91,7581289.91
+financial-statements/2016/Santa-Teresita/Santa-Teresita-Financial-Statements-2016.xlsx,Performance,E20,32617958.39,32617958.39
+financial-statements/2025/Sto.-Nino/Sto.-Nino-FS-2025.xlsx,Statement of Fin. Performance,G13,271.61,271.61
+financial-statements/2025/Sto.-Nino/Sto.-Nino-FS-2025.xlsx,Statement of Fin. Performance,G11,1845980.00,1845980.00
+financial-statements/2025/Sto.-Nino/Sto.-Nino-FS-2025.xlsx,Statement of Fin. Performance,G12,7961237.20,7961237.20
+financial-statements/2025/Sto.-Nino/Sto.-Nino-FS-2025.xlsx,Statement of Fin. Performance,G10,242120818.00,242120818.00
+financial-statements/2025/Sto.-Nino/Sto.-Nino-FS-2025.xlsx,Statement of Fin. Performance,G9,2627772.13,2627772.13
+financial-statements/2025/Sto.-Nino/Sto.-Nino-FS-2025.xlsx,Statement of Fin. Performance,G18,93152223.83,93152223.83
+financial-statements/2025/Sto.-Nino/Sto.-Nino-FS-2025.xlsx,Statement of Fin. Performance,G17,88373092.55,88373092.55
+financial-statements/2024/Santo-Niño/Santo-Niño-Financial-Statements-2024.xlsx,Statement of Fin. Performance,E14,5470415.73,5470415.73
+financial-statements/2024/Santo-Niño/Santo-Niño-Financial-Statements-2024.xlsx,Statement of Fin. Performance,E10,242120818.00,242120818.00
+financial-statements/2024/Santo-Niño/Santo-Niño-Financial-Statements-2024.xlsx,Statement of Fin. Performance,E9,2649566.93,2649566.93
+financial-statements/2024/Santo-Niño/Santo-Niño-Financial-Statements-2024.xlsx,Statement of Fin. Performance,E17,683506.96,683506.96
+financial-statements/2024/Santo-Niño/Santo-Niño-Financial-Statements-2024.xlsx,Statement of Fin. Performance,E15,1845980.00,1845980.00
+financial-statements/2024/Santo-Niño/Santo-Niño-Financial-Statements-2024.xlsx,Statement of Fin. Performance,E12,1122371.59,1122371.59
+financial-statements/2024/Santo-Niño/Santo-Niño-Financial-Statements-2024.xlsx,Statement of Fin. Performance,E13,685214.53,685214.53
+financial-statements/2024/Santo-Niño/Santo-Niño-Financial-Statements-2024.xlsx,Statement of Fin. Performance,E22,93174018.63,93174018.63
+financial-statements/2024/Santo-Niño/Santo-Niño-Financial-Statements-2024.xlsx,Statement of Fin. Performance,E21,88373092.55,88373092.55
+financial-statements/2024/Solana/Solana-Financial-Statements-2024.xlsx,4 Consolidated Fin Pos,E12,183417230.92,183417230.92
+financial-statements/2024/Solana/Solana-Financial-Statements-2024.xlsx,4 Consolidated Fin Pos,E28,12968616.81,12968616.81
+financial-statements/2025/Solana/Solana-FS-2025.xlsx,Consolidated Fin Pos,H12,170448614.11,170448614.11
+financial-statements/2024/Tuao/Tuao-Financial-Statements-2024.xlsx,Statement of Fin. Position,G16,513741127.21,513741127.21
+financial-statements/2024/Tuao/Tuao-Financial-Statements-2024.xlsx,Statement of Fin. Position,G24,37754892.18,37754892.18
+financial-statements/2024/Tuao/Tuao-Financial-Statements-2024.xlsx,Statement of Fin. Position,G25,31462006.32,31462006.32
+financial-statements/2024/Tuao/Tuao-Financial-Statements-2024.xlsx,Statement of Fin. Position,G26,179653.37,179653.37
+financial-statements/2024/Tuao/Tuao-Financial-Statements-2024.xlsx,Statement of Fin. Performance,E19,160096604.20,160096604.20
+financial-statements/2025/Tuao/Tuao-FS-2025.xlsx,Statement of Fin. Position,H16,513741127.22,513741127.22
+financial-statements/2025/Tuao/Tuao-FS-2025.xlsx,Statement of Fin. Position,H24,37754892.19,37754892.19
+financial-statements/2025/Tuao/Tuao-FS-2025.xlsx,Statement of Fin. Position,H25,13673179.45,13673179.45
+financial-statements/2025/Tuao/Tuao-FS-2025.xlsx,Statement of Fin. Position,H26,17968480.24,17968480.24
+financial-statements/2025/Tuao/Tuao-FS-2025.xlsx,Statement of Fin. Performance,G18,151950994.20,151950994.20
+financial-statements/2015/Tuguegarao-City/Tuguegarao-City-Financial-Statements-2015.xlsx,Financial Performance,D16,200423027.88,200423027.88
+financial-statements/2016/Tuguegarao-City/Tuguegarao-City-Financial-Statements-2016.xlsx,Financial Performance,G18,176100226.24,176100226.24
+financial-statements/2020/Tuguegarao-City/Tuguegarao-City-Financial-Statements-2020.xlsx,Financial Position,E9,737626351.64,737626351.64
+financial-statements/2020/Tuguegarao-City/Tuguegarao-City-Financial-Statements-2020.xlsx,Financial Position,E16,506696443.58,506696443.58
+financial-statements/2020/Tuguegarao-City/Tuguegarao-City-Financial-Statements-2020.xlsx,Financial Position,E17,2351434311.33,2351434311.33
+financial-statements/2020/Tuguegarao-City/Tuguegarao-City-Financial-Statements-2020.xlsx,Financial Position,E10,77807978.62,77807978.62
+financial-statements/2020/Tuguegarao-City/Tuguegarao-City-Financial-Statements-2020.xlsx,Financial Position,E26,51354749.41,51354749.41

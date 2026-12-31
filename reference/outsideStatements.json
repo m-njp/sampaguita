@@ -1,0 +1,2943 @@
+[
+ {
+  "id": "Msunduzi|position",
+  "role": "position",
+  "group": "Msunduzi",
+  "fold": 0,
+  "url": "https://lg.treasury.gov.za/supportingdocs/KZN225/KZN225_Financial%20Statement%20Audited_2023_Y_20240219T124907Z_mbalenhle_khubone.pdf",
+  "page": 7,
+  "lines": [
+   {
+    "id": "Msunduzi|position|0",
+    "caption": "Assets",
+    "amount": false,
+    "level": "heading",
+    "section": "assets",
+    "allowed": null,
+    "label": null
+   },
+   {
+    "id": "Msunduzi|position|1",
+    "caption": "Current Assets",
+    "amount": false,
+    "level": "heading",
+    "section": "assets",
+    "allowed": null,
+    "label": null
+   },
+   {
+    "id": "Msunduzi|position|2",
+    "caption": "Inventories",
+    "amount": true,
+    "level": "leaf",
+    "section": "assets",
+    "allowed": [
+     "cash",
+     "receivable",
+     "inventories",
+     "current_assets",
+     "ppe",
+     "noncurrent_assets",
+     "assets",
+     "none"
+    ],
+    "label": "inventories"
+   },
+   {
+    "id": "Msunduzi|position|3",
+    "caption": "Short term investment",
+    "amount": true,
+    "level": "leaf",
+    "section": "assets",
+    "allowed": [
+     "cash",
+     "receivable",
+     "inventories",
+     "current_assets",
+     "ppe",
+     "noncurrent_assets",
+     "assets",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Msunduzi|position|4",
+    "caption": "Other debtors",
+    "amount": true,
+    "level": "leaf",
+    "section": "assets",
+    "allowed": [
+     "cash",
+     "receivable",
+     "inventories",
+     "current_assets",
+     "ppe",
+     "noncurrent_assets",
+     "assets",
+     "none"
+    ],
+    "label": null
+   },
+   {
+    "id": "Msunduzi|position|5",
+    "caption": "Statutory receivables",
+    "amount": true,
+    "level": "leaf",
+    "section": "assets",
+    "allowed": [
+     "cash",
+     "receivable",
+     "inventories",
+     "current_assets",
+     "ppe",
+     "noncurrent_assets",
+     "assets",
+     "none"
+    ],
+    "label": null
+   },
+   {
+    "id": "Msunduzi|position|6",
+    "caption": "Consumer debtors",
+    "amount": true,
+    "level": "leaf",
+    "section": "assets",
+    "allowed": [
+     "cash",
+     "receivable",
+     "inventories",
+     "current_assets",
+     "ppe",
+     "noncurrent_assets",
+     "assets",
+     "none"
+    ],
+    "label": null
+   },
+   {
+    "id": "Msunduzi|position|7",
+    "caption": "Cash and cash equivalents",
+    "amount": true,
+    "level": "leaf",
+    "section": "assets",
+    "allowed": [
+     "cash",
+     "receivable",
+     "inventories",
+     "current_assets",
+     "ppe",
+     "noncurrent_assets",
+     "assets",
+     "none"
+    ],
+    "label": "cash"
+   },
+   {
+    "id": "Msunduzi|position|8",
+    "caption": "Non-Current Assets",
+    "amount": false,
+    "level": "heading",
+    "section": "assets",
+    "allowed": null,
+    "label": null
+   },
+   {
+    "id": "Msunduzi|position|9",
+    "caption": "Agricultural assets",
+    "amount": true,
+    "level": "leaf",
+    "section": "assets",
+    "allowed": [
+     "cash",
+     "receivable",
+     "inventories",
+     "current_assets",
+     "ppe",
+     "noncurrent_assets",
+     "assets",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Msunduzi|position|10",
+    "caption": "Living resources",
+    "amount": true,
+    "level": "leaf",
+    "section": "assets",
+    "allowed": [
+     "cash",
+     "receivable",
+     "inventories",
+     "current_assets",
+     "ppe",
+     "noncurrent_assets",
+     "assets",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Msunduzi|position|11",
+    "caption": "Heritage assets",
+    "amount": true,
+    "level": "leaf",
+    "section": "assets",
+    "allowed": [
+     "cash",
+     "receivable",
+     "inventories",
+     "current_assets",
+     "ppe",
+     "noncurrent_assets",
+     "assets",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Msunduzi|position|12",
+    "caption": "Intangible assets",
+    "amount": true,
+    "level": "leaf",
+    "section": "assets",
+    "allowed": [
+     "cash",
+     "receivable",
+     "inventories",
+     "current_assets",
+     "ppe",
+     "noncurrent_assets",
+     "assets",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Msunduzi|position|13",
+    "caption": "Investment property",
+    "amount": true,
+    "level": "leaf",
+    "section": "assets",
+    "allowed": [
+     "cash",
+     "receivable",
+     "inventories",
+     "current_assets",
+     "ppe",
+     "noncurrent_assets",
+     "assets",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Msunduzi|position|14",
+    "caption": "Property, plant and equipment",
+    "amount": true,
+    "level": "leaf",
+    "section": "assets",
+    "allowed": [
+     "cash",
+     "receivable",
+     "inventories",
+     "current_assets",
+     "ppe",
+     "noncurrent_assets",
+     "assets",
+     "none"
+    ],
+    "label": "ppe"
+   },
+   {
+    "id": "Msunduzi|position|15",
+    "caption": "Total Assets",
+    "amount": true,
+    "level": "total, 3 children",
+    "section": "assets",
+    "allowed": [
+     "cash",
+     "receivable",
+     "inventories",
+     "current_assets",
+     "ppe",
+     "noncurrent_assets",
+     "assets",
+     "none"
+    ],
+    "label": "assets"
+   },
+   {
+    "id": "Msunduzi|position|16",
+    "caption": "Liabilities",
+    "amount": false,
+    "level": "heading",
+    "section": "liabilities",
+    "allowed": null,
+    "label": null
+   },
+   {
+    "id": "Msunduzi|position|17",
+    "caption": "Current Liabilities",
+    "amount": false,
+    "level": "heading",
+    "section": "liabilities",
+    "allowed": null,
+    "label": null
+   },
+   {
+    "id": "Msunduzi|position|18",
+    "caption": "Consumer deposits",
+    "amount": true,
+    "level": "leaf",
+    "section": "liabilities",
+    "allowed": [
+     "trust_liabilities",
+     "current_liabilities",
+     "noncurrent_liabilities",
+     "liabilities",
+     "none"
+    ],
+    "label": null
+   },
+   {
+    "id": "Msunduzi|position|19",
+    "caption": "Other financial liabilities",
+    "amount": true,
+    "level": "leaf",
+    "section": "liabilities",
+    "allowed": [
+     "trust_liabilities",
+     "current_liabilities",
+     "noncurrent_liabilities",
+     "liabilities",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Msunduzi|position|20",
+    "caption": "Transfers payable (non-exchange)",
+    "amount": true,
+    "level": "leaf",
+    "section": "liabilities",
+    "allowed": [
+     "trust_liabilities",
+     "current_liabilities",
+     "noncurrent_liabilities",
+     "liabilities",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Msunduzi|position|21",
+    "caption": "Payables from exchange transactions",
+    "amount": true,
+    "level": "leaf",
+    "section": "liabilities",
+    "allowed": [
+     "trust_liabilities",
+     "current_liabilities",
+     "noncurrent_liabilities",
+     "liabilities",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Msunduzi|position|22",
+    "caption": "Provisions",
+    "amount": true,
+    "level": "leaf",
+    "section": "liabilities",
+    "allowed": [
+     "trust_liabilities",
+     "current_liabilities",
+     "noncurrent_liabilities",
+     "liabilities",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Msunduzi|position|23",
+    "caption": "Employee benefit obligation",
+    "amount": true,
+    "level": "leaf",
+    "section": "liabilities",
+    "allowed": [
+     "trust_liabilities",
+     "current_liabilities",
+     "noncurrent_liabilities",
+     "liabilities",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Msunduzi|position|24",
+    "caption": "Unspent conditional grants and receipts",
+    "amount": true,
+    "level": "leaf",
+    "section": "liabilities",
+    "allowed": [
+     "trust_liabilities",
+     "current_liabilities",
+     "noncurrent_liabilities",
+     "liabilities",
+     "none"
+    ],
+    "label": null
+   },
+   {
+    "id": "Msunduzi|position|25",
+    "caption": "VAT payable",
+    "amount": true,
+    "level": "leaf",
+    "section": "liabilities",
+    "allowed": [
+     "trust_liabilities",
+     "current_liabilities",
+     "noncurrent_liabilities",
+     "liabilities",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Msunduzi|position|26",
+    "caption": "Non-Current Liabilities",
+    "amount": false,
+    "level": "heading",
+    "section": "liabilities",
+    "allowed": null,
+    "label": null
+   },
+   {
+    "id": "Msunduzi|position|27",
+    "caption": "Other financial liabilities",
+    "amount": true,
+    "level": "leaf",
+    "section": "liabilities",
+    "allowed": [
+     "trust_liabilities",
+     "current_liabilities",
+     "noncurrent_liabilities",
+     "liabilities",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Msunduzi|position|28",
+    "caption": "Employee benefit obligation",
+    "amount": true,
+    "level": "leaf",
+    "section": "liabilities",
+    "allowed": [
+     "trust_liabilities",
+     "current_liabilities",
+     "noncurrent_liabilities",
+     "liabilities",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Msunduzi|position|29",
+    "caption": "Provisions",
+    "amount": true,
+    "level": "leaf",
+    "section": "liabilities",
+    "allowed": [
+     "trust_liabilities",
+     "current_liabilities",
+     "noncurrent_liabilities",
+     "liabilities",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Msunduzi|position|30",
+    "caption": "Total Liabilities",
+    "amount": true,
+    "level": "total, 3 children",
+    "section": "liabilities",
+    "allowed": [
+     "trust_liabilities",
+     "current_liabilities",
+     "noncurrent_liabilities",
+     "liabilities",
+     "none"
+    ],
+    "label": "liabilities"
+   },
+   {
+    "id": "Msunduzi|position|31",
+    "caption": "Net Assets",
+    "amount": true,
+    "level": "leaf",
+    "section": "equity",
+    "allowed": [
+     "equity",
+     "none"
+    ],
+    "label": null
+   },
+   {
+    "id": "Msunduzi|position|32",
+    "caption": "Accumulated surplus",
+    "amount": true,
+    "level": "leaf",
+    "section": "equity",
+    "allowed": [
+     "equity",
+     "none"
+    ],
+    "label": null
+   },
+   {
+    "id": "Msunduzi|position|33",
+    "caption": "Capital replacement reserve",
+    "amount": true,
+    "level": "leaf",
+    "section": "equity",
+    "allowed": [
+     "equity",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Msunduzi|position|34",
+    "caption": "Housing development fund",
+    "amount": true,
+    "level": "leaf",
+    "section": "equity",
+    "allowed": [
+     "equity",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Msunduzi|position|35",
+    "caption": "Revaluation reserve",
+    "amount": true,
+    "level": "leaf",
+    "section": "equity",
+    "allowed": [
+     "equity",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Msunduzi|position|36",
+    "caption": "Total Net Assets",
+    "amount": true,
+    "level": "total, 3 children",
+    "section": "equity",
+    "allowed": [
+     "equity",
+     "none"
+    ],
+    "label": "equity"
+   }
+  ]
+ },
+ {
+  "id": "Msunduzi|performance",
+  "role": "performance",
+  "group": "Msunduzi",
+  "fold": 0,
+  "url": "https://lg.treasury.gov.za/supportingdocs/KZN225/KZN225_Financial%20Statement%20Audited_2023_Y_20240219T124907Z_mbalenhle_khubone.pdf",
+  "page": 8,
+  "lines": [
+   {
+    "id": "Msunduzi|performance|0",
+    "caption": "Revenue",
+    "amount": false,
+    "level": "heading",
+    "section": "revenue",
+    "allowed": null,
+    "label": null
+   },
+   {
+    "id": "Msunduzi|performance|1",
+    "caption": "Revenue from exchange transactions",
+    "amount": false,
+    "level": "heading",
+    "section": "revenue",
+    "allowed": null,
+    "label": null
+   },
+   {
+    "id": "Msunduzi|performance|2",
+    "caption": "Agency services",
+    "amount": true,
+    "level": "leaf",
+    "section": "revenue",
+    "allowed": [
+     "tax",
+     "revenue",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Msunduzi|performance|3",
+    "caption": "Interest - consumer debtors and receivables",
+    "amount": true,
+    "level": "leaf",
+    "section": "revenue",
+    "allowed": [
+     "tax",
+     "revenue",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Msunduzi|performance|4",
+    "caption": "Interest received - bank, call and investment accounts",
+    "amount": true,
+    "level": "leaf",
+    "section": "revenue",
+    "allowed": [
+     "tax",
+     "revenue",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Msunduzi|performance|5",
+    "caption": "Licences and permits",
+    "amount": true,
+    "level": "leaf",
+    "section": "revenue",
+    "allowed": [
+     "tax",
+     "revenue",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Msunduzi|performance|6",
+    "caption": "Operational revenue",
+    "amount": true,
+    "level": "leaf",
+    "section": "revenue",
+    "allowed": [
+     "tax",
+     "revenue",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Msunduzi|performance|7",
+    "caption": "Rental of facilities and equipment",
+    "amount": true,
+    "level": "leaf",
+    "section": "revenue",
+    "allowed": [
+     "tax",
+     "revenue",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Msunduzi|performance|8",
+    "caption": "Rendering of services",
+    "amount": true,
+    "level": "leaf",
+    "section": "revenue",
+    "allowed": [
+     "tax",
+     "revenue",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Msunduzi|performance|9",
+    "caption": "Sale of goods",
+    "amount": true,
+    "level": "leaf",
+    "section": "revenue",
+    "allowed": [
+     "tax",
+     "revenue",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Msunduzi|performance|10",
+    "caption": "Service charges",
+    "amount": true,
+    "level": "leaf",
+    "section": "revenue",
+    "allowed": [
+     "tax",
+     "revenue",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Msunduzi|performance|11",
+    "caption": "Total revenue from exchange transactions",
+    "amount": true,
+    "level": "leaf",
+    "section": "revenue",
+    "allowed": [
+     "tax",
+     "revenue",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Msunduzi|performance|12",
+    "caption": "Revenue from non-exchange transactions",
+    "amount": false,
+    "level": "heading",
+    "section": "revenue",
+    "allowed": null,
+    "label": null
+   },
+   {
+    "id": "Msunduzi|performance|13",
+    "caption": "Taxation revenue",
+    "amount": false,
+    "level": "heading",
+    "section": "revenue",
+    "allowed": null,
+    "label": null
+   },
+   {
+    "id": "Msunduzi|performance|14",
+    "caption": "Property rates",
+    "amount": true,
+    "level": "leaf",
+    "section": "revenue",
+    "allowed": [
+     "tax",
+     "revenue",
+     "none"
+    ],
+    "label": "tax"
+   },
+   {
+    "id": "Msunduzi|performance|15",
+    "caption": "Interest from non-exchange receivables",
+    "amount": true,
+    "level": "leaf",
+    "section": "revenue",
+    "allowed": [
+     "tax",
+     "revenue",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Msunduzi|performance|16",
+    "caption": "Transfer revenue",
+    "amount": false,
+    "level": "heading",
+    "section": "revenue",
+    "allowed": null,
+    "label": null
+   },
+   {
+    "id": "Msunduzi|performance|17",
+    "caption": "Fines, penalties and forfeits",
+    "amount": true,
+    "level": "leaf",
+    "section": "revenue",
+    "allowed": [
+     "tax",
+     "revenue",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Msunduzi|performance|18",
+    "caption": "Government grants and subsidies",
+    "amount": true,
+    "level": "leaf",
+    "section": "revenue",
+    "allowed": [
+     "tax",
+     "revenue",
+     "none"
+    ],
+    "label": null
+   },
+   {
+    "id": "Msunduzi|performance|19",
+    "caption": "Other transfers",
+    "amount": true,
+    "level": "leaf",
+    "section": "revenue",
+    "allowed": [
+     "tax",
+     "revenue",
+     "none"
+    ],
+    "label": null
+   },
+   {
+    "id": "Msunduzi|performance|20",
+    "caption": "Total revenue from non-exchange transactions",
+    "amount": true,
+    "level": "leaf",
+    "section": "revenue",
+    "allowed": [
+     "tax",
+     "revenue",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Msunduzi|performance|21",
+    "caption": "Total revenue",
+    "amount": true,
+    "level": "total, 3 children",
+    "section": "revenue",
+    "allowed": [
+     "tax",
+     "revenue",
+     "none"
+    ],
+    "label": "revenue"
+   },
+   {
+    "id": "Msunduzi|performance|22",
+    "caption": "Expenditure",
+    "amount": false,
+    "level": "heading",
+    "section": "expenses",
+    "allowed": null,
+    "label": null
+   },
+   {
+    "id": "Msunduzi|performance|23",
+    "caption": "Bad debts written off",
+    "amount": true,
+    "level": "leaf",
+    "section": "expenses",
+    "allowed": [
+     "personnel",
+     "mooe",
+     "financial_expenses",
+     "noncash_expenses",
+     "expense",
+     "none"
+    ],
+    "label": null
+   },
+   {
+    "id": "Msunduzi|performance|24",
+    "caption": "Bulk purchases",
+    "amount": true,
+    "level": "leaf",
+    "section": "expenses",
+    "allowed": [
+     "personnel",
+     "mooe",
+     "financial_expenses",
+     "noncash_expenses",
+     "expense",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Msunduzi|performance|25",
+    "caption": "Debt impairment",
+    "amount": true,
+    "level": "leaf",
+    "section": "expenses",
+    "allowed": [
+     "personnel",
+     "mooe",
+     "financial_expenses",
+     "noncash_expenses",
+     "expense",
+     "none"
+    ],
+    "label": null
+   },
+   {
+    "id": "Msunduzi|performance|26",
+    "caption": "Depreciation and amortisation",
+    "amount": true,
+    "level": "leaf",
+    "section": "expenses",
+    "allowed": [
+     "personnel",
+     "mooe",
+     "financial_expenses",
+     "noncash_expenses",
+     "expense",
+     "none"
+    ],
+    "label": "noncash_expenses"
+   },
+   {
+    "id": "Msunduzi|performance|27",
+    "caption": "Employee related costs",
+    "amount": true,
+    "level": "leaf",
+    "section": "expenses",
+    "allowed": [
+     "personnel",
+     "mooe",
+     "financial_expenses",
+     "noncash_expenses",
+     "expense",
+     "none"
+    ],
+    "label": "personnel"
+   },
+   {
+    "id": "Msunduzi|performance|28",
+    "caption": "Finance costs",
+    "amount": true,
+    "level": "leaf",
+    "section": "expenses",
+    "allowed": [
+     "personnel",
+     "mooe",
+     "financial_expenses",
+     "noncash_expenses",
+     "expense",
+     "none"
+    ],
+    "label": "financial_expenses"
+   },
+   {
+    "id": "Msunduzi|performance|29",
+    "caption": "General expenses",
+    "amount": true,
+    "level": "leaf",
+    "section": "expenses",
+    "allowed": [
+     "personnel",
+     "mooe",
+     "financial_expenses",
+     "noncash_expenses",
+     "expense",
+     "none"
+    ],
+    "label": "mooe"
+   },
+   {
+    "id": "Msunduzi|performance|30",
+    "caption": "Inventory consumed",
+    "amount": true,
+    "level": "leaf",
+    "section": "expenses",
+    "allowed": [
+     "personnel",
+     "mooe",
+     "financial_expenses",
+     "noncash_expenses",
+     "expense",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Msunduzi|performance|31",
+    "caption": "Operational costs",
+    "amount": true,
+    "level": "leaf",
+    "section": "expenses",
+    "allowed": [
+     "personnel",
+     "mooe",
+     "financial_expenses",
+     "noncash_expenses",
+     "expense",
+     "none"
+    ],
+    "label": null
+   },
+   {
+    "id": "Msunduzi|performance|32",
+    "caption": "Operating leases",
+    "amount": true,
+    "level": "leaf",
+    "section": "expenses",
+    "allowed": [
+     "personnel",
+     "mooe",
+     "financial_expenses",
+     "noncash_expenses",
+     "expense",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Msunduzi|performance|33",
+    "caption": "Remuneration of councillors",
+    "amount": true,
+    "level": "leaf",
+    "section": "expenses",
+    "allowed": [
+     "personnel",
+     "mooe",
+     "financial_expenses",
+     "noncash_expenses",
+     "expense",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Msunduzi|performance|34",
+    "caption": "Transfers and subsidies",
+    "amount": true,
+    "level": "leaf",
+    "section": "expenses",
+    "allowed": [
+     "personnel",
+     "mooe",
+     "financial_expenses",
+     "noncash_expenses",
+     "expense",
+     "none"
+    ],
+    "label": null
+   },
+   {
+    "id": "Msunduzi|performance|35",
+    "caption": "Total expenditure",
+    "amount": true,
+    "level": "total, 3 children",
+    "section": "expenses",
+    "allowed": [
+     "personnel",
+     "mooe",
+     "financial_expenses",
+     "noncash_expenses",
+     "expense",
+     "none"
+    ],
+    "label": "expense"
+   },
+   {
+    "id": "Msunduzi|performance|36",
+    "caption": "Operating surplus (deficit)",
+    "amount": true,
+    "level": "leaf",
+    "section": null,
+    "allowed": [
+     "transfer_in",
+     "transfer_out",
+     "surplus",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Msunduzi|performance|37",
+    "caption": "Actuarial gains",
+    "amount": true,
+    "level": "leaf",
+    "section": null,
+    "allowed": [
+     "transfer_in",
+     "transfer_out",
+     "surplus",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Msunduzi|performance|38",
+    "caption": "Fair value adjustments on investment property",
+    "amount": true,
+    "level": "leaf",
+    "section": null,
+    "allowed": [
+     "transfer_in",
+     "transfer_out",
+     "surplus",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Msunduzi|performance|39",
+    "caption": "Fair value on agricultural assets",
+    "amount": true,
+    "level": "leaf",
+    "section": null,
+    "allowed": [
+     "transfer_in",
+     "transfer_out",
+     "surplus",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Msunduzi|performance|40",
+    "caption": "Gains on disposal of assets",
+    "amount": true,
+    "level": "leaf",
+    "section": null,
+    "allowed": [
+     "transfer_in",
+     "transfer_out",
+     "surplus",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Msunduzi|performance|41",
+    "caption": "Impairment loss",
+    "amount": true,
+    "level": "leaf",
+    "section": null,
+    "allowed": [
+     "transfer_in",
+     "transfer_out",
+     "surplus",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Msunduzi|performance|42",
+    "caption": "Inventory losses",
+    "amount": true,
+    "level": "leaf",
+    "section": null,
+    "allowed": [
+     "transfer_in",
+     "transfer_out",
+     "surplus",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Msunduzi|performance|43",
+    "caption": "Surplus (deficit) for the year",
+    "amount": true,
+    "level": "leaf",
+    "section": null,
+    "allowed": [
+     "transfer_in",
+     "transfer_out",
+     "surplus",
+     "none"
+    ],
+    "label": "surplus"
+   }
+  ]
+ },
+ {
+  "id": "Hessequa|position",
+  "role": "position",
+  "group": "Hessequa",
+  "fold": 0,
+  "url": "https://lg.treasury.gov.za/supportingdocs/WC042/WC042_Financial%20Statement%20Audited_2023_Y_20240403T150838Z_liezel.pdf",
+  "page": 6,
+  "lines": [
+   {
+    "id": "Hessequa|position|0",
+    "caption": "ASSETS",
+    "amount": false,
+    "level": "heading",
+    "section": "assets",
+    "allowed": null,
+    "label": null
+   },
+   {
+    "id": "Hessequa|position|1",
+    "caption": "Current Assets",
+    "amount": true,
+    "level": "total, 3 children",
+    "section": "assets",
+    "allowed": [
+     "cash",
+     "receivable",
+     "inventories",
+     "current_assets",
+     "ppe",
+     "noncurrent_assets",
+     "assets",
+     "none"
+    ],
+    "label": "current_assets"
+   },
+   {
+    "id": "Hessequa|position|2",
+    "caption": "Inventories",
+    "amount": true,
+    "level": "leaf",
+    "section": "assets",
+    "allowed": [
+     "cash",
+     "receivable",
+     "inventories",
+     "current_assets",
+     "ppe",
+     "noncurrent_assets",
+     "assets",
+     "none"
+    ],
+    "label": "inventories"
+   },
+   {
+    "id": "Hessequa|position|3",
+    "caption": "Receivables from Exchange Transactions",
+    "amount": true,
+    "level": "leaf",
+    "section": "assets",
+    "allowed": [
+     "cash",
+     "receivable",
+     "inventories",
+     "current_assets",
+     "ppe",
+     "noncurrent_assets",
+     "assets",
+     "none"
+    ],
+    "label": null
+   },
+   {
+    "id": "Hessequa|position|4",
+    "caption": "Statutory Receivables from Non-Exchange Transactions",
+    "amount": true,
+    "level": "leaf",
+    "section": "assets",
+    "allowed": [
+     "cash",
+     "receivable",
+     "inventories",
+     "current_assets",
+     "ppe",
+     "noncurrent_assets",
+     "assets",
+     "none"
+    ],
+    "label": null
+   },
+   {
+    "id": "Hessequa|position|5",
+    "caption": "Cash and Cash Equivalents",
+    "amount": true,
+    "level": "leaf",
+    "section": "assets",
+    "allowed": [
+     "cash",
+     "receivable",
+     "inventories",
+     "current_assets",
+     "ppe",
+     "noncurrent_assets",
+     "assets",
+     "none"
+    ],
+    "label": "cash"
+   },
+   {
+    "id": "Hessequa|position|6",
+    "caption": "Call Investment Deposits",
+    "amount": true,
+    "level": "leaf",
+    "section": "assets",
+    "allowed": [
+     "cash",
+     "receivable",
+     "inventories",
+     "current_assets",
+     "ppe",
+     "noncurrent_assets",
+     "assets",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Hessequa|position|7",
+    "caption": "Lease Receivables",
+    "amount": true,
+    "level": "leaf",
+    "section": "assets",
+    "allowed": [
+     "cash",
+     "receivable",
+     "inventories",
+     "current_assets",
+     "ppe",
+     "noncurrent_assets",
+     "assets",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Hessequa|position|8",
+    "caption": "Non-Current Assets",
+    "amount": true,
+    "level": "total, 3 children",
+    "section": "assets",
+    "allowed": [
+     "cash",
+     "receivable",
+     "inventories",
+     "current_assets",
+     "ppe",
+     "noncurrent_assets",
+     "assets",
+     "none"
+    ],
+    "label": "noncurrent_assets"
+   },
+   {
+    "id": "Hessequa|position|9",
+    "caption": "Property, Plant and Equipment",
+    "amount": true,
+    "level": "leaf",
+    "section": "assets",
+    "allowed": [
+     "cash",
+     "receivable",
+     "inventories",
+     "current_assets",
+     "ppe",
+     "noncurrent_assets",
+     "assets",
+     "none"
+    ],
+    "label": "ppe"
+   },
+   {
+    "id": "Hessequa|position|10",
+    "caption": "Intangible Assets",
+    "amount": true,
+    "level": "leaf",
+    "section": "assets",
+    "allowed": [
+     "cash",
+     "receivable",
+     "inventories",
+     "current_assets",
+     "ppe",
+     "noncurrent_assets",
+     "assets",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Hessequa|position|11",
+    "caption": "Investment Property",
+    "amount": true,
+    "level": "leaf",
+    "section": "assets",
+    "allowed": [
+     "cash",
+     "receivable",
+     "inventories",
+     "current_assets",
+     "ppe",
+     "noncurrent_assets",
+     "assets",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Hessequa|position|12",
+    "caption": "Heritage Assets",
+    "amount": true,
+    "level": "leaf",
+    "section": "assets",
+    "allowed": [
+     "cash",
+     "receivable",
+     "inventories",
+     "current_assets",
+     "ppe",
+     "noncurrent_assets",
+     "assets",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Hessequa|position|13",
+    "caption": "Total Assets",
+    "amount": true,
+    "level": "total, 3 children",
+    "section": "assets",
+    "allowed": [
+     "cash",
+     "receivable",
+     "inventories",
+     "current_assets",
+     "ppe",
+     "noncurrent_assets",
+     "assets",
+     "none"
+    ],
+    "label": "assets"
+   },
+   {
+    "id": "Hessequa|position|14",
+    "caption": "LIABILITIES",
+    "amount": false,
+    "level": "heading",
+    "section": "liabilities",
+    "allowed": null,
+    "label": null
+   },
+   {
+    "id": "Hessequa|position|15",
+    "caption": "Current Liabilities",
+    "amount": true,
+    "level": "total, 3 children",
+    "section": "liabilities",
+    "allowed": [
+     "trust_liabilities",
+     "current_liabilities",
+     "noncurrent_liabilities",
+     "liabilities",
+     "none"
+    ],
+    "label": "current_liabilities"
+   },
+   {
+    "id": "Hessequa|position|16",
+    "caption": "Consumer Deposits",
+    "amount": true,
+    "level": "leaf",
+    "section": "liabilities",
+    "allowed": [
+     "trust_liabilities",
+     "current_liabilities",
+     "noncurrent_liabilities",
+     "liabilities",
+     "none"
+    ],
+    "label": null
+   },
+   {
+    "id": "Hessequa|position|17",
+    "caption": "Payables from Exchange Transactions",
+    "amount": true,
+    "level": "leaf",
+    "section": "liabilities",
+    "allowed": [
+     "trust_liabilities",
+     "current_liabilities",
+     "noncurrent_liabilities",
+     "liabilities",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Hessequa|position|18",
+    "caption": "Unspent Conditional Grants and Receipts",
+    "amount": true,
+    "level": "leaf",
+    "section": "liabilities",
+    "allowed": [
+     "trust_liabilities",
+     "current_liabilities",
+     "noncurrent_liabilities",
+     "liabilities",
+     "none"
+    ],
+    "label": null
+   },
+   {
+    "id": "Hessequa|position|19",
+    "caption": "VAT Payable",
+    "amount": true,
+    "level": "leaf",
+    "section": "liabilities",
+    "allowed": [
+     "trust_liabilities",
+     "current_liabilities",
+     "noncurrent_liabilities",
+     "liabilities",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Hessequa|position|20",
+    "caption": "Lease Payables",
+    "amount": true,
+    "level": "leaf",
+    "section": "liabilities",
+    "allowed": [
+     "trust_liabilities",
+     "current_liabilities",
+     "noncurrent_liabilities",
+     "liabilities",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Hessequa|position|21",
+    "caption": "Borrowings",
+    "amount": true,
+    "level": "leaf",
+    "section": "liabilities",
+    "allowed": [
+     "trust_liabilities",
+     "current_liabilities",
+     "noncurrent_liabilities",
+     "liabilities",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Hessequa|position|22",
+    "caption": "Employee Benefit Liabilities",
+    "amount": true,
+    "level": "leaf",
+    "section": "liabilities",
+    "allowed": [
+     "trust_liabilities",
+     "current_liabilities",
+     "noncurrent_liabilities",
+     "liabilities",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Hessequa|position|23",
+    "caption": "Non-Current Liabilities",
+    "amount": true,
+    "level": "total, 3 children",
+    "section": "liabilities",
+    "allowed": [
+     "trust_liabilities",
+     "current_liabilities",
+     "noncurrent_liabilities",
+     "liabilities",
+     "none"
+    ],
+    "label": "noncurrent_liabilities"
+   },
+   {
+    "id": "Hessequa|position|24",
+    "caption": "Borrowings",
+    "amount": true,
+    "level": "leaf",
+    "section": "liabilities",
+    "allowed": [
+     "trust_liabilities",
+     "current_liabilities",
+     "noncurrent_liabilities",
+     "liabilities",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Hessequa|position|25",
+    "caption": "Employee Benefit Liabilities",
+    "amount": true,
+    "level": "leaf",
+    "section": "liabilities",
+    "allowed": [
+     "trust_liabilities",
+     "current_liabilities",
+     "noncurrent_liabilities",
+     "liabilities",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Hessequa|position|26",
+    "caption": "Provisions",
+    "amount": true,
+    "level": "leaf",
+    "section": "liabilities",
+    "allowed": [
+     "trust_liabilities",
+     "current_liabilities",
+     "noncurrent_liabilities",
+     "liabilities",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Hessequa|position|27",
+    "caption": "Total Liabilities",
+    "amount": true,
+    "level": "total, 3 children",
+    "section": "liabilities",
+    "allowed": [
+     "trust_liabilities",
+     "current_liabilities",
+     "noncurrent_liabilities",
+     "liabilities",
+     "none"
+    ],
+    "label": "liabilities"
+   },
+   {
+    "id": "Hessequa|position|28",
+    "caption": "Total Assets and Liabilities",
+    "amount": true,
+    "level": "leaf",
+    "section": null,
+    "allowed": [
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Hessequa|position|29",
+    "caption": "NET ASSETS",
+    "amount": true,
+    "level": "leaf",
+    "section": "equity",
+    "allowed": [
+     "equity",
+     "none"
+    ],
+    "label": null
+   },
+   {
+    "id": "Hessequa|position|30",
+    "caption": "Reserves",
+    "amount": true,
+    "level": "leaf",
+    "section": "equity",
+    "allowed": [
+     "equity",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Hessequa|position|31",
+    "caption": "Accumulated Surplus / (Deficit)",
+    "amount": true,
+    "level": "leaf",
+    "section": "equity",
+    "allowed": [
+     "equity",
+     "none"
+    ],
+    "label": null
+   },
+   {
+    "id": "Hessequa|position|32",
+    "caption": "Total Net Assets",
+    "amount": true,
+    "level": "total, 3 children",
+    "section": "equity",
+    "allowed": [
+     "equity",
+     "none"
+    ],
+    "label": "equity"
+   }
+  ]
+ },
+ {
+  "id": "Hessequa|performance",
+  "role": "performance",
+  "group": "Hessequa",
+  "fold": 0,
+  "url": "https://lg.treasury.gov.za/supportingdocs/WC042/WC042_Financial%20Statement%20Audited_2023_Y_20240403T150838Z_liezel.pdf",
+  "page": 7,
+  "lines": [
+   {
+    "id": "Hessequa|performance|0",
+    "caption": "REVENUE",
+    "amount": false,
+    "level": "heading",
+    "section": "revenue",
+    "allowed": null,
+    "label": null
+   },
+   {
+    "id": "Hessequa|performance|1",
+    "caption": "Revenue from Non-exchange Transactions",
+    "amount": true,
+    "level": "leaf",
+    "section": "revenue",
+    "allowed": [
+     "tax",
+     "revenue",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Hessequa|performance|2",
+    "caption": "Property Rates",
+    "amount": true,
+    "level": "leaf",
+    "section": "revenue",
+    "allowed": [
+     "tax",
+     "revenue",
+     "none"
+    ],
+    "label": "tax"
+   },
+   {
+    "id": "Hessequa|performance|3",
+    "caption": "Fines, Penalties and Forfeits",
+    "amount": true,
+    "level": "leaf",
+    "section": "revenue",
+    "allowed": [
+     "tax",
+     "revenue",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Hessequa|performance|4",
+    "caption": "Licences and Permits",
+    "amount": true,
+    "level": "leaf",
+    "section": "revenue",
+    "allowed": [
+     "tax",
+     "revenue",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Hessequa|performance|5",
+    "caption": "Transfers and Subsidies - Operating",
+    "amount": true,
+    "level": "leaf",
+    "section": "revenue",
+    "allowed": [
+     "tax",
+     "revenue",
+     "none"
+    ],
+    "label": null
+   },
+   {
+    "id": "Hessequa|performance|6",
+    "caption": "Service Charges (Availability Charges)",
+    "amount": true,
+    "level": "leaf",
+    "section": "revenue",
+    "allowed": [
+     "tax",
+     "revenue",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Hessequa|performance|7",
+    "caption": "Interest Earned - Non-exchange Receivables",
+    "amount": true,
+    "level": "leaf",
+    "section": "revenue",
+    "allowed": [
+     "tax",
+     "revenue",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Hessequa|performance|8",
+    "caption": "Revenue from Exchange Transactions",
+    "amount": true,
+    "level": "leaf",
+    "section": "revenue",
+    "allowed": [
+     "tax",
+     "revenue",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Hessequa|performance|9",
+    "caption": "Service Charges",
+    "amount": true,
+    "level": "leaf",
+    "section": "revenue",
+    "allowed": [
+     "tax",
+     "revenue",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Hessequa|performance|10",
+    "caption": "Sales of Goods and Rendering of Services",
+    "amount": true,
+    "level": "leaf",
+    "section": "revenue",
+    "allowed": [
+     "tax",
+     "revenue",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Hessequa|performance|11",
+    "caption": "Income from Agency Services",
+    "amount": true,
+    "level": "leaf",
+    "section": "revenue",
+    "allowed": [
+     "tax",
+     "revenue",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Hessequa|performance|12",
+    "caption": "Rental from Fixed Assets",
+    "amount": true,
+    "level": "leaf",
+    "section": "revenue",
+    "allowed": [
+     "tax",
+     "revenue",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Hessequa|performance|13",
+    "caption": "Interest, Dividends and Rent on Land Earned",
+    "amount": true,
+    "level": "leaf",
+    "section": "revenue",
+    "allowed": [
+     "tax",
+     "revenue",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Hessequa|performance|14",
+    "caption": "Operational Revenue",
+    "amount": true,
+    "level": "leaf",
+    "section": "revenue",
+    "allowed": [
+     "tax",
+     "revenue",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Hessequa|performance|15",
+    "caption": "Total Revenue",
+    "amount": true,
+    "level": "total, 3 children",
+    "section": "revenue",
+    "allowed": [
+     "tax",
+     "revenue",
+     "none"
+    ],
+    "label": "revenue"
+   },
+   {
+    "id": "Hessequa|performance|16",
+    "caption": "EXPENDITURE",
+    "amount": true,
+    "level": "leaf",
+    "section": "expenses",
+    "allowed": [
+     "personnel",
+     "mooe",
+     "financial_expenses",
+     "noncash_expenses",
+     "expense",
+     "none"
+    ],
+    "label": null
+   },
+   {
+    "id": "Hessequa|performance|17",
+    "caption": "Employee Related Costs",
+    "amount": true,
+    "level": "leaf",
+    "section": "expenses",
+    "allowed": [
+     "personnel",
+     "mooe",
+     "financial_expenses",
+     "noncash_expenses",
+     "expense",
+     "none"
+    ],
+    "label": "personnel"
+   },
+   {
+    "id": "Hessequa|performance|18",
+    "caption": "Remuneration of Councillors",
+    "amount": true,
+    "level": "leaf",
+    "section": "expenses",
+    "allowed": [
+     "personnel",
+     "mooe",
+     "financial_expenses",
+     "noncash_expenses",
+     "expense",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Hessequa|performance|19",
+    "caption": "Depreciation and Amortisation",
+    "amount": true,
+    "level": "leaf",
+    "section": "expenses",
+    "allowed": [
+     "personnel",
+     "mooe",
+     "financial_expenses",
+     "noncash_expenses",
+     "expense",
+     "none"
+    ],
+    "label": "noncash_expenses"
+   },
+   {
+    "id": "Hessequa|performance|20",
+    "caption": "Bad Debt Written-off",
+    "amount": true,
+    "level": "leaf",
+    "section": "expenses",
+    "allowed": [
+     "personnel",
+     "mooe",
+     "financial_expenses",
+     "noncash_expenses",
+     "expense",
+     "none"
+    ],
+    "label": null
+   },
+   {
+    "id": "Hessequa|performance|21",
+    "caption": "Impairment Losses - Receivables",
+    "amount": true,
+    "level": "leaf",
+    "section": "expenses",
+    "allowed": [
+     "personnel",
+     "mooe",
+     "financial_expenses",
+     "noncash_expenses",
+     "expense",
+     "none"
+    ],
+    "label": null
+   },
+   {
+    "id": "Hessequa|performance|22",
+    "caption": "Finance Cost",
+    "amount": true,
+    "level": "leaf",
+    "section": "expenses",
+    "allowed": [
+     "personnel",
+     "mooe",
+     "financial_expenses",
+     "noncash_expenses",
+     "expense",
+     "none"
+    ],
+    "label": "financial_expenses"
+   },
+   {
+    "id": "Hessequa|performance|23",
+    "caption": "Bulk Purchases",
+    "amount": true,
+    "level": "leaf",
+    "section": "expenses",
+    "allowed": [
+     "personnel",
+     "mooe",
+     "financial_expenses",
+     "noncash_expenses",
+     "expense",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Hessequa|performance|24",
+    "caption": "Contracted Services",
+    "amount": true,
+    "level": "leaf",
+    "section": "expenses",
+    "allowed": [
+     "personnel",
+     "mooe",
+     "financial_expenses",
+     "noncash_expenses",
+     "expense",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Hessequa|performance|25",
+    "caption": "Inventory Consumed",
+    "amount": true,
+    "level": "leaf",
+    "section": "expenses",
+    "allowed": [
+     "personnel",
+     "mooe",
+     "financial_expenses",
+     "noncash_expenses",
+     "expense",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Hessequa|performance|26",
+    "caption": "Transfers and Subsidies Paid",
+    "amount": true,
+    "level": "leaf",
+    "section": "expenses",
+    "allowed": [
+     "personnel",
+     "mooe",
+     "financial_expenses",
+     "noncash_expenses",
+     "expense",
+     "none"
+    ],
+    "label": null
+   },
+   {
+    "id": "Hessequa|performance|27",
+    "caption": "Operating Leases",
+    "amount": true,
+    "level": "leaf",
+    "section": "expenses",
+    "allowed": [
+     "personnel",
+     "mooe",
+     "financial_expenses",
+     "noncash_expenses",
+     "expense",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Hessequa|performance|28",
+    "caption": "Operational Costs",
+    "amount": true,
+    "level": "leaf",
+    "section": "expenses",
+    "allowed": [
+     "personnel",
+     "mooe",
+     "financial_expenses",
+     "noncash_expenses",
+     "expense",
+     "none"
+    ],
+    "label": "mooe"
+   },
+   {
+    "id": "Hessequa|performance|29",
+    "caption": "Loss on Disposal of Property, Plant and Equipment",
+    "amount": true,
+    "level": "leaf",
+    "section": "expenses",
+    "allowed": [
+     "personnel",
+     "mooe",
+     "financial_expenses",
+     "noncash_expenses",
+     "expense",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Hessequa|performance|30",
+    "caption": "Total Expenditure",
+    "amount": true,
+    "level": "total, 3 children",
+    "section": "expenses",
+    "allowed": [
+     "personnel",
+     "mooe",
+     "financial_expenses",
+     "noncash_expenses",
+     "expense",
+     "none"
+    ],
+    "label": "expense"
+   },
+   {
+    "id": "Hessequa|performance|31",
+    "caption": "OPERATING SURPLUS / (DEFICIT) FOR THE YEAR",
+    "amount": true,
+    "level": "leaf",
+    "section": null,
+    "allowed": [
+     "transfer_in",
+     "transfer_out",
+     "surplus",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Hessequa|performance|32",
+    "caption": "OTHER REVENUE / EXPENDITURE INCURRED",
+    "amount": false,
+    "level": "heading",
+    "section": null,
+    "allowed": null,
+    "label": null
+   },
+   {
+    "id": "Hessequa|performance|33",
+    "caption": "Transfers and Subsidies - Capital",
+    "amount": true,
+    "level": "leaf",
+    "section": null,
+    "allowed": [
+     "transfer_in",
+     "transfer_out",
+     "surplus",
+     "none"
+    ],
+    "label": "transfer_in"
+   },
+   {
+    "id": "Hessequa|performance|34",
+    "caption": "Gains on Other Operations",
+    "amount": true,
+    "level": "leaf",
+    "section": null,
+    "allowed": [
+     "transfer_in",
+     "transfer_out",
+     "surplus",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Hessequa|performance|35",
+    "caption": "Losses on Other Operations",
+    "amount": true,
+    "level": "leaf",
+    "section": null,
+    "allowed": [
+     "transfer_in",
+     "transfer_out",
+     "surplus",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Hessequa|performance|36",
+    "caption": "TOTAL OTHER REVENUE / EXPENDITURE INCURRED",
+    "amount": true,
+    "level": "leaf",
+    "section": null,
+    "allowed": [
+     "transfer_in",
+     "transfer_out",
+     "surplus",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Hessequa|performance|37",
+    "caption": "SURPLUS / (DEFICIT) FOR THE YEAR",
+    "amount": true,
+    "level": "leaf",
+    "section": null,
+    "allowed": [
+     "transfer_in",
+     "transfer_out",
+     "surplus",
+     "none"
+    ],
+    "label": "surplus"
+   }
+  ]
+ },
+ {
+  "id": "Walter Sisulu|position",
+  "role": "position",
+  "group": "Walter Sisulu",
+  "fold": 0,
+  "url": "https://lg.treasury.gov.za/supportingdocs/EC145/EC145_Financial%20Statement%20Audited_2023_Y_20240202T002044Z_bohlokoa_lesiea.pdf",
+  "page": 11,
+  "lines": [
+   {
+    "id": "Walter Sisulu|position|0",
+    "caption": "ASSETS",
+    "amount": false,
+    "level": "heading",
+    "section": "assets",
+    "allowed": null,
+    "label": null
+   },
+   {
+    "id": "Walter Sisulu|position|1",
+    "caption": "Current assets",
+    "amount": false,
+    "level": "heading",
+    "section": "assets",
+    "allowed": null,
+    "label": null
+   },
+   {
+    "id": "Walter Sisulu|position|2",
+    "caption": "Cash",
+    "amount": true,
+    "level": "leaf",
+    "section": "assets",
+    "allowed": [
+     "cash",
+     "receivable",
+     "inventories",
+     "current_assets",
+     "ppe",
+     "noncurrent_assets",
+     "assets",
+     "none"
+    ],
+    "label": "cash"
+   },
+   {
+    "id": "Walter Sisulu|position|3",
+    "caption": "Call Investment Deposits",
+    "amount": true,
+    "level": "leaf",
+    "section": "assets",
+    "allowed": [
+     "cash",
+     "receivable",
+     "inventories",
+     "current_assets",
+     "ppe",
+     "noncurrent_assets",
+     "assets",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Walter Sisulu|position|4",
+    "caption": "Consumer Debtors",
+    "amount": true,
+    "level": "leaf",
+    "section": "assets",
+    "allowed": [
+     "cash",
+     "receivable",
+     "inventories",
+     "current_assets",
+     "ppe",
+     "noncurrent_assets",
+     "assets",
+     "none"
+    ],
+    "label": null
+   },
+   {
+    "id": "Walter Sisulu|position|5",
+    "caption": "Other Receivables",
+    "amount": true,
+    "level": "leaf",
+    "section": "assets",
+    "allowed": [
+     "cash",
+     "receivable",
+     "inventories",
+     "current_assets",
+     "ppe",
+     "noncurrent_assets",
+     "assets",
+     "none"
+    ],
+    "label": null
+   },
+   {
+    "id": "Walter Sisulu|position|6",
+    "caption": "Inventory",
+    "amount": true,
+    "level": "leaf",
+    "section": "assets",
+    "allowed": [
+     "cash",
+     "receivable",
+     "inventories",
+     "current_assets",
+     "ppe",
+     "noncurrent_assets",
+     "assets",
+     "none"
+    ],
+    "label": "inventories"
+   },
+   {
+    "id": "Walter Sisulu|position|7",
+    "caption": "Total Current Assets",
+    "amount": true,
+    "level": "total, 3 children",
+    "section": "assets",
+    "allowed": [
+     "cash",
+     "receivable",
+     "inventories",
+     "current_assets",
+     "ppe",
+     "noncurrent_assets",
+     "assets",
+     "none"
+    ],
+    "label": "current_assets"
+   },
+   {
+    "id": "Walter Sisulu|position|8",
+    "caption": "Non-Current Assets",
+    "amount": false,
+    "level": "heading",
+    "section": "assets",
+    "allowed": null,
+    "label": null
+   },
+   {
+    "id": "Walter Sisulu|position|9",
+    "caption": "Investment Property",
+    "amount": true,
+    "level": "leaf",
+    "section": "assets",
+    "allowed": [
+     "cash",
+     "receivable",
+     "inventories",
+     "current_assets",
+     "ppe",
+     "noncurrent_assets",
+     "assets",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Walter Sisulu|position|10",
+    "caption": "Property, Plant And Equipment",
+    "amount": true,
+    "level": "leaf",
+    "section": "assets",
+    "allowed": [
+     "cash",
+     "receivable",
+     "inventories",
+     "current_assets",
+     "ppe",
+     "noncurrent_assets",
+     "assets",
+     "none"
+    ],
+    "label": "ppe"
+   },
+   {
+    "id": "Walter Sisulu|position|11",
+    "caption": "Biological Assets",
+    "amount": true,
+    "level": "leaf",
+    "section": "assets",
+    "allowed": [
+     "cash",
+     "receivable",
+     "inventories",
+     "current_assets",
+     "ppe",
+     "noncurrent_assets",
+     "assets",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Walter Sisulu|position|12",
+    "caption": "Intangible Assets",
+    "amount": true,
+    "level": "leaf",
+    "section": "assets",
+    "allowed": [
+     "cash",
+     "receivable",
+     "inventories",
+     "current_assets",
+     "ppe",
+     "noncurrent_assets",
+     "assets",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Walter Sisulu|position|13",
+    "caption": "Other Non-Current Assets",
+    "amount": true,
+    "level": "leaf",
+    "section": "assets",
+    "allowed": [
+     "cash",
+     "receivable",
+     "inventories",
+     "current_assets",
+     "ppe",
+     "noncurrent_assets",
+     "assets",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Walter Sisulu|position|14",
+    "caption": "Total Non Current Assets",
+    "amount": true,
+    "level": "total, 3 children",
+    "section": "assets",
+    "allowed": [
+     "cash",
+     "receivable",
+     "inventories",
+     "current_assets",
+     "ppe",
+     "noncurrent_assets",
+     "assets",
+     "none"
+    ],
+    "label": "noncurrent_assets"
+   },
+   {
+    "id": "Walter Sisulu|position|15",
+    "caption": "TOTAL ASSETS",
+    "amount": true,
+    "level": "total, 3 children",
+    "section": "assets",
+    "allowed": [
+     "cash",
+     "receivable",
+     "inventories",
+     "current_assets",
+     "ppe",
+     "noncurrent_assets",
+     "assets",
+     "none"
+    ],
+    "label": "assets"
+   },
+   {
+    "id": "Walter Sisulu|position|16",
+    "caption": "LIABILITIES",
+    "amount": false,
+    "level": "heading",
+    "section": "liabilities",
+    "allowed": null,
+    "label": null
+   },
+   {
+    "id": "Walter Sisulu|position|17",
+    "caption": "Current Liabilities",
+    "amount": false,
+    "level": "heading",
+    "section": "liabilities",
+    "allowed": null,
+    "label": null
+   },
+   {
+    "id": "Walter Sisulu|position|18",
+    "caption": "Borrowing",
+    "amount": true,
+    "level": "leaf",
+    "section": "liabilities",
+    "allowed": [
+     "trust_liabilities",
+     "current_liabilities",
+     "noncurrent_liabilities",
+     "liabilities",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Walter Sisulu|position|19",
+    "caption": "Consumer Deposits",
+    "amount": true,
+    "level": "leaf",
+    "section": "liabilities",
+    "allowed": [
+     "trust_liabilities",
+     "current_liabilities",
+     "noncurrent_liabilities",
+     "liabilities",
+     "none"
+    ],
+    "label": null
+   },
+   {
+    "id": "Walter Sisulu|position|20",
+    "caption": "Trade and Other Payables",
+    "amount": true,
+    "level": "leaf",
+    "section": "liabilities",
+    "allowed": [
+     "trust_liabilities",
+     "current_liabilities",
+     "noncurrent_liabilities",
+     "liabilities",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Walter Sisulu|position|21",
+    "caption": "Provisions",
+    "amount": true,
+    "level": "leaf",
+    "section": "liabilities",
+    "allowed": [
+     "trust_liabilities",
+     "current_liabilities",
+     "noncurrent_liabilities",
+     "liabilities",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Walter Sisulu|position|22",
+    "caption": "Total Current Liabilities",
+    "amount": true,
+    "level": "total, 3 children",
+    "section": "liabilities",
+    "allowed": [
+     "trust_liabilities",
+     "current_liabilities",
+     "noncurrent_liabilities",
+     "liabilities",
+     "none"
+    ],
+    "label": "current_liabilities"
+   },
+   {
+    "id": "Walter Sisulu|position|23",
+    "caption": "Non Current Liabilities",
+    "amount": false,
+    "level": "heading",
+    "section": "liabilities",
+    "allowed": null,
+    "label": null
+   },
+   {
+    "id": "Walter Sisulu|position|24",
+    "caption": "Borrowing",
+    "amount": true,
+    "level": "leaf",
+    "section": "liabilities",
+    "allowed": [
+     "trust_liabilities",
+     "current_liabilities",
+     "noncurrent_liabilities",
+     "liabilities",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Walter Sisulu|position|25",
+    "caption": "Total Non-Current Liabilities",
+    "amount": true,
+    "level": "total, 3 children",
+    "section": "liabilities",
+    "allowed": [
+     "trust_liabilities",
+     "current_liabilities",
+     "noncurrent_liabilities",
+     "liabilities",
+     "none"
+    ],
+    "label": "noncurrent_liabilities"
+   },
+   {
+    "id": "Walter Sisulu|position|26",
+    "caption": "TOTAL LIABILITIES",
+    "amount": true,
+    "level": "total, 3 children",
+    "section": "liabilities",
+    "allowed": [
+     "trust_liabilities",
+     "current_liabilities",
+     "noncurrent_liabilities",
+     "liabilities",
+     "none"
+    ],
+    "label": "liabilities"
+   },
+   {
+    "id": "Walter Sisulu|position|27",
+    "caption": "NET ASSETS",
+    "amount": true,
+    "level": "leaf",
+    "section": "equity",
+    "allowed": [
+     "equity",
+     "none"
+    ],
+    "label": null
+   },
+   {
+    "id": "Walter Sisulu|position|28",
+    "caption": "COMMUNITY WEALTH",
+    "amount": false,
+    "level": "heading",
+    "section": "equity",
+    "allowed": null,
+    "label": null
+   },
+   {
+    "id": "Walter Sisulu|position|29",
+    "caption": "Accumulated Surplus",
+    "amount": true,
+    "level": "leaf",
+    "section": "equity",
+    "allowed": [
+     "equity",
+     "none"
+    ],
+    "label": null
+   },
+   {
+    "id": "Walter Sisulu|position|30",
+    "caption": "TOTAL COMMUNITY WEALTH/EQUITY",
+    "amount": true,
+    "level": "total, 3 children",
+    "section": "equity",
+    "allowed": [
+     "equity",
+     "none"
+    ],
+    "label": "equity"
+   }
+  ]
+ },
+ {
+  "id": "Megawide|performance",
+  "role": "performance",
+  "group": "Megawide",
+  "fold": 0,
+  "url": "https://megawide.com.ph/wp-content/uploads/2024/05/Megawide-Construction-Corp-2023-Consolidated-Audited-Financial-Statements-and-Schedules.pdf",
+  "page": 14,
+  "lines": [
+   {
+    "id": "Megawide|performance|0",
+    "caption": "REVENUES",
+    "amount": false,
+    "level": "heading",
+    "section": "revenue",
+    "allowed": null,
+    "label": null
+   },
+   {
+    "id": "Megawide|performance|1",
+    "caption": "Construction operations",
+    "amount": true,
+    "level": "leaf",
+    "section": "revenue",
+    "allowed": [
+     "tax",
+     "revenue",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Megawide|performance|2",
+    "caption": "Landport operations",
+    "amount": true,
+    "level": "leaf",
+    "section": "revenue",
+    "allowed": [
+     "tax",
+     "revenue",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Megawide|performance|3",
+    "caption": "Real estate operations",
+    "amount": true,
+    "level": "leaf",
+    "section": "revenue",
+    "allowed": [
+     "tax",
+     "revenue",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Megawide|performance|4",
+    "caption": "DIRECT COSTS",
+    "amount": false,
+    "level": "heading",
+    "section": "expenses",
+    "allowed": null,
+    "label": null
+   },
+   {
+    "id": "Megawide|performance|5",
+    "caption": "Cost of construction operations",
+    "amount": true,
+    "level": "leaf",
+    "section": "expenses",
+    "allowed": [
+     "personnel",
+     "mooe",
+     "financial_expenses",
+     "noncash_expenses",
+     "expense",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Megawide|performance|6",
+    "caption": "Costs of landport operations",
+    "amount": true,
+    "level": "leaf",
+    "section": "expenses",
+    "allowed": [
+     "personnel",
+     "mooe",
+     "financial_expenses",
+     "noncash_expenses",
+     "expense",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Megawide|performance|7",
+    "caption": "Costs of real estate operations",
+    "amount": true,
+    "level": "leaf",
+    "section": "expenses",
+    "allowed": [
+     "personnel",
+     "mooe",
+     "financial_expenses",
+     "noncash_expenses",
+     "expense",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Megawide|performance|8",
+    "caption": "GROSS PROFIT",
+    "amount": true,
+    "level": "leaf",
+    "section": null,
+    "allowed": [
+     "transfer_in",
+     "transfer_out",
+     "surplus",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Megawide|performance|9",
+    "caption": "INCOME AND EXPENSES",
+    "amount": false,
+    "level": "heading",
+    "section": "expenses",
+    "allowed": null,
+    "label": null
+   },
+   {
+    "id": "Megawide|performance|10",
+    "caption": "Finance costs",
+    "amount": true,
+    "level": "leaf",
+    "section": "expenses",
+    "allowed": [
+     "personnel",
+     "mooe",
+     "financial_expenses",
+     "noncash_expenses",
+     "expense",
+     "none"
+    ],
+    "label": "financial_expenses"
+   },
+   {
+    "id": "Megawide|performance|11",
+    "caption": "Other operating expenses",
+    "amount": true,
+    "level": "leaf",
+    "section": "expenses",
+    "allowed": [
+     "personnel",
+     "mooe",
+     "financial_expenses",
+     "noncash_expenses",
+     "expense",
+     "none"
+    ],
+    "label": "mooe"
+   },
+   {
+    "id": "Megawide|performance|12",
+    "caption": "Finance income",
+    "amount": true,
+    "level": "leaf",
+    "section": "expenses",
+    "allowed": [
+     "personnel",
+     "mooe",
+     "financial_expenses",
+     "noncash_expenses",
+     "expense",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Megawide|performance|13",
+    "caption": "Impairment losses on receivables and contract assets",
+    "amount": true,
+    "level": "leaf",
+    "section": "expenses",
+    "allowed": [
+     "personnel",
+     "mooe",
+     "financial_expenses",
+     "noncash_expenses",
+     "expense",
+     "none"
+    ],
+    "label": null
+   },
+   {
+    "id": "Megawide|performance|14",
+    "caption": "Others - net",
+    "amount": true,
+    "level": "leaf",
+    "section": "expenses",
+    "allowed": [
+     "personnel",
+     "mooe",
+     "financial_expenses",
+     "noncash_expenses",
+     "expense",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Megawide|performance|15",
+    "caption": "PROFIT (LOSS) BEFORE TAX",
+    "amount": true,
+    "level": "leaf",
+    "section": null,
+    "allowed": [
+     "transfer_in",
+     "transfer_out",
+     "surplus",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Megawide|performance|16",
+    "caption": "TAX INCOME (EXPENSE)",
+    "amount": true,
+    "level": "leaf",
+    "section": null,
+    "allowed": [
+     "transfer_in",
+     "transfer_out",
+     "surplus",
+     "none"
+    ],
+    "label": "none"
+   },
+   {
+    "id": "Megawide|performance|17",
+    "caption": "NET PROFIT (LOSS)",
+    "amount": true,
+    "level": "leaf",
+    "section": null,
+    "allowed": [
+     "transfer_in",
+     "transfer_out",
+     "surplus",
+     "none"
+    ],
+    "label": "surplus"
+   }
+  ]
+ }
+]
