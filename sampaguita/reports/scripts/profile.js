@@ -31,10 +31,10 @@
   const link = (href, section = "") => `${href}${section ? "#" + slug(section) : ""}`;
 
   function findings(items) {
-    const rows = items.map((item) => `<tr><td>${item.year}</td><td>${escape(item.title)}</td><td>${escape(item.findingKind)}</td>
+    const rows = items.map((item) => `<tr><td>${escape(item.year)}</td><td>${escape(item.title)}</td><td>${escape(item.findingKind)}</td>
       <td>${money(item.amount)}</td><td><span class="status-chip ${escape(item.status.toLowerCase())}">${escape(item.status)}</span></td></tr>`).join("");
     return `<div><table><thead><tr><th>FY</th><th>Finding</th><th>Type</th><th>Amount</th><th>Explanation</th></tr></thead>
-      <tbody>${rows}</tbody></table></div><p class="open-link"><a href="${link("index.html")}">Open in the Discrepancy Review</a> for figures and sources.</p>`;
+      <tbody>${rows}</tbody></table></div><p class="open-link"><a href="${escape(link("index.html"))}">Open in the Discrepancy Review</a> for figures and sources.</p>`;
   }
 
   function sections(href, items) {
@@ -59,7 +59,7 @@
         </table></div>`).join("");
       const caseHtml = cases.length ? `<div class="profile-cases">${cases.map((item) => `<details><summary>${escape(item.summary)}</summary>
         <p>${escape(item.body)}${item.body.length >= 600 ? "…" : ""}</p></details>`).join("")}</div>` : "";
-      return heading + tableHtml + caseHtml + `<p class="open-link"><a href="${link(href, section)}">Open on the page</a></p>`;
+      return heading + tableHtml + caseHtml + `<p class="open-link"><a href="${escape(link(href, section))}">Open on the page</a></p>`;
     }).join("");
   }
 

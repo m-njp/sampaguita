@@ -555,7 +555,7 @@ function money(value, symbol = true) {
 }
 
 function badge(status) {
-  const name = status.toLowerCase();
+  const name = escape(status.toLowerCase());
   return `<span class="status ${name}">${icon(name)}${escape(status)}</span>`;
 }
 
@@ -582,7 +582,7 @@ function evidence(item) {
   return `<div class="bar"><h2>${icon("report")}Finding Details</h2>${badge(item.status)}
     ${mobile.matches ? '<button class="square" aria-label="Close details">' + icon("close") + '</button>' : ""}</div>
     <div class="case-body">
-      <div class="case-heading"><h2>${escape(item.town)}</h2><span class="year">FY ${item.year}</span></div>
+      <div class="case-heading"><h2>${escape(item.town)}</h2><span class="year">FY ${escape(item.year)}</span></div>
       <div class="case-title">${escape(item.title)}</div>
       <div class="case-value">${money(item.amount)}</div>
       ${item.flow ? fundEntries(item.flow) : `<dl>${figures}</dl>`}
@@ -625,7 +625,7 @@ function render() {
     return `<tr data-index="${start + offset}">
       <td><button class="town" aria-label="${escape([item.town, item.year, title].join(", "))}">${escape(item.town)}</button>
         <span class="mobile">${escape(title)}</span></td>
-      <td>${item.year}</td><td>${escape(title)}</td>
+      <td>${escape(item.year)}</td><td>${escape(title)}</td>
       <td class="numeric">${money(item.amount, false)}<span class="mobile">${badge(item.status)}</span></td>
       <td>${badge(item.status)}</td></tr>`;
   }).join("");
