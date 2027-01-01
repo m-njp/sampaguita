@@ -43,7 +43,7 @@ npm --prefix website test
 
 `run.py website` needs the COA files and the model answers on your computer. `run.py website --check` only tells
 whether the website still shows the saved results, and works everywhere. GitHub publishes the website after each merge into
-`main`.
+`testing`.
 
 ## Please keep
 
