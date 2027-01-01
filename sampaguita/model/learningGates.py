@@ -1,5 +1,3 @@
-"""Learning and robustness gates G4 to G7 from out-of-fold scores (core environment)."""
-
 import json
 from collections import Counter, defaultdict
 from pathlib import Path

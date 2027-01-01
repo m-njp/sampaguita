@@ -107,8 +107,6 @@ def save_reader(reader, folder):
 
 
 class Encoder:
-    """Turns pages and definitions into tokens, remembering where each line ends on the second reading."""
-
     def __init__(self):
         self.tokenizer = qwenClassifier.tokenizer()
         self.pad = self.tokenizer.pad_token_id
@@ -145,7 +143,6 @@ class Encoder:
 
 
 def allowed_mask(page, strict):
-    """Accounts a line may hold: by printed structure when strict, otherwise any account of the statement."""
     rows = []
     for line in page["lines"]:
         names = line["allowed"] if strict and line["allowed"] else (*ROLE_LABELS[page["role"]], NONE)
@@ -170,7 +167,6 @@ def class_weights(pages):
 
 
 def feedback_loss(logits, preferences):
-    """The owner preferred one meaning over another for a line, so the preferred one must score higher by a margin."""
     losses = [torch.nn.functional.softplus(2.0 - (logits[line, better] - logits[line, worse])) for line, better, worse in preferences]
     return torch.stack(losses).mean() if losses else logits.new_tensor(0.0)
 
@@ -228,7 +224,6 @@ def train_reader(encoder, pages, fold, log=print, epochs=EPOCHS, recipe="upper")
 
 @torch.no_grad()
 def infer(reader, encoder, pages, showTitle=True):
-    """Row ids, account scores and section scores for every line that carries an amount."""
     reader.eval()
     meanings = reader.meanings(encoder.meanings(), encoder.pad)
     ids, logits, sectionLogits = [], [], []
@@ -258,7 +253,6 @@ def scores_of(reader, encoder, pages):
 
 
 def train(folds, root=ROOT, recipe="upper"):
-    """run.py reader --train: one reader per fold of towns, each scored on towns and phrases it never saw."""
     qwenClassifier.verify_weights()
     encoder, pages = Encoder(), read_pages()
     for fold in folds:
@@ -273,7 +267,6 @@ def train(folds, root=ROOT, recipe="upper"):
 
 
 def score_challenges(folder=ROOT / "challenges", root=ROOT):
-    """run.py reader --challenges: each challenge page by the fold that never saw its town, outside pages by every fold."""
     encoder = Encoder()
     challenges = {path.name.removesuffix("Pages.jsonl"): read_pages(path) for path in sorted(Path(folder).glob("*Pages.jsonl"))}
     stacks = {}
@@ -295,7 +288,6 @@ def score_challenges(folder=ROOT / "challenges", root=ROOT):
 
 
 def score(pagesPath, out, folds=range(SPLITS), root=ROOT):
-    """run.py reader --score: scores for new pages from every fold, stacked."""
     encoder, pages, stacked = Encoder(), read_pages(pagesPath), []
     for fold in folds:
         reader = new_reader(root / f"fold{fold}")

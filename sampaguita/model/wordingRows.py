@@ -1,10 +1,3 @@
-"""Training lines in other words: phrases of the wording bank, and details named by COA account codes.
-
-Half of a phrase's lines stand where another account belongs, so the model reads the words and not only the
-neighbours. A phrase belongs to one fold and only stands on lines of that fold's
-towns, so each fold is asked about phrases it never trained on. Phrases of the wording tests are never used.
-"""
-
 import json
 import random
 import re
@@ -43,7 +36,6 @@ def write_rows(path, rows):
 
 
 def phrases_of(book):
-    """(phrase, account or none, statement or nothing) of a wording file."""
     for label, phrases in book["accounts"].items():
         yield from ((phrase, label, None) for phrase in phrases)
     for role, phrases in book["other_lines"].items():
@@ -55,28 +47,23 @@ def load(path):
 
 
 def sealed_phrases():
-    """Wordings only used to test. Nothing may learn from them."""
     return {norm(phrase) for path in TESTS if path.exists() for phrase, _, _ in phrases_of(load(path))}
 
 
 def fits(row, label, role):
-    """An account phrase needs a line of that account. Any other phrase needs a line that could have been several accounts."""
     return row["label"] == label and label in row["allowed"] and (role is None or (row["role"] == role and len(row["allowed"]) > WIDEST))
 
 
 def misplaced(row, label, role):
-    """A line of another account where this phrase would also be allowed."""
     return row["label"] not in (label, NONE) and label in row["allowed"] and role in (None, row["role"])
 
 
 def on_line(phrase, label, host):
-    """The phrase on a line of a statement. What it means comes from its words and not from the line it stands on."""
     prompt = replace_row_caption(host["prompt"], phrase)
     return dict(host, id=f"{phrase}|{host['id']}", host=host["id"], phrase=norm(phrase), caption=phrase, label=label, place=host["label"], prompt=prompt)
 
 
 def details(figures, taken):
-    """Names of single accounts, by statement. They have a code of their own, so none of them is a line of totals."""
     towns = defaultdict(set)
     for figure in figures:
         role = next((role for role, groups in DETAILS.items() if figure["code"][:4] in groups), None)
@@ -91,7 +78,6 @@ def details(figures, taken):
 
 
 def reworded_rows(phrases, rows, seed=11):
-    """Every phrase on a few lines of its own fold, half of them where it belongs and half where it does not."""
     chooser, out = random.Random(seed), []
     byFold = defaultdict(list)
     for row in rows:
@@ -105,7 +91,6 @@ def reworded_rows(phrases, rows, seed=11):
 
 
 def build(outPath, withDetails=False):
-    """The rows of the deployed model and the same lines in other words."""
     rows, tests = read_rows(PLAIN), sealed_phrases()
     phrases = [item for item in phrases_of(load(WORDING)) if norm(item[0]) not in tests]
     if withDetails:
@@ -119,7 +104,6 @@ def build(outPath, withDetails=False):
 
 
 def separate(root):
-    """After training: the printed lines stay in the fold files, and the held-out phrases move to their own file."""
     root = Path(root)
     rows = [row for row in read_rows(root / "trainingRows.jsonl") if row.get("phrase")]
     places = {row["id"]: position for position, row in enumerate(rows)}

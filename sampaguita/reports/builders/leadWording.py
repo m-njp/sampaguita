@@ -1,5 +1,3 @@
-"""Plain sentences for the clues on the page Where to Look. Every number in them is read from the clue."""
-
 import re
 
 from sampaguita.clues.propertyFlow import added_up
@@ -13,16 +11,6 @@ PAGES = {
     "budget": "Budget Comparison",
 }
 MEASURES = {"final": "final budget", "original": "original budget", "actual": "actual"}
-NAMES = {
-    "pages disagree": "Pages Disagree",
-    "another town's page": "Same Page as Another Town",
-    "last year changed": "Last Year Changed",
-    "over the budget": "Over the Budget",
-    "far from expected": "Far From Expected",
-    "money moved": "Money Moved",
-    "repeated page": "Same as Last Year",
-    "property not explained": "Grew More Than Was Bought",
-}
 REASONS = {
     "pages disagree": ["One page counts what was earned and the other what was received.", "A late entry reached only one of the pages."],
     "another town's page": ["The wrong page was put into the file. The town's own figures may be correct elsewhere."],
@@ -41,7 +29,6 @@ LONGEST_CAPTION = 70
 
 
 def line_name(caption):
-    """The printed label without its numbering, as a name inside a sentence."""
     text = re.sub(r"\s+", " ", NUMBERING.sub("", caption)).strip(" :.-")
     text = re.sub(r"^(?:less|add)\s*:?\s+", "", text, flags=re.I)
     text = re.sub(r"\b(non)\s*-\s*", r"\1-", text, flags=re.I)
@@ -55,7 +42,6 @@ def exact(amount):
 
 
 def pesos(amount):
-    """₱385.5 million: short enough to read once. The exact amount stands in the table below the sentence."""
     sign, size = "−" if amount < 0 else "", abs(amount)
     for unit, name in ((1e9, "billion"), (1e6, "million")):
         if size >= unit:
@@ -64,7 +50,6 @@ def pesos(amount):
 
 
 def told_apart(*amounts):
-    """The amounts in short form, or exact when the short forms would look the same."""
     short = [pesos(amount) for amount in amounts]
     return short if len(set(short)) == len(set(amounts)) else [exact(amount) for amount in amounts]
 

@@ -1,5 +1,3 @@
-"""Commands behind the page Where to Look."""
-
 import argparse
 import json
 from collections import Counter
@@ -13,7 +11,6 @@ def read_figures(arguments):
 
 
 def analyse(arguments):
-    """run.py analyse FILE [FILE ...]"""
     from sampaguita.clues import newWorkbook
     from sampaguita.reports.builders import newWorkbookPage
 
@@ -38,7 +35,6 @@ def analyse(arguments):
 
 
 def suggest(workbooks):
-    """Add what unread lines likely mean to each workbook. The report is already written, so a failure here loses nothing."""
     import subprocess
 
     from sampaguita.model import likelyMeanings
@@ -60,11 +56,10 @@ def suggest(workbooks):
 
 
 def where_to_look(arguments):
-    """run.py where-to-look [--test]"""
     from sampaguita.clues import leads, leadTests
     from sampaguita.model import likelyMeanings
 
-    parser = argparse.ArgumentParser(prog="run.py where-to-look", description="Find what deserves a look and save it for the page.")
+    parser = argparse.ArgumentParser(prog="run.py where-to-look", description="Find what deserves a look in the known reports and save it.")
     parser.add_argument("--test", action="store_true", help="also plant errors on purpose and compare with COA's reports, about a minute more")
     options = parser.parse_args(arguments)
     contents, records = leads.review()

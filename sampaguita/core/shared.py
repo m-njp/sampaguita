@@ -1,5 +1,3 @@
-"""Shared paths, source readings and centavo arithmetic."""
-
 import csv
 import hashlib
 import json
@@ -80,7 +78,6 @@ def number(cell):
 
 
 def scaled(text):
-    """True when a heading says the figures are in thousands, millions or billions."""
     return bool(
         re.search(
             r"(?i)(?<![\d,.])['’‘`]\s*000(?:['’]?s)?\b|(?<![\d,.])\b000(?:['’]?s)?\s*\)?\s*omitted\b|\bp\s*['’]?\s*000\b|"

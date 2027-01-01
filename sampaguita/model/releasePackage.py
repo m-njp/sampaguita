@@ -1,8 +1,3 @@
-"""The ZIP attached to a release: what was trained, and the calibration that tells it when to stay silent.
-
-The ZIP is not written when any file is missing: without calibration a downloaded model can only guess.
-"""
-
 import hashlib
 import zipfile
 from pathlib import Path, PurePosixPath
@@ -16,7 +11,6 @@ DATE = (2027, 1, 1, 0, 0, 0)
 
 
 def release_files(folder):
-    """Name in the ZIP and file on disk."""
     names = [f"fold{fold}/{name}" for fold in range(SPLITS) for name in TRAINED]
     names += [f"{kind}{fold}.npz" for kind in ("oof", "oof_sec") for fold in range(SPLITS)] + ["rows.jsonl"]
     files = {(PurePosixPath(folder.as_posix()) / name).as_posix(): folder / name for name in names}
@@ -24,7 +18,6 @@ def release_files(folder):
 
 
 def pack(folder, out):
-    """Write the ZIP and return the record that reference/trainedFiles.json needs once it is published."""
     files = release_files(folder)
     missing = [name for name, path in files.items() if not path.is_file()]
     if missing:

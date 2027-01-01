@@ -1,12 +1,9 @@
-"""The naming and structure conventions in docs/conventions.md, enforced."""
-
 import ast
 import re
 from pathlib import Path
 
 CODE_ROOTS = (Path("sampaguita"), Path("verification"))
 CODE_FILES = sorted([*(path for root in CODE_ROOTS for path in root.rglob("*.py")), Path("run.py")])
-# Portable verifiers ship inside evidence ZIPs and run as bare scripts, so they keep their script guard.
 PORTABLE_SCRIPTS = {Path("sampaguita/pdfReview/fiscalYearFollowup.py"), *Path("verification/packages").glob("*.py")}
 
 CAMEL = re.compile(r"^[a-z][a-zA-Z0-9]*$")
@@ -14,13 +11,11 @@ SNAKE = re.compile(r"^_{0,2}[a-z][a-z0-9_]*$")
 PASCAL = re.compile(r"^_?[A-Z][a-zA-Z0-9]*$")
 UPPER = re.compile(r"^_?[A-Z][A-Z0-9_]*$")
 VERSION_TAG = re.compile(r"v2[0-13-9]|v25|phase\d", re.IGNORECASE)
-# Names fixed by libraries or by recorded data.
 EXTERNAL_NAMES = {"_", "tmp_path", "_fields_", "__all__", "np", "nn"}
 SHORT_NAMES = {"x", "y", "ok", "np", "nn", "_"}
 
 
 def bound_names(tree):
-    """(kind, name, line) for every name the code itself binds, outside class bodies (attributes keep their spelling)."""
     attributeNames = {
         id(name)
         for node in ast.walk(tree)

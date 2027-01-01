@@ -1,0 +1,18 @@
+---
+import Sunset from "@/components/art/Sunset.astro";
+import Button from "@/components/parts/Button.astro";
+import { closing } from "@/words/home";
+import { github, linkedin } from "@/words/site";
+---
+
+<section>
+  <Sunset>
+    <div class="flex flex-col items-center text-center">
+      <h2 class="text-title">{closing.title}</h2>
+      <div class="mt-4 flex flex-wrap justify-center gap-2">
+        <Button kind="filled" icon="github" href={github.href}>{github.label}</Button>
+        <Button icon="linkedin" href={linkedin.href} rel="me noopener">{linkedin.label}</Button>
+      </div>
+    </div>
+  </Sunset>
+</section>

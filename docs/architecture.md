@@ -8,7 +8,7 @@ Sampaguita 2.5P reads a COA statement workbook in five steps:
 4. **Stay silent when unsure.** A line that is unusual, or that fits more than one account, stays blank.
 5. **Let arithmetic decide.** A figure is accepted only when exact sums or a second reading of the cell support it.
 
-The findings are compared with the Executive Summary PDFs and written as pages that open without a server.
+The findings are compared with the Executive Summary PDFs and kept as results. `run.py analyse` writes one page for a workbook, which opens without a server.
 
 Two things stand beside these steps and never change a figure. **Where to Look** points at pages that are unusual.
 **Likely, Please Check** suggests what a blank line means when two separately trained models agree.
@@ -27,7 +27,9 @@ Two things stand beside these steps and never change a figure. **Where to Look**
 | `sampaguita/blindValidation` | the pre-blind freeze, sealed write-once outputs, audit packages, the fresh blind run |
 | `sampaguita/discovery` | anomaly ranking by account ratios and unknown-caption discovery (leads only) |
 | `sampaguita/pdfReview` | Executive Summary checks: fiscal-year follow-up, published columns, revision traces |
-| `sampaguita/reports` | `pages/`, `styles/`, `scripts/`, `assets/` are hand-written; `builders/` fills them: `panelReading.py` reads, `reviewFindings.py` lists the findings, `dashboardBuilder.py` writes the pages |
+| `sampaguita/reports` | the page of `run.py analyse` and the Teach page. `pages/`, `styles/` and `scripts/` are hand-written, `builders/` fills them, and the colors, fonts and sizes come from `website/` |
+| `sampaguita/website` | writes the numbers, pictures and code excerpts of the website from the saved results |
+| `website` | the website itself: `src/words` holds the text, `src/components` the parts, `src/styles` the design, `src/data` what `run.py website` wrote |
 | `sampaguita/commands` | one function per `run.py` command |
 | `verification/tests` | the test suite |
 | `verification/checks` | source, cache and disk checks used by tests and commands |
@@ -40,6 +42,6 @@ Two things stand beside these steps and never change a figure. **Where to Look**
 | `data/towns` | official COA source files (names as published) |
 | `reference/` | reviewed reference tables and input manifests |
 | `artifacts/` | pinned Qwen3-0.6B weights, trained heads (`model/multitaskRecipe`), the freeze |
-| `results/dashboard` | every report page and the development records |
+| `results/dashboard` | the Teach page, the pages of `run.py analyse` and the development records |
 | `results/regionOnePanel` | the Region I development panel and its lock |
 | other `results/*` | recorded evidence behind the findings: extracted workbook figures, published summaries, revision traces, transfer review, source ledgers, broken totals and stress tests |

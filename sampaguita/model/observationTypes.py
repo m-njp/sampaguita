@@ -1,9 +1,3 @@
-"""Which kind of problem each COA observation describes, learned from written definitions and the owner's answers.
-
-Step one compares each observation with the definition of every type. Step two learns the words of the clearest cases,
-together with every answer the owner gave, and reads all observations again. No keyword is written into the code.
-"""
-
 import json
 from pathlib import Path
 
@@ -18,7 +12,6 @@ OWNER_WEIGHT = 5.0
 
 
 def owner_types(names):
-    """Observation id to the type the owner chose."""
     if not FEEDBACK.exists():
         return {}
     answers = [json.loads(line) for line in FEEDBACK.read_text(encoding="utf8").splitlines()]
@@ -26,7 +19,6 @@ def owner_types(names):
 
 
 def closeness(quotes, definitions):
-    """Word features of the quotes, and how close each quote is to each definition compared with the average quote."""
     from sklearn.feature_extraction.text import TfidfVectorizer
 
     words = TfidfVectorizer(
@@ -38,7 +30,6 @@ def closeness(quotes, definitions):
 
 
 def learn(features, scores, known):
-    """Chances per type, learned from the clearest cases of each type and from what the owner said."""
     from sklearn.linear_model import LogisticRegression
 
     ordered = np.sort(scores, axis=1)

@@ -1,5 +1,3 @@
-"""Independently reread the numeric cells in both fund ledgers with openpyxl."""
-
 import json
 from collections import defaultdict
 from decimal import Decimal

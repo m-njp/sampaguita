@@ -1,5 +1,3 @@
-"""Refuse to share private files, large files, local paths or keys. Reads the files git tracks."""
-
 import re
 import subprocess
 from pathlib import Path, PurePosixPath

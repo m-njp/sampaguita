@@ -1,11 +1,9 @@
-"""Suggested meanings reach the reports as suggestions only."""
-
 import numpy as np
 
 from sampaguita.model import likelyMeanings
 from sampaguita.model.classNames import LABELS, NONE
 from sampaguita.model.jointReading import Joint
-from sampaguita.reports.builders import lookPage
+from sampaguita.reports.builders import newWorkbookPage
 
 ROW = dict(allowed=["cash", "ppe", NONE])
 RECORD = dict(province="Cagayan", town="Sample", year=2031, level="As Expected", places=[])
@@ -31,13 +29,13 @@ def test_lines_with_a_known_meaning_never_reach_the_models():
 
 
 def test_a_suggestion_changes_nothing_else_on_the_page():
-    plain = lookPage.look_data([RECORD], {})[0]
-    suggested = lookPage.look_data([RECORD], {}, likely=lookPage.likely_lines([LINE]))[0]
-    assert suggested.pop("likely") == [
-        dict(caption="Money in the bank", meaning="Cash and cash equivalents", where="2031 report, sheet BS, row 9", href="../../data/a%20b.xlsx")
-    ]
-    assert plain.pop("likely") == []
-    assert suggested == plain
+    workbook = dict(file="data/a b.xlsx", report=("Cagayan", "Sample", 2031), broken=[], pages=[])
+    plain = newWorkbookPage.parts_of(RECORD, [workbook], [])
+    suggestion, *others = newWorkbookPage.parts_of(RECORD, [workbook | dict(likely=[LINE])], [])
+    assert others == plain
+    assert suggestion["name"] == "Likely Meanings"
+    for text in ("Money in the bank", "Cash and cash equivalents", "BS, row 9", "a%20b.xlsx"):
+        assert text in suggestion["body"]
 
 
 def test_without_the_trained_models_the_saved_suggestions_stay(tmp_path, monkeypatch):

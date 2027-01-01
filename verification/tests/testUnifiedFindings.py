@@ -1,11 +1,12 @@
-"""Discrepancy Review records: every Cagayan finding cites its source, and amounts are the amount in question."""
-
+import re
 from decimal import Decimal
 
 import pytest
 
 from sampaguita.reports.builders.panelReading import read_panel
 from sampaguita.reports.builders.reviewFindings import all_findings
+
+RAW_FORMULA = re.compile(r"positive\(|abs\(|\w_\w|/\(")
 
 
 @pytest.fixture(scope="module")
@@ -29,6 +30,12 @@ def test_every_finding_cites_a_source(findings):
         for finding in findings
         if not finding["sources"]
     ] == []
+
+
+def test_no_finding_shows_a_raw_formula(findings):
+    for finding in findings:
+        assert not RAW_FORMULA.search(f"{finding['title']} {finding['proven']}"), finding
+        assert finding["title"] != "Unusual Account Ratio"
 
 
 def test_workbook_checks_link_the_cells_they_read(findings):

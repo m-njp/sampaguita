@@ -1,5 +1,3 @@
-"""Reproduce the source ledgers without neural packages or PDF passages."""
-
 import json
 from collections import Counter, defaultdict
 from decimal import Decimal

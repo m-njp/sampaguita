@@ -1,5 +1,3 @@
-"""Totals that do not add up are reported with every figure that could settle them, and clean sheets stay silent."""
-
 import json
 import re
 from decimal import Decimal
@@ -70,7 +68,6 @@ def test_a_deduction_total_printed_as_a_negative_is_not_an_alarm():
 
 
 def cash_flow(loans=0.00):
-    """Last year the loans were zero, so total outflows and net investing cancel out to exactly that zero."""
     return make_sheet(
         "SCF",
         [
@@ -178,7 +175,6 @@ def test_exchanged_year_columns_need_two_agreeing_accounts():
 
 
 def typed(value):
-    """An amount as the workbook holds it. Some towns type it as text, with a peso sign and commas."""
     return Decimal(re.sub(r"[P\s,]", "", value) if isinstance(value, str) else str(value))
 
 

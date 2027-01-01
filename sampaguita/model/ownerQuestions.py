@@ -1,9 +1,3 @@
-"""Questions for the owner and what becomes of the answers.
-
-Two kinds. Meaning: the lines the reader is least sure about, where one answer teaches the most. Problem: a random
-sample of COA's observations, so the owner's agreement can be reported as a rate. The page is never told the guess.
-"""
-
 import json
 import random
 from pathlib import Path
@@ -39,7 +33,6 @@ def chances(logits, allowed):
 
 
 def doubt(logits, allowed):
-    """How close the two best meanings are; 1 means the reader cannot tell them apart."""
     values = np.sort(chances(logits, allowed))[::-1]
     return float(1 - (values[0] - values[1]))
 
@@ -63,7 +56,6 @@ def around(page, position, phrase):
 
 
 def meaning_candidates(pages, folds, root=READER):
-    """Every scored line with its doubt: printed lines nobody labelled, and lines in wording the reader never trained on."""
     places = {line["id"]: (page, position) for page in pages for position, line in enumerate(page["lines"])}
     out = []
     for fold in folds:
@@ -149,7 +141,6 @@ def build(folds=range(5)):
 
 
 def take_answers(path):
-    """Join the saved answers with what the model had guessed; later answers replace earlier ones for the same question."""
     guesses = json.loads(GUESSES.read_text(encoding="utf8"))
     kept = {}
     if FEEDBACK.exists():
@@ -169,6 +160,5 @@ def take_answers(path):
 
 
 def agreement(records, kind):
-    """How often the owner and the model agree, leaving out the questions the owner was not sure about."""
     judged = [record for record in records if record["kind"] == kind and record["answer"] != "not_sure"]
     return dict(answered=len(judged), agreed=sum(record["answer"] == record["guess"] for record in judged))

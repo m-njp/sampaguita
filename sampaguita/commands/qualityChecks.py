@@ -1,5 +1,3 @@
-"""Checks on how safely statements are read and whether their totals add up."""
-
 import json
 
 

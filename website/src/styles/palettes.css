@@ -1,0 +1,37 @@
+:root {
+  --band-1: light-dark(#ffffff, #0f1b20);
+  --band-2: light-dark(#ffffff, #13242b);
+  --band-3: light-dark(#ffffff, #182f38);
+  --band-4: light-dark(#ffffff, #1f3d46);
+  --sky: linear-gradient(
+    to top,
+    var(--band-4) calc(136 * var(--dot)),
+    var(--band-3) 0 calc(156 * var(--dot)),
+    var(--band-2) 0 calc(182 * var(--dot)),
+    var(--band-1) 0 calc(214 * var(--dot)),
+    var(--color-page) 0
+  );
+
+  --letter-paper: #fffdf4;
+  --letter-button: #f4ecd8;
+  --letter-green: #007a54;
+  --letter-red: #c45438;
+  --letter-word: #2a3a33;
+  --letter-night: light-dark(rgb(0 0 0 / 0.55), rgb(0 0 0 / 0.72));
+}
+
+[data-palette="sunset"] {
+  --band-1: light-dark(#fff6ea, #14192b);
+  --band-2: light-dark(#ffe9d0, #231f3b);
+  --band-3: light-dark(#ffd5ae, #3d2947);
+  --band-4: light-dark(#ffbb8d, #64374c);
+  --band-5: light-dark(#ffa078, #93494b);
+  --sky: linear-gradient(
+    to top,
+    var(--band-5) calc(130 * var(--dot)),
+    var(--band-4) 0 calc(146 * var(--dot)),
+    var(--band-3) 0 calc(164 * var(--dot)),
+    var(--band-2) 0 calc(184 * var(--dot)),
+    var(--band-1) 0
+  );
+}

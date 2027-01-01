@@ -1,0 +1,139 @@
+---
+import RollingNumber from "@/components/parts/RollingNumber.astro";
+import { firstDifference, money, pesos } from "@/words/amounts";
+import type { Case } from "@/words/statementCase";
+
+interface Props {
+  view: Case;
+}
+
+const { finding } = Astro.props.view;
+const appear = (position: number) => (0.5 + position * 0.3).toFixed(1);
+const after = finding.lines.length;
+const columns = finding.columns.map((column) => {
+  const sum = money(column.sum);
+  const printed = money(column.printed);
+  return { ...column, sum, printed, from: firstDifference(sum, printed) };
+});
+---
+
+<div class="sum framed">
+  <p class="row head">
+    <strong>{finding.caption}</strong>
+    {columns.map(({ label }) => <strong>{label}</strong>)}
+  </p>
+  <dl>
+    {
+      finding.lines.map((line, position) => (
+        <div class="row appears" data-step-at="verify" data-at={appear(position)}>
+          <dt>{line.caption}</dt>
+          {columns.map(({ amounts }) => <dd>{money(amounts[position])}</dd>)}
+        </div>
+      ))
+    }
+    <div class="row appears result" data-step-at="verify" data-at={appear(after)}>
+      <dt>Sum of the Lines</dt>
+      {columns.map(({ sum, from }) => <dd><RollingNumber value={sum} from={from} /></dd>)}
+    </div>
+    <div class="row appears printed" data-step-at="verify" data-at={appear(after + 3)}>
+      <dt>Printed Total</dt>
+      {
+        columns.map(({ printed, from }) => (
+          <dd>
+            {printed.slice(0, from)}
+            <mark class="differing-digits">{printed.slice(from)}</mark>
+          </dd>
+        ))
+      }
+    </div>
+    <div class:list={["row appears outcome gap", { none: columns[0].holds }]} data-step-at="verify" data-at={appear(after + 5)}>
+      <dt>Discrepancy</dt>
+      {columns.map(({ gap, holds }) => <dd class:list={{ agrees: holds }}>{holds ? "0.00" : pesos(gap)}</dd>)}
+    </div>
+  </dl>
+</div>
+
+<style>
+  .sum {
+    height: 100%;
+    padding: 1rem 0;
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 7.75rem 7.75rem;
+    align-items: center;
+    column-gap: 1rem;
+    min-height: 2.25rem;
+    padding-inline: 1rem;
+  }
+
+  .row > :not(:first-child) {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .row > :last-child {
+    color: var(--color-muted);
+  }
+
+  dt {
+    font-size: var(--text-label);
+    line-height: var(--text-label--line-height);
+  }
+
+  dd {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+  }
+
+  .result {
+    border-top: 2px solid var(--color-text);
+  }
+
+  .result,
+  .printed {
+    font-weight: 700;
+  }
+
+  mark:not(:empty) {
+    padding-block: 0.125rem;
+  }
+
+  .row {
+    --enters-from: -32px 0;
+  }
+
+  .gap {
+    --enters-from: 0 12px;
+    margin: 0.5rem 0.5rem 0;
+    padding: 0.625rem 0.5rem;
+  }
+
+  .gap dd:not(.agrees) {
+    font-size: var(--text-lead);
+    line-height: var(--text-lead--line-height);
+  }
+
+  @media (width < 48rem) {
+    .row {
+      grid-template-columns: minmax(0, 1fr) 5.75rem 5.75rem;
+      column-gap: 0.5rem;
+      padding: 0.25rem 0.75rem;
+      font-size: var(--text-small);
+      line-height: var(--text-small--line-height);
+    }
+
+    dt {
+      font-size: inherit;
+      line-height: inherit;
+    }
+
+    .gap {
+      margin-inline: 0.25rem;
+      padding-inline: 0.5rem;
+    }
+  }
+</style>

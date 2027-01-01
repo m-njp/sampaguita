@@ -1,5 +1,3 @@
-"""A fingerprint of a worksheet's column layout, the same for every sheet made from one template."""
-
 import json
 from hashlib import sha256
 

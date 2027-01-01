@@ -1,8 +1,3 @@
-"""The same statement in other words, and what the owner's answers change about the words a reader learns from.
-
-Free of torch, so the core environment can test it.
-"""
-
 import json
 import random
 import re
@@ -22,7 +17,6 @@ def norm(text):
 
 
 def owner_answers():
-    """What the owner said a line means, saved by run.py feedback."""
     if not FEEDBACK.exists():
         return []
     answers = [json.loads(text) for text in FEEDBACK.read_text(encoding="utf8").splitlines()]
@@ -30,7 +24,6 @@ def owner_answers():
 
 
 def phrase_folds():
-    """Phrase to the fold that never trains on it, the same for the line classifier and the reader. Test phrases have none."""
     from sampaguita.model.wordingRows import load, phrases_of, sealed_phrases
 
     tests = sealed_phrases()
@@ -39,8 +32,6 @@ def phrase_folds():
 
 
 class Wording:
-    """The wording bank split by fold: a fold never trains on the phrases used to calibrate and test it."""
-
     def __init__(self, fold, heldOut):
         bank, folds = json.loads(WORDING.read_text(encoding="utf8")), phrase_folds()
         self.rejected = {}
@@ -57,7 +48,6 @@ class Wording:
             self.learn(answer, heldOut)
 
     def learn(self, answer, heldOut):
-        """The owner's reading of a phrase replaces the bank's; the reader's rejected guess becomes a preference."""
         phrase = norm(answer["caption"])
         for phrases in (*self.accounts.values(), *self.others.values()):
             phrases[:] = [other for other in phrases if norm(other) != phrase]
@@ -77,7 +67,6 @@ def heading_key(line):
 
 
 def reworded(page, wording, chooser, rate, otherRate):
-    """The same page with other wording for its accounts, headings and unrelated lines; labels stay as they are."""
     lines = []
     for line in page["lines"]:
         line = dict(line, phrase=None)
@@ -100,7 +89,6 @@ def reworded(page, wording, chooser, rate, otherRate):
 
 
 def misplaced(page, wording, chooser, rate=MOVED):
-    """Some lines get a phrase that belongs elsewhere, and its label with it, so that the words decide and not the place."""
     lines = []
     for line in page["lines"]:
         if line["amount"] and line["label"] and line["allowed"] and NONE in line["allowed"] and chooser.random() < rate:
@@ -115,7 +103,6 @@ def misplaced(page, wording, chooser, rate=MOVED):
 
 
 def varied(page, wording, chooser):
-    """A training view of a page: sometimes as printed, sometimes partly or fully reworded, sometimes with typing slips."""
     from sampaguita.model.semanticAugmentation import corrupt
 
     draw = chooser.random()
@@ -131,7 +118,6 @@ def varied(page, wording, chooser):
 
 
 def with_feedback(pages):
-    """Pages carrying the owner's answers about printed lines: the answer is the label, a rejected guess a preference."""
     answers = {answer["row"]: answer for answer in owner_answers() if answer["printed"]}
     if not answers:
         return pages
@@ -148,7 +134,6 @@ def with_feedback(pages):
 
 
 def reworded_views(pages, fold, count=4):
-    """Held-out pages in held-out wording, used to calibrate how sure the reader may be about new phrases."""
     wording, chooser = Wording(fold, heldOut=True), random.Random(1000 + fold)
     return [
         misplaced(reworded(page, wording, chooser, (0.5, 1.0)[view % 2], 0.5), wording, chooser) for view in range(count) for page in pages

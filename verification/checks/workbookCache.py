@@ -1,5 +1,3 @@
-"""Compare the untouched cache to the source OOXML, including formula text and stored values."""
-
 from zipfile import ZipFile
 
 from sampaguita.core.shared import ARCHIVE, CACHE, DATA, read, sha, tabs

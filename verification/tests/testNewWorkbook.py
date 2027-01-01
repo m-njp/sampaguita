@@ -1,5 +1,3 @@
-"""A workbook nobody has seen: its town and year are found, every amount is read twice, and nothing is made up."""
-
 import pytest
 from openpyxl import Workbook
 

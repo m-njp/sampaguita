@@ -1,0 +1,578 @@
+{
+ "town": "Tuao",
+ "province": "Cagayan",
+ "year": 2022,
+ "rows": [
+  {
+   "row": 8,
+   "caption": "ASSETS",
+   "cell": null,
+   "value": null,
+   "earlier": null,
+   "model": null,
+   "prompt": null
+  },
+  {
+   "row": 9,
+   "caption": "Current Assets",
+   "cell": null,
+   "value": null,
+   "earlier": null,
+   "model": null,
+   "prompt": null
+  },
+  {
+   "row": 10,
+   "caption": "Cash and Cash Equivalents",
+   "cell": "F10",
+   "value": "407963757.03",
+   "earlier": "386179924.58",
+   "model": {
+    "account": "Cash",
+    "score": 0.99967,
+    "accepted": true
+   },
+   "prompt": "Statement: statement of financial position\nSection: assets / current\nLevel: leaf\nMagnitude: rank 5 of 19, 49% of block maximum, positive\nAbove: ASSETS [text-only] | Current Assets [text-only]\nRow: Cash and Cash Equivalents\nBelow: Receivables [amount] | Inventories [amount]\nWhich face-statement line is this row?"
+  },
+  {
+   "row": 11,
+   "caption": "Receivables",
+   "cell": "F11",
+   "value": "28507834.65",
+   "earlier": "20962312.39",
+   "model": {
+    "account": "Receivables",
+    "score": 0.999692,
+    "accepted": true
+   },
+   "prompt": "Statement: statement of financial position\nSection: assets / current\nLevel: leaf\nMagnitude: rank 11 of 19, 3% of block maximum, positive\nAbove: Current Assets [text-only] | Cash and Cash Equivalents [amount]\nRow: Receivables\nBelow: Inventories [amount] | Prepayments and Deferred Charges [text-only]\nWhich face-statement line is this row?"
+  },
+  {
+   "row": 12,
+   "caption": "Inventories",
+   "cell": "F12",
+   "value": "1268569.72",
+   "earlier": "2320119.00",
+   "model": {
+    "account": "Inventories",
+    "score": 0.999749,
+    "accepted": true
+   },
+   "prompt": "Statement: statement of financial position\nSection: assets / current\nLevel: leaf\nMagnitude: rank 18 of 19, 0% of block maximum, positive\nAbove: Cash and Cash Equivalents [amount] | Receivables [amount]\nRow: Inventories\nBelow: Prepayments and Deferred Charges [text-only] | Total Current Assets [amount]\nWhich face-statement line is this row?"
+  },
+  {
+   "row": 13,
+   "caption": "Prepayments and Deferred Charges",
+   "cell": null,
+   "value": null,
+   "earlier": null,
+   "model": null,
+   "prompt": null
+  },
+  {
+   "row": 14,
+   "caption": "Total Current Assets",
+   "cell": "F14",
+   "value": "437740161.40",
+   "earlier": "409462355.97",
+   "model": {
+    "account": "Total Current Assets",
+    "score": 0.999745,
+    "accepted": true
+   },
+   "prompt": "Statement: statement of financial position\nSection: assets / current\nLevel: leaf\nMagnitude: rank 4 of 19, 53% of block maximum, positive\nAbove: Inventories [amount] | Prepayments and Deferred Charges [text-only]\nRow: Total Current Assets\nBelow: Non-Current Assets [text-only] | Property, Plant and Equipment [amount]\nWhich face-statement line is this row?"
+  },
+  {
+   "row": 16,
+   "caption": "Non-Current Assets",
+   "cell": null,
+   "value": null,
+   "earlier": null,
+   "model": null,
+   "prompt": null
+  },
+  {
+   "row": 17,
+   "caption": "Property, Plant and Equipment",
+   "cell": "F17",
+   "value": "393404473.29",
+   "earlier": "317002794.44",
+   "model": {
+    "account": "Property, Plant and Equipment",
+    "score": 0.999508,
+    "accepted": true
+   },
+   "prompt": "Statement: statement of financial position\nSection: assets / noncurrent\nLevel: leaf\nMagnitude: rank 6 of 19, 47% of block maximum, positive, equals another row\nAbove: Total Current Assets [amount] | Non-Current Assets [text-only]\nRow: Property, Plant and Equipment\nBelow: Total Non-Current Assets [amount] | Total Assets [amount]\nWhich face-statement line is this row?"
+  },
+  {
+   "row": 18,
+   "caption": "Total Non-Current Assets",
+   "cell": "F18",
+   "value": "393404473.29",
+   "earlier": "317002794.44",
+   "model": {
+    "account": "Total Non-Current Assets",
+    "score": 0.999552,
+    "accepted": true
+   },
+   "prompt": "Statement: statement of financial position\nSection: assets / noncurrent\nLevel: leaf\nMagnitude: rank 6 of 19, 47% of block maximum, positive, equals another row\nAbove: Non-Current Assets [text-only] | Property, Plant and Equipment [amount]\nRow: Total Non-Current Assets\nBelow: Total Assets [amount] | LIABILITIES [text-only]\nWhich face-statement line is this row?"
+  },
+  {
+   "row": 19,
+   "caption": "Total Assets",
+   "cell": "F19",
+   "value": "831144634.69",
+   "earlier": "726465150.41",
+   "model": {
+    "account": "Total Assets",
+    "score": 0.999613,
+    "accepted": true
+   },
+   "prompt": "Statement: statement of financial position\nSection: assets / noncurrent\nLevel: leaf\nMagnitude: rank 1 of 19, 100% of block maximum, positive, equals another row\nAbove: Property, Plant and Equipment [amount] | Total Non-Current Assets [amount]\nRow: Total Assets\nBelow: LIABILITIES [text-only] | Current Liabilities [text-only]\nWhich face-statement line is this row?"
+  },
+  {
+   "row": 21,
+   "caption": "LIABILITIES",
+   "cell": null,
+   "value": null,
+   "earlier": null,
+   "model": null,
+   "prompt": null
+  },
+  {
+   "row": 22,
+   "caption": "Current Liabilities",
+   "cell": null,
+   "value": null,
+   "earlier": null,
+   "model": null,
+   "prompt": null
+  },
+  {
+   "row": 23,
+   "caption": "Financial Liabilities",
+   "cell": "F23",
+   "value": "3186821.45",
+   "earlier": "3186793.65",
+   "model": {
+    "account": "Other Lines",
+    "score": 0.999681,
+    "accepted": true
+   },
+   "prompt": "Statement: statement of financial position\nSection: liabilities / current\nLevel: leaf\nMagnitude: rank 17 of 19, 0% of block maximum, positive\nAbove: LIABILITIES [text-only] | Current Liabilities [text-only]\nRow: Financial Liabilities\nBelow: Inter-Agency Payables [amount] | Intra-Agency Payables [amount]\nWhich face-statement line is this row?"
+  },
+  {
+   "row": 24,
+   "caption": "Inter-Agency Payables",
+   "cell": "F24",
+   "value": "21982956.21",
+   "earlier": "37991416.46",
+   "model": {
+    "account": "Other Lines",
+    "score": 0.999493,
+    "accepted": true
+   },
+   "prompt": "Statement: statement of financial position\nSection: liabilities / current\nLevel: leaf\nMagnitude: rank 13 of 19, 3% of block maximum, positive\nAbove: Current Liabilities [text-only] | Financial Liabilities [amount]\nRow: Inter-Agency Payables\nBelow: Intra-Agency Payables [amount] | Trust Liabilities [amount]\nWhich face-statement line is this row?"
+  },
+  {
+   "row": 25,
+   "caption": "Intra-Agency Payables",
+   "cell": "F25",
+   "value": "18341163.06",
+   "earlier": "5336439.35",
+   "model": {
+    "account": "Other Lines",
+    "score": 0.999592,
+    "accepted": true
+   },
+   "prompt": "Statement: statement of financial position\nSection: liabilities / current\nLevel: leaf\nMagnitude: rank 15 of 19, 2% of block maximum, positive\nAbove: Financial Liabilities [amount] | Inter-Agency Payables [amount]\nRow: Intra-Agency Payables\nBelow: Trust Liabilities [amount] | Deferred Credits/Unearned Income [amount]\nWhich face-statement line is this row?"
+  },
+  {
+   "row": 26,
+   "caption": "Trust Liabilities",
+   "cell": "F26",
+   "value": "244653.37",
+   "earlier": "244653.37",
+   "model": {
+    "account": "Trust Liabilities",
+    "score": 0.999479,
+    "accepted": true
+   },
+   "prompt": "Statement: statement of financial position\nSection: liabilities / current\nLevel: leaf\nMagnitude: rank 19 of 19, 0% of block maximum, positive\nAbove: Inter-Agency Payables [amount] | Intra-Agency Payables [amount]\nRow: Trust Liabilities\nBelow: Deferred Credits/Unearned Income [amount] | Total Current Liabilities [amount]\nWhich face-statement line is this row?"
+  },
+  {
+   "row": 27,
+   "caption": "Deferred Credits/Unearned Income",
+   "cell": "F27",
+   "value": "18826607.85",
+   "earlier": "15372053.41",
+   "model": {
+    "account": "Other Lines",
+    "score": 0.99958,
+    "accepted": true
+   },
+   "prompt": "Statement: statement of financial position\nSection: liabilities / current\nLevel: leaf\nMagnitude: rank 14 of 19, 2% of block maximum, positive\nAbove: Intra-Agency Payables [amount] | Trust Liabilities [amount]\nRow: Deferred Credits/Unearned Income\nBelow: Total Current Liabilities [amount] | Non-Current Liabilities [text-only]\nWhich face-statement line is this row?"
+  },
+  {
+   "row": 28,
+   "caption": "Total Current Liabilities",
+   "cell": "F28",
+   "value": "62582465.61",
+   "earlier": "62131356.24",
+   "model": {
+    "account": "Total Current Liabilities",
+    "score": 0.999595,
+    "accepted": true
+   },
+   "prompt": "Statement: statement of financial position\nSection: liabilities / current\nLevel: leaf\nMagnitude: rank 9 of 19, 8% of block maximum, positive\nAbove: Trust Liabilities [amount] | Deferred Credits/Unearned Income [amount]\nRow: Total Current Liabilities\nBelow: Non-Current Liabilities [text-only] | Financial Liabilities [amount]\nWhich face-statement line is this row?"
+  },
+  {
+   "row": 30,
+   "caption": "Non-Current Liabilities",
+   "cell": null,
+   "value": null,
+   "earlier": null,
+   "model": null,
+   "prompt": null
+  },
+  {
+   "row": 31,
+   "caption": "Financial Liabilities",
+   "cell": "F31",
+   "value": "26553465.61",
+   "earlier": "30005416.06",
+   "model": {
+    "account": "Other Lines",
+    "score": 0.999674,
+    "accepted": true
+   },
+   "prompt": "Statement: statement of financial position\nSection: liabilities / noncurrent\nLevel: leaf\nMagnitude: rank 12 of 19, 3% of block maximum, positive\nAbove: Total Current Liabilities [amount] | Non-Current Liabilities [text-only]\nRow: Financial Liabilities\nBelow: Other Payables [amount] | Total Non-Current Liabilities [amount]\nWhich face-statement line is this row?"
+  },
+  {
+   "row": 32,
+   "caption": "Other Payables",
+   "cell": "F32",
+   "value": "3593623.94",
+   "earlier": "3496263.94",
+   "model": {
+    "account": "Other Lines",
+    "score": 0.999607,
+    "accepted": true
+   },
+   "prompt": "Statement: statement of financial position\nSection: liabilities / noncurrent\nLevel: leaf\nMagnitude: rank 16 of 19, 0% of block maximum, positive\nAbove: Non-Current Liabilities [text-only] | Financial Liabilities [amount]\nRow: Other Payables\nBelow: Total Non-Current Liabilities [amount] | Total Liabilities [amount]\nWhich face-statement line is this row?"
+  },
+  {
+   "row": 33,
+   "caption": "Total Non-Current Liabilities",
+   "cell": "F33",
+   "value": "30147089.55",
+   "earlier": "33501680.00",
+   "model": {
+    "account": "Total Non-Current Liabilities",
+    "score": 0.999588,
+    "accepted": true
+   },
+   "prompt": "Statement: statement of financial position\nSection: liabilities / noncurrent\nLevel: total, 2 children\nMagnitude: rank 10 of 19, 4% of block maximum, positive\nAbove: Financial Liabilities [amount] | Other Payables [amount]\nRow: Total Non-Current Liabilities\nBelow: Total Liabilities [amount] | NET ASSETS/EQUITY [text-only]\nWhich face-statement line is this row?"
+  },
+  {
+   "row": 34,
+   "caption": "Total Liabilities",
+   "cell": "F34",
+   "value": "92729291.49",
+   "earlier": "95633036.24",
+   "model": {
+    "account": "Total Liabilities",
+    "score": 0.999687,
+    "accepted": true
+   },
+   "prompt": "Statement: statement of financial position\nSection: liabilities / noncurrent\nLevel: leaf\nMagnitude: rank 8 of 19, 11% of block maximum, positive\nAbove: Other Payables [amount] | Total Non-Current Liabilities [amount]\nRow: Total Liabilities\nBelow: NET ASSETS/EQUITY [text-only] | Government Equity [amount]\nWhich face-statement line is this row?"
+  },
+  {
+   "row": 36,
+   "caption": "NET ASSETS/EQUITY",
+   "cell": null,
+   "value": null,
+   "earlier": null,
+   "model": null,
+   "prompt": null
+  },
+  {
+   "row": 37,
+   "caption": "Government Equity",
+   "cell": "F37",
+   "value": "738415343.20",
+   "earlier": "630832114.17",
+   "model": {
+    "account": "Net Assets/Equity",
+    "score": 0.999462,
+    "accepted": true
+   },
+   "prompt": "Statement: statement of financial position\nSection: equity\nLevel: leaf\nMagnitude: rank 3 of 19, 89% of block maximum, positive\nAbove: Total Liabilities [amount] | NET ASSETS/EQUITY [text-only]\nRow: Government Equity\nBelow: Total Liabilities and Net Assets/Equity [amount] | (See accompanying Notes to Financial Statements) [text-only]\nWhich face-statement line is this row?"
+  },
+  {
+   "row": 38,
+   "caption": "Total Liabilities and Net Assets/Equity",
+   "cell": "F38",
+   "value": "831144634.69",
+   "earlier": "726465150.41",
+   "model": {
+    "account": "Other Lines",
+    "score": 1.0,
+    "accepted": true
+   },
+   "prompt": "Statement: statement of financial position\nSection: equity (combined total row)\nLevel: leaf\nMagnitude: rank 1 of 19, 100% of block maximum, positive, equals another row\nAbove: NET ASSETS/EQUITY [text-only] | Government Equity [amount]\nRow: Total Liabilities and Net Assets/Equity\nBelow: (See accompanying Notes to Financial Statements) [text-only]\nWhich face-statement line is this row?"
+  },
+  {
+   "row": 41,
+   "caption": "(See accompanying Notes to Financial Statements)",
+   "cell": null,
+   "value": null,
+   "earlier": null,
+   "model": null,
+   "prompt": null
+  }
+ ],
+ "equations": [
+  {
+   "total": "F14",
+   "parts": [
+    "F10",
+    "F11",
+    "F12"
+   ],
+   "sum": "437740161.40",
+   "printed": "437740161.40",
+   "gap": "0.00",
+   "holds": true
+  },
+  {
+   "total": "F19",
+   "parts": [
+    "F14",
+    "F18"
+   ],
+   "sum": "831144634.69",
+   "printed": "831144634.69",
+   "gap": "0.00",
+   "holds": true
+  },
+  {
+   "total": "F28",
+   "parts": [
+    "F23",
+    "F24",
+    "F25",
+    "F26",
+    "F27"
+   ],
+   "sum": "62582201.94",
+   "printed": "62582465.61",
+   "gap": "263.67",
+   "holds": false
+  },
+  {
+   "total": "F33",
+   "parts": [
+    "F31",
+    "F32"
+   ],
+   "sum": "30147089.55",
+   "printed": "30147089.55",
+   "gap": "0.00",
+   "holds": true
+  },
+  {
+   "total": "F34",
+   "parts": [
+    "F28",
+    "F33"
+   ],
+   "sum": "92729555.16",
+   "printed": "92729291.49",
+   "gap": "263.67",
+   "holds": false
+  },
+  {
+   "total": "F38",
+   "parts": [
+    "F34",
+    "F37"
+   ],
+   "sum": "831144634.69",
+   "printed": "831144634.69",
+   "gap": "0.00",
+   "holds": true
+  },
+  {
+   "total": "F19",
+   "parts": [
+    "F34",
+    "F37"
+   ],
+   "sum": "831144634.69",
+   "printed": "831144634.69",
+   "gap": "0.00",
+   "holds": true
+  }
+ ],
+ "finding": {
+  "caption": "Total Current Liabilities",
+  "row": 28,
+  "lines": [
+   {
+    "row": 23,
+    "caption": "Financial Liabilities"
+   },
+   {
+    "row": 24,
+    "caption": "Inter-Agency Payables"
+   },
+   {
+    "row": 25,
+    "caption": "Intra-Agency Payables"
+   },
+   {
+    "row": 26,
+    "caption": "Trust Liabilities"
+   },
+   {
+    "row": 27,
+    "caption": "Deferred Credits/Unearned Income"
+   }
+  ],
+  "columns": [
+   {
+    "label": "2022",
+    "amounts": [
+     "3186821.45",
+     "21982956.21",
+     "18341163.06",
+     "244653.37",
+     "18826607.85"
+    ],
+    "sum": "62582201.94",
+    "printed": "62582465.61",
+    "gap": "263.67",
+    "holds": false
+   },
+   {
+    "label": "2021",
+    "amounts": [
+     "3186793.65",
+     "37991416.46",
+     "5336439.35",
+     "244653.37",
+     "15372053.41"
+    ],
+    "sum": "62131356.24",
+    "printed": "62131356.24",
+    "gap": "0.00",
+    "holds": true
+   }
+  ]
+ },
+ "pdf": {
+  "picture": "tuao-executive-summary-2022-page-1.webp",
+  "page": 1,
+  "width": 612.0,
+  "height": 792.0,
+  "figures": [
+   {
+    "caption": "Total Assets",
+    "value": "831144634.69",
+    "place": {
+     "x": 25.493,
+     "y": 69.663,
+     "width": 34.102,
+     "height": 1.136
+    },
+    "row": 19,
+    "gap": "0.00"
+   },
+   {
+    "caption": "Total Liabilities",
+    "value": "92729291.49",
+    "place": {
+     "x": 25.493,
+     "y": 71.163,
+     "width": 34.102,
+     "height": 1.136
+    },
+    "row": 34,
+    "gap": "0.00"
+   },
+   {
+    "caption": "Total Government Equity",
+    "value": "738415343.20",
+    "place": {
+     "x": 25.493,
+     "y": 72.663,
+     "width": 34.102,
+     "height": 1.136
+    },
+    "row": 37,
+    "gap": "0.00"
+   }
+  ]
+ },
+ "compared": {
+  "year": 2021,
+  "marked": "Total Assets",
+  "lines": [
+   {
+    "caption": "Total Assets",
+    "own": "726167377.87",
+    "later": "726465150.41",
+    "gap": "297772.54"
+   },
+   {
+    "caption": "Total Liabilities",
+    "own": "95633036.24",
+    "later": "95633036.24",
+    "gap": "0.00"
+   },
+   {
+    "caption": "Total Government Equity",
+    "own": "630534341.63",
+    "later": "630832114.17",
+    "gap": "297772.54"
+   },
+   {
+    "caption": "Total Income",
+    "own": "284781322.73",
+    "later": "284781322.73",
+    "gap": "0.00"
+   },
+   {
+    "caption": "Total Expenses",
+    "own": "179335606.32",
+    "later": "179335606.32",
+    "gap": "0.00"
+   }
+  ],
+  "reports": [
+   {
+    "report": 2021,
+    "picture": "tuao-executive-summary-2021-financial-position.webp",
+    "page": 1,
+    "mark": {
+     "x": 41.559,
+     "y": 52.095,
+     "width": 14.763,
+     "height": 12.404
+    }
+   },
+   {
+    "report": 2022,
+    "picture": "tuao-executive-summary-2022-financial-position.webp",
+    "page": 1,
+    "mark": {
+     "x": 61.265,
+     "y": 51.936,
+     "width": 14.761,
+     "height": 12.445
+    }
+   }
+  ]
+ }
+}

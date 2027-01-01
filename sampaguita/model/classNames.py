@@ -1,5 +1,3 @@
-"""The 22 + 1 class names, import-free so the neural environment can read them."""
-
 POSITION = (
     "cash",
     "receivable",

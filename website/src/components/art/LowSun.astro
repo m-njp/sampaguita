@@ -1,0 +1,13 @@
+<div class="sun"></div>
+
+<style>
+  .sun {
+    position: absolute;
+    bottom: calc(var(--sun-height, 84) * var(--dot));
+    left: var(--sun-left, 50%);
+    width: calc(80 * var(--dot));
+    height: calc(80 * var(--dot));
+    background: var(--art-light) 0 0 / 100% 100%;
+    image-rendering: pixelated;
+  }
+</style>

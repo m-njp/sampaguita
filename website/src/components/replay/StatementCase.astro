@@ -1,0 +1,173 @@
+---
+import Button from "@/components/parts/Button.astro";
+import { model } from "@/words/home";
+import type { Case } from "@/words/statementCase";
+import PdfPage from "./PdfPage.astro";
+import Shortcut from "./Shortcut.astro";
+import StatementBuckets from "./StatementBuckets.astro";
+import StatementDetail from "./StatementDetail.astro";
+import StatementSheet from "./StatementSheet.astro";
+import StatementSum from "./StatementSum.astro";
+import Timeline from "./Timeline.astro";
+import YearsCompared from "./YearsCompared.astro";
+
+interface Props {
+  view: Case;
+  hidden: boolean;
+}
+
+const { view, hidden } = Astro.props;
+---
+
+<div class="replay" data-replay-root={view.name} data-step="read" data-detail="facts" hidden={hidden}>
+  <div class="controls">
+    <Button kind="filled" icon="play" class="toggle" data-play>Play <Shortcut /></Button>
+    <Button kind="filled" icon="pause" class="toggle" data-pause hidden>Pause <Shortcut /></Button>
+    <Timeline />
+  </div>
+  <div class="statement"><StatementSheet view={view} /></div>
+  <div class="stage">
+    <div class="scene read"><PdfPage view={view} /></div>
+    <div class="scene classify">
+      <p class="model" data-model>
+        <strong>{model.name}</strong>{model.facts.map((fact) => <span>{fact}</span>)}
+        <span class="live figures"><span data-live-lines></span><strong data-live-time></strong></span>
+      </p>
+      <StatementBuckets view={view} />
+    </div>
+    <div class="scene verify"><StatementSum view={view} /></div>
+    <div class="scene compare"><YearsCompared view={view} /></div>
+  </div>
+  <div class="detail-place"><StatementDetail view={view} /></div>
+</div>
+
+<style>
+  .replay {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+  }
+
+  .replay[hidden] {
+    display: none;
+  }
+
+  .controls {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .controls :global(.toggle[hidden]) {
+    display: none;
+  }
+
+  .stage {
+    display: grid;
+    min-width: 0;
+  }
+
+  .scene {
+    grid-area: 1 / 1;
+    min-width: 0;
+    transition:
+      opacity var(--time-open),
+      visibility var(--time-open);
+  }
+
+  [data-step="read"] .scene:not(.read),
+  [data-step="classify"] .scene:not(.classify),
+  [data-step="verify"] .scene:not(.verify),
+  [data-step="compare"] .scene:not(.compare) {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  .detail-place {
+    min-width: 0;
+  }
+
+  .model {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 1rem;
+    margin-bottom: 0.5rem;
+    font-size: var(--text-label);
+    line-height: var(--text-label--line-height);
+    color: var(--color-muted);
+  }
+
+  .model strong {
+    color: var(--color-text);
+  }
+
+  .live {
+    display: flex;
+    gap: 0.75rem;
+    margin-left: auto;
+  }
+
+  .live strong {
+    min-width: 4.5rem;
+    text-align: right;
+    color: var(--color-action);
+  }
+
+  @media (width < 64rem) {
+    .controls {
+      gap: 0.75rem;
+    }
+
+    .controls :global(.toggle) {
+      width: var(--height-control);
+      padding: 0;
+    }
+
+    .controls :global(.toggle [data-label]) {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    .model > span:not(.live) {
+      display: none;
+    }
+
+    .statement {
+      order: 1;
+      min-width: 0;
+    }
+
+    .replay:not([data-detail="statement"]) .statement {
+      display: none;
+    }
+  }
+
+  @media (width >= 64rem) {
+    .replay {
+      grid-template-columns: 29.5rem minmax(0, 1fr);
+      grid-template-rows: auto auto 1fr;
+      column-gap: 1rem;
+    }
+
+    .controls :global(.toggle) {
+      min-width: 9rem;
+    }
+
+    .controls {
+      grid-column: 1 / -1;
+    }
+
+    .statement {
+      grid-row: 2 / span 2;
+    }
+
+    .detail-place {
+      position: relative;
+      min-height: 15rem;
+    }
+  }
+</style>

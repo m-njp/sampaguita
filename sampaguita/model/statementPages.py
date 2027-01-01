@@ -1,5 +1,3 @@
-"""Whole statements as pages for the statement reader: every printed line in order, never a peso amount."""
-
 import json
 
 from sampaguita.model.pageFiles import PAGES
@@ -15,7 +13,6 @@ def _caption(row):
 
 
 def page(block, known, **about):
-    """One statement; known maps a row id to its training row, and rows without an amount are headings."""
     lines = []
     for row in block["rows"]:
         hasAmount = any(amount["cells"] for amount in row["amounts"].values())
@@ -37,7 +34,6 @@ def page(block, known, **about):
 
 
 def pages_of(blocks, rows):
-    """Pages for the usable statements of one workbook, with the group and fold of its rows."""
     known = {row["id"]: row for row in rows}
     out = []
     for block in usable(blocks):

@@ -1,5 +1,3 @@
-"""Cascade steps 1 to 4: statement blocks, year axes, captions, sections and row levels."""
-
 import re
 from decimal import Decimal
 
@@ -233,7 +231,6 @@ def axis(sheet, block, year, reportYear, captionRows=None):
 
 
 def worded_years(head, reportYear):
-    """This Year and Last Year headings as dates; both must appear once, and the title must print the year."""
     found = [
         [cell for cell in head if pattern.fullmatch(norm(cell.get("value") or ""))] for pattern in (THIS_YEAR, LAST_YEAR)
     ]
@@ -273,7 +270,6 @@ def caption_of(cells, leftmost, notes):
 
 
 def beside(cells, used):
-    """Amounts of a row that stand in no year column, often typed one column off. Account codes are no amounts."""
     return [
         str(amount)
         for cell in cells

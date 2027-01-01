@@ -1,5 +1,3 @@
-"""Highlight scoring of the Region I panel."""
-
 import hashlib
 from decimal import Decimal
 

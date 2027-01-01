@@ -1,5 +1,3 @@
-"""Training labels for Sampaguita 2.5P from independent labelling functions (data programming)."""
-
 import re
 from collections import defaultdict
 from decimal import Decimal

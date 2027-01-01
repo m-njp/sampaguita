@@ -1,5 +1,3 @@
-"""Check selected workbook readings, archive examples and the limits of transfer evidence."""
-
 from decimal import Decimal
 
 from openpyxl import load_workbook

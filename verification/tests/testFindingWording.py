@@ -1,5 +1,3 @@
-"""Discrepancy Review wording: every ranked ratio reads as a plain title and sentence, never as a raw formula."""
-
 import re
 
 from sampaguita.discovery.ratioSchema import SCHEMA
@@ -99,17 +97,6 @@ def test_every_schema_ratio_has_plain_wording():
         assert not RAW_FORMULA.search(title + " " + sentence), (ratio["formula"], title, sentence)
         titles.add((title, sentence))
     assert len(titles) == 40
-
-
-def test_study_pages_show_no_raw_formulas():
-    from sampaguita.reports.builders import studyPages
-
-    explanationsPage = studyPages.explanations()
-    assert "Anomaly ranking lead" not in explanationsPage
-    assert "Solana 2022</b> DRRMF Balance Below DRRMF Transfer" in explanationsPage
-    assert "Baggao 2025</b> Prior-Year MOOE Restated" in explanationsPage
-    assert not RAW_FORMULA.search(re.sub(r"<[^>]+>", " ", explanationsPage)), RAW_FORMULA.search(explanationsPage)
-    assert "Unusual Account Ratio" not in explanationsPage
 
 
 def test_restatement_pair_is_found_from_operand_names():

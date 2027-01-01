@@ -1,5 +1,3 @@
-"""Bring in what the repository does not hold: COA's original files and the Qwen3-0.6B weights, checked by hash."""
-
 import argparse
 import csv
 import hashlib
@@ -63,7 +61,6 @@ def region_one_files():
 
 
 def contained_files(content, depth=0):
-    """The download itself, then every file inside it when it is a ZIP. Workbooks are ZIPs too and are not opened."""
     yield content
     if depth > 2 or not content.startswith(b"PK\x03\x04"):
         return
@@ -85,7 +82,6 @@ def save_new(target, content):
 
 
 def file_downloads(records, folder):
-    """Put downloaded reports where the project expects them, recognised by hash and never by name."""
     wanted = {}
     for record in records:
         if not record["target"].exists():
@@ -102,7 +98,6 @@ def file_downloads(records, folder):
 
 
 def add_data(arguments):
-    """run.py add-data [--town NAME] [--year YEAR] [--region-one] [--from FOLDER]"""
     parser = argparse.ArgumentParser(
         prog="run.py add-data",
         description="List the official COA links of the missing files. With --from, file the downloads into place.",
@@ -142,7 +137,6 @@ def fetch_model_file(url, target, expected):
 
 
 def unpack_new(archivePath, folder):
-    """Unpack a ZIP whose files all belong in one folder that does not exist yet. The folder appears only when it is complete."""
     partial = folder.with_name(folder.name + ".part")
     shutil.rmtree(partial, ignore_errors=True)
     with zipfile.ZipFile(archivePath) as archive:
@@ -157,7 +151,6 @@ def unpack_new(archivePath, folder):
 
 
 def fetch_trained(record):
-    """Sampaguita's own training, which belongs on top of Qwen."""
     folder = Path(record["folder"])
     if folder.exists():
         print("already here", folder.as_posix())

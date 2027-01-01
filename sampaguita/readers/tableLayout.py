@@ -1,5 +1,3 @@
-"""Independent table reader. Preserve physical order until reconciliation."""
-
 import json
 import re
 from collections import defaultdict

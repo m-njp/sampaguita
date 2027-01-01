@@ -1,5 +1,3 @@
-"""Statement and schedule inventory. Never pool funds, locations or statement roles."""
-
 import json
 import re
 from collections import defaultdict

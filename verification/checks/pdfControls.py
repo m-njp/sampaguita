@@ -1,5 +1,3 @@
-"""Independent checks of PDF text. No orientation from another source."""
-
 import json
 import re
 from collections import Counter

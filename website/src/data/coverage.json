@@ -1,0 +1,208 @@
+{
+ "statements": 238,
+ "towns": [
+  {
+   "name": "Abulug",
+   "page": "abulug-cagayan",
+   "zip": "3517",
+   "report": "https://www.coa.gov.ph/download/9032/cagayan/104145/abulug-executive-summary-2025.pdf",
+   "reportYear": 2025
+  },
+  {
+   "name": "Alcala",
+   "page": "alcala-cagayan",
+   "zip": "3507",
+   "report": "https://www.coa.gov.ph/download/9032/cagayan/102225/alcala-executive-summary-2025.pdf",
+   "reportYear": 2025
+  },
+  {
+   "name": "Allacapan",
+   "page": "allacapan-cagayan",
+   "zip": "3523",
+   "report": "https://www.coa.gov.ph/download/9032/cagayan/104146/allacapan-executive-summary-2025.pdf",
+   "reportYear": 2025
+  },
+  {
+   "name": "Amulung",
+   "page": "amulung-cagayan",
+   "zip": "3505",
+   "report": "https://www.coa.gov.ph/download/9032/cagayan/101902/amulung-executive-summary-2025.pdf",
+   "reportYear": 2025
+  },
+  {
+   "name": "Aparri",
+   "page": "aparri-cagayan",
+   "zip": "3515",
+   "report": "https://www.coa.gov.ph/download/9032/cagayan/104214/aparri-executive-summary-2025.pdf",
+   "reportYear": 2025
+  },
+  {
+   "name": "Baggao",
+   "page": "baggao-cagayan",
+   "zip": "3506",
+   "report": "https://www.coa.gov.ph/download/9032/cagayan/102228/baggao-executive-summary-2025.pdf",
+   "reportYear": 2025
+  },
+  {
+   "name": "Ballesteros",
+   "page": "ballesteros-cagayan",
+   "zip": "3516",
+   "report": "https://www.coa.gov.ph/download/9032/cagayan/104149/ballesteros-executive-summary-2025.pdf",
+   "reportYear": 2025
+  },
+  {
+   "name": "Buguey",
+   "page": "buguey-cagayan",
+   "zip": "3511",
+   "report": "https://www.coa.gov.ph/download/9032/cagayan/104217/buguey-executive-summary-2025.pdf",
+   "reportYear": 2025
+  },
+  {
+   "name": "Calayan",
+   "page": "calayan-cagayan",
+   "zip": "3520",
+   "report": "https://www.coa.gov.ph/download/9032/cagayan/104222/calayan-executive-summary-2025.pdf",
+   "reportYear": 2025
+  },
+  {
+   "name": "Camalaniugan",
+   "page": "camalaniugan-cagayan",
+   "zip": "3510",
+   "report": "https://www.coa.gov.ph/download/9032/cagayan/103812/camalaniugan-executive-summary-2025.pdf",
+   "reportYear": 2025
+  },
+  {
+   "name": "Claveria",
+   "page": "claveria-cagayan",
+   "zip": "3519",
+   "report": "https://www.coa.gov.ph/download/9032/cagayan/104065/claveria-executive-summary-2025-3.pdf",
+   "reportYear": 2025
+  },
+  {
+   "name": "Enrile",
+   "page": "enrile-cagayan",
+   "zip": "3501",
+   "report": "https://www.coa.gov.ph/download/9032/cagayan/101905/enrile-executive-summary-2025.pdf",
+   "reportYear": 2025
+  },
+  {
+   "name": "Gattaran",
+   "page": "gattaran-cagayan",
+   "zip": "3508",
+   "report": "https://www.coa.gov.ph/download/9032/cagayan/102229/gattaran-executive-summary-2025.pdf",
+   "reportYear": 2025
+  },
+  {
+   "name": "Gonzaga",
+   "page": "gonzaga-cagayan",
+   "zip": "3513",
+   "report": "https://www.coa.gov.ph/download/9032/cagayan/104226/gonzaga-executive-summary-2025.pdf",
+   "reportYear": 2025
+  },
+  {
+   "name": "Iguig",
+   "page": "iguig-cagayan",
+   "zip": "3504",
+   "report": "https://www.coa.gov.ph/download/9032/cagayan/101906/iguig-executive-summary-2025.pdf",
+   "reportYear": 2025
+  },
+  {
+   "name": "Lal-Lo",
+   "page": "lal-lo-cagayan",
+   "zip": "3509",
+   "report": "https://www.coa.gov.ph/download/9032/cagayan/103813/lal-lo-executive-summary-2025.pdf",
+   "reportYear": 2025
+  },
+  {
+   "name": "Lasam",
+   "page": "lasam-cagayan",
+   "zip": "3524",
+   "report": "https://www.coa.gov.ph/download/9032/cagayan/104150/lasam-executive-summary-2025.pdf",
+   "reportYear": 2025
+  },
+  {
+   "name": "Pamplona",
+   "page": "pamplona-cagayan",
+   "zip": "3522",
+   "report": "https://www.coa.gov.ph/download/9032/cagayan/104067/pamplona-executive-summary-2025-2.pdf",
+   "reportYear": 2025
+  },
+  {
+   "name": "Peñablanca",
+   "page": "penablanca-cagayan",
+   "zip": "3502",
+   "report": "https://www.coa.gov.ph/download/9032/cagayan/101917/penablanca-executive-summary-2025.pdf",
+   "reportYear": 2025
+  },
+  {
+   "name": "Piat",
+   "page": "piat-cagayan",
+   "zip": "3527",
+   "report": "https://www.coa.gov.ph/download/9032/cagayan/102350/piat-executive-summary-2025.pdf",
+   "reportYear": 2025
+  },
+  {
+   "name": "Rizal",
+   "page": "rizal-cagayan",
+   "zip": "3526",
+   "report": "https://www.coa.gov.ph/download/9032/cagayan/102354/rizal-executive-summary-2025-6.pdf",
+   "reportYear": 2025
+  },
+  {
+   "name": "Sanchez Mira",
+   "page": "sanchez-mira-cagayan",
+   "zip": "3518",
+   "report": "https://www.coa.gov.ph/download/9032/cagayan/104069/sanchez-mira-executive-summary-2025.pdf",
+   "reportYear": 2025
+  },
+  {
+   "name": "Santa Ana",
+   "page": "santa-ana-cagayan",
+   "zip": "3514",
+   "report": "https://www.coa.gov.ph/download/9032/cagayan/104228/sta-ana-executive-summary-2025-2.pdf",
+   "reportYear": 2025
+  },
+  {
+   "name": "Santa Praxedes",
+   "page": "santa-praxedes-cagayan",
+   "zip": "3521",
+   "report": "https://www.coa.gov.ph/download/9032/cagayan/104071/sta-praxedes-executive-summary-2025.pdf",
+   "reportYear": 2025
+  },
+  {
+   "name": "Santa Teresita",
+   "page": "santa-teresita-cagayan",
+   "zip": "3512",
+   "report": "https://www.coa.gov.ph/download/9032/cagayan/103814/santa-teresita-executive-summary-2025.pdf",
+   "reportYear": 2025
+  },
+  {
+   "name": "Santo Niño",
+   "page": "santo-nino-cagayan",
+   "zip": "3525",
+   "report": "https://www.coa.gov.ph/download/9032/cagayan/102355/sto-nino-executive-summary-2025-2.pdf",
+   "reportYear": 2025
+  },
+  {
+   "name": "Solana",
+   "page": "solana-cagayan",
+   "zip": "3503",
+   "report": "https://www.coa.gov.ph/download/9032/cagayan/101916/solana-executive-summary-2025.pdf",
+   "reportYear": 2025
+  },
+  {
+   "name": "Tuao",
+   "page": "tuao-cagayan",
+   "zip": "3528",
+   "report": "https://www.coa.gov.ph/download/9032/cagayan/102349/tuao-executive-summary-2025.pdf",
+   "reportYear": 2025
+  },
+  {
+   "name": "Tuguegarao City",
+   "page": "tuguegarao-city-cagayan",
+   "zip": "3500",
+   "report": "https://www.coa.gov.ph/download/9034/cagayan/101914/tuguegarao-city-executive-summary-2025.pdf",
+   "reportYear": 2025
+  }
+ ]
+}

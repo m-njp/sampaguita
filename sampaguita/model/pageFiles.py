@@ -1,5 +1,3 @@
-"""Where statement pages are kept, import-free so the neural environment can read them."""
-
 import json
 from pathlib import Path
 

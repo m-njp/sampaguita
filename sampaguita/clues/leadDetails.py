@@ -1,5 +1,3 @@
-"""What helps a person judge one lead: the past years, the expected range, and the lines that moved with it."""
-
 import re
 
 from sampaguita.clues.expectedAmounts import judged
@@ -15,12 +13,10 @@ def slot_of(printed):
 
 
 def main_clue(place):
-    """The clue the page opens with. Its last printed figure is the one the past years are drawn for."""
     return place["clues"][0]
 
 
 def history(contents, report, line):
-    """[report year, amount] of one line, from every report of the town that prints it once."""
     out = []
     for (province, town, year), slots in sorted(contents.reports.items()):
         if (province, town) == report[:2] and (printed := slots.get((*line, 0))) and (amount := settled(printed)) is not None:
@@ -29,13 +25,11 @@ def history(contents, report, line):
 
 
 def expected_range(verdicts, line):
-    """What the line should be about this year, or None when it cannot be judged."""
     verdict = verdicts.get(line)
     return {name: round(verdict[name], 2) for name in ("low", "expected", "high")} if verdict else None
 
 
 def differences(contents, verdicts, report, clue):
-    """Every line on the same statement and fund with its own difference of the same kind as the clue."""
     statement, _, fund, _ = slot_of(clue["printed"][-1])
     province, town, year = report
     slots, before = contents.reports[report], contents.reports.get((province, town, year - 1), {})
@@ -54,7 +48,6 @@ def differences(contents, verdicts, report, clue):
 
 
 def moved_with(contents, verdicts, report, clue):
-    """The detailed lines under the same heading that differ in the same direction, the largest first."""
     if clue["kind"] not in ("far from expected", "last year changed"):
         return []
     figure = clue["printed"][-1]

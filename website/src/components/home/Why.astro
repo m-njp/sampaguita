@@ -1,0 +1,32 @@
+---
+import Envelope from "@/components/letter/Envelope.astro";
+import { why } from "@/words/home";
+import { letter } from "@/words/letter";
+---
+
+<section id="why" class="section-space bg-sunken">
+  <div class="page-width flex flex-col items-center text-center">
+    <h2 class="text-title">{why.title}</h2>
+    <p class="mt-2 text-lead">{why.lead}</p>
+    <button type="button" class="picture" aria-label={letter.open} data-open-letter><Envelope /></button>
+  </div>
+</section>
+
+<style>
+  .picture {
+    --dot: 1.5px;
+    margin-top: calc(-74 * var(--dot));
+    clip-path: inset(44% 0 0);
+    transition: translate var(--time-accept) steps(2);
+  }
+
+  .picture:hover {
+    translate: 0 -6px;
+  }
+
+  @media (width >= 48rem) {
+    .picture {
+      --dot: 3px;
+    }
+  }
+</style>

@@ -1,5 +1,3 @@
-"""Development (non-blind) run of Sampaguita 2.5P on the Region I panel."""
-
 import json
 import time
 from collections import Counter

@@ -1,10 +1,3 @@
-"""A third answer between proven and blank: what a line in new wording likely means, for a person to check.
-
-The model already has a best guess for every line. It may say "likely" only when the line is not unusual for it and it is
-surer than a bar. The bar is set on phrases its fold never saw, so that at most one accepted phrase in a hundred is wrong.
-A likely answer is never a finding, never part of a total and never counted as read.
-"""
-
 from pathlib import Path
 
 import numpy as np
@@ -17,8 +10,6 @@ from sampaguita.model.wordingRows import FOLDER, read_rows
 
 
 class Likely:
-    """What one trained model needs to say "likely": its temperatures, its limits for unusual lines, and the bar."""
-
     def __init__(self, temperatures, limits, bar=1.0):
         self.temperatures, self.limits, self.bar = temperatures, limits, bar
 
@@ -31,7 +22,6 @@ class Likely:
         return likely
 
     def probabilities(self, rows, logits):
-        """One distribution per line, from the fold that never saw its town or from all five. An unusual line gets "none"."""
         logits, mask = np.asarray(logits, dtype=float), mondrianConformal.allowed_mask(rows)
         folds = range(len(logits))
         if rows[0].get("fold") is None:
@@ -45,13 +35,11 @@ class Likely:
         return probs
 
     def answers(self, rows, logits):
-        """(account or None, how sure) for every line. None means the line stays blank. A bar of 1 accepts nothing."""
         tops = [(LABELS[int(values.argmax())], float(values.max())) for values in self.probabilities(rows, logits)]
         return [(top if top != NONE and self.bar < 1 and sure >= self.bar else None, sure) for top, sure in tops]
 
 
 def tally(rows, answers, field="expect"):
-    """Lines answered rightly, answered wrongly and left blank, for accounts and for lines that are none of them."""
     out = {}
     for row, (answer, _) in zip(rows, answers, strict=True):
         isAccount = row[field] not in (None, NONE)

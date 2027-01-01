@@ -1,5 +1,3 @@
-"""Deterministic grounding of the explainer's claims (pure Python, no model)."""
-
 import json
 import re
 from decimal import Decimal

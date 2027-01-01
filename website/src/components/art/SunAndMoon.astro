@@ -1,0 +1,26 @@
+<div class="light"></div>
+
+<style>
+  .light {
+    position: absolute;
+    top: 17%;
+    right: 9%;
+    width: calc(48 * var(--dot));
+    height: calc(48 * var(--dot));
+    background: var(--art-light) 0 0 / 100% 100%;
+    image-rendering: pixelated;
+  }
+
+  @media (width < 80rem) {
+    .light {
+      top: 39%;
+    }
+  }
+
+  @media (width < 48rem) {
+    .light {
+      top: 44%;
+      right: 10%;
+    }
+  }
+</style>

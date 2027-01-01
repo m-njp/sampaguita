@@ -1,5 +1,3 @@
-"""Sampaguita 2.5P: ontology, vetoes, identities, tiers, labels, prompts, conformal and grounding."""
-
 import json
 import re
 import subprocess

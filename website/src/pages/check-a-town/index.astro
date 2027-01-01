@@ -1,0 +1,9 @@
+---
+import TownView from "@/components/towns/TownView.astro";
+import Page from "@/layouts/Page.astro";
+import { townList, towns } from "@/words/towns";
+---
+
+<Page {...townList.page}>
+  <TownView town={towns[0]} list />
+</Page>

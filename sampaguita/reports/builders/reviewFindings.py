@@ -1,5 +1,3 @@
-"""Every finding of the Discrepancy Review, as one list of records with the same fields."""
-
 import csv
 import json
 from collections import defaultdict
@@ -35,7 +33,6 @@ def from_dashboard(href):
 
 
 def summary_files():
-    """The Executive Summary of every Cagayan town and year, as a link from the dashboard."""
     with open("data/towns/finances/documents.csv", encoding="utf-8-sig", newline="") as stream:
         return {
             (row["town"], int(row["fiscal_year"])): "../../data/towns/" + quote(row["file"].replace("\\", "/"))
@@ -44,7 +41,6 @@ def summary_files():
 
 
 def check_cells():
-    """Workbook cells each consolidated interfund and DRRMF check read, as source links keyed by check id."""
     cells = {}
     for kind, ledgerName in (("reciprocal", "reciprocal"), ("drrmf", "drrmf_workbook")):
         for line in (RESULTS / "sourceLedgers" / f"{ledgerName}.jsonl").read_text(encoding="utf8").splitlines():
@@ -67,7 +63,6 @@ def matched(record):
 
 
 def reviewed_findings(checks):
-    """Findings a person recorded, with COA's own explanation where a page names the same amount."""
     explained = {}
     for record in checks:
         if matched(record):
@@ -84,8 +79,6 @@ def reviewed_findings(checks):
 
 
 def ratio_figures(operands, accounts, year):
-    """(figures, main amount) of an unusual ratio. For a restated account the main amount is the change."""
-
     def value(operand):
         return accounts.get(operand, {}).get("value")
 
@@ -108,7 +101,6 @@ def ratio_figures(operands, accounts, year):
 
 
 def check_figures(kind, discrepancy):
-    """(figures, main amount) of a workbook check."""
     amounts = [Decimal(str(amount)).quantize(CENT) for amount in discrepancy.get("amounts", []) if amount not in (None, "")]
     labels, shown = [f"Workbook Amount {position}" for position in (1, 2, 3)], amounts[:3]
     if kind == "reciprocal" and len(amounts) >= 3:
@@ -120,14 +112,12 @@ def check_figures(kind, discrepancy):
 
 
 def page_links(record, summary):
-    """Each cited page once, pages that name the amount first."""
     links = sorted(record["links"], key=lambda link: not link.get("matched"))
     pages = dict.fromkeys(link["page"] for link in links) if summary else ()
     return [[f"{record['year']} Summary p. {page}", f"{summary}#page={page}"] for page in pages]
 
 
 def workbook_checks(checks):
-    """Checks inside the Cagayan workbooks. A ratio that says the same as a check is told once, with the check."""
     known = {discrepancy["id"]: discrepancy for discrepancy in discrepancies()}
     accounts = {row["id"]: row.get("accounts") or {} for row in panelReading.cagayan_ledger()}
     summaries, cells = summary_files(), check_cells()

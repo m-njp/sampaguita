@@ -1,5 +1,3 @@
-"""Search the PDF text without treating an amount match as a causal explanation."""
-
 import re
 from collections import defaultdict
 from decimal import Decimal

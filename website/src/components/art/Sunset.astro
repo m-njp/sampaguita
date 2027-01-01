@@ -1,0 +1,45 @@
+---
+import LowSun from "./LowSun.astro";
+import Meadow from "./Meadow.astro";
+import Plant from "./Plant.astro";
+---
+
+<div class="sunset" data-palette="sunset">
+  <Meadow>
+    <LowSun slot="sky" />
+    <Plant class="tall" />
+    <Plant small class="phone" />
+  </Meadow>
+  <div class="page-width relative"><slot /></div>
+</div>
+
+<style>
+  .sunset {
+    position: relative;
+    padding-block: 2.5rem calc(172 * var(--dot));
+    background: var(--sky);
+  }
+
+  .sunset :global(.tall) {
+    bottom: calc(-4 * var(--dot));
+    left: max(-28 * var(--dot), 50% - 40rem);
+  }
+
+  .sunset :global(.phone) {
+    --dot: 3px;
+    bottom: calc(-4 * var(--dot));
+    left: calc(-20 * var(--dot));
+  }
+
+  @media (width < 48rem) {
+    .sunset :global(.tall) {
+      display: none;
+    }
+  }
+
+  @media (width >= 48rem) {
+    .sunset :global(.phone) {
+      display: none;
+    }
+  }
+</style>

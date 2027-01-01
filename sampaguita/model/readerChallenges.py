@@ -1,9 +1,3 @@
-"""The gates for the statement reader: the same held-out challenges put to it and to the deployed model.
-
-Every challenge line sits inside its real statement, and each model answers with the fold that never saw that town.
-Lines from other countries' statements were seen by no fold, so all five vote.
-"""
-
 import json
 import random
 from collections import Counter, defaultdict
@@ -40,14 +34,12 @@ def write_rows(path, rows):
 
 
 def torn_text(prompt, side, place):
-    """The neighbouring line without an amount, which may be half of a caption torn over two rows."""
     found = next((line for line in prompt.split("\n") if line.startswith(side + ": ")), "")
     part = found[len(side) + 2 :].split(" | ")[place]
     return part.removesuffix(" [text-only]") if part.endswith(" [text-only]") else None
 
 
 def challenge_page(row, page):
-    """The challenge line in its own statement, with a torn half beside it when the challenge has one."""
     lines, known = [], {norm(line["caption"]) for line in page["lines"]}
     for line in page["lines"]:
         if line["id"] != row["host"]:
@@ -65,7 +57,6 @@ def challenge_page(row, page):
 
 
 def wording_rows(rows):
-    """Test phrases put on held-out lines of every fold: one line, the whole sheet, and lines to be refused."""
     test, chooser = json.loads(WORDING_TEST.read_text(encoding="utf8")), random.Random(5)
     out = []
 
@@ -93,7 +84,6 @@ def wording_rows(rows):
 
 
 def outside_rows(statements):
-    """Row prompts for the deployed model, in the form it was trained on, with each line's relative size."""
     out, sizes = [], json.loads(MAGNITUDES.read_text(encoding="utf8"))
     for page in statements:
         lines = page["lines"]
@@ -127,7 +117,6 @@ def outside_rows(statements):
 
 
 def build():
-    """run.py reader-challenges --build: pages for the reader and rows for the deployed model."""
     pages = read_pages()
     host = {line["id"]: page for page in pages for line in page["lines"]}
     counts = {}
@@ -154,8 +143,6 @@ def build():
 
 
 def own_scores(rows, scores):
-    """Each row's scores from the fold that never saw its town, or every fold's when no fold did.
-    Lines that share an id are told apart by their order, and a missing score stops the run."""
     places, seen = defaultdict(list), Counter()
     for position, name in enumerate(scores["ids"]):
         places[str(name)].append(position)
@@ -192,7 +179,6 @@ def deployed_answers(name, rows):
 
 
 def classifier_answers(rows, scores, root):
-    """What a trained set of folds may accept, by its own calibration; None where it must stay silent."""
     from sampaguita.model import freshDecisions
 
     logits = own_scores(rows, scores)
@@ -214,7 +200,6 @@ def classifier_answers(rows, scores, root):
 
 
 def audited(decisions, eligible):
-    """A model's decisions inside the real extraction, scored on the sealed answer key and on every highlight."""
     from sampaguita.blindValidation.expandedGoldAudit import check_seal
     from sampaguita.blindValidation.highlightScoring import assess, sample
     from sampaguita.model import developmentRun
@@ -243,7 +228,6 @@ def audited(decisions, eligible):
 
 
 def compare():
-    """run.py reader-challenges: both models on every challenge, and whether the reader may replace the deployed one."""
     rows, logits = calibration_rows()
     trust = Trust().fit(rows, logits)
     printed = [position for position, row in enumerate(rows) if row["printed"]]
@@ -277,7 +261,6 @@ def total(counts, field):
 
 
 def gates(challenges):
-    """The reader may take over only when no challenge has more wrong acceptances and new wording is accepted more often."""
     both = {name: item for name, item in challenges.items() if "deployed" in item and name != "outside"}
     wording = challenges["wording"]
     return dict(

@@ -1,10 +1,3 @@
-"""Plain titles and sentences for the workbook checks and anomaly-ranking leads, shared by every page that shows them.
-
-The records keep their recorded wording (raw ratio formulas, status codes such as CLOSING_BELOW_SENDER); only the
-pages use these words. Ratio wording follows the shape of the formula in results/anomalyRanking/schema.json, so every
-ratio the ranking can produce has a title and a sentence; only account names are spelled out here.
-"""
-
 import re
 from decimal import Decimal
 
@@ -64,17 +57,14 @@ CHECKS = {("gap", ("sender", "closing")): "drrmf", ("offset", ("due_from", "due_
 
 
 def check_title(kind, text):
-    """Title of a deterministic workbook check; a DRRMF check with no transfer found gets its own title."""
     return CHECK_TITLES["drrmf not found" if kind == "drrmf" and "not found" in text else kind]
 
 
 def check_sentence(text):
-    """The recorded check sentence without its trailing status code."""
     return CHECK_CODE.sub(".", text)
 
 
 def _split(key):
-    """(fund name, period word, account) for an operand key such as GF_due_from or prior_mooe."""
     fund, _, rest = key.partition("_")
     if fund not in FUNDS:
         fund, rest = "", key
@@ -85,14 +75,12 @@ def _split(key):
 
 
 def operand_label(key, short=False):
-    """Plain name of a ledger operand: fund and period prefixes are spelled out around the account name."""
     fund, period, account = _split(key)
     names = ACCOUNTS.get(account, (account.replace("_", " ").title(),) * 2)
     return " ".join(part for part in (fund, period, names[short]) if part)
 
 
 def restatement_pair(operands):
-    """The (original_x, prior_x) operands of a restatement ratio, or None."""
     for operand in sorted(operands):
         if operand.startswith("original_") and "prior_" + operand.removeprefix("original_") in operands:
             return operand, "prior_" + operand.removeprefix("original_")
@@ -108,7 +96,6 @@ def _shape(formula):
 
 
 def _fund_pair(first, second):
-    """Shared fund name and the two operand labels without it, so titles name the fund once."""
     firstFund, secondFund = _split(first)[0], _split(second)[0]
     if firstFund and firstFund == secondFund:
         return firstFund + " ", first.split("_", 1)[1], second.split("_", 1)[1]
@@ -116,7 +103,6 @@ def _fund_pair(first, second):
 
 
 def ratio_check(formula):
-    """The deterministic workbook check that tests the same accounts as this ratio, if any."""
     shape, names = _shape(formula)
     return CHECKS.get((shape, names))
 
@@ -149,7 +135,6 @@ def ratio_title(formula):
 
 
 def ratio_sentence(formula, actual, year=None):
-    """One plain sentence for a ratio value; year is the report year the ratio was read from."""
     shape, names = _shape(formula)
     label = {name: operand_label(name) for name in names}
     short = {name: operand_label(name, short=True) for name in names}
@@ -197,13 +182,11 @@ def ratio_sentence(formula, actual, year=None):
 
 
 def anomaly_formula(discrepancy):
-    """The ratio formula recorded in an anomaly lead's text, or an empty string."""
     found = ANOMALY_TEXT.search(discrepancy.get("text") or discrepancy.get("discrepancy", ""))
     return found["formula"] if found else ""
 
 
 def describe_anomaly(discrepancy):
-    """Title and sentence for an anomaly lead recorded by the audit explainer."""
     text = discrepancy.get("text") or discrepancy.get("discrepancy", "")
     found = ANOMALY_TEXT.search(text)
     if not found:
@@ -213,7 +196,6 @@ def describe_anomaly(discrepancy):
 
 
 def plain_caption(caption):
-    """A printed caption without its note number, in title case when the statement prints it in capitals."""
     text = re.sub(r"\s*\((?:see )?notes?[^)]*\)", "", " ".join(caption.split()), flags=re.IGNORECASE)
     return text.title() if text.isupper() else text
 
@@ -248,7 +230,6 @@ def broken_total_proven(record, laterReports):
 
 
 def broken_total_reason(record):
-    """What could settle the gap. Every fitting figure is listed, and none is called the error."""
     choices = [
         " and ".join(
             f"{plain_caption(reading['caption'])} (cell {reading['cell']}) at {_pesos(reading['settles'])} instead of "
@@ -261,7 +242,7 @@ def broken_total_reason(record):
     if abs(Decimal(record["failed"][0]["gap"])) < 1:
         sentences.append("A gap this small is usually rounding or a typing slip.")
     else:
-        sentences.append("A typing slip, a late adjustment or a line left off the page can cause this. It is not proof of wrongdoing.")
+        sentences.append("A typing slip, a late adjustment or a line left off the page can cause this.")
     lineHint = record.get("line_hint")
     if lineHint:
         how = "left out of the total" if lineHint["kind"] == "left out" else "counted twice"

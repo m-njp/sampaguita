@@ -1,0 +1,183 @@
+---
+import Button from "@/components/parts/Button.astro";
+import Icon from "@/components/parts/Icon.astro";
+import { money } from "@/words/amounts";
+import { townWords as words, type Year } from "@/words/towns";
+
+interface Props {
+  year: Year;
+  hidden: boolean;
+}
+
+const { year, hidden } = Astro.props;
+const gap = Number(year.gap);
+const accounts = [
+  { name: words.accounts.assets, value: year.assets, sign: gap ? "≠" : "=" },
+  { name: words.accounts.liabilities, value: year.liabilities, sign: "+" },
+  { name: words.accounts.equity, value: year.equity, sign: "" },
+];
+---
+
+<article hidden={hidden} data-figures={year.year}>
+  <header>
+    <h2 class="text-lead">{year.year}</h2>
+    {year.gap && !gap && <p class="agrees"><Icon name="check" size="small" />{words.agrees}</p>}
+    <Button href={year.report} target="_blank" rel="noopener">{words.source(year.year)}</Button>
+  </header>
+  <dl>
+    {
+      accounts.map(({ name, value, sign }) => (
+        <div>
+          <dt>{name}</dt>
+          <dd class:list={["figures", { blank: !value }]}>{value ? money(value) : words.blank}</dd>
+          {sign && <span class="sign" aria-hidden="true">{sign}</span>}
+        </div>
+      ))
+    }
+  </dl>
+  {
+    gap !== 0 && (
+      <p class="finding" data-nosnippet>
+        <Icon name="warning" />
+        <strong>{words.gap(year.gap!)}</strong>
+      </p>
+    )
+  }
+  {
+    year.changes.length > 0 && (
+      <div class="finding" data-nosnippet>
+        <Icon name="warning" />
+        <strong>{words.changed(year.year)}</strong>
+        <ul class="figures">
+          <li class="reports">
+            <span />
+            <span>{words.report(year.year)}</span>
+            <span>{words.report(year.year + 1)}</span>
+            <span />
+          </li>
+          {year.changes.map(({ caption, own, later, difference }) => (
+            <li>
+              <span>{caption}</span>
+              <span>{money(own)}</span>
+              <span>{money(later)}</span>
+              <strong>{words.difference(difference)}</strong>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )
+  }
+</article>
+
+<style>
+  article:not([hidden]) {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 1rem;
+  }
+
+  header > :global(:last-child) {
+    margin-left: auto;
+  }
+
+  .agrees {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    color: var(--color-action);
+    font-size: var(--text-label);
+    font-weight: 700;
+  }
+
+  dl {
+    display: grid;
+    gap: 0.75rem 3rem;
+  }
+
+  dl > div {
+    position: relative;
+  }
+
+  dt {
+    font-size: var(--text-label);
+    color: var(--color-muted);
+  }
+
+  dd {
+    font-size: var(--text-lead);
+    line-height: var(--text-lead--line-height);
+    font-weight: 700;
+  }
+
+  .blank {
+    color: var(--color-muted);
+    font-weight: 500;
+  }
+
+  .sign {
+    display: none;
+  }
+
+  .finding {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 0.25rem 0.5rem;
+    padding: 0.75rem;
+    border-radius: var(--radius-control);
+    background: var(--color-gap-tint);
+    color: var(--color-gap);
+  }
+
+  ul {
+    grid-column: 2;
+    font-size: var(--text-label);
+    color: var(--color-text);
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 1rem;
+    padding-block: 0.25rem;
+  }
+
+  .reports {
+    font-size: var(--text-small);
+  }
+
+  li > :nth-child(even) {
+    text-align: right;
+  }
+
+  @media (width >= 48rem) {
+    dl {
+      grid-template-columns: repeat(3, auto);
+      justify-content: start;
+    }
+
+    .sign {
+      display: block;
+      position: absolute;
+      right: -1.875rem;
+      bottom: 0;
+      font-size: var(--text-lead);
+      line-height: var(--text-lead--line-height);
+      color: var(--color-muted);
+    }
+
+    li {
+      grid-template-columns: 10rem repeat(3, 10rem);
+    }
+
+    li > :not(:first-child) {
+      text-align: right;
+    }
+  }
+</style>

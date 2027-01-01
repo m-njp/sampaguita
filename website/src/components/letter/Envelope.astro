@@ -1,0 +1,35 @@
+---
+interface Props {
+  opens?: boolean;
+}
+
+const { opens = false } = Astro.props;
+---
+
+<div class:list={["envelope", { opens }]} aria-hidden="true"></div>
+
+<style>
+  .envelope {
+    --dot: 1.5px;
+    width: calc(200 * var(--dot));
+    height: calc(188 * var(--dot));
+    background: var(--art-envelope) 0 0 / 2600% 100% no-repeat;
+    image-rendering: pixelated;
+  }
+
+  .opens {
+    animation: open var(--time-letter) steps(25) both;
+  }
+
+  @keyframes open {
+    to {
+      background-position: 100% 0;
+    }
+  }
+
+  @media (width >= 48rem) {
+    .envelope {
+      --dot: 3px;
+    }
+  }
+</style>

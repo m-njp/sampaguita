@@ -1,9 +1,3 @@
-"""How far Sampaguita's findings agree with what COA itself wrote about the same town and year.
-
-A finding built on a COA observation is left out, because it would agree with its own source. Chance is measured by
-exchanging towns inside each year, so a busy year cannot look like agreement.
-"""
-
 import json
 from collections import defaultdict
 from decimal import Decimal
@@ -24,12 +18,10 @@ SMALLEST_AMOUNT = Decimal(1000)
 
 
 def independent(findings):
-    """Findings drawn from figures alone, not from what COA wrote about them."""
     return [item for item in findings if item["kind"] != FROM_COA]
 
 
 def overlap(flagged, observed, universe, shuffles=SHUFFLES):
-    """Share of flagged town-years where COA wrote an observation, against the share expected by chance."""
     flags = sorted(set(flagged) & set(universe))
     if not flags:
         return dict(flagged=0)
@@ -55,7 +47,6 @@ def overlap(flagged, observed, universe, shuffles=SHUFFLES):
 
 
 def same_amounts(findings, observations):
-    """Findings whose peso amount COA printed to the centavo in an observation about the same town, in that year or the next two."""
     printed = defaultdict(list)
     for record in observations:
         for amount in record["amounts"]:

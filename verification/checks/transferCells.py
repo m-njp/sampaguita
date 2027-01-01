@@ -1,5 +1,3 @@
-"""Reread the cells and closing formulas used by the transfer review."""
-
 import re
 from collections import Counter, defaultdict
 from decimal import Decimal

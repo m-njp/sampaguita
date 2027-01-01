@@ -1,5 +1,3 @@
-"""Commands for the answer key made from COA's own published observations."""
-
 import json
 from collections import Counter
 
@@ -25,10 +23,16 @@ def owner_questions(arguments):
     from sampaguita.model.ownerQuestions import build
 
     print(dict(Counter(question["kind"] for question, _ in build())))
+    teach_page([])
+
+
+def teach_page(arguments):
+    from sampaguita.reports.builders.questionPage import write
+
+    print("Open", write().resolve())
 
 
 def feedback(arguments):
-    """run.py feedback ANSWERS"""
     from sampaguita.model.ownerQuestions import agreement, take_answers
 
     if len(arguments) != 1:

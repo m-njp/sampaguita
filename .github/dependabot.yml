@@ -8,3 +8,11 @@ updates:
     groups:
       actions:
         patterns: ['*']
+  - package-ecosystem: npm
+    directory: /website
+    target-branch: testing
+    schedule:
+      interval: monthly
+    groups:
+      website:
+        patterns: ['*']

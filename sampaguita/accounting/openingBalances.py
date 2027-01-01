@@ -1,5 +1,3 @@
-"""Separate January opening adjustments, explicit year labels and component locators."""
-
 import json
 import re
 from collections import Counter, defaultdict

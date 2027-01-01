@@ -1,0 +1,13 @@
+---
+import TownView from "@/components/towns/TownView.astro";
+import Page from "@/layouts/Page.astro";
+import { type Town, towns, townWords } from "@/words/towns";
+
+export const getStaticPaths = () => towns.map((town) => ({ params: { town: town.page }, props: { town } }));
+
+const { town } = Astro.props as { town: Town };
+---
+
+<Page {...townWords.page(town)}>
+  <TownView town={town} />
+</Page>

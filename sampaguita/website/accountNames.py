@@ -1,0 +1,15 @@
+ACCOUNT_NAMES = {
+    "cash": "Cash",
+    "receivable": "Receivables",
+    "inventories": "Inventories",
+    "current_assets": "Total Current Assets",
+    "ppe": "Property, Plant and Equipment",
+    "noncurrent_assets": "Total Non-Current Assets",
+    "assets": "Total Assets",
+    "trust_liabilities": "Trust Liabilities",
+    "current_liabilities": "Total Current Liabilities",
+    "noncurrent_liabilities": "Total Non-Current Liabilities",
+    "liabilities": "Total Liabilities",
+    "equity": "Net Assets/Equity",
+    "none": "Other Lines",
+}

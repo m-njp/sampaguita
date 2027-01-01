@@ -1,0 +1,3471 @@
+{
+ "Abulug": [
+  {
+   "year": 2014,
+   "assets": "134527584.97",
+   "liabilities": "92442933.55",
+   "equity": "42084651.42",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/3484/cagayan/45264/abulug-executive-summary-2014.pdf",
+   "changes": []
+  },
+  {
+   "year": 2015,
+   "assets": "154391165.59",
+   "liabilities": "94459011.01",
+   "equity": "59932154.58",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/2363/cagayan/36222/abulug-executive-summary-2015.pdf",
+   "changes": []
+  },
+  {
+   "year": 2016,
+   "assets": "243066432.52",
+   "liabilities": "101929672.41",
+   "equity": "141136760.11",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/1577/cagayan/22748/abulug-executive-summary-2016.pdf",
+   "changes": []
+  },
+  {
+   "year": 2017,
+   "assets": "287437514.29",
+   "liabilities": "104589719.73",
+   "equity": "182847794.56",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/1300/cagayan/16145/abulug-executive-summary-2017.pdf",
+   "changes": []
+  },
+  {
+   "year": 2018,
+   "assets": "374929110.19",
+   "liabilities": "114169039.03",
+   "equity": "260760071.16",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/849/cagayan/8962/abulug-executive-summary-2018.pdf",
+   "changes": []
+  },
+  {
+   "year": 2019,
+   "assets": "396488332.90",
+   "liabilities": "105359802.89",
+   "equity": "291128530.01",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/326/cagayan/3586/abulug-executive-summary-2019.pdf",
+   "changes": []
+  },
+  {
+   "year": 2020,
+   "assets": "445737992.91",
+   "liabilities": "124860025.33",
+   "equity": "320877967.58",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/2477/cagayan/31270/abulug-executive-summary-2020.pdf",
+   "changes": []
+  },
+  {
+   "year": 2021,
+   "assets": "501170712.86",
+   "liabilities": "126144936.37",
+   "equity": "375025776.49",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/5165/cagayan/68184/abulug-executive-summary-2021.pdf",
+   "changes": []
+  },
+  {
+   "year": 2022,
+   "assets": "563302473.63",
+   "liabilities": "142132474.88",
+   "equity": "421169998.75",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/5674/cagayan/75157/abulug-executive-summary-2022.pdf",
+   "changes": []
+  },
+  {
+   "year": 2023,
+   "assets": "591208705.39",
+   "liabilities": "115615515.39",
+   "equity": "475593190.00",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/6380/cagayan/87137/abulug-executive-summary-2023-2.pdf",
+   "changes": []
+  },
+  {
+   "year": 2024,
+   "assets": "685692766.17",
+   "liabilities": "193911506.45",
+   "equity": "491781259.72",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/8393/cagayan/95277/abulug-executive-summary-2024.pdf",
+   "changes": []
+  },
+  {
+   "year": 2025,
+   "assets": "863312564.59",
+   "liabilities": "175849871.31",
+   "equity": "687462693.28",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/9032/cagayan/104145/abulug-executive-summary-2025.pdf",
+   "changes": []
+  }
+ ],
+ "Alcala": [
+  {
+   "year": 2014,
+   "assets": "150473400.59",
+   "liabilities": "53386237.07",
+   "equity": "97087163.52",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/3484/cagayan/45262/alcala-executive-summary-2014-2.pdf",
+   "changes": []
+  },
+  {
+   "year": 2015,
+   "assets": "192191060.41",
+   "liabilities": "44827639.01",
+   "equity": "147363421.40",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/2363/cagayan/36221/alcala-executive-summary-2015-2.pdf",
+   "changes": []
+  },
+  {
+   "year": 2016,
+   "assets": "207744294.50",
+   "liabilities": "63046400.70",
+   "equity": "144697893.80",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/1577/cagayan/22749/alcala-executive-summary-2016-2.pdf",
+   "changes": []
+  },
+  {
+   "year": 2017,
+   "assets": "202404600.88",
+   "liabilities": "53979241.32",
+   "equity": "148425359.56",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/1300/cagayan/16146/alcala-executive-summary-2017-2.pdf",
+   "changes": []
+  },
+  {
+   "year": 2018,
+   "assets": "275238180.98",
+   "liabilities": "94221957.21",
+   "equity": "181016223.77",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/849/cagayan/8965/alcala-executive-summary-2018-2.pdf",
+   "changes": []
+  },
+  {
+   "year": 2019,
+   "assets": "328936514.01",
+   "liabilities": "54328156.70",
+   "equity": "274608357.31",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/326/cagayan/3583/alcala-executive-summary-2019-2.pdf",
+   "changes": []
+  },
+  {
+   "year": 2020,
+   "assets": "406261382.59",
+   "liabilities": "73282818.50",
+   "equity": "332978564.09",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/2477/cagayan/36298/alcala-executive-summary-2020-2.pdf",
+   "changes": []
+  },
+  {
+   "year": 2021,
+   "assets": "431883324.80",
+   "liabilities": "46310829.30",
+   "equity": "385572495.50",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/5165/cagayan/67756/alcala-executive-summary-2021.pdf",
+   "changes": []
+  },
+  {
+   "year": 2022,
+   "assets": "524872311.06",
+   "liabilities": "43115849.46",
+   "equity": "481756461.60",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/5674/cagayan/74112/alcala-executive-summary-2022.pdf",
+   "changes": []
+  },
+  {
+   "year": 2023,
+   "assets": "540446380.30",
+   "liabilities": "39302987.01",
+   "equity": "501143393.29",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/6380/cagayan/87099/alcala-executive-summary-2023-2.pdf",
+   "changes": []
+  },
+  {
+   "year": 2024,
+   "assets": "574936973.17",
+   "liabilities": "45471718.87",
+   "equity": "529465254.30",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/8393/cagayan/95276/alcala-executive-summary-2024-2.pdf",
+   "changes": [
+    {
+     "caption": "Total Assets",
+     "own": "574936973.17",
+     "later": "574679455.47",
+     "difference": "-257517.70"
+    },
+    {
+     "caption": "Total Liabilities",
+     "own": "45471718.87",
+     "later": "45214201.17",
+     "difference": "-257517.70"
+    }
+   ]
+  },
+  {
+   "year": 2025,
+   "assets": "524273294.40",
+   "liabilities": "31837743.77",
+   "equity": "492435550.63",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/9032/cagayan/102225/alcala-executive-summary-2025.pdf",
+   "changes": []
+  }
+ ],
+ "Allacapan": [
+  {
+   "year": 2014,
+   "assets": "94664239.63",
+   "liabilities": "19817782.11",
+   "equity": "74846457.52",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/3484/cagayan/45240/allacapan-executive-summary-2014.pdf",
+   "changes": []
+  },
+  {
+   "year": 2015,
+   "assets": "102871448.89",
+   "liabilities": "18775321.82",
+   "equity": "84096127.07",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/2363/cagayan/36224/allacapan-executive-summary-2015.pdf",
+   "changes": []
+  },
+  {
+   "year": 2016,
+   "assets": "148952276.68",
+   "liabilities": "29226317.93",
+   "equity": "148952276.68",
+   "gap": "29226317.93",
+   "report": "https://www.coa.gov.ph/download/1577/cagayan/22750/allacapan-executive-summary-2016.pdf",
+   "changes": [
+    {
+     "caption": "Net Assets/Equity",
+     "own": "148952276.68",
+     "later": "119725958.75",
+     "difference": "-29226317.93"
+    }
+   ]
+  },
+  {
+   "year": 2017,
+   "assets": "187496797.57",
+   "liabilities": "29993209.57",
+   "equity": "157503588.00",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/1300/cagayan/16147/allacapan-executive-summary-2017.pdf",
+   "changes": []
+  },
+  {
+   "year": 2018,
+   "assets": "313973197.61",
+   "liabilities": "38106805.13",
+   "equity": "275866392.48",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/849/cagayan/8938/allacapan-executive-summary-2018.pdf",
+   "changes": []
+  },
+  {
+   "year": 2019,
+   "assets": "378960069.71",
+   "liabilities": "77480084.09",
+   "equity": "301479985.62",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/326/cagayan/3562/allacapan-executive-summary-2019.pdf",
+   "changes": []
+  },
+  {
+   "year": 2020,
+   "assets": "416508768.40",
+   "liabilities": "76069876.30",
+   "equity": "340438892.10",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/2477/cagayan/32593/allacapan-executive-summary-2020.pdf",
+   "changes": []
+  },
+  {
+   "year": 2021,
+   "assets": "410866714.48",
+   "liabilities": "49078676.48",
+   "equity": "361788038.00",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/5165/cagayan/68185/allacapan-executive-summary-2021.pdf",
+   "changes": []
+  },
+  {
+   "year": 2022,
+   "assets": "661100590.74",
+   "liabilities": "141110247.72",
+   "equity": "519990343.02",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/5674/cagayan/75180/allacapan-executive-summary-2022.pdf",
+   "changes": []
+  },
+  {
+   "year": 2023,
+   "assets": "665851165.88",
+   "liabilities": "104885229.09",
+   "equity": "560965936.79",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/6380/cagayan/87138/allacapan-executive-summary-2023-2.pdf",
+   "changes": []
+  },
+  {
+   "year": 2024,
+   "assets": "708215088.82",
+   "liabilities": "132296194.81",
+   "equity": "575918894.01",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/8393/cagayan/95020/allacapan-executive-summary-2024.pdf",
+   "changes": []
+  },
+  {
+   "year": 2025,
+   "assets": "711924194.07",
+   "liabilities": "89633902.27",
+   "equity": "622290291.80",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/9032/cagayan/104146/allacapan-executive-summary-2025.pdf",
+   "changes": []
+  }
+ ],
+ "Amulung": [
+  {
+   "year": 2014,
+   "assets": "231562305.93",
+   "liabilities": "46937956.07",
+   "equity": "184624349.86",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/3484/cagayan/45237/amulung-executive-summary-2014.pdf",
+   "changes": []
+  },
+  {
+   "year": 2015,
+   "assets": "279678237.04",
+   "liabilities": "56623427.55",
+   "equity": "223054809.49",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/2363/cagayan/36225/amulung-executive-summary-2015.pdf",
+   "changes": []
+  },
+  {
+   "year": 2016,
+   "assets": "424816186.25",
+   "liabilities": "99957046.17",
+   "equity": "324859140.08",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/1577/cagayan/22751/amulung-executive-summary-2016.pdf",
+   "changes": []
+  },
+  {
+   "year": 2017,
+   "assets": "507838530.69",
+   "liabilities": "141925566.00",
+   "equity": "365912964.69",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/1300/cagayan/16148/amulung-executive-summary-2017.pdf",
+   "changes": []
+  },
+  {
+   "year": 2018,
+   "assets": "632325219.28",
+   "liabilities": "205175687.99",
+   "equity": "427149531.29",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/849/cagayan/8940/amulung-executive-summary-2018.pdf",
+   "changes": []
+  },
+  {
+   "year": 2019,
+   "assets": "616229896.59",
+   "liabilities": "167807940.76",
+   "equity": "448421955.82",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/326/cagayan/3563/amulung-executive-summary-2019.pdf",
+   "changes": []
+  },
+  {
+   "year": 2020,
+   "assets": "618065479.49",
+   "liabilities": "152555490.20",
+   "equity": "465509989.29",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/2477/cagayan/39566/amulung-executive-summary-2020.pdf",
+   "changes": []
+  },
+  {
+   "year": 2021,
+   "assets": "657021898.56",
+   "liabilities": "134658064.68",
+   "equity": "522363833.88",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/5165/cagayan/68245/amulung-executive-summary-2021.pdf",
+   "changes": []
+  },
+  {
+   "year": 2022,
+   "assets": "913953856.80",
+   "liabilities": "152704326.01",
+   "equity": "761249530.79",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/5674/cagayan/74918/amulung-executive-summary-2022.pdf",
+   "changes": []
+  },
+  {
+   "year": 2023,
+   "assets": "839104271.13",
+   "liabilities": "98721708.06",
+   "equity": "740382563.07",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/6380/cagayan/87142/amulung-executive-summary-2023-2.pdf",
+   "changes": []
+  },
+  {
+   "year": 2024,
+   "assets": "820695165.21",
+   "liabilities": "86514295.99",
+   "equity": "734180869.22",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/8393/cagayan/95281/amulung-executive-summary-2024.pdf",
+   "changes": []
+  },
+  {
+   "year": 2025,
+   "assets": "1061476967.29",
+   "liabilities": "101492559.65",
+   "equity": "959984407.64",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/9032/cagayan/101902/amulung-executive-summary-2025.pdf",
+   "changes": []
+  }
+ ],
+ "Aparri": [
+  {
+   "year": 2014,
+   "assets": "182010215.13",
+   "liabilities": "25117390.91",
+   "equity": "156892824.22",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/3484/cagayan/45241/aparri-executive-summary-2014.pdf",
+   "changes": []
+  },
+  {
+   "year": 2015,
+   "assets": "267622525.39",
+   "liabilities": null,
+   "equity": "206061198.86",
+   "gap": null,
+   "report": "https://www.coa.gov.ph/download/2363/cagayan/36226/aparri-executive-summary-2015.pdf",
+   "changes": []
+  },
+  {
+   "year": 2016,
+   "assets": "511811904.45",
+   "liabilities": "96233448.22",
+   "equity": "415578456.23",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/1577/cagayan/22752/aparri-executive-summary-2016.pdf",
+   "changes": [
+    {
+     "caption": "Total Liabilities",
+     "own": "96233448.22",
+     "later": "93313326.71",
+     "difference": "-2920121.51"
+    },
+    {
+     "caption": "Net Assets/Equity",
+     "own": "415578456.23",
+     "later": "418498577.74",
+     "difference": "2920121.51"
+    }
+   ]
+  },
+  {
+   "year": 2017,
+   "assets": "603373979.74",
+   "liabilities": "98002838.03",
+   "equity": "505371141.71",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/1300/cagayan/16149/aparri-executive-summary-2017.pdf",
+   "changes": []
+  },
+  {
+   "year": 2018,
+   "assets": null,
+   "liabilities": "116469905.97",
+   "equity": "613363166.52",
+   "gap": null,
+   "report": "https://www.coa.gov.ph/download/849/cagayan/8942/aparri-executive-summary-2018.pdf",
+   "changes": []
+  },
+  {
+   "year": 2019,
+   "assets": "834103956.02",
+   "liabilities": "120580856.18",
+   "equity": "713523099.84",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/326/cagayan/3560/aparri-executive-summary-2019.pdf",
+   "changes": [
+    {
+     "caption": "Total Assets",
+     "own": "834103956.02",
+     "later": "872162118.70",
+     "difference": "38058162.68"
+    },
+    {
+     "caption": "Total Liabilities",
+     "own": "120580856.18",
+     "later": "158639018.86",
+     "difference": "38058162.68"
+    }
+   ]
+  },
+  {
+   "year": 2020,
+   "assets": "945004239.45",
+   "liabilities": "198776487.30",
+   "equity": "746227752.15",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/2477/cagayan/32084/aparri-executive-summary-2020.pdf",
+   "changes": []
+  },
+  {
+   "year": 2021,
+   "assets": "993099420.59",
+   "liabilities": "193924176.97",
+   "equity": "799175243.62",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/5165/cagayan/68242/aparri-executive-summary-2021.pdf",
+   "changes": []
+  },
+  {
+   "year": 2022,
+   "assets": "1138777623.88",
+   "liabilities": "233689921.32",
+   "equity": "905087702.56",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/5674/cagayan/75113/aparri-executive-summary-2022.pdf",
+   "changes": []
+  },
+  {
+   "year": 2023,
+   "assets": "1161307066.79",
+   "liabilities": "255434202.81",
+   "equity": "905872863.98",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/6380/cagayan/86452/aparri-executive-summary-2023.pdf",
+   "changes": []
+  },
+  {
+   "year": 2024,
+   "assets": "1233026327.51",
+   "liabilities": "285971479.38",
+   "equity": "947054848.13",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/8393/cagayan/95021/aparri-executive-summary-2024.pdf",
+   "changes": []
+  },
+  {
+   "year": 2025,
+   "assets": "1148885245.05",
+   "liabilities": "304685061.16",
+   "equity": "844200183.89",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/9032/cagayan/104214/aparri-executive-summary-2025.pdf",
+   "changes": []
+  }
+ ],
+ "Baggao": [
+  {
+   "year": 2014,
+   "assets": "385962298.30",
+   "liabilities": "117458787.42",
+   "equity": "268503510.88",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/3484/cagayan/45239/baggao-executive-summary-2014.pdf",
+   "changes": []
+  },
+  {
+   "year": 2015,
+   "assets": "448366040.10",
+   "liabilities": "107754414.17",
+   "equity": "340611625.93",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/2363/cagayan/36227/baggao-executive-summary-2015.pdf",
+   "changes": []
+  },
+  {
+   "year": 2016,
+   "assets": "506181716.82",
+   "liabilities": "108417453.72",
+   "equity": "397764263.10",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/1577/cagayan/22753/baggao-executive-summary-2016.pdf",
+   "changes": []
+  },
+  {
+   "year": 2017,
+   "assets": "611189124.85",
+   "liabilities": "102087324.99",
+   "equity": "509101799.86",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/1300/cagayan/16150/baggao-executive-summary-2017.pdf",
+   "changes": []
+  },
+  {
+   "year": 2018,
+   "assets": "725676183.36",
+   "liabilities": "155140467.34",
+   "equity": "570535716.02",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/849/cagayan/8943/baggao-executive-summary-2018.pdf",
+   "changes": []
+  },
+  {
+   "year": 2019,
+   "assets": "690478994.64",
+   "liabilities": "115631237.76",
+   "equity": "574847756.88",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/326/cagayan/3559/baggao-executive-summary-2019.pdf",
+   "changes": []
+  },
+  {
+   "year": 2020,
+   "assets": "859962243.58",
+   "liabilities": "166257748.68",
+   "equity": "693704494.90",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/2477/cagayan/37701/baggao-executive-summary-2020.pdf",
+   "changes": []
+  },
+  {
+   "year": 2021,
+   "assets": "982072784.49",
+   "liabilities": "196804792.49",
+   "equity": "785267992.00",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/5165/cagayan/67757/baggao-executive-summary-2021.pdf",
+   "changes": []
+  },
+  {
+   "year": 2022,
+   "assets": "1290774154.07",
+   "liabilities": "172357648.64",
+   "equity": "1118416505.43",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/5674/cagayan/74171/baggao-executive-summary-2022.pdf",
+   "changes": []
+  },
+  {
+   "year": 2023,
+   "assets": "1413692795.05",
+   "liabilities": "188445572.90",
+   "equity": "1225247222.15",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/6380/cagayan/87095/baggao-executive-summary-2023.pdf",
+   "changes": []
+  },
+  {
+   "year": 2024,
+   "assets": "1543432411.59",
+   "liabilities": "305882834.80",
+   "equity": "1237549576.78",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/8393/cagayan/95280/baggao-executive-summary-2024.pdf",
+   "changes": [
+    {
+     "caption": "Total Assets",
+     "own": "1543432411.59",
+     "later": "1542784868.15",
+     "difference": "-647543.44"
+    },
+    {
+     "caption": "Total Liabilities",
+     "own": "305882834.80",
+     "later": "305235291.37",
+     "difference": "-647543.43"
+    }
+   ]
+  },
+  {
+   "year": 2025,
+   "assets": "1614036437.02",
+   "liabilities": "251591575.08",
+   "equity": "1362444861.94",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/9032/cagayan/102228/baggao-executive-summary-2025.pdf",
+   "changes": []
+  }
+ ],
+ "Ballesteros": [
+  {
+   "year": 2014,
+   "assets": "112637829.64",
+   "liabilities": "51821640.44",
+   "equity": "60816189.20",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/3484/cagayan/45238/ballesteros-executive-summary-2014.pdf",
+   "changes": []
+  },
+  {
+   "year": 2015,
+   "assets": "120548613.25",
+   "liabilities": "49128797.99",
+   "equity": "71419815.26",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/2363/cagayan/36200/ballesteros-executive-summary-2015.pdf",
+   "changes": []
+  },
+  {
+   "year": 2016,
+   "assets": "191353717.82",
+   "liabilities": "55002111.68",
+   "equity": "136351606.14",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/1577/cagayan/22754/ballesteros-executive-summary-2016.pdf",
+   "changes": []
+  },
+  {
+   "year": 2017,
+   "assets": "221146141.26",
+   "liabilities": "65342949.42",
+   "equity": "155803191.84",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/1300/cagayan/16151/ballesteros-executive-summary-2017.pdf",
+   "changes": []
+  },
+  {
+   "year": 2018,
+   "assets": "256180881.44",
+   "liabilities": "65043917.39",
+   "equity": "191136964.05",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/849/cagayan/8939/ballesteros-executive-summary-2018.pdf",
+   "changes": []
+  },
+  {
+   "year": 2019,
+   "assets": "295514118.83",
+   "liabilities": "78491316.42",
+   "equity": "217022802.41",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/326/cagayan/3561/ballesteros-executive-summary-2019.pdf",
+   "changes": []
+  },
+  {
+   "year": 2020,
+   "assets": "322584788.20",
+   "liabilities": "82489890.90",
+   "equity": "240094897.30",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/2477/cagayan/31269/ballesteros-executive-summary-2020.pdf",
+   "changes": []
+  },
+  {
+   "year": 2021,
+   "assets": "293289529.25",
+   "liabilities": "64203142.00",
+   "equity": "229086387.25",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/5165/cagayan/68274/ballesteros-executive-summary-2021.pdf",
+   "changes": []
+  },
+  {
+   "year": 2022,
+   "assets": "378332130.91",
+   "liabilities": "66089542.53",
+   "equity": "312242588.38",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/5674/cagayan/75158/ballesteros-executive-summary-2022.pdf",
+   "changes": []
+  },
+  {
+   "year": 2023,
+   "assets": "421333996.62",
+   "liabilities": "90052509.27",
+   "equity": "331281487.35",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/6380/cagayan/87534/ballesteros-executive-summary-2023.pdf",
+   "changes": []
+  },
+  {
+   "year": 2024,
+   "assets": "404836231.62",
+   "liabilities": "70218292.50",
+   "equity": "334617939.12",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/8393/cagayan/95024/ballesteros-executive-summary-2024.pdf",
+   "changes": []
+  },
+  {
+   "year": 2025,
+   "assets": "433663318.59",
+   "liabilities": "86263195.99",
+   "equity": "347400122.60",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/9032/cagayan/104149/ballesteros-executive-summary-2025.pdf",
+   "changes": []
+  }
+ ],
+ "Buguey": [
+  {
+   "year": 2014,
+   "assets": "118774133.33",
+   "liabilities": "50191956.97",
+   "equity": "68582176.36",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/3484/cagayan/45242/buguey-executive-summary-2014.pdf",
+   "changes": []
+  },
+  {
+   "year": 2015,
+   "assets": "118363586.19",
+   "liabilities": "39392765.76",
+   "equity": "78970820.43",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/2363/cagayan/36201/buguey-executive-summary-2015.pdf",
+   "changes": []
+  },
+  {
+   "year": 2016,
+   "assets": "151396394.95",
+   "liabilities": "67760474.54",
+   "equity": "83635920.41",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/1577/cagayan/22755/buguey-executive-summary-2016.pdf",
+   "changes": []
+  },
+  {
+   "year": 2017,
+   "assets": "182212018.97",
+   "liabilities": "61146813.57",
+   "equity": "121065205.40",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/1300/cagayan/16152/buguey-executive-summary-2017.pdf",
+   "changes": []
+  },
+  {
+   "year": 2018,
+   "assets": "206160759.80",
+   "liabilities": "80206028.81",
+   "equity": "125954730.99",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/849/cagayan/8941/buguey-executive-summary-2018.pdf",
+   "changes": []
+  },
+  {
+   "year": 2019,
+   "assets": "228318411.82",
+   "liabilities": "99298012.92",
+   "equity": "129020398.90",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/326/cagayan/3564/buguey-executive-summary-2019.pdf",
+   "changes": []
+  },
+  {
+   "year": 2020,
+   "assets": "264160239.91",
+   "liabilities": "98707683.97",
+   "equity": "165452555.94",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/2477/cagayan/32592/buguey-executive-summary-2020.pdf",
+   "changes": []
+  },
+  {
+   "year": 2021,
+   "assets": "241740617.23",
+   "liabilities": "72900965.44",
+   "equity": "168839651.79",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/5165/cagayan/68270/buguey-executive-summary-2021.pdf",
+   "changes": []
+  },
+  {
+   "year": 2022,
+   "assets": "303255726.15",
+   "liabilities": "75835908.07",
+   "equity": "227419818.08",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/5674/cagayan/75039/buguey-executive-summary-2022.pdf",
+   "changes": []
+  },
+  {
+   "year": 2023,
+   "assets": "364487758.52",
+   "liabilities": "77928551.30",
+   "equity": "286559207.22",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/6380/cagayan/87144/buguey-executive-summary-2023-2.pdf",
+   "changes": []
+  },
+  {
+   "year": 2024,
+   "assets": "391733110.53",
+   "liabilities": "85306318.64",
+   "equity": "306426791.89",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/8393/cagayan/95025/buguey-executive-summary-2024.pdf",
+   "changes": []
+  },
+  {
+   "year": 2025,
+   "assets": "525825627.15",
+   "liabilities": "196713180.04",
+   "equity": "329112447.11",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/9032/cagayan/104217/buguey-executive-summary-2025.pdf",
+   "changes": []
+  }
+ ],
+ "Calayan": [
+  {
+   "year": 2014,
+   "assets": "180171373.31",
+   "liabilities": "44793791.29",
+   "equity": "135377582.02",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/3484/cagayan/45243/calayan-executive-summary-2014.pdf",
+   "changes": []
+  },
+  {
+   "year": 2015,
+   "assets": null,
+   "liabilities": "72427741.17",
+   "equity": "127565871.89",
+   "gap": null,
+   "report": "https://www.coa.gov.ph/download/2363/cagayan/36204/calayan-executive-summary-2015.pdf",
+   "changes": []
+  },
+  {
+   "year": 2016,
+   "assets": "241889405.66",
+   "liabilities": "86734752.16",
+   "equity": "155154653.50",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/1577/cagayan/22756/calayan-executive-summary-2016.pdf",
+   "changes": []
+  },
+  {
+   "year": 2017,
+   "assets": "286045824.82",
+   "liabilities": "109443598.12",
+   "equity": "176602226.70",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/1300/cagayan/16153/calayan-executive-summary-2017.pdf",
+   "changes": []
+  },
+  {
+   "year": 2018,
+   "assets": "315669904.37",
+   "liabilities": "122717090.21",
+   "equity": "192952814.16",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/849/cagayan/8945/calayan-executive-summary-2018.pdf",
+   "changes": []
+  },
+  {
+   "year": 2019,
+   "assets": "561544464.09",
+   "liabilities": "102730791.68",
+   "equity": "458813672.41",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/326/cagayan/3567/calayan-executive-summary-2019.pdf",
+   "changes": []
+  },
+  {
+   "year": 2020,
+   "assets": "622435691.53",
+   "liabilities": "134424553.64",
+   "equity": "488011137.89",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/2477/cagayan/32107/calayan-executive-summary-2020.pdf",
+   "changes": []
+  },
+  {
+   "year": 2021,
+   "assets": "687584811.72",
+   "liabilities": "154635063.77",
+   "equity": "532949747.95",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/5165/cagayan/68271/calayan-executive-summary-2021.pdf",
+   "changes": []
+  },
+  {
+   "year": 2022,
+   "assets": "789913165.77",
+   "liabilities": "179636880.87",
+   "equity": "610276284.90",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/5674/cagayan/74922/calayan-executive-summary-2022.pdf",
+   "changes": [
+    {
+     "caption": "Total Assets",
+     "own": "789913165.77",
+     "later": "789908288.55",
+     "difference": "-4877.22"
+    },
+    {
+     "caption": "Total Liabilities",
+     "own": "179636880.87",
+     "later": "179632003.65",
+     "difference": "-4877.22"
+    }
+   ]
+  },
+  {
+   "year": 2023,
+   "assets": "851637228.68",
+   "liabilities": "200270986.18",
+   "equity": "651366242.50",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/6380/cagayan/81701/calayan-executive-summary-2023.pdf",
+   "changes": []
+  },
+  {
+   "year": 2024,
+   "assets": "889452724.16",
+   "liabilities": "241852995.43",
+   "equity": "647599728.73",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/8393/cagayan/95028/calayan-executive-summary-2024.pdf",
+   "changes": []
+  },
+  {
+   "year": 2025,
+   "assets": "926134530.09",
+   "liabilities": "271940584.93",
+   "equity": "654193945.16",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/9032/cagayan/104222/calayan-executive-summary-2025.pdf",
+   "changes": []
+  }
+ ],
+ "Camalaniugan": [
+  {
+   "year": 2014,
+   "assets": "53038030.31",
+   "liabilities": "19786008.56",
+   "equity": "33252021.75",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/3484/cagayan/45244/camalaniugan-executive-summary-2014.pdf",
+   "changes": []
+  },
+  {
+   "year": 2015,
+   "assets": "69166268.07",
+   "liabilities": "38712214.79",
+   "equity": "30454053.28",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/2363/cagayan/36202/camalaniugan-executive-summary-2015.pdf",
+   "changes": []
+  },
+  {
+   "year": 2016,
+   "assets": "92287202.34",
+   "liabilities": "55681296.66",
+   "equity": "36605905.68",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/1577/cagayan/22757/camalaniugan-executive-summary-2016.pdf",
+   "changes": []
+  },
+  {
+   "year": 2017,
+   "assets": "115737604.14",
+   "liabilities": "59986880.75",
+   "equity": "55750723.39",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/1300/cagayan/16154/camalaniugan-executive-summary-2017.pdf",
+   "changes": []
+  },
+  {
+   "year": 2018,
+   "assets": "121587446.80",
+   "liabilities": "56348330.91",
+   "equity": "65239115.89",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/849/cagayan/8948/camalaniugan-executive-summary-2018.pdf",
+   "changes": []
+  },
+  {
+   "year": 2019,
+   "assets": "134058222.77",
+   "liabilities": "57835642.33",
+   "equity": "76222580.44",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/326/cagayan/3566/camalaniugan-executive-summary-2019.pdf",
+   "changes": []
+  },
+  {
+   "year": 2020,
+   "assets": "271803846.09",
+   "liabilities": "63428677.66",
+   "equity": "208375168.43",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/2477/cagayan/31413/camalaniugan-executive-summary-2020.pdf",
+   "changes": []
+  },
+  {
+   "year": 2021,
+   "assets": "323013197.61",
+   "liabilities": "64302864.15",
+   "equity": "258710333.46",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/5165/cagayan/68243/camalaniugan-executive-summary-2021.pdf",
+   "changes": []
+  },
+  {
+   "year": 2022,
+   "assets": "401570732.82",
+   "liabilities": "72358337.65",
+   "equity": "329212395.17",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/5674/cagayan/75115/camalaniugan-executive-summary-2022.pdf",
+   "changes": []
+  },
+  {
+   "year": 2023,
+   "assets": "459858544.60",
+   "liabilities": "98698694.71",
+   "equity": "361159849.89",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/6380/cagayan/86451/camalaniugan-executive-summary-2023.pdf",
+   "changes": []
+  },
+  {
+   "year": 2024,
+   "assets": "487535269.65",
+   "liabilities": "91067342.63",
+   "equity": "396467927.02",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/8393/cagayan/95030/camalaniugan-executive-summary-2024.pdf",
+   "changes": []
+  },
+  {
+   "year": 2025,
+   "assets": "524628848.94",
+   "liabilities": "91938829.30",
+   "equity": "432690019.64",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/9032/cagayan/103812/camalaniugan-executive-summary-2025.pdf",
+   "changes": []
+  }
+ ],
+ "Claveria": [
+  {
+   "year": 2014,
+   "assets": "103525727.34",
+   "liabilities": "26916138.08",
+   "equity": "76609589.26",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/3484/cagayan/45245/claveria-executive-summary-2014.pdf",
+   "changes": []
+  },
+  {
+   "year": 2015,
+   "assets": "129363174.67",
+   "liabilities": "34197045.97",
+   "equity": "95166128.70",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/2363/cagayan/36205/claveria-executive-summary-2015.pdf",
+   "changes": []
+  },
+  {
+   "year": 2016,
+   "assets": "196994225.49",
+   "liabilities": "54880783.70",
+   "equity": "142113441.79",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/1577/cagayan/22758/claveria-executive-summary-2016.pdf",
+   "changes": []
+  },
+  {
+   "year": 2017,
+   "assets": "221520964.36",
+   "liabilities": "57392164.80",
+   "equity": "164128799.56",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/1300/cagayan/16155/claveria-executive-summary-2017-3.pdf",
+   "changes": []
+  },
+  {
+   "year": 2018,
+   "assets": "254669673.14",
+   "liabilities": "59900603.04",
+   "equity": "194769070.10",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/849/cagayan/8944/claveria-executive-summary-2018-3.pdf",
+   "changes": []
+  },
+  {
+   "year": 2019,
+   "assets": "289288308.01",
+   "liabilities": "69918276.72",
+   "equity": "219370031.29",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/326/cagayan/3569/claveria-executive-summary-2019.pdf",
+   "changes": []
+  },
+  {
+   "year": 2020,
+   "assets": "398375028.32",
+   "liabilities": "90266680.39",
+   "equity": "308108347.93",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/2477/cagayan/31411/claveria-executive-summary-2020.pdf",
+   "changes": []
+  },
+  {
+   "year": 2021,
+   "assets": "425675734.11",
+   "liabilities": "74641708.49",
+   "equity": "351034025.62",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/5165/cagayan/67530/claveria-executive-summary-2021.pdf",
+   "changes": []
+  },
+  {
+   "year": 2022,
+   "assets": "482009278.23",
+   "liabilities": "71916991.88",
+   "equity": "410092286.35",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/5674/cagayan/75140/claveria-executive-summary-2022.pdf",
+   "changes": []
+  },
+  {
+   "year": 2023,
+   "assets": "433406399.36",
+   "liabilities": "62449795.56",
+   "equity": "370956603.80",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/6380/cagayan/81862/claveria-executive-summary-2023.pdf",
+   "changes": []
+  },
+  {
+   "year": 2024,
+   "assets": "471286465.31",
+   "liabilities": "141654883.40",
+   "equity": "329631581.91",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/8393/cagayan/95815/claveria-executive-summary-2024-2.pdf",
+   "changes": []
+  },
+  {
+   "year": 2025,
+   "assets": "517376500.72",
+   "liabilities": "153131048.98",
+   "equity": "364245451.74",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/9032/cagayan/104065/claveria-executive-summary-2025-3.pdf",
+   "changes": []
+  }
+ ],
+ "Enrile": [
+  {
+   "year": 2014,
+   "assets": "97018101.07",
+   "liabilities": "25491583.16",
+   "equity": "71526517.91",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/3484/cagayan/45246/enrile-executive-summary-2014.pdf",
+   "changes": []
+  },
+  {
+   "year": 2015,
+   "assets": "165138224.26",
+   "liabilities": "83499059.64",
+   "equity": "81639164.62",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/2363/cagayan/36203/enrile-executive-summary-2015.pdf",
+   "changes": []
+  },
+  {
+   "year": 2016,
+   "assets": null,
+   "liabilities": "78473731.40",
+   "equity": "108854510.74",
+   "gap": null,
+   "report": "https://www.coa.gov.ph/download/1577/cagayan/22759/enrile-executive-summary-2016.pdf",
+   "changes": []
+  },
+  {
+   "year": 2017,
+   "assets": "214447507.76",
+   "liabilities": "86409173.11",
+   "equity": "128038334.65",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/1300/cagayan/16156/enrile-executive-summary-2017.pdf",
+   "changes": []
+  },
+  {
+   "year": 2018,
+   "assets": "203864093.62",
+   "liabilities": "73910986.48",
+   "equity": "129953107.14",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/849/cagayan/8947/enrile-executive-summary-2018.pdf",
+   "changes": []
+  },
+  {
+   "year": 2019,
+   "assets": "214973582.47",
+   "liabilities": "79331044.00",
+   "equity": "135642538.47",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/326/cagayan/3565/enrile-executive-summary-2019.pdf",
+   "changes": []
+  },
+  {
+   "year": 2020,
+   "assets": "282776840.46",
+   "liabilities": "83000225.06",
+   "equity": "199776615.40",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/2477/cagayan/41555/enrile-executive-summary-2020.pdf",
+   "changes": []
+  },
+  {
+   "year": 2021,
+   "assets": "350686912.53",
+   "liabilities": "72734652.40",
+   "equity": "277952260.13",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/5165/cagayan/68431/enrile-executive-summary-2021.pdf",
+   "changes": []
+  },
+  {
+   "year": 2022,
+   "assets": "438020094.68",
+   "liabilities": "107211590.96",
+   "equity": "330808503.72",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/5674/cagayan/74884/enrile-executive-summary-2022.pdf",
+   "changes": []
+  },
+  {
+   "year": 2023,
+   "assets": "460096994.01",
+   "liabilities": "78061465.49",
+   "equity": "382035528.52",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/6380/cagayan/87320/enrile-executive-summary-2023.pdf",
+   "changes": []
+  },
+  {
+   "year": 2024,
+   "assets": "475408223.49",
+   "liabilities": "84126474.86",
+   "equity": "391281748.63",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/8393/cagayan/95284/enrile-executive-summary-2024.pdf",
+   "changes": []
+  },
+  {
+   "year": 2025,
+   "assets": "548906709.26",
+   "liabilities": "124917361.47",
+   "equity": "423989347.78",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/9032/cagayan/101905/enrile-executive-summary-2025.pdf",
+   "changes": []
+  }
+ ],
+ "Gattaran": [
+  {
+   "year": 2014,
+   "assets": "195942627.52",
+   "liabilities": "39957976.42",
+   "equity": "157622900.99",
+   "gap": "1638249.89",
+   "report": "https://www.coa.gov.ph/download/3484/cagayan/45248/gattaran-executive-summary-2014.pdf",
+   "changes": []
+  },
+  {
+   "year": 2015,
+   "assets": "231924010.48",
+   "liabilities": "33843300.97",
+   "equity": "198080709.51",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/2363/cagayan/36207/gattaran-executive-summary-2015.pdf",
+   "changes": []
+  },
+  {
+   "year": 2016,
+   "assets": "318245413.68",
+   "liabilities": "60813108.33",
+   "equity": "257432305.35",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/1577/cagayan/22760/gattaran-executive-summary-2016.pdf",
+   "changes": []
+  },
+  {
+   "year": 2017,
+   "assets": "369993293.17",
+   "liabilities": "55844937.58",
+   "equity": "314148355.59",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/1300/cagayan/16157/gattaran-executive-summary-2017.pdf",
+   "changes": []
+  },
+  {
+   "year": 2018,
+   "assets": "460894964.90",
+   "liabilities": "45602824.11",
+   "equity": "415292140.79",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/849/cagayan/8946/gattaran-executive-summary-2018.pdf",
+   "changes": []
+  },
+  {
+   "year": 2019,
+   "assets": "525958378.04",
+   "liabilities": "56858624.10",
+   "equity": "469099753.94",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/326/cagayan/3568/gattaran-executive-summary-2019.pdf",
+   "changes": []
+  },
+  {
+   "year": 2020,
+   "assets": "598307112.17",
+   "liabilities": "82006419.87",
+   "equity": "516300692.30",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/2477/cagayan/37703/gattaran-executive-summary-2020.pdf",
+   "changes": []
+  },
+  {
+   "year": 2021,
+   "assets": "696944366.20",
+   "liabilities": "139254684.06",
+   "equity": "557689682.14",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/5165/cagayan/67873/gattaran-executive-summary-2021.pdf",
+   "changes": []
+  },
+  {
+   "year": 2022,
+   "assets": "821840442.64",
+   "liabilities": "132727664.12",
+   "equity": "689112778.52",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/5674/cagayan/74111/gattaran-executive-summary-2022.pdf",
+   "changes": []
+  },
+  {
+   "year": 2023,
+   "assets": "917937671.14",
+   "liabilities": "117902853.25",
+   "equity": "800034817.89",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/6380/cagayan/87094/gattaran-executive-summary-2023.pdf",
+   "changes": [
+    {
+     "caption": "Total Assets",
+     "own": "917937671.14",
+     "later": "975296161.17",
+     "difference": "57358490.03"
+    },
+    {
+     "caption": "Total Liabilities",
+     "own": "117902853.25",
+     "later": "177552821.05",
+     "difference": "59649967.80"
+    },
+    {
+     "caption": "Net Assets/Equity",
+     "own": "800034817.89",
+     "later": "797743340.12",
+     "difference": "-2291477.77"
+    }
+   ]
+  },
+  {
+   "year": 2024,
+   "assets": "917937671.14",
+   "liabilities": "117902853.25",
+   "equity": "800034817.89",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/8393/cagayan/95285/gattaran-executive-summary-2024.pdf",
+   "changes": [
+    {
+     "caption": "Total Assets",
+     "own": "917937671.14",
+     "later": "976006032.37",
+     "difference": "58068361.23"
+    },
+    {
+     "caption": "Total Liabilities",
+     "own": "117902853.25",
+     "later": "178262692.25",
+     "difference": "60359839.00"
+    },
+    {
+     "caption": "Net Assets/Equity",
+     "own": "800034817.89",
+     "later": "797743340.12",
+     "difference": "-2291477.77"
+    }
+   ]
+  },
+  {
+   "year": 2025,
+   "assets": "1068248800.80",
+   "liabilities": "197043455.24",
+   "equity": "871205345.56",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/9032/cagayan/102229/gattaran-executive-summary-2025.pdf",
+   "changes": []
+  }
+ ],
+ "Gonzaga": [
+  {
+   "year": 2014,
+   "assets": "267768923.65",
+   "liabilities": "25834689.30",
+   "equity": "241934234.35",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/3484/cagayan/45247/gonzaga-executive-summary-2014.pdf",
+   "changes": []
+  },
+  {
+   "year": 2015,
+   "assets": "312534113.55",
+   "liabilities": "48208412.59",
+   "equity": "264325700.96",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/2363/cagayan/36206/gonzaga-executive-summary-2015.pdf",
+   "changes": [
+    {
+     "caption": "Total Assets",
+     "own": "312534113.55",
+     "later": "312544058.92",
+     "difference": "9945.37"
+    },
+    {
+     "caption": "Net Assets/Equity",
+     "own": "264325700.96",
+     "later": "264335646.33",
+     "difference": "9945.37"
+    }
+   ]
+  },
+  {
+   "year": 2016,
+   "assets": "459896514.49",
+   "liabilities": "89429407.29",
+   "equity": "370467107.20",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/1577/cagayan/22761/gonzaga-executive-summary-2016.pdf",
+   "changes": []
+  },
+  {
+   "year": 2017,
+   "assets": "492632754.13",
+   "liabilities": "84586648.42",
+   "equity": "408046105.71",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/1300/cagayan/16158/gonzaga-executive-summary-2017.pdf",
+   "changes": []
+  },
+  {
+   "year": 2018,
+   "assets": "523664396.78",
+   "liabilities": "76794814.48",
+   "equity": "446869582.30",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/849/cagayan/8949/gonzaga-executive-summary-2018.pdf",
+   "changes": []
+  },
+  {
+   "year": 2019,
+   "assets": "545080779.02",
+   "liabilities": "76948086.67",
+   "equity": "468132692.35",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/326/cagayan/3570/gonzaga-executive-summary-2019.pdf",
+   "changes": []
+  },
+  {
+   "year": 2020,
+   "assets": "609646764.51",
+   "liabilities": "91221461.54",
+   "equity": "518425302.97",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/2477/cagayan/32037/gonzaga-executive-summary-2020.pdf",
+   "changes": []
+  },
+  {
+   "year": 2021,
+   "assets": "610463883.08",
+   "liabilities": "64338531.01",
+   "equity": "546125352.07",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/5165/cagayan/68273/gonzaga-executive-summary-2021.pdf",
+   "changes": []
+  },
+  {
+   "year": 2022,
+   "assets": "715671410.84",
+   "liabilities": "103710343.31",
+   "equity": "611961067.53",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/5674/cagayan/75038/gonzaga-executive-summary-2022.pdf",
+   "changes": []
+  },
+  {
+   "year": 2023,
+   "assets": "659664969.35",
+   "liabilities": "115353922.04",
+   "equity": "544311047.31",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/6380/cagayan/87143/gonzaga-executive-summary-2023-2.pdf",
+   "changes": []
+  },
+  {
+   "year": 2024,
+   "assets": "703420002.05",
+   "liabilities": "117561250.15",
+   "equity": "585858751.90",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/8393/cagayan/95032/gonzaga-executive-summary-2024.pdf",
+   "changes": []
+  },
+  {
+   "year": 2025,
+   "assets": "775873411.14",
+   "liabilities": "144760873.86",
+   "equity": "631112537.28",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/9032/cagayan/104226/gonzaga-executive-summary-2025.pdf",
+   "changes": []
+  }
+ ],
+ "Iguig": [
+  {
+   "year": 2014,
+   "assets": "101921833.48",
+   "liabilities": "68054024.01",
+   "equity": "33867809.47",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/3484/cagayan/45249/iguig-executive-summary-2014.pdf",
+   "changes": []
+  },
+  {
+   "year": 2015,
+   "assets": "104783222.84",
+   "liabilities": "58400699.98",
+   "equity": "46382522.86",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/2363/cagayan/36208/iguig-executive-summary-2015.pdf",
+   "changes": []
+  },
+  {
+   "year": 2016,
+   "assets": "140277378.88",
+   "liabilities": "51298316.78",
+   "equity": "88979062.10",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/1577/cagayan/22762/iguig-executive-summary-2016.pdf",
+   "changes": []
+  },
+  {
+   "year": 2017,
+   "assets": "170086595.29",
+   "liabilities": "63640226.09",
+   "equity": "106446369.20",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/1300/cagayan/16159/iguig-executive-summary-2017.pdf",
+   "changes": []
+  },
+  {
+   "year": 2018,
+   "assets": "237742524.46",
+   "liabilities": "112134825.91",
+   "equity": "125607698.55",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/849/cagayan/8950/iguig-executive-summary-2018.pdf",
+   "changes": []
+  },
+  {
+   "year": 2019,
+   "assets": "223942121.14",
+   "liabilities": "99057280.03",
+   "equity": "124884841.11",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/326/cagayan/3574/iguig-executive-summary-2019.pdf",
+   "changes": []
+  },
+  {
+   "year": 2020,
+   "assets": "335779218.38",
+   "liabilities": "196728402.27",
+   "equity": "139050816.11",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/2477/cagayan/37695/iguig-executive-summary-2020.pdf",
+   "changes": []
+  },
+  {
+   "year": 2021,
+   "assets": "420753421.45",
+   "liabilities": "225242320.09",
+   "equity": "195511101.36",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/5165/cagayan/68169/iguig-executive-summary-2021.pdf",
+   "changes": []
+  },
+  {
+   "year": 2022,
+   "assets": "545278084.29",
+   "liabilities": "239052597.41",
+   "equity": "306225486.88",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/5674/cagayan/74616/iguig-executive-summary-2022.pdf",
+   "changes": []
+  },
+  {
+   "year": 2023,
+   "assets": "611632075.77",
+   "liabilities": "176563622.26",
+   "equity": "435068453.51",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/6380/cagayan/87148/iguig-executive-summary-2023-2.pdf",
+   "changes": []
+  },
+  {
+   "year": 2024,
+   "assets": "658325899.15",
+   "liabilities": "218633760.58",
+   "equity": "439692138.57",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/8393/cagayan/95294/iguig-executive-summary-2024.pdf",
+   "changes": []
+  },
+  {
+   "year": 2025,
+   "assets": "690055674.82",
+   "liabilities": "207953838.88",
+   "equity": "482101835.94",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/9032/cagayan/101906/iguig-executive-summary-2025.pdf",
+   "changes": []
+  }
+ ],
+ "Lal-Lo": [
+  {
+   "year": 2014,
+   "assets": "229890439.66",
+   "liabilities": "124278933.55",
+   "equity": "105611506.11",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/3484/cagayan/45250/lal-lo-executive-summary-2014.pdf",
+   "changes": []
+  },
+  {
+   "year": 2015,
+   "assets": "320195115.29",
+   "liabilities": "196301751.11",
+   "equity": "123893364.18",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/2363/cagayan/36211/lal-lo-executive-summary-2015.pdf",
+   "changes": []
+  },
+  {
+   "year": 2016,
+   "assets": "354428862.66",
+   "liabilities": "212866112.16",
+   "equity": "141562750.50",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/1577/cagayan/22763/lal-lo-executive-summary-2016.pdf",
+   "changes": []
+  },
+  {
+   "year": 2017,
+   "assets": "424961248.90",
+   "liabilities": "256782730.80",
+   "equity": "168178518.11",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/1300/cagayan/16160/lal-lo-executive-summary-2017.pdf",
+   "changes": []
+  },
+  {
+   "year": 2018,
+   "assets": "563412180.60",
+   "liabilities": "385326658.17",
+   "equity": "178085522.43",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/849/cagayan/8952/lallo-executive-summary-2018.pdf",
+   "changes": [
+    {
+     "caption": "Total Assets",
+     "own": "563412180.60",
+     "later": "600212180.60",
+     "difference": "36800000.00"
+    },
+    {
+     "caption": "Net Assets/Equity",
+     "own": "178085522.43",
+     "later": "214885522.43",
+     "difference": "36800000.00"
+    }
+   ]
+  },
+  {
+   "year": 2019,
+   "assets": "596417961.53",
+   "liabilities": "291216524.90",
+   "equity": "305201436.63",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/326/cagayan/3572/lal-lo-executive-summary-2019.pdf",
+   "changes": []
+  },
+  {
+   "year": 2020,
+   "assets": "678452765.97",
+   "liabilities": "325829340.64",
+   "equity": "352623425.33",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/2477/cagayan/32083/lal-lo-executive-summary-2020.pdf",
+   "changes": []
+  },
+  {
+   "year": 2021,
+   "assets": "768176481.84",
+   "liabilities": "341937145.47",
+   "equity": "426239336.37",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/5165/cagayan/68244/lal-lo-executive-summary-2021.pdf",
+   "changes": []
+  },
+  {
+   "year": 2022,
+   "assets": "1175836886.67",
+   "liabilities": "344980792.89",
+   "equity": "830856093.78",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/5674/cagayan/75116/lal-lo-executive-summary-2022.pdf",
+   "changes": []
+  },
+  {
+   "year": 2023,
+   "assets": "1306883759.72",
+   "liabilities": "481316373.01",
+   "equity": "825567386.71",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/6380/cagayan/86450/lal-lo-executive-summary-2023.pdf",
+   "changes": []
+  },
+  {
+   "year": 2024,
+   "assets": "1384455743.39",
+   "liabilities": "560035536.88",
+   "equity": "824420206.51",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/8393/cagayan/95034/lal-lo-executive-summary-2024.pdf",
+   "changes": []
+  },
+  {
+   "year": 2025,
+   "assets": "1338002678.56",
+   "liabilities": "513400567.40",
+   "equity": "824602111.16",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/9032/cagayan/103813/lal-lo-executive-summary-2025.pdf",
+   "changes": []
+  }
+ ],
+ "Lasam": [
+  {
+   "year": 2014,
+   "assets": "84879778.46",
+   "liabilities": "17968731.92",
+   "equity": "66911046.54",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/3484/cagayan/45251/lasam-executive-summary-2014.pdf",
+   "changes": []
+  },
+  {
+   "year": 2015,
+   "assets": "120773898.38",
+   "liabilities": "20891934.10",
+   "equity": "99881964.28",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/2363/cagayan/36210/lasam-executive-summary-2015.pdf",
+   "changes": []
+  },
+  {
+   "year": 2016,
+   "assets": "157794655.75",
+   "liabilities": "24223558.58",
+   "equity": "133571097.17",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/1577/cagayan/22764/lasam-executive-summary-2016.pdf",
+   "changes": []
+  },
+  {
+   "year": 2017,
+   "assets": "192053840.49",
+   "liabilities": "24932211.36",
+   "equity": "167121629.13",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/1300/cagayan/16161/lasam-executive-summary-2017.pdf",
+   "changes": []
+  },
+  {
+   "year": 2018,
+   "assets": "231019941.59",
+   "liabilities": "30110858.31",
+   "equity": "200909083.28",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/849/cagayan/8951/lasam-executive-summary-2018.pdf",
+   "changes": []
+  },
+  {
+   "year": 2019,
+   "assets": "392391868.27",
+   "liabilities": "56626917.52",
+   "equity": "335764950.75",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/326/cagayan/3573/lasam-executive-summary-2019.pdf",
+   "changes": []
+  },
+  {
+   "year": 2020,
+   "assets": "482214753.54",
+   "liabilities": "72181102.09",
+   "equity": "410033651.45",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/2477/cagayan/32591/lasam-executive-summary-2020.pdf",
+   "changes": []
+  },
+  {
+   "year": 2021,
+   "assets": "525408309.27",
+   "liabilities": "49080529.86",
+   "equity": "476327779.41",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/5165/cagayan/68275/lasam-executive-summary-2021.pdf",
+   "changes": []
+  },
+  {
+   "year": 2022,
+   "assets": "624082353.84",
+   "liabilities": "128398489.94",
+   "equity": "495683863.90",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/5674/cagayan/75182/lasam-executive-summary-2022.pdf",
+   "changes": []
+  },
+  {
+   "year": 2023,
+   "assets": "669313002.12",
+   "liabilities": "91976198.99",
+   "equity": "577336803.13",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/6380/cagayan/87535/lasam-executive-summary-2023.pdf",
+   "changes": []
+  },
+  {
+   "year": 2024,
+   "assets": "718101415.36",
+   "liabilities": "123343913.70",
+   "equity": "594757501.66",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/8393/cagayan/95289/lasam-executive-summary-2024.pdf",
+   "changes": []
+  },
+  {
+   "year": 2025,
+   "assets": "763304231.56",
+   "liabilities": "104602691.89",
+   "equity": "658701539.67",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/9032/cagayan/104150/lasam-executive-summary-2025.pdf",
+   "changes": []
+  }
+ ],
+ "Pamplona": [
+  {
+   "year": 2014,
+   "assets": "168936694.98",
+   "liabilities": "20971748.79",
+   "equity": "117248980.69",
+   "gap": "-30715965.50",
+   "report": "https://www.coa.gov.ph/download/3484/cagayan/45252/pamplona-executive-summary-2014.pdf",
+   "changes": [
+    {
+     "caption": "Total Liabilities",
+     "own": "20971748.79",
+     "later": "51687714.29",
+     "difference": "30715965.50"
+    }
+   ]
+  },
+  {
+   "year": 2015,
+   "assets": "185203687.36",
+   "liabilities": "58155727.25",
+   "equity": "127047950.11",
+   "gap": "-10.00",
+   "report": "https://www.coa.gov.ph/download/2363/cagayan/36209/pamplona-executive-summary-2015.pdf",
+   "changes": [
+    {
+     "caption": "Total Liabilities",
+     "own": "58155727.25",
+     "later": "58155737.25",
+     "difference": "10.00"
+    }
+   ]
+  },
+  {
+   "year": 2016,
+   "assets": "227124002.07",
+   "liabilities": "66858088.47",
+   "equity": "160265913.60",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/1577/cagayan/22765/pamplona-executive-summary-2016.pdf",
+   "changes": []
+  },
+  {
+   "year": 2017,
+   "assets": "255037100.00",
+   "liabilities": "71963320.23",
+   "equity": "183073779.97",
+   "gap": "0.20",
+   "report": "https://www.coa.gov.ph/download/1300/cagayan/16162/pamplona-executive-summary-2017-2.pdf",
+   "changes": []
+  },
+  {
+   "year": 2018,
+   "assets": "279305709.05",
+   "liabilities": "77680597.27",
+   "equity": "201625111.78",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/849/cagayan/8953/pamplona-executive-summary-2018-3.pdf",
+   "changes": []
+  },
+  {
+   "year": 2019,
+   "assets": "299713761.11",
+   "liabilities": "84717801.98",
+   "equity": "214995959.13",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/326/cagayan/3571/pamplona-executive-summary-2019.pdf",
+   "changes": []
+  },
+  {
+   "year": 2020,
+   "assets": "312394158.81",
+   "liabilities": "75316844.12",
+   "equity": "237077314.69",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/2477/cagayan/31412/pamplona-executive-summary-2020.pdf",
+   "changes": []
+  },
+  {
+   "year": 2021,
+   "assets": "377946613.11",
+   "liabilities": "53419867.22",
+   "equity": "324526745.89",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/5165/cagayan/68166/pamplona-executive-summary-2021.pdf",
+   "changes": []
+  },
+  {
+   "year": 2022,
+   "assets": "421516296.62",
+   "liabilities": "54334052.94",
+   "equity": "367182243.68",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/5674/cagayan/75141/pamplona-executive-summary-2022.pdf",
+   "changes": []
+  },
+  {
+   "year": 2023,
+   "assets": "422588204.26",
+   "liabilities": "42985830.37",
+   "equity": "379602373.89",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/6380/cagayan/81864/pamplona-executive-summary-2023.pdf",
+   "changes": []
+  },
+  {
+   "year": 2024,
+   "assets": "454404622.63",
+   "liabilities": "60920461.88",
+   "equity": "393484160.75",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/8393/cagayan/95816/pamplona-executive-summary-2024-2.pdf",
+   "changes": []
+  },
+  {
+   "year": 2025,
+   "assets": "492400164.62",
+   "liabilities": "57434548.57",
+   "equity": "434965616.05",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/9032/cagayan/104067/pamplona-executive-summary-2025-2.pdf",
+   "changes": []
+  }
+ ],
+ "Peñablanca": [
+  {
+   "year": 2014,
+   "assets": "235057726.99",
+   "liabilities": "10707298.31",
+   "equity": "224350428.68",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/3484/cagayan/45253/penablanca-executive-summary-2014.pdf",
+   "changes": []
+  },
+  {
+   "year": 2015,
+   "assets": "256493702.52",
+   "liabilities": "8648607.67",
+   "equity": "247845094.85",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/2363/cagayan/36212/penablanca-executive-summary-2015.pdf",
+   "changes": []
+  },
+  {
+   "year": 2016,
+   "assets": "291469507.38",
+   "liabilities": "19682270.24",
+   "equity": "271787237.14",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/1577/cagayan/22766/penablanca-executive-summary-2016.pdf",
+   "changes": [
+    {
+     "caption": "Total Assets",
+     "own": "291469507.38",
+     "later": "291558798.30",
+     "difference": "89290.92"
+    },
+    {
+     "caption": "Total Liabilities",
+     "own": "19682270.24",
+     "later": "19569891.72",
+     "difference": "-112378.52"
+    },
+    {
+     "caption": "Net Assets/Equity",
+     "own": "271787237.14",
+     "later": "271988906.58",
+     "difference": "201669.44"
+    }
+   ]
+  },
+  {
+   "year": 2017,
+   "assets": "342268780.59",
+   "liabilities": "12633510.38",
+   "equity": "329635270.21",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/1300/cagayan/16163/penablanca-executive-summary-2017.pdf",
+   "changes": []
+  },
+  {
+   "year": 2018,
+   "assets": "395001526.48",
+   "liabilities": "11053179.56",
+   "equity": "383948346.92",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/849/cagayan/8954/penablanca-executive-summary-2018.pdf",
+   "changes": []
+  },
+  {
+   "year": 2019,
+   "assets": "455123012.51",
+   "liabilities": "26015235.08",
+   "equity": "429107777.43",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/326/cagayan/3576/penablanca-executive-summary-2019.pdf",
+   "changes": []
+  },
+  {
+   "year": 2020,
+   "assets": "539460132.58",
+   "liabilities": "15995732.48",
+   "equity": "523464400.10",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/2477/cagayan/37746/penablanca-executive-summary-2020.pdf",
+   "changes": []
+  },
+  {
+   "year": 2021,
+   "assets": "598191276.14",
+   "liabilities": "14107436.68",
+   "equity": "584083839.46",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/5165/cagayan/68168/penablanca-executive-summary-2021.pdf",
+   "changes": []
+  },
+  {
+   "year": 2022,
+   "assets": "738959926.77",
+   "liabilities": "17707717.98",
+   "equity": "721252208.79",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/5674/cagayan/74920/penablanca-executive-summary-2022.pdf",
+   "changes": []
+  },
+  {
+   "year": 2023,
+   "assets": "727421112.79",
+   "liabilities": "11869833.98",
+   "equity": "715551278.81",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/6380/cagayan/87149/penablanca-executive-summary-2023-2.pdf",
+   "changes": []
+  },
+  {
+   "year": 2024,
+   "assets": "836497286.53",
+   "liabilities": "34055603.28",
+   "equity": "802441683.24",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/8393/cagayan/95291/penablanca-executive-summary-2024.pdf",
+   "changes": []
+  },
+  {
+   "year": 2025,
+   "assets": "971155126.13",
+   "liabilities": "44890632.12",
+   "equity": "926264494.01",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/9032/cagayan/101917/penablanca-executive-summary-2025.pdf",
+   "changes": []
+  }
+ ],
+ "Piat": [
+  {
+   "year": 2014,
+   "assets": "144508179.14",
+   "liabilities": "42332235.64",
+   "equity": "102175943.50",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/3484/cagayan/45254/piat-executive-summary-2014.pdf",
+   "changes": []
+  },
+  {
+   "year": 2015,
+   "assets": "164012737.69",
+   "liabilities": "42859091.08",
+   "equity": "121153646.61",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/2363/cagayan/36213/piat-executive-summary-2015.pdf",
+   "changes": []
+  },
+  {
+   "year": 2016,
+   "assets": "192708854.12",
+   "liabilities": "58437317.57",
+   "equity": "134271536.55",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/1577/cagayan/22767/piat-executive-summary-2016.pdf",
+   "changes": []
+  },
+  {
+   "year": 2017,
+   "assets": "211372688.59",
+   "liabilities": "43853701.55",
+   "equity": "167518987.04",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/1300/cagayan/16164/piat-executive-summary-2017.pdf",
+   "changes": []
+  },
+  {
+   "year": 2018,
+   "assets": "265035939.80",
+   "liabilities": "64628603.92",
+   "equity": "200407335.88",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/849/cagayan/8955/piat-executive-summary-2018.pdf",
+   "changes": []
+  },
+  {
+   "year": 2019,
+   "assets": "270870370.35",
+   "liabilities": "65800080.02",
+   "equity": "205070290.33",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/326/cagayan/3575/piat-executive-summary-2019.pdf",
+   "changes": []
+  },
+  {
+   "year": 2020,
+   "assets": "264688240.77",
+   "liabilities": "50748044.56",
+   "equity": "213940196.21",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/2477/cagayan/37702/piat-executive-summary-2020.pdf",
+   "changes": []
+  },
+  {
+   "year": 2021,
+   "assets": "291021412.46",
+   "liabilities": "75114005.69",
+   "equity": "215907406.77",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/5165/cagayan/67869/piat-executive-summary-2021.pdf",
+   "changes": []
+  },
+  {
+   "year": 2022,
+   "assets": "315079984.25",
+   "liabilities": "71576134.95",
+   "equity": "243503849.30",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/5674/cagayan/74883/piat-executive-summary-2022.pdf",
+   "changes": []
+  },
+  {
+   "year": 2023,
+   "assets": "407526968.97",
+   "liabilities": "144191481.36",
+   "equity": "263335487.61",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/6380/cagayan/87015/piat-executive-summary-2023.pdf",
+   "changes": []
+  },
+  {
+   "year": 2024,
+   "assets": "376184298.61",
+   "liabilities": "76338966.99",
+   "equity": "299845331.62",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/8393/cagayan/95293/piat-executive-summary-2024.pdf",
+   "changes": [
+    {
+     "caption": "Total Assets",
+     "own": "376184298.61",
+     "later": "367773314.73",
+     "difference": "-8410983.88"
+    },
+    {
+     "caption": "Total Liabilities",
+     "own": "76338966.99",
+     "later": "67927983.11",
+     "difference": "-8410983.88"
+    }
+   ]
+  },
+  {
+   "year": 2025,
+   "assets": "398656514.91",
+   "liabilities": "64675738.69",
+   "equity": "333980776.22",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/9032/cagayan/102350/piat-executive-summary-2025.pdf",
+   "changes": []
+  }
+ ],
+ "Rizal": [
+  {
+   "year": 2014,
+   "assets": "60721687.54",
+   "liabilities": "13628235.88",
+   "equity": "47093451.66",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/3484/cagayan/45256/rizal-executive-summary-2014-2.pdf",
+   "changes": []
+  },
+  {
+   "year": 2015,
+   "assets": "78061810.00",
+   "liabilities": "28594068.54",
+   "equity": "49467741.46",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/2363/cagayan/36215/rizal-executive-summary-2015-2.pdf",
+   "changes": []
+  },
+  {
+   "year": 2016,
+   "assets": "84629709.23",
+   "liabilities": "27343634.53",
+   "equity": "57286074.70",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/1577/cagayan/22768/rizal-executive-summary-2016.pdf",
+   "changes": []
+  },
+  {
+   "year": 2017,
+   "assets": "101853144.78",
+   "liabilities": "32233770.27",
+   "equity": "69619374.51",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/1300/cagayan/16165/rizal-executive-summary-2017-5.pdf",
+   "changes": []
+  },
+  {
+   "year": 2018,
+   "assets": "111578291.83",
+   "liabilities": "32096560.93",
+   "equity": null,
+   "gap": null,
+   "report": "https://www.coa.gov.ph/download/849/cagayan/8958/rizal-executive-summary-2018-5.pdf",
+   "changes": []
+  },
+  {
+   "year": 2019,
+   "assets": "129034435.05",
+   "liabilities": "35716248.26",
+   "equity": "93318186.79",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/326/cagayan/3580/rizal-executive-summary-2019-2.pdf",
+   "changes": []
+  },
+  {
+   "year": 2020,
+   "assets": "133747363.95",
+   "liabilities": "25453035.95",
+   "equity": "108294328.00",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/2477/cagayan/40803/rizal-executive-summary-2020-5.pdf",
+   "changes": []
+  },
+  {
+   "year": 2021,
+   "assets": "224181191.97",
+   "liabilities": "80540649.96",
+   "equity": "143640542.01",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/5165/cagayan/67868/rizal-executive-summary-2021.pdf",
+   "changes": []
+  },
+  {
+   "year": 2022,
+   "assets": "299901040.55",
+   "liabilities": "130365225.36",
+   "equity": "169535815.19",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/5674/cagayan/74615/rizal-executive-summary-2022.pdf",
+   "changes": []
+  },
+  {
+   "year": 2023,
+   "assets": "299606788.12",
+   "liabilities": "111869314.66",
+   "equity": "187737473.46",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/6380/cagayan/87013/rizal-executive-summary-2023-8.pdf",
+   "changes": []
+  },
+  {
+   "year": 2024,
+   "assets": "368889924.53",
+   "liabilities": "201853764.90",
+   "equity": "167036159.63",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/8393/cagayan/95296/rizal-executive-summary-2024-4.pdf",
+   "changes": []
+  },
+  {
+   "year": 2025,
+   "assets": "414928115.62",
+   "liabilities": "237411816.91",
+   "equity": "177516298.71",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/9032/cagayan/102354/rizal-executive-summary-2025-6.pdf",
+   "changes": []
+  }
+ ],
+ "Sanchez Mira": [
+  {
+   "year": 2014,
+   "assets": "143505488.68",
+   "liabilities": "46469339.49",
+   "equity": "97036149.19",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/3484/cagayan/45255/sanchez-mira-executive-summary-2014.pdf",
+   "changes": []
+  },
+  {
+   "year": 2015,
+   "assets": "164777449.29",
+   "liabilities": "61586016.80",
+   "equity": "103191432.49",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/2363/cagayan/36216/sanchez-mira-executive-summary-2015.pdf",
+   "changes": []
+  },
+  {
+   "year": 2016,
+   "assets": "190816666.66",
+   "liabilities": "62623458.91",
+   "equity": "128193207.75",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/1577/cagayan/22769/sanchez-mira-executive-summary-2016.pdf",
+   "changes": []
+  },
+  {
+   "year": 2017,
+   "assets": "222367909.45",
+   "liabilities": "67376752.15",
+   "equity": "154991157.30",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/1300/cagayan/16166/sanchez-mira-executive-summary-2017.pdf",
+   "changes": []
+  },
+  {
+   "year": 2018,
+   "assets": "251830909.57",
+   "liabilities": "63972780.13",
+   "equity": "187858129.44",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/849/cagayan/8956/sanchez-mira-executive-summary-2018.pdf",
+   "changes": []
+  },
+  {
+   "year": 2019,
+   "assets": "286373753.79",
+   "liabilities": "72891483.71",
+   "equity": "213482270.08",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/326/cagayan/3582/sanchez-mira-annual-audit-report-2019-2.pdf",
+   "changes": []
+  },
+  {
+   "year": 2020,
+   "assets": "497222249.12",
+   "liabilities": "86777255.59",
+   "equity": "410444993.53",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/2477/cagayan/31220/sanchez-mira-executive-summary-2020.pdf",
+   "changes": []
+  },
+  {
+   "year": 2021,
+   "assets": "482463140.96",
+   "liabilities": "67384348.98",
+   "equity": "415078791.98",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/5165/cagayan/68167/sanchez-mira-executive-summary-2021.pdf",
+   "changes": []
+  },
+  {
+   "year": 2022,
+   "assets": "517855733.80",
+   "liabilities": "78390107.25",
+   "equity": "439465626.55",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/5674/cagayan/75142/sanchez-mira-executive-summary-2022.pdf",
+   "changes": []
+  },
+  {
+   "year": 2023,
+   "assets": "555995298.79",
+   "liabilities": "78675120.61",
+   "equity": "477320178.18",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/6380/cagayan/81472/sanchez-mira-executive-summary-2023.pdf",
+   "changes": []
+  },
+  {
+   "year": 2024,
+   "assets": "688256455.45",
+   "liabilities": "208731054.53",
+   "equity": "479525400.92",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/8393/cagayan/95820/sanchez-mira-executive-summary-2024.pdf",
+   "changes": []
+  },
+  {
+   "year": 2025,
+   "assets": "716562118.69",
+   "liabilities": "211498312.48",
+   "equity": "505063806.21",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/9032/cagayan/104069/sanchez-mira-executive-summary-2025.pdf",
+   "changes": []
+  }
+ ],
+ "Santa Ana": [
+  {
+   "year": 2014,
+   "assets": "184885010.09",
+   "liabilities": "54654430.10",
+   "equity": "130230579.99",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/3484/cagayan/45259/santa-ana-executive-summary-2014.pdf",
+   "changes": []
+  },
+  {
+   "year": 2015,
+   "assets": "227393339.39",
+   "liabilities": "62327907.72",
+   "equity": "165065431.67",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/2363/cagayan/36217/santa-ana-executive-summary-2015.pdf",
+   "changes": []
+  },
+  {
+   "year": 2016,
+   "assets": "301731322.36",
+   "liabilities": "98928002.80",
+   "equity": "202803319.56",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/1577/cagayan/22771/santa-ana-executive-summary-2016.pdf",
+   "changes": []
+  },
+  {
+   "year": 2017,
+   "assets": "352259454.25",
+   "liabilities": "101988492.69",
+   "equity": "246926891.13",
+   "gap": "-3344070.43",
+   "report": "https://www.coa.gov.ph/download/1300/cagayan/16168/santa-ana-executive-summary-2017.pdf",
+   "changes": [
+    {
+     "caption": "Total Liabilities",
+     "own": "101988492.69",
+     "later": "105332563.12",
+     "difference": "3344070.43"
+    }
+   ]
+  },
+  {
+   "year": 2018,
+   "assets": "424631443.28",
+   "liabilities": "116841668.84",
+   "equity": "307789774.44",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/849/cagayan/8957/santa-ana-executive-report-2018.pdf",
+   "changes": []
+  },
+  {
+   "year": 2019,
+   "assets": "472720101.75",
+   "liabilities": "120140593.76",
+   "equity": "352579507.99",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/326/cagayan/3578/santa-ana-executive-summary-2019.pdf",
+   "changes": []
+  },
+  {
+   "year": 2020,
+   "assets": "571171880.47",
+   "liabilities": "159304524.27",
+   "equity": "411867356.20",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/2477/cagayan/32038/santa-ana-executive-summary-2020.pdf",
+   "changes": []
+  },
+  {
+   "year": 2021,
+   "assets": "687853476.60",
+   "liabilities": "204691737.13",
+   "equity": "483161739.47",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/5165/cagayan/68272/sta-ana-executive-summary-2021.pdf",
+   "changes": []
+  },
+  {
+   "year": 2022,
+   "assets": "777142381.29",
+   "liabilities": "222429164.39",
+   "equity": "554713216.90",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/5674/cagayan/75040/santa-ana-executive-summary-2022.pdf",
+   "changes": []
+  },
+  {
+   "year": 2023,
+   "assets": "811704840.98",
+   "liabilities": "206187234.93",
+   "equity": "605517606.05",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/6380/cagayan/87152/santa-ana-executive-summary-2023-3.pdf",
+   "changes": []
+  },
+  {
+   "year": 2024,
+   "assets": "952354287.24",
+   "liabilities": "320780153.36",
+   "equity": "631574133.88",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/8393/cagayan/95298/santa-ana-executive-summary-2024.pdf",
+   "changes": []
+  },
+  {
+   "year": 2025,
+   "assets": "965125647.79",
+   "liabilities": "319748542.30",
+   "equity": "645377105.49",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/9032/cagayan/104228/sta-ana-executive-summary-2025-2.pdf",
+   "changes": []
+  }
+ ],
+ "Santa Praxedes": [
+  {
+   "year": 2014,
+   "assets": "32348779.09",
+   "liabilities": "1961732.36",
+   "equity": "25134962.94",
+   "gap": "-5252083.79",
+   "report": "https://www.coa.gov.ph/download/3484/cagayan/45257/santa-praxedes-executive-summary-2014.pdf",
+   "changes": []
+  },
+  {
+   "year": 2015,
+   "assets": "41613027.05",
+   "liabilities": "14732987.27",
+   "equity": "26880039.78",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/2363/cagayan/36220/santa-praxedes-executive-summary-2015.pdf",
+   "changes": []
+  },
+  {
+   "year": 2016,
+   "assets": "87517723.22",
+   "liabilities": "12571441.44",
+   "equity": "74946281.78",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/1577/cagayan/22772/santa-praxedes-executive-summary-2016.pdf",
+   "changes": []
+  },
+  {
+   "year": 2017,
+   "assets": "101835234.43",
+   "liabilities": "18531164.50",
+   "equity": "83304069.93",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/1300/cagayan/16169/santa-praxedes-executive-summary-2017.pdf",
+   "changes": []
+  },
+  {
+   "year": 2018,
+   "assets": "102473346.17",
+   "liabilities": "13489731.46",
+   "equity": "88983614.71",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/849/cagayan/8961/sta-praxedes-executive-summary-2018.pdf",
+   "changes": []
+  },
+  {
+   "year": 2019,
+   "assets": "116822544.28",
+   "liabilities": "26466498.89",
+   "equity": "90356045.39",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/326/cagayan/3581/sta-praxedes-executive-summary-2019.pdf",
+   "changes": []
+  },
+  {
+   "year": 2020,
+   "assets": null,
+   "liabilities": null,
+   "equity": null,
+   "gap": null,
+   "report": "https://www.coa.gov.ph/download/2477/cagayan/31221/sta-praxedes-executive-summary-2020.pdf",
+   "changes": []
+  },
+  {
+   "year": 2021,
+   "assets": "290670354.56",
+   "liabilities": "41526977.77",
+   "equity": "249143376.79",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/5165/cagayan/67596/sta-praxedes-executive-summary-2021.pdf",
+   "changes": []
+  },
+  {
+   "year": 2022,
+   "assets": "348057495.69",
+   "liabilities": "36519873.53",
+   "equity": "311537622.15",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/5674/cagayan/75184/sta-praxedes-executive-summary-2022.pdf",
+   "changes": []
+  },
+  {
+   "year": 2023,
+   "assets": "298578745.20",
+   "liabilities": "33048992.45",
+   "equity": "265529752.75",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/6380/cagayan/87531/sta-praxedes-executive-summary-2023.pdf",
+   "changes": []
+  },
+  {
+   "year": 2024,
+   "assets": "309916874.86",
+   "liabilities": "53443099.82",
+   "equity": "256473775.04",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/8393/cagayan/95821/sta-praxedes-executive-summary-2024.pdf",
+   "changes": [
+    {
+     "caption": "Total Assets",
+     "own": "309916874.86",
+     "later": "308607112.89",
+     "difference": "-1309761.97"
+    },
+    {
+     "caption": "Total Liabilities",
+     "own": "53443099.82",
+     "later": "52697882.31",
+     "difference": "-745217.51"
+    },
+    {
+     "caption": "Net Assets/Equity",
+     "own": "256473775.04",
+     "later": "255909230.58",
+     "difference": "-564544.46"
+    }
+   ]
+  },
+  {
+   "year": 2025,
+   "assets": "337736797.08",
+   "liabilities": "49942117.97",
+   "equity": "287794679.11",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/9032/cagayan/104071/sta-praxedes-executive-summary-2025.pdf",
+   "changes": []
+  }
+ ],
+ "Santa Teresita": [
+  {
+   "year": 2014,
+   "assets": "80235502.28",
+   "liabilities": "28352801.35",
+   "equity": "51927700.93",
+   "gap": "45000.00",
+   "report": "https://www.coa.gov.ph/download/3484/cagayan/45260/santa-teresita-executive-summary-2014.pdf",
+   "changes": []
+  },
+  {
+   "year": 2015,
+   "assets": "83256859.42",
+   "liabilities": "26087054.73",
+   "equity": "57169804.69",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/2363/cagayan/36219/santa-teresita-executive-summary-2015.pdf",
+   "changes": []
+  },
+  {
+   "year": 2016,
+   "assets": "98634067.52",
+   "liabilities": "28159845.19",
+   "equity": "70474222.33",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/1577/cagayan/22773/santa-teresita-executive-summary-2016.pdf",
+   "changes": []
+  },
+  {
+   "year": 2017,
+   "assets": "120967595.73",
+   "liabilities": "28174411.43",
+   "equity": "92793184.30",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/1300/cagayan/16170/santa-teresita-executive-summary-2017.pdf",
+   "changes": []
+  },
+  {
+   "year": 2018,
+   "assets": "158014671.00",
+   "liabilities": "47884433.06",
+   "equity": "110130237.94",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/849/cagayan/8960/sta-teresita-executive-summary-2018-2.pdf",
+   "changes": []
+  },
+  {
+   "year": 2019,
+   "assets": "192393296.24",
+   "liabilities": "51005241.83",
+   "equity": "141388054.41",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/326/cagayan/3577/sta-teresita-executive-summary-2019.pdf",
+   "changes": [
+    {
+     "caption": "Total Assets",
+     "own": "192393296.24",
+     "later": "190827131.57",
+     "difference": "-1566164.67"
+    },
+    {
+     "caption": "Total Liabilities",
+     "own": "51005241.83",
+     "later": "56402080.95",
+     "difference": "5396839.12"
+    },
+    {
+     "caption": "Net Assets/Equity",
+     "own": "141388054.41",
+     "later": "134425050.62",
+     "difference": "-6963003.79"
+    }
+   ]
+  },
+  {
+   "year": 2020,
+   "assets": "328698209.52",
+   "liabilities": "46729988.17",
+   "equity": "281968221.35",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/2477/cagayan/32109/sta-teresita-executive-summary-2020.pdf",
+   "changes": []
+  },
+  {
+   "year": 2021,
+   "assets": "360566610.41",
+   "liabilities": "38838630.92",
+   "equity": "321727979.49",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/5165/cagayan/68165/sta-teresita-executive-summary-2021.pdf",
+   "changes": []
+  },
+  {
+   "year": 2022,
+   "assets": "460864855.15",
+   "liabilities": "60797378.95",
+   "equity": "400067476.20",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/5674/cagayan/75114/sta-teresita-executive-summary-2022.pdf",
+   "changes": []
+  },
+  {
+   "year": 2023,
+   "assets": "474027212.20",
+   "liabilities": "33566473.16",
+   "equity": "440460739.04",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/6380/cagayan/86455/sta-teresita-executive-summary-2023.pdf",
+   "changes": []
+  },
+  {
+   "year": 2024,
+   "assets": "379817749.35",
+   "liabilities": "77774674.14",
+   "equity": "302043075.21",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/8393/cagayan/95036/sta-teresita-executive-summary-2024-2.pdf",
+   "changes": []
+  },
+  {
+   "year": 2025,
+   "assets": "428598617.36",
+   "liabilities": "65245751.57",
+   "equity": "363352865.79",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/9032/cagayan/103814/santa-teresita-executive-summary-2025.pdf",
+   "changes": []
+  }
+ ],
+ "Santo Niño": [
+  {
+   "year": 2014,
+   "assets": "173097994.61",
+   "liabilities": "49220498.33",
+   "equity": "123877496.28",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/3484/cagayan/45261/santo-nino-executive-summary-2014.pdf",
+   "changes": []
+  },
+  {
+   "year": 2015,
+   "assets": "183330058.14",
+   "liabilities": "46516300.95",
+   "equity": "139813757.19",
+   "gap": "3000000.00",
+   "report": "https://www.coa.gov.ph/download/2363/cagayan/36218/santo-nino-executive-summary-2015.pdf",
+   "changes": [
+    {
+     "caption": "Total Assets",
+     "own": "183330058.14",
+     "later": "186330058.14",
+     "difference": "3000000.00"
+    }
+   ]
+  },
+  {
+   "year": 2016,
+   "assets": "217015302.89",
+   "liabilities": "45821118.45",
+   "equity": "171194184.44",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/1577/cagayan/22774/santo-nino-executive-summary-2016.pdf",
+   "changes": []
+  },
+  {
+   "year": 2017,
+   "assets": "267497336.90",
+   "liabilities": "64420051.58",
+   "equity": "203077285.32",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/1300/cagayan/16171/santo-nino-executive-summary-2017-2.pdf",
+   "changes": []
+  },
+  {
+   "year": 2018,
+   "assets": "345628434.73",
+   "liabilities": "102933516.02",
+   "equity": "242694981.71",
+   "gap": "63.00",
+   "report": "https://www.coa.gov.ph/download/849/cagayan/8964/sto-nino-executive-summary-2018-2.pdf",
+   "changes": []
+  },
+  {
+   "year": 2019,
+   "assets": "410146293.57",
+   "liabilities": "126888578.48",
+   "equity": "283257715.09",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/326/cagayan/3585/sto-nino-executive-summary-2019.pdf",
+   "changes": []
+  },
+  {
+   "year": 2020,
+   "assets": "481033213.26",
+   "liabilities": "131925872.44",
+   "equity": "349107340.82",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/2477/cagayan/41554/sto-nino-executive-summary-2020.pdf",
+   "changes": []
+  },
+  {
+   "year": 2021,
+   "assets": "528892906.56",
+   "liabilities": "124797091.44",
+   "equity": "404095815.12",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/5165/cagayan/67875/sto-nino-executive-summary-2021.pdf",
+   "changes": []
+  },
+  {
+   "year": 2022,
+   "assets": "662186337.15",
+   "liabilities": "137978436.29",
+   "equity": "524207900.86",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/5674/cagayan/74617/sto-nino-executive-summary-2022-2.pdf",
+   "changes": []
+  },
+  {
+   "year": 2023,
+   "assets": "706629517.98",
+   "liabilities": "156944666.44",
+   "equity": "549684851.54",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/6380/cagayan/87011/sto-nino-executive-summary-2023.pdf",
+   "changes": []
+  },
+  {
+   "year": 2024,
+   "assets": "797326569.63",
+   "liabilities": "147976609.16",
+   "equity": "649349960.47",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/8393/cagayan/95302/sto-nino-executive-summary-2024-2.pdf",
+   "changes": []
+  },
+  {
+   "year": 2025,
+   "assets": "863136703.46",
+   "liabilities": "148517585.16",
+   "equity": "714619118.30",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/9032/cagayan/102355/sto-nino-executive-summary-2025-2.pdf",
+   "changes": []
+  }
+ ],
+ "Solana": [
+  {
+   "year": 2014,
+   "assets": "208450980.92",
+   "liabilities": "109272976.57",
+   "equity": "99178004.35",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/3484/cagayan/45258/solana-executive-summary-2014.pdf",
+   "changes": []
+  },
+  {
+   "year": 2015,
+   "assets": "267664120.57",
+   "liabilities": "124081332.90",
+   "equity": "143582787.67",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/2363/cagayan/36214/solana-executive-summary-2015.pdf",
+   "changes": []
+  },
+  {
+   "year": 2016,
+   "assets": "440162382.44",
+   "liabilities": "131210148.17",
+   "equity": "308952234.27",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/1577/cagayan/22770/solana-executive-summary-2016.pdf",
+   "changes": []
+  },
+  {
+   "year": 2017,
+   "assets": "487601961.51",
+   "liabilities": "153696486.06",
+   "equity": "487499202.78",
+   "gap": "153593727.33",
+   "report": "https://www.coa.gov.ph/download/1300/cagayan/16167/solana-executive-summary-2017.pdf",
+   "changes": [
+    {
+     "caption": "Total Assets",
+     "own": "487601961.51",
+     "later": "546555883.49",
+     "difference": "58953921.98"
+    },
+    {
+     "caption": "Total Liabilities",
+     "own": "153696486.06",
+     "later": "209112714.58",
+     "difference": "55416228.52"
+    },
+    {
+     "caption": "Net Assets/Equity",
+     "own": "487499202.78",
+     "later": "337443168.91",
+     "difference": "-150056033.87"
+    }
+   ]
+  },
+  {
+   "year": 2018,
+   "assets": "735857419.85",
+   "liabilities": "304400909.43",
+   "equity": "431456510.42",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/849/cagayan/8959/solana-executive-summary-2018.pdf",
+   "changes": []
+  },
+  {
+   "year": 2019,
+   "assets": "785590156.37",
+   "liabilities": "251340314.10",
+   "equity": "534249842.27",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/326/cagayan/3579/solana-executive-summary-2019.pdf",
+   "changes": []
+  },
+  {
+   "year": 2020,
+   "assets": "857217632.74",
+   "liabilities": "274260486.87",
+   "equity": "582957145.87",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/2477/cagayan/31176/solana-executive-summary-2020.pdf",
+   "changes": []
+  },
+  {
+   "year": 2021,
+   "assets": "905750338.74",
+   "liabilities": "259546961.92",
+   "equity": "646203376.82",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/5165/cagayan/67714/solana-executive-summary-2021.pdf",
+   "changes": []
+  },
+  {
+   "year": 2022,
+   "assets": "1093582645.85",
+   "liabilities": "274833904.00",
+   "equity": "818748741.85",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/5674/cagayan/75159/solana-executive-summary-2022.pdf",
+   "changes": []
+  },
+  {
+   "year": 2023,
+   "assets": "1144435970.03",
+   "liabilities": "277437683.91",
+   "equity": "866998286.12",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/6380/cagayan/87319/solana-executive-summary-2023.pdf",
+   "changes": []
+  },
+  {
+   "year": 2024,
+   "assets": "1159443854.72",
+   "liabilities": "289706710.96",
+   "equity": "869737143.76",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/8393/cagayan/95301/solana-executive-summary-2024.pdf",
+   "changes": [
+    {
+     "caption": "Total Assets",
+     "own": "1159443854.72",
+     "later": "1146475237.91",
+     "difference": "-12968616.81"
+    },
+    {
+     "caption": "Total Liabilities",
+     "own": "289706710.96",
+     "later": "276738094.15",
+     "difference": "-12968616.81"
+    }
+   ]
+  },
+  {
+   "year": 2025,
+   "assets": "1238370429.98",
+   "liabilities": "333577540.69",
+   "equity": "904792889.29",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/9032/cagayan/101916/solana-executive-summary-2025.pdf",
+   "changes": []
+  }
+ ],
+ "Tuao": [
+  {
+   "year": 2014,
+   "assets": "259775378.07",
+   "liabilities": "40436812.30",
+   "equity": "219338565.77",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/3484/cagayan/45263/tuao-executive-summary-2014.pdf",
+   "changes": []
+  },
+  {
+   "year": 2015,
+   "assets": "257517576.85",
+   "liabilities": "34514884.32",
+   "equity": "223002692.53",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/2363/cagayan/36223/tuao-executive-summary-2015.pdf",
+   "changes": []
+  },
+  {
+   "year": 2016,
+   "assets": "289507773.95",
+   "liabilities": "34231748.27",
+   "equity": "255276025.85",
+   "gap": "0.17",
+   "report": "https://www.coa.gov.ph/download/1577/cagayan/22775/tuao-executive-summary-2016.pdf",
+   "changes": []
+  },
+  {
+   "year": 2017,
+   "assets": "342802763.97",
+   "liabilities": "43602894.18",
+   "equity": "299199869.79",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/1300/cagayan/16172/tuao-executive-summary-2017.pdf",
+   "changes": []
+  },
+  {
+   "year": 2018,
+   "assets": "438848131.88",
+   "liabilities": "92676394.95",
+   "equity": "346171736.93",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/849/cagayan/8963/tuao-executive-summary-2018.pdf",
+   "changes": []
+  },
+  {
+   "year": 2019,
+   "assets": "491984165.62",
+   "liabilities": "83987369.13",
+   "equity": "407996796.49",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/326/cagayan/3584/tuao-executive-summary-2019.pdf",
+   "changes": []
+  },
+  {
+   "year": 2020,
+   "assets": "623353980.78",
+   "liabilities": "101001160.82",
+   "equity": "522352819.96",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/2477/cagayan/39567/tuao-executive-summary-2020.pdf",
+   "changes": []
+  },
+  {
+   "year": 2021,
+   "assets": "726167377.87",
+   "liabilities": "95633036.24",
+   "equity": "630534341.63",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/5165/cagayan/67872/tuao-executive-summary-2021.pdf",
+   "changes": [
+    {
+     "caption": "Total Assets",
+     "own": "726167377.87",
+     "later": "726465150.41",
+     "difference": "297772.54"
+    },
+    {
+     "caption": "Net Assets/Equity",
+     "own": "630534341.63",
+     "later": "630832114.17",
+     "difference": "297772.54"
+    }
+   ]
+  },
+  {
+   "year": 2022,
+   "assets": "831144634.69",
+   "liabilities": "92729291.49",
+   "equity": "738415343.20",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/5674/cagayan/74170/tuao-executive-summary-2022.pdf",
+   "changes": []
+  },
+  {
+   "year": 2023,
+   "assets": "846308337.08",
+   "liabilities": "125110249.05",
+   "equity": "721198088.03",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/6380/cagayan/87009/tuao-executive-summary-2023.pdf",
+   "changes": []
+  },
+  {
+   "year": 2024,
+   "assets": "863008925.75",
+   "liabilities": "120464005.80",
+   "equity": "742544919.95",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/8393/cagayan/95303/tuao-executive-summary-2024.pdf",
+   "changes": []
+  },
+  {
+   "year": 2025,
+   "assets": "914283147.94",
+   "liabilities": "91715712.07",
+   "equity": "822567435.87",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/9032/cagayan/102349/tuao-executive-summary-2025.pdf",
+   "changes": []
+  }
+ ],
+ "Tuguegarao City": [
+  {
+   "year": 2014,
+   "assets": "2497191811.68",
+   "liabilities": "978319119.53",
+   "equity": "1518872692.15",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/3462/cagayan/44922/tuguegarao-city-executive-summary-2014.pdf",
+   "changes": []
+  },
+  {
+   "year": 2015,
+   "assets": "2679994276.17",
+   "liabilities": "923965168.09",
+   "equity": "1756029108.08",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/2361/cagayan/36190/tuguegarao-city-executive-summary-2015.pdf",
+   "changes": []
+  },
+  {
+   "year": 2016,
+   "assets": "3043978872.01",
+   "liabilities": "947295153.52",
+   "equity": "2096683718.49",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/1575/cagayan/22738/tuguegarao-city-executive-summary-2016.pdf",
+   "changes": []
+  },
+  {
+   "year": 2017,
+   "assets": "3250370726.95",
+   "liabilities": "832247505.92",
+   "equity": "2418123221.03",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/1285/cagayan/16135/tuguegarao-city-executive-summary-2017.pdf",
+   "changes": []
+  },
+  {
+   "year": 2018,
+   "assets": "3727800190.68",
+   "liabilities": "416256447.60",
+   "equity": "3311543743.08",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/846/cagayan/8881/tuguegarao-city-executive-summary-2018.pdf",
+   "changes": []
+  },
+  {
+   "year": 2019,
+   "assets": "3427482941.10",
+   "liabilities": "452785418.79",
+   "equity": "2974697522.31",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/323/cagayan/3539/tuguegarao-city-executive-summary-2019.pdf",
+   "changes": []
+  },
+  {
+   "year": 2020,
+   "assets": "3744065734.93",
+   "liabilities": "587306705.41",
+   "equity": "3156759029.52",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/2218/cagayan/28355/tuguegarao-city-executive-summary-2020.pdf",
+   "changes": []
+  },
+  {
+   "year": 2021,
+   "assets": "3949804305.31",
+   "liabilities": "807761506.48",
+   "equity": "3142042798.83",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/5102/cagayan/67043/tuguegarao-city-executive-summary-2021.pdf",
+   "changes": []
+  },
+  {
+   "year": 2022,
+   "assets": "4275555339.91",
+   "liabilities": "1088761507.93",
+   "equity": "3186793831.98",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/5763/cagayan/74879/tuguegarao-city-executive-summary-2022.pdf",
+   "changes": []
+  },
+  {
+   "year": 2023,
+   "assets": "4755696722.35",
+   "liabilities": "1342001141.32",
+   "equity": "3413695581.03",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/7521/cagayan/87316/tuguegarao-city-executive-summary-2023.pdf",
+   "changes": []
+  },
+  {
+   "year": 2024,
+   "assets": "4909278026.68",
+   "liabilities": "1323381986.04",
+   "equity": "3585896040.64",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/8413/cagayan/95272/tuguegarao-city-executive-summary-2024.pdf",
+   "changes": []
+  },
+  {
+   "year": 2025,
+   "assets": "5157038108.96",
+   "liabilities": "1479779110.38",
+   "equity": "3677258998.58",
+   "gap": "0.00",
+   "report": "https://www.coa.gov.ph/download/9034/cagayan/101914/tuguegarao-city-executive-summary-2025.pdf",
+   "changes": []
+  }
+ ]
+}

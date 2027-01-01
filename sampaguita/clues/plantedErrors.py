@@ -1,9 +1,3 @@
-"""How well the clues notice errors that were planted on purpose.
-
-One error goes into one report at a time. Every usual change and every habit is measured without the town that is
-judged. The names of the lines were joined with all towns present, so this is a development result.
-"""
-
 import copy
 import math
 import random
@@ -24,7 +18,6 @@ PROPERTY = "property plant and equipment"
 
 
 def swapped(amount):
-    """The amount with its first pair of different neighbouring digits exchanged."""
     digits = list(str(int(abs(amount))))
     for position in range(len(digits) - 1):
         if digits[position] != digits[position + 1]:
@@ -42,7 +35,6 @@ def replace(slots, place, amount):
 
 
 def one_page(slots, change):
-    """One statement prints another amount than the others."""
     place = ("performance", "share from internal revenue collections", "all", "amount", 0)
     amount = settled(slots[place]) if place in slots else None
     partners = [("cash", "share from internal revenue allotment", "all", "amount", 0), ("budget", "share from the national internal revenue taxes ira", "all", "actual", 0)]
@@ -61,7 +53,6 @@ def last_year(slots, change):
 
 
 def personnel_moved(slots, _):
-    """Personnel booked as other operating expenses, on every page of the statement; the total stays right."""
     lines = [current(slots, "performance", name) for name in (PERSONNEL, OTHER_EXPENSES)]
     if any(not line or not settled(line) for line in lines):
         return None
@@ -73,7 +64,6 @@ def personnel_moved(slots, _):
 
 
 def property_inflated(slots, _):
-    """Property and equity raised together, so the balance sheet still balances."""
     line = current(slots, "position", PROPERTY)
     if not line or not settled(line):
         return None
@@ -98,7 +88,6 @@ ERRORS = {
 
 
 def main_lines(contents):
-    """Lines of the balance sheet and the performance statement that most towns print, by the share in MAIN."""
     seen = Counter(
         place[:2]
         for slots in contents.reports.values()
@@ -109,7 +98,6 @@ def main_lines(contents):
 
 
 def surprise(contents, expected, report, lines):
-    """The two rarest changes among the main lines, the score compared with the older town-history score."""
     found = [
         -math.log(verdict["rarity"])
         for place, _, _, _, _, verdict in expectedAmounts.judged(contents, expected, report)

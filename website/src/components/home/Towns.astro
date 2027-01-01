@@ -1,0 +1,71 @@
+---
+import Button from "@/components/parts/Button.astro";
+import { places } from "@/words/home";
+import { checkTown } from "@/words/site";
+---
+
+<section id="towns" class="section-space">
+  <div class="page-width">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <h2 class="text-title">{places.title}</h2>
+      <Button kind="filled" href={checkTown.href}>{checkTown.label}</Button>
+    </div>
+    <ul>
+      {
+        places.towns.map(({ name, zip, report, reportYear }) => (
+          <li>
+            <a href={report} target="_blank" rel="noopener" title={`${name}, Executive Summary ${reportYear}, Commission on Audit (PDF)`}>{name}</a>
+            <span class="zip">{zip}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  ul {
+    columns: 2;
+    column-gap: 1.5rem;
+    margin-top: 1rem;
+    font-size: var(--text-label);
+  }
+
+  li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    break-inside: avoid;
+  }
+
+  li a {
+    flex: 1;
+    padding-block: 0.3125rem;
+    color: var(--color-action);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, currentcolor 35%, transparent);
+    text-underline-offset: 3px;
+  }
+
+  li a:hover {
+    text-decoration-color: currentcolor;
+  }
+
+  .zip {
+    color: var(--color-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (pointer: coarse) {
+    li a {
+      padding-block: 0.75rem;
+    }
+  }
+
+  @media (width >= 48rem) {
+    ul {
+      columns: 4;
+      column-gap: 3rem;
+    }
+  }
+</style>

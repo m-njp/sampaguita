@@ -1,9 +1,3 @@
-"""Stress test on the real Region I workbooks, changed in memory only: new layouts, wrong units and planted errors.
-
-Rules only, no classifier. A changed layout must give the same figures or a blank, a sheet in thousands or for one
-fund must give blanks, and planted digit errors must be reported while the untouched workbooks stay silent.
-"""
-
 import json
 import random
 import re
@@ -66,7 +60,6 @@ def without_formulas(sheets):
 
 
 def moved(sheets, raw, place):
-    """Every cell at a new address; place takes the sheet name and the old address."""
     changed, values = deepcopy(sheets), {}
     for sheet in changed:
         name, rows = sheet["sheet"], {}
@@ -119,7 +112,6 @@ def company_words(text, rowNumber):
 
 
 def titled(sheets, raw, note, oneFund):
-    """Add a note to every statement title; for one fund also drop the words that say the sheet covers every fund."""
     noted = set()
 
     def note_title(sheet):
@@ -181,7 +173,6 @@ def printed(row, year):
 
 
 def groups(blocks, sheetNames):
-    """Totals whose own formula lists their lines, as (sheet, total cell, line cells), for the current year."""
     found = []
     for block in blocks:
         if block.get("status") != "ok" or block.get("sheet") not in sheetNames:
@@ -199,7 +190,6 @@ def groups(blocks, sheetNames):
 
 
 def digits_swapped(value, chooser):
-    """The amount with two neighbouring peso digits exchanged, or None when no such change exists."""
     digits = str(abs(int(value)))
     places = [
         place
@@ -214,7 +204,6 @@ def digits_swapped(value, chooser):
 
 
 def faults(found, chooser):
-    """Planted errors as (kind, {(sheet, cell): new amount})."""
     for kind in ("two digits swapped in a line", "two digits swapped in a total", "two lines exchanged in one group"):
         for _ in range(FAULTS_PER_WORKBOOK):
             sheet, total, lines = chooser.choice(found)
@@ -233,7 +222,6 @@ def faults(found, chooser):
 
 
 def every_fault(blocks, columns, workbookId):
-    """Faults on the two main statements, then on equity and cash flow with a chooser of their own."""
     if found := groups(blocks, columns):
         yield from faults(found, random.Random(workbookId))
     others = {block["sheet"] for block in blocks if block["role"] in ("changes", "cashflow")} - columns.keys()
@@ -298,7 +286,6 @@ def problems(counts):
 
 
 def run():
-    """Run the parts side by side, merge them, save the counts and fail when a limit is broken."""
     with tempfile.TemporaryDirectory() as folder:
         files = [Path(folder) / f"{part}.json" for part in range(PARTS)]
         running = [
