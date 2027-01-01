@@ -108,9 +108,8 @@ def test_study_pages_show_no_raw_formulas():
     assert "Anomaly ranking lead" not in explanationsPage
     assert "Solana 2022</b> DRRMF Balance Below DRRMF Transfer" in explanationsPage
     assert "Baggao 2025</b> Prior-Year MOOE Restated" in explanationsPage
-    for page in (explanationsPage, studyPages.anomalies()):
-        assert not RAW_FORMULA.search(re.sub(r"<[^>]+>", " ", page)), RAW_FORMULA.search(page)
-        assert "Unusual Account Ratio" not in page
+    assert not RAW_FORMULA.search(re.sub(r"<[^>]+>", " ", explanationsPage)), RAW_FORMULA.search(explanationsPage)
+    assert "Unusual Account Ratio" not in explanationsPage
 
 
 def test_restatement_pair_is_found_from_operand_names():

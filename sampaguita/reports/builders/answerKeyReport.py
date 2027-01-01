@@ -28,13 +28,6 @@ def independent(findings):
     return [item for item in findings if item["kind"] != FROM_COA]
 
 
-def by_town_year(records):
-    out = defaultdict(list)
-    for record in records:
-        out[record["town"], record["year"]].append(record)
-    return out
-
-
 def overlap(flagged, observed, universe, shuffles=SHUFFLES):
     """Share of flagged town-years where COA wrote an observation, against the share expected by chance."""
     flags = sorted(set(flagged) & set(universe))

@@ -31,7 +31,6 @@ def freeze(arguments):
 
 
 def disk_usage(arguments):
-    """run.py disk-usage"""
     from verification.checks.diskUsage import LIMIT, measure
 
     result = measure()
@@ -41,7 +40,6 @@ def disk_usage(arguments):
 
 
 def public_files(arguments):
-    """run.py public-files"""
     from verification.checks.publicFiles import check as check_public_files
 
     check_public_files()

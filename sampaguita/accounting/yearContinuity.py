@@ -206,10 +206,8 @@ def build(sources):
 
 
 def exchanged_years(previousReport, thisReport, year):
-    """Accounts whose two year columns look exchanged against the report before: this year repeats last year's figure.
-
-    Each report maps an account to its amounts by year. Two accounts must agree and none may contradict them.
-    """
+    """Accounts whose year columns look exchanged: this year repeats the previous report's figure.
+    Reports map account to amounts by year. Two accounts must agree and none may contradict them."""
     exchanged = []
     for account, amounts in thisReport.items():
         earlier = previousReport.get(account, {}).get(year - 1)

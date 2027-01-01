@@ -14,7 +14,7 @@ from zipfile import ZipFile, is_zipfile
 from sampaguita.core.shared import sha
 
 PATHS = dict(blind=Path("results/dashboard/blind"), work=Path("artifacts/model/blind"))
-PROTOCOL = Path("docs/blind-validation-protocol.md")
+PROTOCOL = Path("private-records/blind-validation-protocol.md")
 EXTRA = dict(blind=Path("results/dashboard/blind/extra"), work=Path("artifacts/model/blind/extra"))
 MANIFEST = "manifest.csv"
 KINDS = ("summary", "archive", "workbook")
@@ -1029,7 +1029,7 @@ def taxonomy(rows, preds, gold, reread):
     return out
 
 
-INSTRUCTIONS = Path("docs/blind-audit-instructions.md")
+INSTRUCTIONS = Path("private-records/blind-audit-instructions.md")
 XLRD = Path("artifacts/vendor/xlrd-2.0.2.zip")
 
 

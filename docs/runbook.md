@@ -1,81 +1,53 @@
 # Runbook
 
+`run.py --help` lists every command. The examples use the two Python environments that
+[Install.cmd](../Install.cmd) creates:
+
 ```powershell
 $py = ".\.venv\Scripts\python.exe"
 $neural = ".\.venv-neural\Scripts\python.exe"
 ```
 
-## Every change
+## Read a workbook
 
 ```powershell
-& $py -B run.py                        # verification tests
-& $py -B run.py --check                # answer key seal, pre-blind freeze once written
+& $py -B run.py analyse "<workbook.xlsx>" ["<older workbook.xlsx>" ...]
+```
+
+It writes one offline page to `results/dashboard/analysed/`: what was read, what does not add up, and where to look. That
+folder stays on your computer. Older workbooks of the same town give it a past to compare with. If the town, province or
+year is not printed clearly, add `--town`, `--province` or `--year`.
+
+## Check a change
+
+```powershell
+& $py -B run.py                        # the tests
+& $py -B run.py --check                # the recorded evidence is unchanged
 & $py -B -m ruff check --no-cache .
-& $py -B run.py disk-usage             # stays under 8 GB
-& $py -B run.py stress-test            # changed layouts, wrong units and planted errors, results/stressTests/
-& $py -B run.py broken-totals          # totals that do not add up, results/brokenTotals/; rebuild the dashboard after it
+& $py -B run.py public-files           # no private details in shared files
+& $py -B run.py stress-test            # changed layouts, wrong units and planted errors, needs the COA files
 ```
 
-## Reports
+## Rebuild the reports
+
+These need the COA files, see [what is not in the repository](evidence.md).
 
 ```powershell
-& $py -B run.py --dashboard            # results/dashboard/*.html
+& $py -B run.py broken-totals          # printed totals that do not add up
+& $py -B run.py read-figures           # every figure of every workbook, kept in cache/
+& $py -B run.py where-to-look --test   # the clues, and how many planted errors they notice
+& $py -B run.py --dashboard            # the pages in results/dashboard/
 ```
 
-## Fresh blind validation
+## Train the model
 
-No freeze is active, so run `run.py freeze write` first. The commands:
+Training needs the COA files and an NVIDIA GPU with 6 GB of memory. Use a new name for `<tag>`, so the model in use is not
+overwritten.
 
 ```powershell
-& $py -B run.py --blind ingest --inputs "<blind inputs folder>"
-& $py -B run.py --blind first-pass
-& $py -B run.py --blind rows
-$env:HF_HUB_OFFLINE="1"; $env:TRANSFORMERS_OFFLINE="1"; $env:USE_HUB_KERNELS="NO"
-& $neural -B run.py classifier --score artifacts\model\blind\rows.jsonl --out artifacts\model\blind\scores.npz --tag multitaskRecipe --all-folds
-& $py -B run.py --blind v25p
-& $py -B run.py --blind audit-package --dest "<blind audit folder>"
-& $py -B run.py --blind audit-import --gold "<blind audit folder>\gold.json"
-& $py -B run.py --blind score
-& $py -B run.py --blind discover
-& $py -B run.py --dashboard
+& $py -B run.py wording-rows <tag>
+& $neural -B run.py classifier --train --tag <tag> --recipe multitask --rows artifacts\model\<tag>\trainingRows.jsonl
+& $py -B run.py wording-rows <tag> --judge
 ```
 
-## Model development
-
-```powershell
-& $py -B run.py training-rows
-& $py -B run.py challenge-rows --tag multitaskRecipe
-& $neural -B run.py classifier --train --tag multitaskRecipe --recipe multitask --rows artifacts\model\multitaskRecipe\rows.jsonl
-& $py -B run.py develop
-& $py -B run.py learning-gates
-& $py -B run.py gates
-& $py -B run.py freeze write           # only for a deliberate new freeze
-```
-
-## Statement reader and the owner's answers
-
-The reader sees a whole statement and matches each line to a written meaning. It runs beside the deployed model and
-replaces it only when every gate in `results/statementReader/gates.json` is true.
-
-```powershell
-& $py -B run.py reader-pages           # whole statements as pages, never an amount
-& $neural -B run.py reader --train     # five folds of towns, about 8 minutes each
-& $py -B run.py reader-challenges --build
-& $neural -B run.py reader --challenges
-& $neural -B run.py classifier --score artifacts\model\statementReader\challenges\wording.jsonl --out artifacts\model\statementReader\challenges\wordingDeployed.npz --tag multitaskRecipe
-& $neural -B run.py classifier --score artifacts\model\statementReader\challenges\outside_final.jsonl --out artifacts\model\statementReader\challenges\outside_finalDeployed.npz --tag multitaskRecipe --all-folds
-& $py -B run.py reader-challenges      # both models on the same lines, and the gates
-```
-
-COA's observations and the Teach page:
-
-```powershell
-& $py -B run.py observations           # cut word for word from the summary PDFs, reference/coaObservations.jsonl
-& $py -B run.py observation-types      # which kind of problem each one describes
-& $py -B run.py town-history           # years that are unusual for their own town, a reading order and never a finding
-& $py -B run.py answer-key             # Sampaguita's findings beside COA's, results/answerKey/comparison.json
-& $py -B run.py owner-questions        # what Teach.html asks; run --dashboard after it
-& $py -B run.py feedback "<Downloads>\sampaguita-answers.json"
-```
-
-After `feedback`, run `observation-types` again and retrain the reader: both learn from the answers.
+A new model replaces the one in use only if it reads the audited figures at least as well and makes no new mistakes.

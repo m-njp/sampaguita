@@ -21,6 +21,7 @@ from sampaguita.accounting import workbookPipeline
 from sampaguita.accounting.brokenTotals import TOLERANCE, broken_totals
 from sampaguita.core.shared import RESULTS, display, number
 from sampaguita.model.faceStatementOntology import EXPANDED
+from sampaguita.structure.untitledStatements import settle
 from sampaguita.structure.workbookPanels import development_books, structure
 
 OUT = RESULTS / "stressTests" / "layoutStress.json"
@@ -49,6 +50,7 @@ def split(address):
 def read(workbook, sheets, raw):
     base = workbookPipeline.baseline(workbook, deepcopy(sheets), raw)
     blocks, _ = structure(workbook, sheets)
+    settle(blocks)
     decided = workbookPipeline.extract(workbook, blocks, base, raw, ("alias", "pattern"), EXPANDED)
     return workbookPipeline.expanded(workbook, decided), blocks
 
@@ -178,11 +180,11 @@ def printed(row, year):
     return cells[0] if len(cells) == 1 and number(cells[0]) else None
 
 
-def groups(blocks, columns):
+def groups(blocks, sheetNames):
     """Totals whose own formula lists their lines, as (sheet, total cell, line cells), for the current year."""
     found = []
     for block in blocks:
-        if block.get("status") != "ok" or block.get("sheet") not in columns:
+        if block.get("status") != "ok" or block.get("sheet") not in sheetNames:
             continue
         rowByNumber = {row["row"]: row for row in block["rows"]}
         for row in block["rows"]:
@@ -230,6 +232,15 @@ def faults(found, chooser):
                 yield kind, {(sheet, cell["address"]): changed}
 
 
+def every_fault(blocks, columns, workbookId):
+    """Faults on the two main statements, then on equity and cash flow with a chooser of their own."""
+    if found := groups(blocks, columns):
+        yield from faults(found, random.Random(workbookId))
+    others = {block["sheet"] for block in blocks if block["role"] in ("changes", "cashflow")} - columns.keys()
+    if found := groups(blocks, others):
+        yield from ((f"{kind}, equity and cash flow", changes) for kind, changes in faults(found, random.Random(workbookId)))
+
+
 def planted(sheets, changes):
     changed = deepcopy(sheets)
     for sheet in changed:
@@ -243,7 +254,6 @@ def planted(sheets, changes):
 def run_part(part, parts, destination):
     counts = defaultdict(Counter)
     for workbook, sheets, raw in list(development_books().values())[part::parts]:
-        chooser = random.Random(int(workbook["id"]))
         clean, blocks = read(workbook, sheets, raw)
         expected = {slot: answer["value"] for slot, answer in clean.items() if answer.get("checked")}
         columns, plain = year_columns(blocks), without_formulas(sheets)
@@ -263,8 +273,7 @@ def run_part(part, parts, destination):
         for version, source in (("with formulas", sheets), ("typed only", plain)):
             before = broken_totals(structure(workbook, source)[0])
             counts["untouched workbooks, " + version].update(workbooks=1, alarms=len(before))
-        found = groups(blocks, columns)
-        for kind, changes in faults(found, chooser) if found else ():
+        for kind, changes in every_fault(blocks, columns, int(workbook["id"])):
             for version, source in (("with formulas", sheets), ("typed only", plain)):
                 after = broken_totals(structure(workbook, planted(source, changes))[0])
                 suspects = {

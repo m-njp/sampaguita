@@ -2,7 +2,6 @@
 
 Step one compares each observation with the definition of every type. Step two learns the words of the clearest cases,
 together with every answer the owner gave, and reads all observations again. No keyword is written into the code.
-Qwen3-0.6B was tried first and rejected: it called nearly everything a broken rule, because COA always cites a rule.
 """
 
 import json

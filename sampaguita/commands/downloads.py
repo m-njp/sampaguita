@@ -5,15 +5,17 @@ import csv
 import hashlib
 import io
 import json
+import shutil
 import unicodedata
 import urllib.request
 import zipfile
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 TOWNS = Path("data/towns")
 REGION_ONE = Path("results/regionOnePanel")
 MODEL = Path("artifacts/qwen3-0.6b")
 MODEL_HOST = "https://huggingface.co"
+TRAINED = Path("reference/trainedFiles.json")
 REPORT_TYPES = {".pdf", ".xls", ".xlsx", ".zip"}
 LARGEST_REPORT = 300_000_000
 
@@ -139,9 +141,42 @@ def fetch_model_file(url, target, expected):
     partial.rename(target)
 
 
+def unpack_new(archivePath, folder):
+    """Unpack a ZIP whose files all belong in one folder that does not exist yet. The folder appears only when it is complete."""
+    partial = folder.with_name(folder.name + ".part")
+    shutil.rmtree(partial, ignore_errors=True)
+    with zipfile.ZipFile(archivePath) as archive:
+        members = [member for member in archive.infolist() if not member.is_dir()]
+        for member in members:
+            name = PurePosixPath(member.filename)
+            if ".." in name.parts or not name.is_relative_to(folder.as_posix()):
+                raise SystemExit(f"{archivePath.name}: {member.filename} does not belong in {folder.as_posix()}, so nothing was unpacked")
+        for member in members:
+            save_new(partial / PurePosixPath(member.filename).relative_to(folder.as_posix()), archive.read(member))
+    partial.rename(folder)
+
+
+def fetch_trained(record):
+    """Sampaguita's own training, which belongs on top of Qwen."""
+    folder = Path(record["folder"])
+    if folder.exists():
+        print("already here", folder.as_posix())
+        return
+    print(f"downloading Sampaguita's training, {record['bytes']:,} bytes", flush=True)
+    folder.parent.mkdir(parents=True, exist_ok=True)
+    archivePath = folder.with_name(folder.name + ".zip")
+    archivePath.unlink(missing_ok=True)
+    try:
+        fetch_model_file(record["url"], archivePath, record["sha256"])
+        unpack_new(archivePath, folder)
+    finally:
+        archivePath.unlink(missing_ok=True)
+
+
 def fetch_model(arguments):
-    """run.py fetch-model"""
-    argparse.ArgumentParser(prog="run.py fetch-model", description="Download Qwen3-0.6B, about 1.5 GB").parse_args(arguments)
+    argparse.ArgumentParser(
+        prog="run.py fetch-model", description="Download Qwen3-0.6B, about 1.5 GB, and what Sampaguita was trained to add to it, 39 MB"
+    ).parse_args(arguments)
     source = json.loads((MODEL / "source.json").read_text(encoding="utf8"))
     for name, expected in source["files"].items():
         target = MODEL / name
@@ -150,4 +185,5 @@ def fetch_model(arguments):
             continue
         print(f"downloading {name}, {source['bytes'][name]:,} bytes", flush=True)
         fetch_model_file(f"{MODEL_HOST}/{source['repo']}/resolve/{source['revision']}/{name}", target, expected)
-    print("Qwen3-0.6B is complete")
+    fetch_trained(json.loads(TRAINED.read_text(encoding="utf8")))
+    print("The model is complete")

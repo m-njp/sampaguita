@@ -1,7 +1,7 @@
 """Municipality Profile page: everything the other dashboard pages say about one place, grouped by category.
 
-It reads the finished pages rather than their sources, so the profile always shows exactly what the pages
-show. A table row or case belongs to a place when the shared place matcher finds that place in it.
+It reads the finished pages, not their sources. A table row or case belongs to a place when the shared place
+matcher finds that place in it.
 """
 
 import json
@@ -108,7 +108,7 @@ def collect(pages, records):
     """pages: [(href, label, group, html)] in menu order. records: the Discrepancy Review findings."""
     byPlace = {}
     for record in records:
-        byPlace.setdefault(record["town"], {}).setdefault("index.html", []).append(
+        byPlace.setdefault(record["town"], {}).setdefault("Findings.html", []).append(
             dict(
                 kind="finding",
                 year=record["year"],
@@ -129,7 +129,7 @@ def collect(pages, records):
 def render(pages, records):
     data = dict(
         places=all_places(),
-        pages=[dict(href="index.html", label="Discrepancy Review", group="Review")]
+        pages=[dict(href="Findings.html", label="Discrepancy Review", group="Review")]
         + [dict(href=href, label=label, group=group) for href, label, group, _ in pages],
         byPlace=collect(pages, records),
     )

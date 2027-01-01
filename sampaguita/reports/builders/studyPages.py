@@ -9,8 +9,6 @@ from sampaguita.reports.builders.findingWording import (
     check_sentence,
     check_title,
     describe_anomaly,
-    ratio_sentence,
-    ratio_title,
 )
 
 OUT = RESULTS / "dashboard"
@@ -18,13 +16,7 @@ DEV = OUT / "development"
 PAGES = (
     ("Extraction.html", "Extraction Results", "M3 4h18v16H3zM3 9h18m-9 0v11M3 14h18"),
     ("Proofs.html", "Model Proofs", "M3 4v16h18M7 15l4-5 3 3 6-8"),
-    ("Anomalies.html", "Cagayan Anomalies", "M12 2 2 20h20L12 2zm0 7v5m0 3v.1"),
     ("Explanations.html", "Audit Explanations", "M6 3h8l5 5v13H5V3zM14 3v6h5M9 13h6m-6 4h4"),
-    (
-        "Gates.html",
-        "Gates and Freeze",
-        "M16 16l5 5M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0M6.5 10l2.5 2.5 4.5-5",
-    ),
 )
 
 
@@ -41,26 +33,8 @@ def table(head, rows, classes=None):
     return "".join(out) + "</tbody></table></div>"
 
 
-def mark(state):
-    return f'<span class="gate-{state.lower()}">{state}</span>'
-
-
-def format_value(value, unit=None):
-    if value is None:
-        return "—"
-    if isinstance(value, bool):
-        return "yes" if value else "no"
-    if isinstance(value, float):
-        if unit == "rate" or abs(value) < 1:
-            return f"{value:.4f}"
-        return f"{value:,.2f}"
-    if isinstance(value, int):
-        return f"{value:,}"
-    return escapeHtml(str(value))
-
-
 def pending(what):
-    return f"<p>{mark('PENDING')} {escapeHtml(what)}</p>"
+    return f"<p>{escapeHtml(what)}</p>"
 
 
 VERDICT_MARKS = {
@@ -73,35 +47,6 @@ VERDICT_MARKS = {
 def region_one_names():
     inventory = load(RESULTS / "regionOnePanel" / "inventory.json") or []
     return {str(entry["id"]): f"{entry['town']} ({entry['province']})" for entry in inventory}
-
-
-def anomalies(limit=60):
-    register = load(RESULTS / "anomalyRanking" / "register.json") or []
-    town = {row["id"]: row for row in register} if isinstance(register, list) else {}
-    path = RESULTS / "anomalyRanking" / "ranked.jsonl"
-    if not path.exists():
-        return pending("Anomaly ranking results are missing.")
-    ranked = [json.loads(line) for line in path.read_text(encoding="utf8").splitlines() if line.strip()]
-    ranked = [row for row in ranked if "fault" not in row][:limit]
-    items = []
-    for rank, row in enumerate(ranked, 1):
-        top = (row.get("top") or [{}])[0]
-        formula, year = top.get("formula", ""), row["id"].split("-")[-1]
-        items.append(
-            f'<details data-tags="{"significant" if row.get("significant") else "lead"}"><summary><b>{rank:02} '
-            f"{escapeHtml(town.get(row['id'], {}).get('town', row['id']))} {escapeHtml(year)}</b> "
-            f"{escapeHtml(ratio_title(formula))} <small>p {row['p']:.3f}, q {row['q']:.2f}</small></summary>"
-            f"<p>{escapeHtml(ratio_sentence(formula, top.get('actual', 0.0), int(year) if year.isdigit() else None))}</p></details>"
-        )
-    return "".join(
-        [
-            f"<p>The {len(ranked)} most unusual Cagayan town-years by account ratios. Leads for review, not findings.</p>",
-            '<div class="filters" data-unit="lead"><input type="search" placeholder="Municipality, year or account" '
-            'aria-label="Search leads"><select aria-label="Significance"><option value="">All Leads</option>'
-            '<option value="significant">Significant after correction</option></select><output aria-live="polite"></output></div>',
-            *items,
-        ]
-    )
 
 
 def explanations():
@@ -150,47 +95,9 @@ def explanations():
     )
 
 
-def _gate_summary(key, gateValue):
-    if not isinstance(gateValue, dict):
-        return escapeHtml(str(gateValue))
-    if key == "G1":
-        return f"{gateValue['correct']}/330 correct, {gateValue['wrong']} wrong, {gateValue['silent']} silent"
-    if key == "G3":
-        return f"{gateValue['filled']:,}/1,452 filled; {gateValue['wrong']}/{gateValue['filled_audited']} wrong (CP95 upper {gateValue['cp_upper']:.4f})"
-    if key == "G4":
-        return f"position {gateValue['position']:.4f}, performance {gateValue['performance']:.4f}"
-    if key == "G4_section_ablation":
-        return (
-            f"6-class F1 {gateValue['macro_f1']:.4f}, answered {gateValue['answered']:,}, "
-            f"{gateValue['wrong']} wrong (CP95 {gateValue['wrong_upper']:.4f}), ECE {gateValue['ece']:.4f}"
-        )
-    if key == "G5":
-        return f"never-seen captions {gateValue['v25p']:.4f}; unseen rows {gateValue['unseen_correct']}/8 ({gateValue['unseen_wrong']} wrong)"
-    if key == "G6":
-        return f"sheets {gateValue['sheets']}, captions {gateValue['captions']}/{gateValue['placed']}"
-    if key == "G6_title_rescue":
-        return f"Region I rescued {gateValue['dev_rescued']} ({gateValue['dev_wrong']} wrong role); OOD false rescues {gateValue['ood_false_rescues']}"
-    if key == "G7":
-        return ", ".join(
-            f"{variant} {variantResult.get('correct', 0)}/{variantResult.get('answered', 0)} (0 wrong)"
-            for variant, variantResult in sorted(gateValue.items())
-        )
-    if key == "G7_split":
-        qwenResult = gateValue["v25p"]
-        return f"{qwenResult.get('correct', 0)}/{qwenResult.get('total', 0)} correct, {qwenResult.get('wrong', 0)} wrong"
-    if key == "G8":
-        return f"peak VRAM {gateValue['vram_gb']:.3f} GB, disk {gateValue['disk'] / 1e9:.3f} GB"
-    if key == "G9":
-        return f"{gateValue.get('claims published', 0)} published, {gateValue.get('claims dropped', 0)} dropped ({gateValue.get('schema valid', 0)}/66 retrieved)"
-    if key == "G2":
-        counts = [tuple(int(part) for part in str(score).split("/")) for score in gateValue.values()]
-        return f"{sum(right for right, _ in counts)}/{sum(total for _, total in counts)} occurrences right across {len(counts)} captions"
-    return escapeHtml(json.dumps(gateValue, default=str))[:200]
-
-
 CAVEATS = (
-    "The development panel is not blind. Accuracy on new regions is unknown until the blind run.",
-    "The expanded answer key was reviewed by AI and still needs an independent check.",
+    "These results come from the statements Sampaguita was built on. Its accuracy on other regions is not known.",
+    "The answer key was reviewed by AI and still needs an independent check.",
     "Explanations are advisory. Every published quote and amount is checked against the cited page.",
 )
 
@@ -293,7 +200,8 @@ def proofs():
         stress.append(
             [
                 "Section head with statement and section text hidden",
-                f"Macro-F1 {average:.4f} on the five financial sections; answered {section['answered']:,} of "
+                f"Macro-F1 {average:.4f} on the five financial sections, {section['macro_f1']:.4f} with the weak sixth one, "
+                f"\"other\" ({section['per_class']['other']:.4f}); answered {section['answered']:,} of "
                 f"{section['n']:,}, {section['wrong']} wrong",
             ]
         )
@@ -341,33 +249,3 @@ def proofs():
     return "".join([*parts, "<h2>Caveats</h2><ul>", *(f"<li>{escapeHtml(caveat)}</li>" for caveat in CAVEATS), "</ul>"])
 
 
-def gates_page():
-    gates = load(DEV / "modelGates.json")
-    freeze = Path("artifacts/freezeManifest.sha256")
-    if freeze.exists():
-        digest = escapeHtml(freeze.read_text(encoding="utf8").split()[0][:16])
-        frozen = ["Pre-blind freeze", f"<code>{digest}…</code>", mark("PASS")]
-    else:
-        frozen = ["Pre-blind freeze", "not written", mark("PENDING")]
-    status = [frozen, ["Fresh blind validation", "not started; inputs not opened", mark("PENDING")]]
-    parts = ["<h2>Status</h2>", table(["Item", "State", "Status"], status)]
-    if not gates:
-        return "".join([*parts, pending("Gates are scored after the development run.")])
-    return "".join(
-        [
-            *parts,
-            "<h2>Development Gates</h2>",
-            table(
-                ["Gate", "Requirement", "Measured", "Status"],
-                [
-                    [
-                        f"<b>{escapeHtml(name)}</b>",
-                        escapeHtml(gate["rule"]),
-                        _gate_summary(name, gate["value"]),
-                        mark("PASS" if gate["passed"] else "FAIL"),
-                    ]
-                    for name, gate in sorted(gates.items())
-                ],
-            ),
-        ]
-    )

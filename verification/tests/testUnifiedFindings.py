@@ -4,15 +4,13 @@ from decimal import Decimal
 
 import pytest
 
-from sampaguita.reports.builders.dashboardBuilder import (
-    build_unified_findings,
-    compute_region1_unsupervised,
-)
+from sampaguita.reports.builders.panelReading import read_panel
+from sampaguita.reports.builders.reviewFindings import all_findings
 
 
 @pytest.fixture(scope="module")
 def findings():
-    return build_unified_findings(compute_region1_unsupervised())
+    return all_findings(read_panel())
 
 
 def one(findings, town, year, title):

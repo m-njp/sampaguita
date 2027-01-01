@@ -203,28 +203,10 @@ details.line{border-color:var(--rule)}
   div:has(>table),section:has(>table){max-height:none;overflow:visible}
   td,th,td:first-child,th:first-child{position:static;font-size:8pt;min-width:0;overflow-wrap:anywhere;padding:4px}
   tr{break-inside:avoid}
-}
-.gate-pass,.better{color:var(--mint);font-weight:700}
-.gate-fail,.worse{color:var(--gold);font-weight:700}
-.gate-pending,.gate-note{color:var(--violet);font-weight:700}
-.worse-row td{background:color-mix(in srgb,var(--gold) 12%,transparent)}
-.best-row td{background:color-mix(in srgb,var(--mint) 10%,transparent);font-weight:600}
+}.worse{color:var(--gold);font-weight:700}
 td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 article table{width:100%;border-collapse:collapse}
-article th,article td{padding:9px 12px;vertical-align:top}
-.bp-frame{border:1px solid var(--line);border-radius:4px;padding:18px;margin:16px 0 24px;background-color:var(--surface);background-image:linear-gradient(to right,color-mix(in srgb,var(--line) 42%,transparent) 1px,transparent 1px),linear-gradient(to bottom,color-mix(in srgb,var(--line) 42%,transparent) 1px,transparent 1px);background-size:24px 24px;overflow-x:auto}
-.bp-svg{display:block;width:100%;min-width:780px;height:auto}
-.bp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:14px;margin:16px 0 24px}
-.bp-card{border:1px solid var(--line);border-radius:4px;padding:14px 16px;background:var(--surface)}
-.bp-card-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:10px}
-.bp-stage{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.76rem;color:var(--mint);font-weight:700;text-transform:uppercase;letter-spacing:.06em}
-.bp-mod{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.75rem;color:var(--muted)}
-.bp-card h3{margin:0 0 10px;font-size:1.02rem}
-.bp-dl{display:grid;gap:8px;margin:0}
-.bp-dl dt{font-size:.74rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:700}
-.bp-dl dd{margin:2px 0 0;font-size:.89rem;line-height:1.45}
-.bp-badge{display:inline-block;padding:2px 7px;border-radius:3px;border:1px solid var(--line);font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.76rem;margin:2px 4px 2px 0}
-/* Shared by every dashboard page: header controls, grouped Reports menu, tabs, status cards. */
+article th,article td{padding:9px 12px;vertical-align:top}/* Shared by every dashboard page: header controls, grouped Reports menu, tabs, status cards. */
 .nav .controls{display:flex;align-items:center;gap:10px}
 .icon{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 
@@ -287,7 +269,7 @@ article h2::before{display:none}</style>
     <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg>
     <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 14.1A9 9 0 0 1 9.9 3.3a9 9 0 1 0 10.8 10.8Z"/></svg>
   </button>
-  <div class="controls"><details class="reports"><summary><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19V5q0-1 1-1h6l2 3h8q1 0 1 1v3M3 19l2-8h17l-2 8Z"/></svg><span>Reports</span><svg class="icon chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><nav aria-label="Research reports"><section><h2>Review</h2><a href="index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 12l2 2 4-4m6 2a9 9 0 1 1-18 0 9 9 0 0 1 18 0"/></svg>Discrepancy Review</a><a href="Profile.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0M12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5"/></svg>Municipality Profile</a></section><section><h2>Findings</h2><a href="Extraction.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3zM3 9h18m-9 0v11M3 14h18"/></svg>Extraction Results</a><a href="Explanations.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H5V3zM14 3v6h5M9 13h6m-6 4h4"/></svg>Audit Explanations</a><a href="Anomalies.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 2 20h20L12 2zm0 7v5m0 3v.1"/></svg>Cagayan Anomalies</a><a href="Region1-Unsupervised.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 10 10M12 6v6l4 2"/></svg>Region I Unsupervised</a></section><section><h2>Model</h2><a href="Proofs.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v16h18M7 15l4-5 3 3 6-8"/></svg>Model Proofs</a><a href="Teach.html" aria-current="page"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4zM8 9h8m-8 3h5"/></svg>Teach Sampaguita</a><a href="Gates.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 16l5 5M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0M6.5 10l2.5 2.5 4.5-5"/></svg>Gates and Freeze</a></section><section><h2>Project</h2><a href="Architecture.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM4 10h16M10 10v10M15 4v6"/></svg>System Blueprint</a><a href="Runbook.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Operations Runbook</a></section></nav></details></div>
+  <div class="controls"><details class="reports"><summary><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19V5q0-1 1-1h6l2 3h8q1 0 1 1v3M3 19l2-8h17l-2 8Z"/></svg><span>Reports</span><svg class="icon chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><nav aria-label="Research reports"><section><h2>Review</h2><a href="index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14m5 12 5 5"/></svg>Where to Look</a><a href="Findings.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 12l2 2 4-4m6 2a9 9 0 1 1-18 0 9 9 0 0 1 18 0"/></svg>Discrepancy Review</a><a href="Profile.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0M12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5"/></svg>Municipality Profile</a></section><section><h2>Findings</h2><a href="Extraction.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3zM3 9h18m-9 0v11M3 14h18"/></svg>Extraction Results</a><a href="Explanations.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H5V3zM14 3v6h5M9 13h6m-6 4h4"/></svg>Audit Explanations</a><a href="Region1-Unsupervised.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 10 10M12 6v6l4 2"/></svg>Region I Differences</a></section><section><h2>Model</h2><a href="Proofs.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v16h18M7 15l4-5 3 3 6-8"/></svg>Model Proofs</a><a href="Teach.html" aria-current="page"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4zM8 9h8m-8 3h5"/></svg>Teach Sampaguita</a></section></nav></details></div>
 </div></header>
 <main class="wrap">
       <div class="heading">

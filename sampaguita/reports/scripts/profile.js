@@ -34,7 +34,7 @@
     const rows = items.map((item) => `<tr><td>${escape(item.year)}</td><td>${escape(item.title)}</td><td>${escape(item.findingKind)}</td>
       <td>${escape(money(item.amount))}</td><td><span class="status-chip ${escape(item.status.toLowerCase())}">${escape(item.status)}</span></td></tr>`).join("");
     return `<div><table><thead><tr><th>FY</th><th>Finding</th><th>Type</th><th>Amount</th><th>Explanation</th></tr></thead>
-      <tbody>${rows}</tbody></table></div><p class="open-link"><a href="${escape(link("index.html"))}">Open in the Discrepancy Review</a> for figures and sources.</p>`;
+      <tbody>${rows}</tbody></table></div><p class="open-link"><a href="${escape(link("Findings.html"))}">Open in the Discrepancy Review</a> for figures and sources.</p>`;
   }
 
   function sections(href, items) {
@@ -66,6 +66,6 @@
   root.outerHTML = `<div class="profile-heading"><h2>${escape(known.name)}</h2>
       <span>${escape(known.region === "Region I" ? "Region I, " + known.province : known.region)}</span></div>`
     + (pages.length ? pages.map(({ href, label }) => `<h2 data-slug="${escape(slug(label))}" data-tab="${escape(label)} <span class='count'>${escape(byPage[href].length)}</span>">${escape(label)}</h2>`
-      + (href === "index.html" ? findings(byPage[href]) : sections(href, byPage[href]))).join("")
+      + (href === "Findings.html" ? findings(byPage[href]) : sections(href, byPage[href]))).join("")
       : `<p>No page mentions ${escape(known.name)} yet.</p>`);
 })();

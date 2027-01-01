@@ -48,6 +48,7 @@ def cards():
                 region="Cagayan" if isCagayan else "Region I (Unsupervised)",
                 town=first["town"] if isCagayan else f"{first['town']} ({first['province']})",
                 year=first["year"],
+                report_year=first["report_year"],
                 kind=KIND,
                 title=f"{caption} Does Not Add Up",
                 status="Unresolved",

@@ -14,26 +14,34 @@ Sampaguita reads COA statement workbooks and Executive Summary PDFs and looks fo
 language model (Qwen3-0.6B) proposes what each line means. Exact arithmetic or a second reading of the cell must support
 a figure before it is accepted, and anything unsupported stays blank. The model never receives a peso amount.
 
+It also shows **where to look**. Every figure in a workbook is compared with the other pages of the same report, with the
+town's past and with other towns. The result is a map of towns and years, with the reason in one sentence and the cell to
+open.
+
 **This is a development preview.** It works on the Cagayan and Region I statements it was built on. It has not been
 tested on any other region, and no accountant or auditor has checked its answer key yet.
 
 **A finding needs an explanation. It is not proof of wrongdoing.** Check the original COA report before drawing any
 conclusion. Sampaguita is independent and is not affiliated with the Commission on Audit.
 
-## What is known so far
+## Accuracy
 
 | Check | Result |
 |---|---|
-| Audited figures, Region I development set | 298 of 308 right, the other 10 rightly left blank, 0 wrong |
-| Two digits swapped on purpose, typed numbers only | 234 of 247 found |
+| Figures read from Region I statements | 298 of 308 right, 10 left blank, 0 wrong |
+| Two digits swapped, typed numbers only | 234 of 247 found |
 | False alarms on 33 clean workbooks | 0 |
-| Reworded lines the model accepts | 73 of 528, so it misses figures in unfamiliar statements |
-| Company wording | 634 of 1,347 figures read, the rest left blank. Not ready |
-| Two lines exchanged in one group | About 3 in 10 noticed |
+| One page changed by 30% | 238 of 240 noticed by the map |
 
-The answer key was reviewed by AI only, and the errors were planted by us. A newer reader was built and refused because
-it failed a safety check. [Findings and next plans](docs/findings-and-next-plans.md) has the full list, including what
-does not work.
+The errors were planted for these tests, and the answer key was reviewed by AI only.
+
+## Known limits
+
+- **Unfamiliar wording:** a line worded in a new way is usually left blank. Sampaguita may suggest a meaning, which a person has to check.
+- **Errors that still add up:** two lines exchanged in one group are noticed about 3 times in 10. Personnel costs booked as other expenses
+  are noticed about half the time.
+- **The map is a reading order:** unusual is not wrong. Its marks do not predict what COA writes in its reports.
+- **Municipal statements only:** it is not ready for companies.
 
 ## Set up
 
@@ -42,13 +50,11 @@ You need Windows and Python 3.13.
 ```powershell
 git clone https://github.com/m-njp/sampaguita.git
 cd sampaguita
-py -3.13 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -B run.py
+.\Install.cmd
 ```
 
-The last command runs the tests. Tests that need files outside the repository are skipped and say which file is missing.
-Always run Python with `-B`.
+That is enough to read a workbook. To run the tests, use `.\.venv\Scripts\python.exe -B run.py`. Tests that need files
+outside the repository are skipped and say which file is missing. Always run Python with `-B`.
 
 ### Add the COA files
 
@@ -65,19 +71,27 @@ files, then let Sampaguita recognise each one by its hash and put it in place.
 Only needed to classify new statements or to train. It takes an NVIDIA GPU with 6 GB of memory and about 6 GB of disk.
 
 ```powershell
-py -3.13 -m venv .venv-neural
-.\.venv-neural\Scripts\python.exe -m pip install --no-cache-dir --no-compile -r requirements-neural.txt
-.\.venv\Scripts\python.exe -B run.py fetch-model
+.\Install.cmd model
 ```
 
-`fetch-model` downloads Qwen3-0.6B (1.5 GB) from Hugging Face at a fixed revision and checks every file. The heads
-trained for Sampaguita are attached to the [releases](https://github.com/m-njp/sampaguita/releases). Unpack them in the
-project folder.
+It downloads the GPU packages, Qwen3-0.6B (1.5 GB) from Hugging Face, and what Sampaguita was trained to add to it (39 MB)
+from the [releases](https://github.com/m-njp/sampaguita/releases). Every model file is checked by its hash. You do not have
+to train anything.
+
+## Read your own workbook
+
+```powershell
+.\.venv\Scripts\python.exe -B run.py analyse "$HOME\Downloads\statements.xlsx"
+```
+
+It takes about half a minute and writes one page that opens in a browser: what was read, which totals do not add up, and
+where to look. Nothing leaves your computer. Add older workbooks of the same town to compare it with its own past. It is
+made for COA statements in Excel, not for company reports.
 
 ## Reports
 
-Open [results/dashboard/index.html](results/dashboard/index.html) from your copy in a browser. No server is needed. Links
-from a finding to its COA file work once you have added that file.
+Open [results/dashboard/index.html](results/dashboard/index.html) from your copy in a browser. It starts with the map, and
+the Discrepancy Review lists the 294 findings. No server is needed. Links to a COA file work once you have added that file.
 
 ## Layout
 
@@ -85,7 +99,7 @@ from a finding to its COA file work once you have added that file.
 run.py              the command line, run.py --help lists every command
 sampaguita/         the engine
 verification/       tests and checks
-docs/               architecture, runbook, conventions, plans
+docs/               architecture, runbook, conventions
 reference/          reviewed reference tables
 results/            reports and recorded results
 data/               links and hashes of the COA files
@@ -94,7 +108,6 @@ pathMap.json        where files named in sealed records live now
 
 ## Docs
 
-- [Findings and next plans](docs/findings-and-next-plans.md)
 - [Architecture](docs/architecture.md)
 - [Runbook](docs/runbook.md)
 - [Conventions](docs/conventions.md)

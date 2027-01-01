@@ -11,7 +11,7 @@ from sampaguita.accounting.townHistory import ACCOUNTS, held_out_scores
 from sampaguita.model import ownerQuestions, statementWording
 from sampaguita.model.classNames import LABELS, NONE
 from sampaguita.model.observationTypes import OBSERVATIONS, closeness, learn
-from sampaguita.model.statementWording import SPLITS, Wording, norm, reworded, with_feedback
+from sampaguita.model.statementWording import SPLITS, Wording, misplaced, norm, reworded, with_feedback
 from sampaguita.pdfReview.auditObservations import observations
 from sampaguita.reports.builders.answerKeyReport import independent, overlap, same_amounts
 from sampaguita.reports.builders.questionPage import render, with_questions
@@ -54,6 +54,24 @@ def test_rewording_keeps_labels_and_never_adds_amounts(answers):
     assert [line["label"] for line in out["lines"]] == [None, "cash", "none"]
     assert out["lines"][1]["caption"] != "Cash" and PAGE["lines"][1]["caption"] == "Cash"
     assert not any(any(letter.isdigit() for letter in line["caption"]) for line in out["lines"])
+
+
+def test_a_misplaced_phrase_brings_its_own_label(answers):
+    wording = Wording(0, heldOut=False)
+    meaning = {norm(phrase): label for label, phrases in wording.accounts.items() for phrase in phrases}
+    page = dict(PAGE, lines=[dict(line, allowed=["cash", "receivable", "none"]) for line in PAGE["lines"]])
+    for seed in range(20):
+        for before, line in zip(page["lines"], misplaced(page, wording, random.Random(seed), rate=1.0)["lines"], strict=True):
+            if not before["amount"]:
+                assert line == before
+            else:
+                assert line["label"] in line["allowed"] and line["label"] == meaning.get(norm(line["caption"]), NONE)
+
+
+def test_every_everyday_line_is_held_out_once(answers):
+    held = [phrase for fold in range(SPLITS) for phrase in Wording(fold, heldOut=True).everyday]
+    assert sorted(held) == sorted(json.loads(statementWording.EVERYDAY.read_text(encoding="utf8"))) and len(set(held)) == len(held)
+    assert not set(Wording(0, heldOut=False).everyday) & set(Wording(0, heldOut=True).everyday)
 
 
 def test_the_owner_overrules_the_wording_bank(answers):

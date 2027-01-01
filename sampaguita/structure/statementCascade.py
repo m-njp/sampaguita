@@ -17,6 +17,7 @@ from sampaguita.readers.statementScope import LAST_YEAR, THIS_YEAR, coverage, no
 
 HEAD_ROWS = 15
 TOLERANCE = Decimal("0.05")
+SMALLEST_BESIDE = 1000
 WIDE = 10**6
 
 YEAR = re.compile(
@@ -271,6 +272,18 @@ def caption_of(cells, leftmost, notes):
     return max(texts, key=index) if texts else None
 
 
+def beside(cells, used):
+    """Amounts of a row that stand in no year column, often typed one column off. Account codes are no amounts."""
+    return [
+        str(amount)
+        for cell in cells
+        if index(cell) not in used
+        and (amount := number(cell)) is not None
+        and abs(amount) >= SMALLEST_BESIDE
+        and not CODE.fullmatch(squash(cell.get("value")))
+    ]
+
+
 def records(sheet, block, axes, end, notes, local=True):
     columns = {year: yearAxis["columns"] for year, yearAxis in axes.items() if yearAxis["columns"]}
     used = set().union(*columns.values()) if columns else set()
@@ -326,6 +339,7 @@ def records(sheet, block, axes, end, notes, local=True):
                 note=note,
                 code=code,
                 amounts=amounts,
+                beside=beside(cells, used | notes) if used else [],
             )
         )
     return out

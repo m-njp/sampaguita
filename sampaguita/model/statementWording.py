@@ -11,8 +11,10 @@ from pathlib import Path
 from sampaguita.model.classNames import LABELS, NONE
 
 WORDING = Path("reference/wordingBank.json")
+EVERYDAY = Path("reference/everydayLines.json")
 FEEDBACK = Path("reference/humanFeedback.jsonl")
 SPLITS = 5
+MOVED = 0.25
 
 
 def norm(text):
@@ -27,18 +29,29 @@ def owner_answers():
     return [answer for answer in answers if answer["kind"] == "meaning" and answer["answer"] in LABELS]
 
 
+def phrase_folds():
+    """Phrase to the fold that never trains on it, the same for the line classifier and the reader. Test phrases have none."""
+    from sampaguita.model.wordingRows import load, phrases_of, sealed_phrases
+
+    tests = sealed_phrases()
+    kept = [phrase for phrase, _, _ in phrases_of(load(WORDING)) if norm(phrase) not in tests]
+    return {norm(phrase): position % SPLITS for position, phrase in enumerate(kept)}
+
+
 class Wording:
     """The wording bank split by fold: a fold never trains on the phrases used to calibrate and test it."""
 
     def __init__(self, fold, heldOut):
-        bank = json.loads(WORDING.read_text(encoding="utf8"))
+        bank, folds = json.loads(WORDING.read_text(encoding="utf8")), phrase_folds()
         self.rejected = {}
 
         def part(phrases):
-            return [phrase for position, phrase in enumerate(phrases) if (position % SPLITS == fold) == heldOut]
+            return [phrase for phrase in phrases if norm(phrase) in folds and (folds[norm(phrase)] == fold) == heldOut]
 
         self.accounts = {label: part(phrases) for label, phrases in bank["accounts"].items()}
         self.others = {role: part(phrases) for role, phrases in bank["other_lines"].items()}
+        everyday = json.loads(EVERYDAY.read_text(encoding="utf8"))
+        self.everyday = [phrase for position, phrase in enumerate(everyday) if (position % SPLITS == fold) == heldOut]
         self.headings = bank["headings"]
         for answer in owner_answers():
             self.learn(answer, heldOut)
@@ -86,6 +99,21 @@ def reworded(page, wording, chooser, rate, otherRate):
     return dict(page, lines=lines)
 
 
+def misplaced(page, wording, chooser, rate=MOVED):
+    """Some lines get a phrase that belongs elsewhere, and its label with it, so that the words decide and not the place."""
+    lines = []
+    for line in page["lines"]:
+        if line["amount"] and line["label"] and line["allowed"] and NONE in line["allowed"] and chooser.random() < rate:
+            others = [label for label in line["allowed"] if label not in (NONE, line["label"]) and wording.accounts.get(label)]
+            kind = chooser.choice(("account", "account", "other", "everyday"))
+            label = chooser.choice(others) if kind == "account" and others else NONE
+            choices = wording.accounts[label] if label != NONE else wording.everyday if kind == "everyday" else wording.others[page["role"]]
+            caption = chooser.choice(choices)
+            line = dict(line, caption=caption, phrase=caption, label=label, rejected=None)
+        lines.append(line)
+    return dict(page, lines=lines)
+
+
 def varied(page, wording, chooser):
     """A training view of a page: sometimes as printed, sometimes partly or fully reworded, sometimes with typing slips."""
     from sampaguita.model.semanticAugmentation import corrupt
@@ -95,7 +123,7 @@ def varied(page, wording, chooser):
         out = page
     else:
         rate = 1.0 if draw > 0.8 else chooser.uniform(0.2, 0.8)
-        out = reworded(page, wording, chooser, rate, chooser.uniform(0.0, 0.6))
+        out = misplaced(reworded(page, wording, chooser, rate, chooser.uniform(0.0, 0.6)), wording, chooser)
     keep = [
         line for line in out["lines"] if line["label"] not in (NONE, None) or not line["amount"] or chooser.random() > 0.1
     ]
@@ -122,4 +150,6 @@ def with_feedback(pages):
 def reworded_views(pages, fold, count=4):
     """Held-out pages in held-out wording, used to calibrate how sure the reader may be about new phrases."""
     wording, chooser = Wording(fold, heldOut=True), random.Random(1000 + fold)
-    return [reworded(page, wording, chooser, (0.5, 1.0)[view % 2], 0.5) for view in range(count) for page in pages]
+    return [
+        misplaced(reworded(page, wording, chooser, (0.5, 1.0)[view % 2], 0.5), wording, chooser) for view in range(count) for page in pages
+    ]

@@ -1,7 +1,71 @@
 {
  "workbooks": 271,
- "equations_checked": 5408,
+ "equations_checked": 9605,
  "broken": [
+  {
+   "region": "Cagayan",
+   "province": "Cagayan",
+   "town": "Aparri",
+   "report_year": 2014,
+   "file": "financial-statements/2014/Aparri/Aparri-Financial-Statements-2014.xlsx",
+   "sheet": "CF",
+   "role": "cashflow",
+   "year": 2013,
+   "failed": [
+    {
+     "name": "lines add up to the total",
+     "total": {
+      "sheet": "CF",
+      "cell": "E35",
+      "row": 35,
+      "caption": "Total Cash Inflow",
+      "value": "43000.00",
+      "exact": "43000"
+     },
+     "parts": [
+      {
+       "sheet": "CF",
+       "cell": "E32",
+       "row": 32,
+       "caption": "None Template Transactions",
+       "value": "43500.00",
+       "exact": "43500"
+      }
+     ],
+     "evidence": "same lines add up in 2014",
+     "gap": "-500.00",
+     "holds": false
+    }
+   ],
+   "candidates": [
+    [
+     {
+      "sheet": "CF",
+      "cell": "E32",
+      "row": 32,
+      "caption": "None Template Transactions",
+      "value": "43500.00",
+      "exact": "43500",
+      "settles": "43000.00",
+      "hint": "one digit different"
+     }
+    ],
+    [
+     {
+      "sheet": "CF",
+      "cell": "E35",
+      "row": 35,
+      "caption": "Total Cash Inflow",
+      "value": "43000.00",
+      "exact": "43000",
+      "settles": "43500.00",
+      "hint": "one digit different"
+     }
+    ]
+   ],
+   "candidate_count": 2,
+   "line_hint": null
+  },
   {
    "region": "Cagayan",
    "province": "Cagayan",
@@ -189,6 +253,90 @@
   {
    "region": "Cagayan",
    "province": "Cagayan",
+   "town": "Santo Niño",
+   "report_year": 2018,
+   "file": "financial-statements/2018/Santo-Niño/Santo-Niño-Financial-Statements-2018.xlsx",
+   "sheet": "Cash Flows",
+   "role": "cashflow",
+   "year": 2017,
+   "failed": [
+    {
+     "name": "lines add up to the total",
+     "total": {
+      "sheet": "Cash Flows",
+      "cell": "I40",
+      "row": 40,
+      "caption": "Cash at the End of the Period",
+      "value": "72495025.95",
+      "exact": "72495025.950000003"
+     },
+     "parts": [
+      {
+       "sheet": "Cash Flows",
+       "cell": "I38",
+       "row": 38,
+       "caption": "Net Increased (Decrease) in Cash",
+       "value": "-1294955.77",
+       "exact": "-1294955.77"
+      },
+      {
+       "sheet": "Cash Flows",
+       "cell": "I39",
+       "row": 39,
+       "caption": "Cash at the Beginning of the Period",
+       "value": "26201240.32",
+       "exact": "26201240.32"
+      }
+     ],
+     "evidence": "same lines add up in 2018",
+     "gap": "47588741.40",
+     "holds": false
+    }
+   ],
+   "candidates": [
+    [
+     {
+      "sheet": "Cash Flows",
+      "cell": "I38",
+      "row": 38,
+      "caption": "Net Increased (Decrease) in Cash",
+      "value": "-1294955.77",
+      "exact": "-1294955.77",
+      "settles": "46293785.63",
+      "hint": ""
+     }
+    ],
+    [
+     {
+      "sheet": "Cash Flows",
+      "cell": "I39",
+      "row": 39,
+      "caption": "Cash at the Beginning of the Period",
+      "value": "26201240.32",
+      "exact": "26201240.32",
+      "settles": "73789981.72",
+      "hint": ""
+     }
+    ],
+    [
+     {
+      "sheet": "Cash Flows",
+      "cell": "I40",
+      "row": 40,
+      "caption": "Cash at the End of the Period",
+      "value": "72495025.95",
+      "exact": "72495025.950000003",
+      "settles": "24906284.55",
+      "hint": ""
+     }
+    ]
+   ],
+   "candidate_count": 3,
+   "line_hint": null
+  },
+  {
+   "region": "Cagayan",
+   "province": "Cagayan",
    "town": "Tuao",
    "report_year": 2022,
    "file": "financial-statements/2022/Tuao/Tuao-Financial-Statements-2022.xlsx",
@@ -300,6 +448,150 @@
     ]
    ],
    "candidate_count": 1,
+   "line_hint": null
+  },
+  {
+   "region": "Cagayan",
+   "province": "Cagayan",
+   "town": "Tuao",
+   "report_year": 2022,
+   "file": "financial-statements/2022/Tuao/Tuao-Financial-Statements-2022.xlsx",
+   "sheet": "Statement of Changes in Equity",
+   "role": "changes",
+   "year": 2022,
+   "failed": [
+    {
+     "name": "lines add up to the total",
+     "total": {
+      "sheet": "Statement of Changes in Equity",
+      "cell": "C14",
+      "row": 14,
+      "caption": "Restated Balance",
+      "value": "632299949.17",
+      "exact": "632299949.16999996"
+     },
+     "parts": [
+      {
+       "sheet": "Statement of Changes in Equity",
+       "cell": "C10",
+       "row": 10,
+       "caption": "Balance at January 1, 2022",
+       "value": "628575012.00",
+       "exact": "628575012.00"
+      },
+      {
+       "sheet": "Statement of Changes in Equity",
+       "cell": "C13",
+       "row": 13,
+       "caption": "Prior Period Errors",
+       "value": "1467835.00",
+       "exact": "1467835"
+      }
+     ],
+     "evidence": "same lines add up in 2021",
+     "gap": "2257102.17",
+     "holds": false
+    }
+   ],
+   "candidates": [
+    [
+     {
+      "sheet": "Statement of Changes in Equity",
+      "cell": "C10",
+      "row": 10,
+      "caption": "Balance at January 1, 2022",
+      "value": "628575012.00",
+      "exact": "628575012.00",
+      "settles": "630832114.17",
+      "hint": ""
+     }
+    ],
+    [
+     {
+      "sheet": "Statement of Changes in Equity",
+      "cell": "C13",
+      "row": 13,
+      "caption": "Prior Period Errors",
+      "value": "1467835.00",
+      "exact": "1467835",
+      "settles": "3724937.17",
+      "hint": ""
+     }
+    ]
+   ],
+   "candidate_count": 2,
+   "line_hint": null
+  },
+  {
+   "region": "Cagayan",
+   "province": "Cagayan",
+   "town": "Tuao",
+   "report_year": 2022,
+   "file": "financial-statements/2022/Tuao/Tuao-Financial-Statements-2022.xlsx",
+   "sheet": "Statement of Changes in Equity",
+   "role": "changes",
+   "year": 2021,
+   "failed": [
+    {
+     "name": "lines add up to the total",
+     "total": {
+      "sheet": "Statement of Changes in Equity",
+      "cell": "D19",
+      "row": 19,
+      "caption": "Balance at December 31, 2022",
+      "value": "522352819.96",
+      "exact": "522352819.96"
+     },
+     "parts": [
+      {
+       "sheet": "Statement of Changes in Equity",
+       "cell": "D14",
+       "row": 14,
+       "caption": "Restated Balance",
+       "value": "525386397.76",
+       "exact": "525386397.75999999"
+      },
+      {
+       "sheet": "Statement of Changes in Equity",
+       "cell": "D18",
+       "row": 18,
+       "caption": "Surplus (Deficit) for the period",
+       "value": "105445716.41",
+       "exact": "105445716.41"
+      }
+     ],
+     "evidence": "same lines add up in 2022",
+     "gap": "-108479294.21",
+     "holds": false
+    }
+   ],
+   "candidates": [
+    [
+     {
+      "sheet": "Statement of Changes in Equity",
+      "cell": "D18",
+      "row": 18,
+      "caption": "Surplus (Deficit) for the period",
+      "value": "105445716.41",
+      "exact": "105445716.41",
+      "settles": "-3033577.80",
+      "hint": ""
+     }
+    ],
+    [
+     {
+      "sheet": "Statement of Changes in Equity",
+      "cell": "D19",
+      "row": 19,
+      "caption": "Balance at December 31, 2022",
+      "value": "522352819.96",
+      "exact": "522352819.96",
+      "settles": "630832114.17",
+      "hint": ""
+     }
+    ]
+   ],
+   "candidate_count": 2,
    "line_hint": null
   },
   {

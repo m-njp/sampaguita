@@ -44,10 +44,8 @@ def shares(amounts):
 
 
 def change(panel, town, year, amounts):
-    """How far a year stands from its neighbours: the year before and, once it is known, the year after.
-
-    A one-time error usually reverses the next year, while real growth stays, so two neighbours tell them apart.
-    """
+    """Distance from the year before and, once known, the year after: a one-time error usually reverses,
+    real growth stays."""
     around = [shares(panel[town, near]) for near in (year - 1, year + 1) if (town, near) in panel]
     if (town, year - 1) not in panel:
         return None
@@ -93,11 +91,8 @@ class History:
 
 
 def held_out_scores(panel, transform=None):
-    """Each town-year scored by a model that never saw that town, with the share of clean years that score lower.
-
-    Years with and without a following report have their own model, because their usual distances differ. transform
-    may change the amounts of the scored year.
-    """
+    """Scores from a model that never saw the town, with the share of clean years scoring lower. Years with and
+    without a following report use separate models; transform may change the scored year's amounts."""
     out = {}
     for bothSides in (True, False):
         clean = changes(panel, bothSides)

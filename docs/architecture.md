@@ -1,9 +1,17 @@
 # Architecture
 
-Sampaguita 2.5P turns COA statement workbooks into verified figures in five stages: integrity checks, a
-layout-invariant parser, a multi-task Qwen3-0.6B classifier, a conformal and out-of-distribution gate, and an
-exact-Decimal accounting judge. Findings are reconciled against Executive Summary PDFs and written as offline
-HTML. The rendered blueprint is `results/dashboard/Architecture.html`.
+Sampaguita 2.5P reads a COA statement workbook in five steps:
+
+1. **Check the files.** Every source file must match its recorded hash.
+2. **Read the sheets.** Columns, years, funds and headings are found wherever they stand.
+3. **Name the lines.** Qwen3-0.6B chooses among 22 accounts or "none". It never receives a peso amount.
+4. **Stay silent when unsure.** A line that is unusual, or that fits more than one account, stays blank.
+5. **Let arithmetic decide.** A figure is accepted only when exact sums or a second reading of the cell support it.
+
+The findings are compared with the Executive Summary PDFs and written as pages that open without a server.
+
+Two things stand beside these steps and never change a figure. **Where to Look** points at pages that are unusual.
+**Likely, Please Check** suggests what a blank line means when two separately trained models agree.
 
 ## Packages
 
@@ -11,13 +19,15 @@ HTML. The rendered blueprint is `results/dashboard/Architecture.html`.
 |---|---|
 | `sampaguita/core` | shared helpers (`shared.py`: money, CSV, hashing, result folders) and `movedPaths.py` |
 | `sampaguita/readers` | workbook and PDF readers: worksheet decoding, column orientation, table layout, page text |
-| `sampaguita/structure` | statement structure: the cascade, workbook panels, the independent cell re-read |
+| `sampaguita/structure` | statement structure: the cascade, workbook panels, sheets without a title, the independent cell re-read |
+| `sampaguita/facts` | every figure of every sheet with its cell, in one rebuildable store (`cache/`) |
+| `sampaguita/clues` | eight kinds of clues over those figures, and where they say to look. Suspicions only, never findings |
 | `sampaguita/accounting` | Decimal accounting: the account solver, ledger replay, fund review, reconciliation |
-| `sampaguita/model` | the 2.5P model layer: 22 + 1 class ontology, training labels and rows, the Qwen classifier, Mondrian conformal calibration, learning gates, grounded explanations |
+| `sampaguita/model` | everything the model needs: the account list, training rows, the Qwen classifier and statement reader, the limits that keep it silent (conformal calibration), suggested meanings, explanations tied to a quote |
 | `sampaguita/blindValidation` | the pre-blind freeze, sealed write-once outputs, audit packages, the fresh blind run |
 | `sampaguita/discovery` | anomaly ranking by account ratios and unknown-caption discovery (leads only) |
 | `sampaguita/pdfReview` | Executive Summary checks: fiscal-year follow-up, published columns, revision traces |
-| `sampaguita/reports` | `pages/`, `styles/`, `scripts/`, `assets/` are hand-written; `builders/` computes the data and fills the pages |
+| `sampaguita/reports` | `pages/`, `styles/`, `scripts/`, `assets/` are hand-written; `builders/` fills them: `panelReading.py` reads, `reviewFindings.py` lists the findings, `dashboardBuilder.py` writes the pages |
 | `sampaguita/commands` | one function per `run.py` command |
 | `verification/tests` | the test suite |
 | `verification/checks` | source, cache and disk checks used by tests and commands |
