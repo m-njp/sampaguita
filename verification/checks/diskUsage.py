@@ -1,5 +1,3 @@
-"""Report logical bytes and Windows file allocations, including compressed DLLs."""
-
 import ctypes
 from collections import Counter
 from ctypes import wintypes

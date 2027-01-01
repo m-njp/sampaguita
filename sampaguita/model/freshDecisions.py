@@ -1,5 +1,3 @@
-"""Frozen 2.5P decisions for rows no fold model has seen (the fresh blind panel)."""
-
 import json
 from pathlib import Path
 

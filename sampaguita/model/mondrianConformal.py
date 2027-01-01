@@ -1,5 +1,3 @@
-"""Mondrian (class-conditional) conformal decisions, per-class risk control and OOD rejection."""
-
 import math
 import re
 from dataclasses import dataclass
@@ -242,7 +240,6 @@ class SectionCalibration:
 
     @classmethod
     def fit(cls, rows, probs):
-        """Sorted nonconformity scores per section, with each row's group and fold."""
         bySection = {}
         for section in SECTIONS:
             rowIndices = [position for position, row in enumerate(rows) if row.get("section") == section]
@@ -318,7 +315,6 @@ class Calibration:
 
     @classmethod
     def fit(cls, rows, probs):
-        """Sorted nonconformity scores per class, with each row's group and fold."""
         byClass = {}
         for label in LABELS:
             rowIndices = [position for position, row in enumerate(rows) if row["label"] == label]

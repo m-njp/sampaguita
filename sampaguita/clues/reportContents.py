@@ -1,5 +1,3 @@
-"""The figures as the clues read them: named lines, one amount per slot, and the size of each town."""
-
 from collections import defaultdict
 
 from sampaguita.clues import matchingFigures
@@ -11,8 +9,6 @@ REVENUE = ("total revenue", "total revenues", "total income")
 
 
 class Contents:
-    """Everything learned from a set of figures. Figures of a new workbook can be added to the known ones."""
-
     def __init__(self, figures):
         self.figures = figures
         names = wordingLinks.join(figures)
@@ -32,11 +28,9 @@ class Contents:
             figure["name"] = names.get((figure["statement"], figure["line"]), figure["line"])
 
     def family(self, statement, name):
-        """The same quantity on every statement has one family, for example the cash of the balance sheet and of the cash flow."""
         return self.families.get((statement, name), (statement, name))
 
     def size(self, report):
-        """Yearly revenue, or total assets: the measure of how large a gap is for this town."""
         slots = self.reports.get(report, {})
         for wanted in ("revenue", "assets"):
             amounts = [
@@ -53,7 +47,6 @@ class Contents:
 
 
 def families(known):
-    """Lines of different statements joined by their habits, named after the line most statements share."""
     groups = {}
     for first, second in known:
         if first[-1] != second[-1]:

@@ -1,5 +1,3 @@
-"""Lines in new wording: what may be learned from, and when the model may say "likely"."""
-
 import hashlib
 from collections import defaultdict
 from pathlib import Path
@@ -56,7 +54,6 @@ def test_a_phrase_is_only_taught_on_lines_of_its_own_fold():
 
 
 def test_the_place_of_a_line_never_gives_its_meaning_away():
-    """Phrases also stand where they do not belong, or the model learns the neighbours and not the words."""
     rows = [line(f"{label}{fold}{number}", label, fold) for label in ("assets", "cash", NONE) for fold in range(SPLITS) for number in range(8)]
     out = wordingRows.reworded_rows([("All that is owned", "assets", None), ("Goats", NONE, "position")], rows)
     places = defaultdict(list)

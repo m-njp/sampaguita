@@ -1,5 +1,3 @@
-"""A is last report's current column. B and C are this report's comparative and current."""
-
 import re
 from collections import Counter, defaultdict
 from decimal import Decimal
@@ -206,8 +204,6 @@ def build(sources):
 
 
 def exchanged_years(previousReport, thisReport, year):
-    """Accounts whose year columns look exchanged: this year repeats the previous report's figure.
-    Reports map account to amounts by year. Two accounts must agree and none may contradict them."""
     exchanged = []
     for account, amounts in thisReport.items():
         earlier = previousReport.get(account, {}).get(year - 1)

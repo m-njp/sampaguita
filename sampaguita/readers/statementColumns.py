@@ -1,5 +1,3 @@
-"""Conservative column resolver for the five financial highlights."""
-
 import re
 from collections import defaultdict
 

@@ -2,7 +2,6 @@
   const questions = JSON.parse(document.querySelector("#ask-data").textContent);
   const body = document.querySelector("#ask-body");
   const count = document.querySelector("#ask-count");
-  const progress = document.querySelector("#ask-progress");
   const switches = [...document.querySelectorAll("[data-kind]")];
   const storeName = "sampaguita-answers";
   const kinds = [...new Set(questions.map(question => question.kind))];
@@ -20,7 +19,7 @@
     return node;
   };
   const keep = () => {
-    try { localStorage.setItem(storeName, JSON.stringify(answers)); } catch { /* the answers stay on this page */ }
+    try { localStorage.setItem(storeName, JSON.stringify(answers)); } catch {}
   };
 
   function firstOpen() {
@@ -75,7 +74,6 @@
     place[kind] ??= firstOpen();
     const done = list.filter(question => question.id in answers).length;
     count.textContent = `${done} of ${list.length} answered`;
-    progress.value = list.length ? done / list.length : 0;
     for (const button of switches) button.setAttribute("aria-pressed", String(button.dataset.kind === kind));
     const question = list[place[kind]];
     if (!question) {

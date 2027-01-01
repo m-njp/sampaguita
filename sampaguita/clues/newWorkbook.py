@@ -1,9 +1,3 @@
-"""Workbooks Sampaguita has not seen: whose they are, what was read, what does not add up and what deserves a look.
-
-The town and the year come from the titles inside the workbook. Every amount is read a second time by another reader and
-left out when the two disagree. The reports already on this computer are only used to compare with.
-"""
-
 import hashlib
 import re
 import unicodedata
@@ -40,11 +34,10 @@ MOST_SHEETS = 0.5
 
 
 class Unreadable(Exception):
-    """A file that cannot be analysed, with the reason in words for the person who gave it."""
+    pass
 
 
 def key_of(name):
-    """One spelling for the same town: "STA. ANA" and "Santa Ana", "Lal-lo" and "Lal-Lo"."""
     plain = unicodedata.normalize("NFD", name.casefold())
     words = re.sub(r"[^a-z]+", " ", "".join(letter for letter in plain if not unicodedata.combining(letter))).split()
     full = {"sta": "santa", "sto": "santo"}
@@ -60,12 +53,10 @@ def titles(sheets):
 
 
 def in_use(sheets):
-    """The visible sheets. Hidden ones are often left over from the town or year the file was copied from."""
     return [sheet for sheet in sheets if sheet.get("state", "visible") == "visible"] or sheets
 
 
 def printed_place(sheets):
-    """(town, province) as most titles print them; an empty text where none does."""
     towns, provinces = Counter(), Counter()
     sheets = in_use(sheets)
     for text in titles(sheets):
@@ -88,7 +79,6 @@ def proper(name):
 
 
 def settle_place(town, province, known):
-    """(province, town) in the spelling of the known reports. A printed province is believed; a missing one is asked for."""
     sameName = sorted(place for place in known if key_of(place[1]) == key_of(town))
     fitting = [place for place in sameName if not province or key_of(place[0]) == key_of(province)]
     if len(fitting) == 1:
@@ -100,7 +90,6 @@ def settle_place(town, province, known):
 
 
 def printed_year(sheets):
-    """The year most statements are made for, or most sheets when no statement has a title."""
     years, others = Counter(), Counter()
     for sheet in in_use(sheets):
         about, figures = read_sheet(sheet, LATEST_YEAR)
@@ -111,7 +100,6 @@ def printed_year(sheets):
 
 
 def open_workbook(path):
-    """(sheets, every cell read again by another reader)."""
     path = Path(path)
     if any(part.lower().startswith(SEALED) for part in path.resolve().parts):
         raise Unreadable("This folder is sealed for the blind test.")
@@ -130,13 +118,11 @@ def open_workbook(path):
 
 
 def read_twice(figures, cells):
-    """The figures another reader agrees with, and how many it does not."""
     agreed = [figure for figure in figures if (again := reread(cells.get(figure["cell"]))) is not None and str(display(again)) == figure["amount"]]
     return agreed, len(figures) - len(agreed)
 
 
 def read_workbook(path, known=(), town="", province="", year=None):
-    """Everything one workbook prints: its report, its figures, what became of every sheet, and its broken totals."""
     sheets, raw = open_workbook(path)
     printedTown, printedProvince = printed_place(sheets)
     if not (town or printedTown):
@@ -174,12 +160,10 @@ def read_workbook(path, known=(), town="", province="", year=None):
 
 
 def known_figures():
-    """Figures of the reports on this computer, or none when they were never read."""
     return figures_of() if figureStore.STORE.exists() else []
 
 
 def analyse(paths, town="", province="", year=None, known=None):
-    """(records for the page, the workbooks, what could not be compared). A known report of the same town and year is set aside."""
     known = known_figures() if known is None else known
     places = {(figure["province"], figure["town"]) for figure in known}
     workbooks = [read_workbook(path, places, town, province, year) for path in paths]
@@ -197,7 +181,6 @@ def analyse(paths, town="", province="", year=None, known=None):
 
 
 def missing(contents, reports, others):
-    """What could not be compared, in plain words."""
     if not others:
         return ["No other reports are on this computer, so the figures could not be compared with other towns or years."]
     out = []

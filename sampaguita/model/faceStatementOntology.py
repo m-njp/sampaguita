@@ -1,5 +1,3 @@
-"""The 22 + 1 face-statement ontology of Sampaguita 2.5P and its exact aliases."""
-
 from sampaguita.model.classNames import EXPANDED, LABELS, NONE, PERFORMANCE, POSITION
 from sampaguita.readers.statementColumns import norm
 

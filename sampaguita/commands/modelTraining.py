@@ -1,5 +1,3 @@
-"""Model commands for Sampaguita 2.5P: training rows, the Qwen classifier, development rounds, gates and explanations."""
-
 import argparse
 import json
 from collections import Counter
@@ -7,14 +5,12 @@ from pathlib import Path
 
 
 def classifier(arguments):
-    """run.py classifier --smoke | --train | --score ROWS (runs in .venv-neural)"""
     from sampaguita.model.qwenClassifier import main
 
     main(arguments)
 
 
 def training_rows(arguments):
-    """run.py training-rows [--out FILE]"""
     from sampaguita.model import trainingRows
 
     parser = argparse.ArgumentParser(prog="run.py training-rows", description=trainingRows.__doc__)
@@ -29,7 +25,6 @@ def training_rows(arguments):
 
 
 def challenge_rows(arguments):
-    """run.py challenge-rows [--tag TAG] [--rows FILE]"""
     from sampaguita.model import challengeRows
 
     parser = argparse.ArgumentParser(prog="run.py challenge-rows", description=challengeRows.__doc__)
@@ -40,7 +35,6 @@ def challenge_rows(arguments):
 
 
 def wording_rows(arguments):
-    """run.py wording-rows TAG [--details | --judge]"""
     from sampaguita.model import wordingRows
     from sampaguita.model.likelyAnswers import Likely
 
@@ -60,7 +54,6 @@ def wording_rows(arguments):
 
 
 def wording_gates(arguments):
-    """run.py wording-gates TAG [--build] [--final]"""
     from sampaguita.model import wordingGates
 
     parser = argparse.ArgumentParser(prog="run.py wording-gates", description="Judge a model trained on more wording against the one in use.")
@@ -76,7 +69,6 @@ def wording_gates(arguments):
 
 
 def pack_model(arguments):
-    """run.py pack-model OUT [--folder FOLDER]"""
     from sampaguita.model import releasePackage
 
     parser = argparse.ArgumentParser(prog="run.py pack-model", description="Write the ZIP a release needs. It publishes nothing.")
@@ -89,7 +81,6 @@ def pack_model(arguments):
 
 
 def develop(arguments):
-    """run.py develop [ARM ...]"""
     from sampaguita.model.developmentRun import develop as develop_arms
 
     develop_arms(tuple(arguments) or ("rules", "v25p"))
@@ -108,7 +99,6 @@ def learning_gates(arguments):
 
 
 def explain(arguments):
-    """run.py explain --prepare | --generate | --ground | --assemble [--out FILE]"""
     from sampaguita.model.auditExplainer import main
 
     main(arguments)
@@ -128,7 +118,6 @@ def reader_pages(arguments):
 
 
 def reader(arguments):
-    """run.py reader --train [FOLD ...] | --challenges [FOLDER] | --score PAGES OUT (neural environment)"""
     from sampaguita.model import statementReader
 
     parser = argparse.ArgumentParser(prog="run.py reader", description=statementReader.__doc__)
@@ -148,7 +137,6 @@ def reader(arguments):
 
 
 def reader_challenges(arguments):
-    """run.py reader-challenges [--build]"""
     from sampaguita.model import readerChallenges
 
     if arguments == ["--build"]:

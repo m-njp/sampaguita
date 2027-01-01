@@ -1,5 +1,3 @@
-"""Formatting helpers for printed prior-change evidence notes."""
-
 from decimal import Decimal
 
 

@@ -1,5 +1,3 @@
-"""The 40 account ratios the anomaly ranking compares, computed in exact Decimal."""
-
 import ast
 import operator
 import re

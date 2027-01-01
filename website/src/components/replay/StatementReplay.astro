@@ -1,0 +1,62 @@
+---
+import { cases } from "@/words/cases";
+import { statement } from "@/words/home";
+import StatementCase from "./StatementCase.astro";
+---
+
+<section id="see-it-work" class="section-space" data-replays>
+  <div class="page-width">
+    <h2 class="text-title">{statement.title}</h2>
+    <div class="segmented picker" role="group" aria-label={statement.title}>
+      {
+        cases.map(({ name, label, sign, calm }, position) => (
+          <button type="button" aria-pressed={String(!position)} data-case={name}>
+            <span>{label}</span>
+            <span class:list={["sign figures", { calm }]}>{sign}</span>
+          </button>
+        ))
+      }
+    </div>
+    {cases.map((view, position) => <StatementCase view={view} hidden={position > 0} />)}
+  </div>
+</section>
+
+<style>
+  section {
+    scroll-margin-top: calc(0.75rem - var(--space-section));
+  }
+
+  .picker {
+    margin-top: 1rem;
+  }
+
+  .picker > button {
+    flex-direction: column;
+    gap: 0;
+    padding-block: 0.375rem;
+  }
+
+  .sign {
+    font-size: var(--text-small);
+    line-height: var(--text-small--line-height);
+    color: var(--color-gap);
+  }
+
+  .sign.calm {
+    font-weight: 500;
+    color: inherit;
+  }
+
+  @media (width < 48rem) {
+    .picker {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .picker > button:first-child {
+      grid-column: 1 / -1;
+    }
+  }
+</style>
+
+<script src="../../scripts/statementReplay.ts"></script>

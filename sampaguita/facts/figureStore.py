@@ -1,5 +1,3 @@
-"""All figures of all workbooks in one local database, rebuilt from the sources at any time."""
-
 import json
 import sqlite3
 from itertools import groupby
@@ -59,8 +57,6 @@ def create(path):
 
 
 def really_scaled(sheets):
-    """Sheets headed "in thousands" whose amounts do not contradict it. Full amounts show when other sheets print
-    the same ones or the largest are of the same size; shortened ones are 1000 times smaller."""
     largest = max((abs(float(figure["amount"])) for about, figures in sheets if not about["scaled"] for figure in figures), default=0)
     whole = {figure["amount"] for about, figures in sheets if not about["scaled"] for figure in figures if abs(float(figure["amount"])) >= 10_000}
     for about, figures in sheets:
@@ -73,7 +69,6 @@ def really_scaled(sheets):
 
 
 def workbooks(sources):
-    """Each workbook with its own sheets already read."""
     for _, sheets in groupby(sources, key=lambda item: item[0]["file"]):
         sheets = list(sheets)
         read = really_scaled([read_sheet(sheet, source["report_year"]) for source, sheet in sheets])
@@ -81,7 +76,6 @@ def workbooks(sources):
 
 
 def fill(store, sources):
-    """Read every sheet and keep every figure; returns how many sheets and figures were kept."""
     counts = [0, 0]
     for source, about, figures in workbooks(sources):
         entry = dict(false_scale=False) | source | about
@@ -113,7 +107,6 @@ def build(path=STORE):
 
 
 def load(path=STORE):
-    """Every figure as a plain dict joined with its sheet, without sheets whose amounts are in thousands."""
     if not Path(path).exists():
         raise SystemExit("No figures yet. Run: run.py read-figures")
     store = sqlite3.connect(path)

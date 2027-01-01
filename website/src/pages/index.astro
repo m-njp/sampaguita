@@ -1,0 +1,21 @@
+---
+import Closing from "@/components/home/Closing.astro";
+import NeuroSymbolic from "@/components/home/NeuroSymbolic.astro";
+import Opening from "@/components/home/Opening.astro";
+import Towns from "@/components/home/Towns.astro";
+import Why from "@/components/home/Why.astro";
+import Letter from "@/components/letter/Letter.astro";
+import StatementReplay from "@/components/replay/StatementReplay.astro";
+import Page from "@/layouts/Page.astro";
+import { page } from "@/words/home";
+---
+
+<Page {...page}>
+  <Opening />
+  <StatementReplay />
+  <NeuroSymbolic />
+  <Towns />
+  <Why />
+  <Closing />
+  <Letter />
+</Page>

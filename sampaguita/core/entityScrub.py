@@ -1,5 +1,3 @@
-"""Mask entities and years in derived text only. Retain the original source for evidence."""
-
 import re
 import unicodedata
 from collections.abc import Sequence

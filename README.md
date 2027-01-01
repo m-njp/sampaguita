@@ -15,14 +15,12 @@ language model (Qwen3-0.6B) proposes what each line means. Exact arithmetic or a
 a figure before it is accepted, and anything unsupported stays blank. The model never receives a peso amount.
 
 It also shows **where to look**. Every figure in a workbook is compared with the other pages of the same report, with the
-town's past and with other towns. The result is a map of towns and years, with the reason in one sentence and the cell to
-open.
+town's past and with other towns. Each place to look comes with the reason in one sentence and the cell to open.
 
 **This is a development preview.** It works on the Cagayan and Region I statements it was built on. It has not been
 tested on any other region, and no accountant or auditor has checked its answer key yet.
 
-**A finding needs an explanation. It is not proof of wrongdoing.** Check the original COA report before drawing any
-conclusion. Sampaguita is independent and is not affiliated with the Commission on Audit.
+**A finding needs an explanation.** Check the original COA report before drawing any conclusion. Sampaguita is independent and is not affiliated with the Commission on Audit.
 
 ## Accuracy
 
@@ -31,7 +29,7 @@ conclusion. Sampaguita is independent and is not affiliated with the Commission 
 | Figures read from Region I statements | 298 of 308 right, 10 left blank, 0 wrong |
 | Two digits swapped, typed numbers only | 234 of 247 found |
 | False alarms on 33 clean workbooks | 0 |
-| One page changed by 30% | 238 of 240 noticed by the map |
+| One page changed by 30% | 238 of 240 noticed |
 
 The errors were planted for these tests, and the answer key was reviewed by AI only.
 
@@ -40,7 +38,7 @@ The errors were planted for these tests, and the answer key was reviewed by AI o
 - **Unfamiliar wording:** a line worded in a new way is usually left blank. Sampaguita may suggest a meaning, which a person has to check.
 - **Errors that still add up:** two lines exchanged in one group are noticed about 3 times in 10. Personnel costs booked as other expenses
   are noticed about half the time.
-- **The map is a reading order:** unusual is not wrong. Its marks do not predict what COA writes in its reports.
+- **Where to look is a reading order:** unusual is not wrong. It does not predict what COA writes in its reports.
 - **Municipal statements only:** it is not ready for companies.
 
 ## Set up
@@ -88,20 +86,16 @@ It takes about half a minute and writes one page that opens in a browser: what w
 where to look. Nothing leaves your computer. Add older workbooks of the same town to compare it with its own past. It is
 made for COA statements in Excel, not for company reports.
 
-## Reports
-
-Open [results/dashboard/index.html](results/dashboard/index.html) from your copy in a browser. It starts with the map, and
-the Discrepancy Review lists the 294 findings. No server is needed. Links to a COA file work once you have added that file.
-
 ## Layout
 
 ```
 run.py              the command line, run.py --help lists every command
 sampaguita/         the engine
 verification/       tests and checks
+website/            the website
 docs/               architecture, runbook, conventions
 reference/          reviewed reference tables
-results/            reports and recorded results
+results/            recorded results
 data/               links and hashes of the COA files
 pathMap.json        where files named in sealed records live now
 ```

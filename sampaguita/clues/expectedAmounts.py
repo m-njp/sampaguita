@@ -1,8 +1,3 @@
-"""What a line should be about, from last year's figure and how the same line grew in the other towns.
-
-The range holds the changes of four in five other town-years. Nothing is assumed about a town that the others do not show.
-"""
-
 import math
 from collections import defaultdict
 
@@ -27,7 +22,6 @@ REPEATED_SHARE = 0.5
 
 
 def changes(byReport):
-    """(statement, line, fund) to the yearly change of every report that prints both years, as a log ratio."""
     out = defaultdict(dict)
     for report, slots in byReport.items():
         for place, printed in slots.items():
@@ -40,15 +34,12 @@ def changes(byReport):
 
 
 class Expected:
-    """The usual change of a line, always without the town that is judged."""
-
     def __init__(self, byReport):
         self.changes = changes(byReport)
         self.unexplained = propertyFlow.shares(byReport)
         self.cache = {}
 
     def usual(self, line, report):
-        """(usual change in that year, half width of the usual range, all misses of the others in order), or None."""
         key = line, report[:2]
         if key not in self.cache:
             self.cache[key] = self._others(*key)
@@ -56,7 +47,6 @@ class Expected:
         return (centres[report[2]], width, misses) if report[2] in centres else None
 
     def _others(self, line, town):
-        """(usual change by year, half width of the usual range, sorted misses) of every town but this one."""
         others = {other: change for other, change in self.changes.get(line, {}).items() if other[:2] != town}
         byYear = defaultdict(list)
         for other, change in others.items():
@@ -68,7 +58,6 @@ class Expected:
         return centres, max(float(np.quantile(misses, USUAL)), NARROWEST), misses
 
     def judge(self, line, report, now, before):
-        """How far a figure is from its expected amount and how rarely others miss by as much; None when it cannot be judged."""
         usual = self.usual(line, report)
         if not usual or not now or not before or now <= 0 or before <= 0:
             return None
@@ -85,8 +74,6 @@ class Expected:
 
 
 def judged(contents, expected, report):
-    """Each judgeable line with its two figures. Where this and last year's report differ on last year, the figure
-    making this year more usual is used, so a wrong old figure is not counted again."""
     slots = contents.reports[report]
     older = contents.reports.get((*report[:2], report[2] - 1), {})
     for place, printed in slots.items():
@@ -117,8 +104,6 @@ def far_from_expected(contents, expected, report):
 
 
 def money_moved(contents, expected, report):
-    """The pair whose surprises cancel best: one too low, one too high, by a similar sum. Both stand under one
-    heading, such as expenses; revenue and expenses that miss by similar sums are chance."""
     groups = defaultdict(list)
     for place, now, _, current, _, verdict in judged(contents, expected, report):
         if verdict["rarity"] <= UNCOMMON and abs(now - verdict["expected"]) >= SMALLEST_GAP and current["element"]:
@@ -146,7 +131,6 @@ def money_moved(contents, expected, report):
 
 
 def repeated_page(contents, report):
-    """A page of yearly flows that prints last year's amounts again."""
     same, seen = defaultdict(list), defaultdict(int)
     slots = contents.reports[report]
     for place, printed in slots.items():

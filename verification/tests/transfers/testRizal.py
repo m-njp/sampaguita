@@ -1,5 +1,3 @@
-"""Compare Rizal's 2025 reported surplus with the source statements and prior publication."""
-
 from contextlib import closing
 from decimal import Decimal
 from xml.etree import ElementTree

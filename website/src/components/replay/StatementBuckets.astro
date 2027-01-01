@@ -1,0 +1,167 @@
+---
+import { money } from "@/words/amounts";
+import type { Case } from "@/words/statementCase";
+
+interface Props {
+  view: Case;
+}
+
+const { buckets } = Astro.props.view;
+---
+
+<ul class="buckets">
+  {
+    buckets.map(({ name, held, lines }) => (
+      <li class:list={{ wide: lines.length > 1, held }}>
+        <h4>{name}</h4>
+        <div class="plot">
+          {lines.map(({ row, caption, value }) => (
+            <span class="across" data-chip={row}>
+              <span class="up">
+                <span class="caption">{caption}</span>
+                {value && <strong class="figures">{money(value)}</strong>}
+              </span>
+            </span>
+          ))}
+        </div>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .buckets {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.375rem;
+  }
+
+  li {
+    display: flex;
+    flex-direction: column;
+    padding: 0.375rem;
+    border-radius: var(--radius-control);
+    background: var(--color-bed);
+  }
+
+  .wide {
+    grid-column: 1 / -1;
+  }
+
+  .held,
+  .held .plot {
+    background: var(--color-gap-tint);
+  }
+
+  .held h4 {
+    color: var(--color-gap);
+  }
+
+  h4 {
+    font-size: var(--text-small);
+    line-height: 1rem;
+    color: var(--color-on-bed);
+  }
+
+  .plot {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    gap: 0.25rem;
+    margin-top: 0.375rem;
+    border-radius: 3px;
+    background: var(--color-bed-plot);
+  }
+
+  .caption {
+    font-size: var(--text-tiny);
+    line-height: 1rem;
+  }
+
+  li:not(.wide) :is(.across, .up) {
+    width: 100%;
+  }
+
+  .across {
+    display: block;
+    max-width: 100%;
+    transition: translate 620ms linear;
+  }
+
+  .up {
+    display: flex;
+    flex-direction: column;
+    padding: 0.1875rem 0.375rem;
+    border-radius: 3px;
+    background: var(--color-blossom);
+    color: var(--color-on-blossom);
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-on-blossom) 18%, transparent);
+    font-size: var(--text-small);
+    line-height: 1.125rem;
+    transition:
+      translate 620ms cubic-bezier(0.3, -0.5, 0.5, 1),
+      opacity var(--time-press);
+  }
+
+  .across:not(:global(.landed)) {
+    translate: var(--from-x, 0) 0;
+    transition: none;
+  }
+
+  .across:not(:global(.landed)) .up {
+    translate: 0 var(--from-y, 0);
+    opacity: 0;
+    transition: none;
+  }
+
+  @media (width >= 48rem) {
+    .buckets {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (width < 48rem) {
+    .buckets {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2px;
+    }
+
+    li {
+      padding: 0.125rem 0.25rem 0.125rem 0.625rem;
+      border-radius: var(--radius-small);
+    }
+
+    li:not(.wide) {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    li:not(.wide) .plot {
+      width: 7rem;
+      margin: 0;
+    }
+
+    li:not(.wide) .caption {
+      display: none;
+    }
+
+    .up {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      padding-block: 0.0625rem;
+    }
+
+    li:not(.wide) .up {
+      justify-content: flex-end;
+    }
+
+    .wide .plot {
+      flex-flow: column nowrap;
+      align-items: stretch;
+      gap: 1px;
+      margin: 0.125rem 0 0.125rem -0.375rem;
+    }
+  }
+</style>

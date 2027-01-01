@@ -28,7 +28,7 @@ year is not printed clearly, add `--town`, `--province` or `--year`.
 & $py -B run.py stress-test            # changed layouts, wrong units and planted errors, needs the COA files
 ```
 
-## Rebuild the reports
+## Rebuild the results
 
 These need the COA files, see [what is not in the repository](evidence.md).
 
@@ -36,7 +36,8 @@ These need the COA files, see [what is not in the repository](evidence.md).
 & $py -B run.py broken-totals          # printed totals that do not add up
 & $py -B run.py read-figures           # every figure of every workbook, kept in cache/
 & $py -B run.py where-to-look --test   # the clues, and how many planted errors they notice
-& $py -B run.py --dashboard            # the pages in results/dashboard/
+& $py -B run.py teach-page             # the questions for accountants
+& $py -B run.py website                # the numbers and pictures of the website
 ```
 
 ## Train the model

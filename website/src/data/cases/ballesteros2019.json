@@ -1,0 +1,659 @@
+{
+ "town": "Ballesteros",
+ "province": "Cagayan",
+ "year": 2019,
+ "rows": [
+  {
+   "row": 8,
+   "caption": "Current Assets",
+   "cell": null,
+   "value": null,
+   "earlier": null,
+   "model": null,
+   "prompt": null
+  },
+  {
+   "row": 9,
+   "caption": "Cash and Cash Equivalents",
+   "cell": "D9",
+   "value": "136958607.49",
+   "earlier": "125515832.31",
+   "model": {
+    "account": "Cash",
+    "score": 0.999502,
+    "accepted": true
+   },
+   "prompt": "Statement: statement of financial position\nSection: assets / current\nLevel: leaf\nMagnitude: rank 5 of 21, 46% of block maximum, positive\nAbove: Current Assets [text-only]\nRow: Cash and Cash Equivalents\nBelow: Investments [text-only] | Receivables [amount]\nWhich face-statement line is this row?"
+  },
+  {
+   "row": 10,
+   "caption": "Investments",
+   "cell": null,
+   "value": null,
+   "earlier": null,
+   "model": null,
+   "prompt": null
+  },
+  {
+   "row": 11,
+   "caption": "Receivables",
+   "cell": "D11",
+   "value": "34644524.26",
+   "earlier": "30506767.15",
+   "model": {
+    "account": "Receivables",
+    "score": 0.999757,
+    "accepted": true
+   },
+   "prompt": "Statement: statement of financial position\nSection: assets / current\nLevel: leaf\nMagnitude: rank 10 of 21, 12% of block maximum, positive\nAbove: Cash and Cash Equivalents [amount] | Investments [text-only]\nRow: Receivables\nBelow: Inventories [amount] | Prepayments and Deferred Charges [amount]\nWhich face-statement line is this row?"
+  },
+  {
+   "row": 12,
+   "caption": "Inventories",
+   "cell": "D12",
+   "value": "-17165.50",
+   "earlier": "31113.50",
+   "model": {
+    "account": "Inventories",
+    "score": 0.999405,
+    "accepted": false
+   },
+   "prompt": "Statement: statement of financial position\nSection: assets / current\nLevel: leaf\nMagnitude: rank 21 of 21, 0% of block maximum, negative\nAbove: Investments [text-only] | Receivables [amount]\nRow: Inventories\nBelow: Prepayments and Deferred Charges [amount] | Total Current Assets [amount]\nWhich face-statement line is this row?"
+  },
+  {
+   "row": 13,
+   "caption": "Prepayments and Deferred Charges",
+   "cell": "D13",
+   "value": "672522.40",
+   "earlier": "675506.84",
+   "model": {
+    "account": "Other Lines",
+    "score": 0.999636,
+    "accepted": true
+   },
+   "prompt": "Statement: statement of financial position\nSection: assets / current\nLevel: leaf\nMagnitude: rank 18 of 21, 0% of block maximum, positive\nAbove: Receivables [amount] | Inventories [amount]\nRow: Prepayments and Deferred Charges\nBelow: Total Current Assets [amount] | Non-Current Assets [text-only]\nWhich face-statement line is this row?"
+  },
+  {
+   "row": 14,
+   "caption": "Total Current Assets",
+   "cell": "D14",
+   "value": "172258488.65",
+   "earlier": "156729219.80",
+   "model": {
+    "account": "Total Current Assets",
+    "score": 0.99951,
+    "accepted": true
+   },
+   "prompt": "Statement: statement of financial position\nSection: assets / current\nLevel: leaf\nMagnitude: rank 4 of 21, 58% of block maximum, positive\nAbove: Inventories [amount] | Prepayments and Deferred Charges [amount]\nRow: Total Current Assets\nBelow: Non-Current Assets [text-only] | Investments [text-only]\nWhich face-statement line is this row?"
+  },
+  {
+   "row": 16,
+   "caption": "Non-Current Assets",
+   "cell": null,
+   "value": null,
+   "earlier": null,
+   "model": null,
+   "prompt": null
+  },
+  {
+   "row": 17,
+   "caption": "Investments",
+   "cell": null,
+   "value": null,
+   "earlier": null,
+   "model": null,
+   "prompt": null
+  },
+  {
+   "row": 18,
+   "caption": "Receivables",
+   "cell": null,
+   "value": null,
+   "earlier": null,
+   "model": null,
+   "prompt": null
+  },
+  {
+   "row": 19,
+   "caption": "Investment Property",
+   "cell": "D19",
+   "value": "595712.94",
+   "earlier": "595712.94",
+   "model": {
+    "account": "Other Lines",
+    "score": 0.99939,
+    "accepted": true
+   },
+   "prompt": "Statement: statement of financial position\nSection: assets / noncurrent\nLevel: leaf\nMagnitude: rank 19 of 21, 0% of block maximum, positive\nAbove: Investments [text-only] | Receivables [text-only]\nRow: Investment Property\nBelow: Property, Plant and Equipment [amount] | Biological Assets [amount]\nWhich face-statement line is this row?"
+  },
+  {
+   "row": 20,
+   "caption": "Property, Plant and Equipment",
+   "cell": "D20",
+   "value": "122388927.24",
+   "earlier": "98191504.70",
+   "model": {
+    "account": "Property, Plant and Equipment",
+    "score": 0.999357,
+    "accepted": true
+   },
+   "prompt": "Statement: statement of financial position\nSection: assets / noncurrent\nLevel: leaf\nMagnitude: rank 7 of 21, 41% of block maximum, positive\nAbove: Receivables [text-only] | Investment Property [amount]\nRow: Property, Plant and Equipment\nBelow: Biological Assets [amount] | Intangible Assets [text-only]\nWhich face-statement line is this row?"
+  },
+  {
+   "row": 21,
+   "caption": "Biological Assets",
+   "cell": "D21",
+   "value": "270990.00",
+   "earlier": "664444.00",
+   "model": {
+    "account": "Other Lines",
+    "score": 0.999567,
+    "accepted": true
+   },
+   "prompt": "Statement: statement of financial position\nSection: assets / noncurrent\nLevel: leaf\nMagnitude: rank 20 of 21, 0% of block maximum, positive\nAbove: Investment Property [amount] | Property, Plant and Equipment [amount]\nRow: Biological Assets\nBelow: Intangible Assets [text-only] | Total Non-Current Assets [amount]\nWhich face-statement line is this row?"
+  },
+  {
+   "row": 22,
+   "caption": "Intangible Assets",
+   "cell": null,
+   "value": null,
+   "earlier": null,
+   "model": null,
+   "prompt": null
+  },
+  {
+   "row": 23,
+   "caption": "Total Non-Current Assets",
+   "cell": "D23",
+   "value": "123255630.18",
+   "earlier": "99451661.64",
+   "model": {
+    "account": "Total Non-Current Assets",
+    "score": 0.999013,
+    "accepted": false
+   },
+   "prompt": "Statement: statement of financial position\nSection: assets / noncurrent\nLevel: leaf\nMagnitude: rank 6 of 21, 42% of block maximum, positive\nAbove: Biological Assets [amount] | Intangible Assets [text-only]\nRow: Total Non-Current Assets\nBelow: Total Assets [amount] | LIABILITIES [text-only]\nWhich face-statement line is this row?"
+  },
+  {
+   "row": 24,
+   "caption": "Total Assets",
+   "cell": "D24",
+   "value": "295514118.83",
+   "earlier": "256180881.44",
+   "model": {
+    "account": "Total Assets",
+    "score": 0.999036,
+    "accepted": true
+   },
+   "prompt": "Statement: statement of financial position\nSection: assets / noncurrent\nLevel: leaf\nMagnitude: rank 1 of 21, 100% of block maximum, positive, equals another row\nAbove: Intangible Assets [text-only] | Total Non-Current Assets [amount]\nRow: Total Assets\nBelow: LIABILITIES [text-only] | Current Liabilities [text-only]\nWhich face-statement line is this row?"
+  },
+  {
+   "row": 26,
+   "caption": "LIABILITIES",
+   "cell": null,
+   "value": null,
+   "earlier": null,
+   "model": null,
+   "prompt": null
+  },
+  {
+   "row": 27,
+   "caption": "Current Liabilities",
+   "cell": null,
+   "value": null,
+   "earlier": null,
+   "model": null,
+   "prompt": null
+  },
+  {
+   "row": 28,
+   "caption": "Financial Liabilities",
+   "cell": "D28",
+   "value": "4465912.23",
+   "earlier": "2192610.77",
+   "model": {
+    "account": "Other Lines",
+    "score": 0.999395,
+    "accepted": true
+   },
+   "prompt": "Statement: statement of financial position\nSection: liabilities / current\nLevel: leaf\nMagnitude: rank 15 of 21, 2% of block maximum, positive\nAbove: LIABILITIES [text-only] | Current Liabilities [text-only]\nRow: Financial Liabilities\nBelow: Inter-Agency Payables [amount] | Intra-Agency Payables [amount]\nWhich face-statement line is this row?"
+  },
+  {
+   "row": 29,
+   "caption": "Inter-Agency Payables",
+   "cell": "D29",
+   "value": "30387466.14",
+   "earlier": "17863196.37",
+   "model": {
+    "account": "Other Lines",
+    "score": 0.99936,
+    "accepted": true
+   },
+   "prompt": "Statement: statement of financial position\nSection: liabilities / current\nLevel: leaf\nMagnitude: rank 11 of 21, 10% of block maximum, positive\nAbove: Current Liabilities [text-only] | Financial Liabilities [amount]\nRow: Inter-Agency Payables\nBelow: Intra-Agency Payables [amount] | Trust Liabilities [amount]\nWhich face-statement line is this row?"
+  },
+  {
+   "row": 30,
+   "caption": "Intra-Agency Payables",
+   "cell": "D30",
+   "value": "1100184.37",
+   "earlier": "774225.53",
+   "model": {
+    "account": "Other Lines",
+    "score": 0.999508,
+    "accepted": true
+   },
+   "prompt": "Statement: statement of financial position\nSection: liabilities / current\nLevel: leaf\nMagnitude: rank 17 of 21, 0% of block maximum, positive\nAbove: Financial Liabilities [amount] | Inter-Agency Payables [amount]\nRow: Intra-Agency Payables\nBelow: Trust Liabilities [amount] | Deferred Credits/Unearned Income [text-only]\nWhich face-statement line is this row?"
+  },
+  {
+   "row": 31,
+   "caption": "Trust Liabilities",
+   "cell": "D31",
+   "value": "14825899.42",
+   "earlier": "19007761.59",
+   "model": {
+    "account": "Trust Liabilities",
+    "score": 0.999284,
+    "accepted": true
+   },
+   "prompt": "Statement: statement of financial position\nSection: liabilities / current\nLevel: leaf\nMagnitude: rank 14 of 21, 5% of block maximum, positive\nAbove: Inter-Agency Payables [amount] | Intra-Agency Payables [amount]\nRow: Trust Liabilities\nBelow: Deferred Credits/Unearned Income [text-only] | Total Current Liabilities [amount]\nWhich face-statement line is this row?"
+  },
+  {
+   "row": 32,
+   "caption": "Deferred Credits/Unearned Income",
+   "cell": null,
+   "value": null,
+   "earlier": null,
+   "model": null,
+   "prompt": null
+  },
+  {
+   "row": 33,
+   "caption": "Total Current Liabilities",
+   "cell": "D33",
+   "value": "50779462.16",
+   "earlier": "39837794.26",
+   "model": {
+    "account": "Total Current Liabilities",
+    "score": 0.99894,
+    "accepted": false
+   },
+   "prompt": "Statement: statement of financial position\nSection: liabilities / current\nLevel: leaf\nMagnitude: rank 9 of 21, 17% of block maximum, positive\nAbove: Trust Liabilities [amount] | Deferred Credits/Unearned Income [text-only]\nRow: Total Current Liabilities\nBelow: Non-Current Liabilities [text-only] | Financial Liabilities [text-only]\nWhich face-statement line is this row?"
+  },
+  {
+   "row": 35,
+   "caption": "Non-Current Liabilities",
+   "cell": null,
+   "value": null,
+   "earlier": null,
+   "model": null,
+   "prompt": null
+  },
+  {
+   "row": 36,
+   "caption": "Financial Liabilities",
+   "cell": null,
+   "value": null,
+   "earlier": null,
+   "model": null,
+   "prompt": null
+  },
+  {
+   "row": 37,
+   "caption": "Deferred Credits/Unearned Income",
+   "cell": "D37",
+   "value": "25284617.99",
+   "earlier": "23120159.05",
+   "model": {
+    "account": "Other Lines",
+    "score": 0.99944,
+    "accepted": true
+   },
+   "prompt": "Statement: statement of financial position\nSection: liabilities / noncurrent\nLevel: leaf\nMagnitude: rank 13 of 21, 9% of block maximum, positive\nAbove: Non-Current Liabilities [text-only] | Financial Liabilities [text-only]\nRow: Deferred Credits/Unearned Income\nBelow: Provisions [amount] | Other Payables [amount]\nWhich face-statement line is this row?"
+  },
+  {
+   "row": 38,
+   "caption": "Provisions",
+   "cell": null,
+   "value": null,
+   "earlier": "0.00",
+   "model": {
+    "account": "Other Lines",
+    "score": 0.999629,
+    "accepted": true
+   },
+   "prompt": "Statement: statement of financial position\nSection: liabilities / noncurrent\nLevel: leaf\nMagnitude: rank 22 of 22, 0% of block maximum, zero\nAbove: Financial Liabilities [text-only] | Deferred Credits/Unearned Income [amount]\nRow: Provisions\nBelow: Other Payables [amount] | Total Non-Current Liabilities [amount]\nWhich face-statement line is this row?"
+  },
+  {
+   "row": 39,
+   "caption": "Other Payables",
+   "cell": "D39",
+   "value": "2427236.27",
+   "earlier": "2085964.08",
+   "model": {
+    "account": "Other Lines",
+    "score": 0.999421,
+    "accepted": true
+   },
+   "prompt": "Statement: statement of financial position\nSection: liabilities / noncurrent\nLevel: leaf\nMagnitude: rank 16 of 21, 1% of block maximum, positive\nAbove: Deferred Credits/Unearned Income [amount] | Provisions [amount]\nRow: Other Payables\nBelow: Total Non-Current Liabilities [amount] | Total Liabilities [amount]\nWhich face-statement line is this row?"
+  },
+  {
+   "row": 40,
+   "caption": "Total Non-Current Liabilities",
+   "cell": "D40",
+   "value": "27711854.26",
+   "earlier": "25206123.13",
+   "model": {
+    "account": "Total Non-Current Liabilities",
+    "score": 0.999498,
+    "accepted": true
+   },
+   "prompt": "Statement: statement of financial position\nSection: liabilities / noncurrent\nLevel: leaf\nMagnitude: rank 12 of 21, 9% of block maximum, positive\nAbove: Provisions [amount] | Other Payables [amount]\nRow: Total Non-Current Liabilities\nBelow: Total Liabilities [amount] | NET ASSETS/EQUITY [text-only]\nWhich face-statement line is this row?"
+  },
+  {
+   "row": 41,
+   "caption": "Total Liabilities",
+   "cell": "D41",
+   "value": "78491316.42",
+   "earlier": "65043917.39",
+   "model": {
+    "account": "Total Liabilities",
+    "score": 0.999442,
+    "accepted": true
+   },
+   "prompt": "Statement: statement of financial position\nSection: liabilities / noncurrent\nLevel: leaf\nMagnitude: rank 8 of 21, 27% of block maximum, positive\nAbove: Other Payables [amount] | Total Non-Current Liabilities [amount]\nRow: Total Liabilities\nBelow: NET ASSETS/EQUITY [text-only] | Government Equity [amount]\nWhich face-statement line is this row?"
+  },
+  {
+   "row": 43,
+   "caption": "NET ASSETS/EQUITY",
+   "cell": null,
+   "value": null,
+   "earlier": null,
+   "model": null,
+   "prompt": null
+  },
+  {
+   "row": 44,
+   "caption": "Government Equity",
+   "cell": "D44",
+   "value": "217022802.41",
+   "earlier": "191136964.05",
+   "model": {
+    "account": "Net Assets/Equity",
+    "score": 0.999436,
+    "accepted": true
+   },
+   "prompt": "Statement: statement of financial position\nSection: equity\nLevel: leaf\nMagnitude: rank 3 of 21, 73% of block maximum, positive\nAbove: Total Liabilities [amount] | NET ASSETS/EQUITY [text-only]\nRow: Government Equity\nBelow: Total Liabilities and Net Assets/Equity [amount] | (See Accompanying Notes to Financial Statements) [text-only]\nWhich face-statement line is this row?"
+  },
+  {
+   "row": 45,
+   "caption": "Total Liabilities and Net Assets/Equity",
+   "cell": "D45",
+   "value": "295514118.83",
+   "earlier": "256180881.44",
+   "model": {
+    "account": "Other Lines",
+    "score": 1.0,
+    "accepted": true
+   },
+   "prompt": "Statement: statement of financial position\nSection: equity (combined total row)\nLevel: leaf\nMagnitude: rank 1 of 21, 100% of block maximum, positive, equals another row\nAbove: NET ASSETS/EQUITY [text-only] | Government Equity [amount]\nRow: Total Liabilities and Net Assets/Equity\nBelow: (See Accompanying Notes to Financial Statements) [text-only]\nWhich face-statement line is this row?"
+  },
+  {
+   "row": 46,
+   "caption": "(See Accompanying Notes to Financial Statements)",
+   "cell": null,
+   "value": null,
+   "earlier": null,
+   "model": null,
+   "prompt": null
+  }
+ ],
+ "equations": [
+  {
+   "total": "D14",
+   "parts": [
+    "D9",
+    "D11",
+    "D12",
+    "D13"
+   ],
+   "sum": "172258488.65",
+   "printed": "172258488.65",
+   "gap": "0.00",
+   "holds": true
+  },
+  {
+   "total": "D23",
+   "parts": [
+    "D19",
+    "D20",
+    "D21"
+   ],
+   "sum": "123255630.18",
+   "printed": "123255630.18",
+   "gap": "0.00",
+   "holds": true
+  },
+  {
+   "total": "D24",
+   "parts": [
+    "D14",
+    "D23"
+   ],
+   "sum": "295514118.83",
+   "printed": "295514118.83",
+   "gap": "0.00",
+   "holds": true
+  },
+  {
+   "total": "D33",
+   "parts": [
+    "D28",
+    "D29",
+    "D30",
+    "D31"
+   ],
+   "sum": "50779462.16",
+   "printed": "50779462.16",
+   "gap": "0.00",
+   "holds": true
+  },
+  {
+   "total": "D40",
+   "parts": [
+    "D37",
+    "D39"
+   ],
+   "sum": "27711854.26",
+   "printed": "27711854.26",
+   "gap": "0.00",
+   "holds": true
+  },
+  {
+   "total": "D41",
+   "parts": [
+    "D33",
+    "D40"
+   ],
+   "sum": "78491316.42",
+   "printed": "78491316.42",
+   "gap": "0.00",
+   "holds": true
+  },
+  {
+   "total": "D45",
+   "parts": [
+    "D41",
+    "D44"
+   ],
+   "sum": "295514118.83",
+   "printed": "295514118.83",
+   "gap": "0.00",
+   "holds": true
+  },
+  {
+   "total": "D24",
+   "parts": [
+    "D41",
+    "D44"
+   ],
+   "sum": "295514118.83",
+   "printed": "295514118.83",
+   "gap": "0.00",
+   "holds": true
+  }
+ ],
+ "finding": {
+  "caption": "Total Current Assets",
+  "row": 14,
+  "lines": [
+   {
+    "row": 9,
+    "caption": "Cash and Cash Equivalents"
+   },
+   {
+    "row": 11,
+    "caption": "Receivables"
+   },
+   {
+    "row": 12,
+    "caption": "Inventories"
+   },
+   {
+    "row": 13,
+    "caption": "Prepayments and Deferred Charges"
+   }
+  ],
+  "columns": [
+   {
+    "label": "2019",
+    "amounts": [
+     "136958607.49",
+     "34644524.26",
+     "-17165.50",
+     "672522.40"
+    ],
+    "sum": "172258488.65",
+    "printed": "172258488.65",
+    "gap": "0.00",
+    "holds": true
+   },
+   {
+    "label": "2018",
+    "amounts": [
+     "125515832.31",
+     "30506767.15",
+     "31113.50",
+     "675506.84"
+    ],
+    "sum": "156729219.80",
+    "printed": "156729219.80",
+    "gap": "0.00",
+    "holds": true
+   }
+  ]
+ },
+ "pdf": {
+  "picture": "ballesteros-executive-summary-2019-page-1.webp",
+  "page": 1,
+  "width": 612.0,
+  "height": 792.0,
+  "figures": [
+   {
+    "caption": "Assets",
+    "value": "295514118.83",
+    "place": {
+     "x": 23.17,
+     "y": 68.968,
+     "width": 26.647,
+     "height": 1.413
+    },
+    "row": 24,
+    "gap": "0.00"
+   },
+   {
+    "caption": "Liabilities",
+    "value": "78491316.42",
+    "place": {
+     "x": 23.17,
+     "y": 70.627,
+     "width": 26.645,
+     "height": 1.413
+    },
+    "row": 41,
+    "gap": "0.00"
+   },
+   {
+    "caption": "Govt. Equity",
+    "value": "217022802.41",
+    "place": {
+     "x": 23.17,
+     "y": 72.445,
+     "width": 26.647,
+     "height": 1.413
+    },
+    "row": 44,
+    "gap": "0.00"
+   }
+  ]
+ },
+ "compared": {
+  "year": 2019,
+  "marked": "Expense",
+  "lines": [
+   {
+    "caption": "Assets",
+    "own": "295514118.83",
+    "later": "295514118.83",
+    "gap": "0.00"
+   },
+   {
+    "caption": "Liabilities",
+    "own": "78491316.42",
+    "later": "78491316.42",
+    "gap": "0.00"
+   },
+   {
+    "caption": "Govt. Equity",
+    "own": "217022802.41",
+    "later": "217022802.41",
+    "gap": "0.00"
+   },
+   {
+    "caption": "Income",
+    "own": "119387869.54",
+    "later": "119387869.54",
+    "gap": "0.00"
+   },
+   {
+    "caption": "Expense",
+    "own": "90225478.78",
+    "later": "100580803.46",
+    "gap": "10355324.68"
+   }
+  ],
+  "reports": [
+   {
+    "report": 2019,
+    "picture": "ballesteros-executive-summary-2019-financial-position.webp",
+    "page": 1,
+    "mark": {
+     "x": 30.364,
+     "y": 89.006,
+     "width": 18.112,
+     "height": 9.3
+    }
+   },
+   {
+    "report": 2020,
+    "picture": "ballesteros-executive-summary-2020-financial-position.webp",
+    "page": 1,
+    "mark": {
+     "x": 56.126,
+     "y": 89.356,
+     "width": 19.749,
+     "height": 9.012
+    }
+   }
+  ]
+ }
+}

@@ -1,5 +1,3 @@
-"""Clues where the reports contradict themselves or each other."""
-
 from collections import Counter, defaultdict
 
 from sampaguita.clues import matchingFigures
@@ -21,8 +19,6 @@ NOT_SPENDING = ("surplus", "deficit", "revenue", "receipt", "balance", "financin
 
 
 def pages_disagree(contents, report):
-    """One clue per quantity: the pages that agree against the page that stands alone.
-    A balance restated openly on one page and printed unrestated on the other is no contradiction."""
     slots = contents.reports[report]
     out = {}
     for item in matchingFigures.broken(slots, contents.habits, report[:2]):
@@ -45,8 +41,6 @@ def pages_disagree(contents, report):
 
 
 def copied_pages(figures):
-    """Pages of two towns sharing many exact amounts. The town printing them on other pages or years owns the page,
-    so the other gets the clue; else both do. A page matching several pages is reported once."""
     holders = defaultdict(lambda: defaultdict(dict))
     for figure in figures:
         size = abs(figure["amount"])
@@ -85,7 +79,6 @@ def copied_pages(figures):
 
 
 def last_year_changed(contents, report):
-    """Amounts for last year that differ from last year's own report, the largest first."""
     province, town, year = report
     before = contents.reports.get((province, town, year - 1))
     if not before:
@@ -108,7 +101,6 @@ def last_year_changed(contents, report):
 
 
 def total_kept(slots, before, place):
-    """True when the page's last line did not change: the money was only grouped in another way."""
     for name in BOTTOM_LINES.get(place[0], ()):
         now, old = slots.get((place[0], name, *place[2:])), before.get((place[0], name, *place[2:-1], 0))
         if name != place[1] and now and old and (one := settled(now)) and (other := settled(old)):
@@ -117,7 +109,6 @@ def total_kept(slots, before, place):
 
 
 def over_budget(figures):
-    """Spending lines above the final budget, on rows whose own difference column proves how the columns were read."""
     clues = []
     for sheetFigures in by_sheet(figure for figure in figures if figure["statement"] == "budget" and not figure["hidden"]).values():
         rows = defaultdict(lambda: defaultdict(list))

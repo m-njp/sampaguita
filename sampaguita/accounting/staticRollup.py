@@ -1,5 +1,3 @@
-"""Compare vertical SUM ranges and infer contiguous roll-ups on static worksheets."""
-
 import re
 from collections import defaultdict
 from decimal import Decimal

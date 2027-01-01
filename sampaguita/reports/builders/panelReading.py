@@ -1,5 +1,3 @@
-"""What the reports say about a panel of workbooks: differences from the summaries, unusual ratios and unknown captions."""
-
 import json
 from decimal import Decimal
 from pathlib import Path
@@ -7,13 +5,11 @@ from urllib.parse import quote
 
 import numpy as np
 
+from sampaguita.core.shared import RESULTS
 from sampaguita.discovery import anomalyRanking
 from sampaguita.discovery.ratioSchema import ratios
-from sampaguita.discovery.unknownCaptions import unknown_rows
-from sampaguita.reports.builders.pageFrame import OUT
-from sampaguita.structure.workbookPanels import development_books, group, structure
 
-DEV = OUT / "development"
+DEV = RESULTS / "dashboard" / "development"
 PANEL = Path("results/regionOnePanel")
 YEAR = 2024
 PESO = Decimal("1.00")
@@ -51,7 +47,6 @@ def cagayan_ledger():
 
 
 def panel_members():
-    """Towns with a workbook, and where their two files are."""
     members = []
     for member in sorted(load(PANEL / "inventory.json"), key=lambda member: str(member["id"])):
         if member.get("book"):
@@ -64,7 +59,6 @@ def panel_members():
 
 
 def in_order(workbook, pair):
-    """The two amounts of the summary in the workbook's order (this year, last year), and whether that order was inferred."""
     printed = Decimal(str(pair["left"])), Decimal(str(pair["right"]))
     straight, swapped = (
         sum(abs(own - other) for own, other in zip(workbook, order, strict=True)) for order in (printed, printed[::-1])
@@ -74,7 +68,6 @@ def in_order(workbook, pair):
 
 
 def transfer_of(wide, ident, line, year):
-    """The transfer that could explain a difference on this line, as the fields of a record."""
     name = TRANSFERS.get(line)
     found = wide.get(f"{ident}/{name}/{year}", {}) if name else {}
     return dict(
@@ -86,7 +79,6 @@ def transfer_of(wide, ident, line, year):
 
 
 def summary_differences(members, wide):
-    """(figures checked, differences a transfer explains, differences left open), the largest first."""
     answers = load(DEV / "predictions" / "v25p.json")
     pairs = {(str(row["town"]), row["line"]): row for row in load(PANEL / "pdf.json")}
     checked, explained, unresolved = 0, [], []
@@ -134,7 +126,6 @@ def summary_differences(members, wide):
 
 
 def ratio_accounts(ident, wide):
-    """The accounts the ratios need, for this year and the year before."""
     accounts = {}
     for name, ratioName in RATIO_NAMES.items():
         for year, prefix in ((YEAR, ""), (YEAR - 1, "prior_")):
@@ -147,7 +138,6 @@ def ratio_accounts(ident, wide):
 
 
 def unusual_ratios(members, wide):
-    """Towns by how far their ratios are from Cagayan's, the most unusual first."""
     reference = [row for row in cagayan_ledger() if anomalyRanking.usable(row)]
     towns = []
     for member in members:
@@ -183,14 +173,6 @@ def unusual_ratios(members, wide):
         dict(towns[position], p=round(float(chances[position]), 5), top=reasons[position])
         for position in np.argsort(chances).tolist()
     ]
-
-
-def unknown_captions():
-    decisions = load("artifacts/model/decisions_v25p.json")
-    rows = []
-    for ident, (member, sheets, _) in development_books().items():
-        rows += unknown_rows(structure(member, sheets, YEAR)[0], decisions, ident, group(member))
-    return rows
 
 
 def read_panel():

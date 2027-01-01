@@ -1,0 +1,579 @@
+{
+ "town": "Santa Teresita",
+ "province": "Cagayan",
+ "year": 2014,
+ "rows": [
+  {
+   "row": 7,
+   "caption": "ASSETS",
+   "cell": null,
+   "value": null,
+   "earlier": null,
+   "model": null,
+   "prompt": null
+  },
+  {
+   "row": 9,
+   "caption": "Current Assets",
+   "cell": null,
+   "value": null,
+   "earlier": null,
+   "model": null,
+   "prompt": null
+  },
+  {
+   "row": 10,
+   "caption": "Cash (Note)",
+   "cell": "E10",
+   "value": "25937805.02",
+   "earlier": "27336516.95",
+   "model": {
+    "account": "Cash",
+    "score": 0.999773,
+    "accepted": true
+   },
+   "prompt": "Statement: statement of financial position\nSection: assets / current\nLevel: leaf\nMagnitude: rank 8 of 20, 32% of block maximum, positive\nAbove: ASSETS [text-only] | Current Assets [text-only]\nRow: Cash (Note)\nBelow: Receivables [amount] | Prepayments [amount]\nWhich face-statement line is this row?"
+  },
+  {
+   "row": 11,
+   "caption": "Receivables",
+   "cell": "E11",
+   "value": "100000.00",
+   "earlier": "-507736.09",
+   "model": {
+    "account": "Receivables",
+    "score": 0.999318,
+    "accepted": false
+   },
+   "prompt": "Statement: statement of financial position\nSection: assets / current\nLevel: leaf\nMagnitude: rank 20 of 20, 0% of block maximum, positive\nAbove: Current Assets [text-only] | Cash (Note) [amount]\nRow: Receivables\nBelow: Prepayments [amount] | Other Receivables [amount]\nWhich face-statement line is this row?"
+  },
+  {
+   "row": 12,
+   "caption": "Prepayments",
+   "cell": "E12",
+   "value": "149844.33",
+   "earlier": "149844.33",
+   "model": {
+    "account": "Other Lines",
+    "score": 0.997749,
+    "accepted": true
+   },
+   "prompt": "Statement: statement of financial position\nSection: assets / current\nLevel: leaf\nMagnitude: rank 19 of 20, 0% of block maximum, positive\nAbove: Cash (Note) [amount] | Receivables [amount]\nRow: Prepayments\nBelow: Other Receivables [amount] | Total Current Assets [amount]\nWhich face-statement line is this row?"
+  },
+  {
+   "row": 13,
+   "caption": "Other Receivables",
+   "cell": "E13",
+   "value": "229695.44",
+   "earlier": null,
+   "model": {
+    "account": "Receivables",
+    "score": 0.996856,
+    "accepted": false
+   },
+   "prompt": "Statement: statement of financial position\nSection: assets / current\nLevel: leaf\nMagnitude: rank 18 of 20, 0% of block maximum, positive\nAbove: Receivables [amount] | Prepayments [amount]\nRow: Other Receivables\nBelow: Total Current Assets [amount] | Property, Plant and Equipment [text-only]\nWhich face-statement line is this row?"
+  },
+  {
+   "row": 14,
+   "caption": "Total Current Assets",
+   "cell": "E14",
+   "value": "26417344.79",
+   "earlier": "26978625.19",
+   "model": {
+    "account": "Total Current Assets",
+    "score": 0.99971,
+    "accepted": true
+   },
+   "prompt": "Statement: statement of financial position\nSection: assets / current\nLevel: leaf\nMagnitude: rank 7 of 20, 33% of block maximum, positive\nAbove: Prepayments [amount] | Other Receivables [amount]\nRow: Total Current Assets\nBelow: Property, Plant and Equipment [text-only] | Land and Land Improvements [amount]\nWhich face-statement line is this row?"
+  },
+  {
+   "row": 16,
+   "caption": "Property, Plant and Equipment",
+   "cell": null,
+   "value": null,
+   "earlier": null,
+   "model": null,
+   "prompt": null
+  },
+  {
+   "row": 17,
+   "caption": "Land and Land Improvements",
+   "cell": "E17",
+   "value": "2513958.32",
+   "earlier": "1519981.71",
+   "model": {
+    "account": "Property, Plant and Equipment",
+    "score": 0.614545,
+    "accepted": false
+   },
+   "prompt": "Statement: statement of financial position\nSection: assets / current\nLevel: leaf\nMagnitude: rank 12 of 20, 3% of block maximum, positive\nAbove: Total Current Assets [amount] | Property, Plant and Equipment [text-only]\nRow: Land and Land Improvements\nBelow: Buildings, Net [amount] | Office Equipment, furnitures and Fixtures, Net [amount]\nWhich face-statement line is this row?"
+  },
+  {
+   "row": 18,
+   "caption": "Buildings, Net",
+   "cell": "E18",
+   "value": "43502297.96",
+   "earlier": "31503037.15",
+   "model": {
+    "account": "Property, Plant and Equipment",
+    "score": 0.977629,
+    "accepted": false
+   },
+   "prompt": "Statement: statement of financial position\nSection: assets / current\nLevel: leaf\nMagnitude: rank 5 of 20, 54% of block maximum, positive\nAbove: Property, Plant and Equipment [text-only] | Land and Land Improvements [amount]\nRow: Buildings, Net\nBelow: Office Equipment, furnitures and Fixtures, Net [amount] | Machineries & Equipment, net [amount]\nWhich face-statement line is this row?"
+  },
+  {
+   "row": 19,
+   "caption": "Office Equipment, furnitures and Fixtures, Net",
+   "cell": "E19",
+   "value": "1947879.88",
+   "earlier": "1779534.73",
+   "model": {
+    "account": "Property, Plant and Equipment",
+    "score": 0.970256,
+    "accepted": false
+   },
+   "prompt": "Statement: statement of financial position\nSection: assets / current\nLevel: leaf\nMagnitude: rank 15 of 20, 2% of block maximum, positive\nAbove: Land and Land Improvements [amount] | Buildings, Net [amount]\nRow: Office Equipment, furnitures and Fixtures, Net\nBelow: Machineries & Equipment, net [amount] | Transportation equipment, Net [amount]\nWhich face-statement line is this row?"
+  },
+  {
+   "row": 20,
+   "caption": "Machineries & Equipment, net",
+   "cell": "E20",
+   "value": "2137956.78",
+   "earlier": "2272144.74",
+   "model": {
+    "account": "Inventories",
+    "score": 0.541451,
+    "accepted": false
+   },
+   "prompt": "Statement: statement of financial position\nSection: assets / current\nLevel: leaf\nMagnitude: rank 14 of 20, 3% of block maximum, positive\nAbove: Buildings, Net [amount] | Office Equipment, furnitures and Fixtures, Net [amount]\nRow: Machineries & Equipment, net\nBelow: Transportation equipment, Net [amount] | Other Property, Plant and Equipment [amount]\nWhich face-statement line is this row?"
+  },
+  {
+   "row": 21,
+   "caption": "Transportation equipment, Net",
+   "cell": "E21",
+   "value": "2479170.02",
+   "earlier": "2001510.28",
+   "model": {
+    "account": "Property, Plant and Equipment",
+    "score": 0.807186,
+    "accepted": false
+   },
+   "prompt": "Statement: statement of financial position\nSection: assets / current\nLevel: leaf\nMagnitude: rank 13 of 20, 3% of block maximum, positive\nAbove: Office Equipment, furnitures and Fixtures, Net [amount] | Machineries & Equipment, net [amount]\nRow: Transportation equipment, Net\nBelow: Other Property, Plant and Equipment [amount] | Other public infrastructure, Net [amount]\nWhich face-statement line is this row?"
+  },
+  {
+   "row": 22,
+   "caption": "Other Property, Plant and Equipment",
+   "cell": "E22",
+   "value": "400350.00",
+   "earlier": "442740.00",
+   "model": {
+    "account": "Property, Plant and Equipment",
+    "score": 0.995727,
+    "accepted": false
+   },
+   "prompt": "Statement: statement of financial position\nSection: assets / current\nLevel: leaf\nMagnitude: rank 17 of 20, 0% of block maximum, positive\nAbove: Machineries & Equipment, net [amount] | Transportation equipment, Net [amount]\nRow: Other Property, Plant and Equipment\nBelow: Other public infrastructure, Net [amount] | Total Property, Plant and Equipment [amount]\nWhich face-statement line is this row?"
+  },
+  {
+   "row": 23,
+   "caption": "Other public infrastructure, Net",
+   "cell": "E23",
+   "value": "836544.53",
+   "earlier": "979510.75",
+   "model": {
+    "account": "Other Lines",
+    "score": 0.679035,
+    "accepted": false
+   },
+   "prompt": "Statement: statement of financial position\nSection: assets / current\nLevel: leaf\nMagnitude: rank 16 of 20, 1% of block maximum, positive\nAbove: Transportation equipment, Net [amount] | Other Property, Plant and Equipment [amount]\nRow: Other public infrastructure, Net\nBelow: Total Property, Plant and Equipment [amount] | TOTAL ASSETS [amount]\nWhich face-statement line is this row?"
+  },
+  {
+   "row": 24,
+   "caption": "Total Property, Plant and Equipment",
+   "cell": "E24",
+   "value": "53818157.49",
+   "earlier": "40498459.36",
+   "model": {
+    "account": "Property, Plant and Equipment",
+    "score": 0.999082,
+    "accepted": true
+   },
+   "prompt": "Statement: statement of financial position\nSection: assets / current\nLevel: total, 7 children\nMagnitude: rank 3 of 20, 67% of block maximum, positive\nAbove: Other Property, Plant and Equipment [amount] | Other public infrastructure, Net [amount]\nRow: Total Property, Plant and Equipment\nBelow: TOTAL ASSETS [amount] | LIABILITIES AND EQUITY [text-only]\nWhich face-statement line is this row?"
+  },
+  {
+   "row": 25,
+   "caption": "TOTAL ASSETS",
+   "cell": "E25",
+   "value": "80235502.28",
+   "earlier": "67477084.55",
+   "model": {
+    "account": "Total Assets",
+    "score": 0.999144,
+    "accepted": true
+   },
+   "prompt": "Statement: statement of financial position\nSection: assets / current\nLevel: total, 2 children\nMagnitude: rank 1 of 20, 100% of block maximum, positive, equals another row\nAbove: Other public infrastructure, Net [amount] | Total Property, Plant and Equipment [amount]\nRow: TOTAL ASSETS\nBelow: LIABILITIES AND EQUITY [text-only] | Current Liabilities [text-only]\nWhich face-statement line is this row?"
+  },
+  {
+   "row": 27,
+   "caption": "LIABILITIES AND EQUITY",
+   "cell": null,
+   "value": null,
+   "earlier": null,
+   "model": null,
+   "prompt": null
+  },
+  {
+   "row": 29,
+   "caption": "Current Liabilities",
+   "cell": null,
+   "value": null,
+   "earlier": null,
+   "model": null,
+   "prompt": null
+  },
+  {
+   "row": 30,
+   "caption": "Payables",
+   "cell": "E30",
+   "value": "8694128.52",
+   "earlier": "11557891.18",
+   "model": {
+    "account": "Other Lines",
+    "score": 0.997265,
+    "accepted": true
+   },
+   "prompt": "Statement: statement of financial position\nSection: liabilities / current\nLevel: leaf\nMagnitude: rank 10 of 20, 11% of block maximum, positive, equals another row\nAbove: LIABILITIES AND EQUITY [text-only] | Current Liabilities [text-only]\nRow: Payables\nBelow: Deferred RPT/SEF Income [amount] | Total Current Liabilities [amount]\nWhich face-statement line is this row?"
+  },
+  {
+   "row": 31,
+   "caption": "Deferred RPT/SEF Income",
+   "cell": null,
+   "value": null,
+   "earlier": "-527136.09",
+   "model": {
+    "account": "Other Lines",
+    "score": 0.999867,
+    "accepted": true
+   },
+   "prompt": "Statement: statement of financial position\nSection: liabilities / current\nLevel: leaf\nMagnitude: rank 17 of 20, 1% of block maximum, negative\nAbove: Current Liabilities [text-only] | Payables [amount]\nRow: Deferred RPT/SEF Income\nBelow: Total Current Liabilities [amount] | Long-Term Liabilities [text-only]\nWhich face-statement line is this row?"
+  },
+  {
+   "row": 32,
+   "caption": "Total Current Liabilities",
+   "cell": "E32",
+   "value": "8694128.52",
+   "earlier": "11030755.09",
+   "model": {
+    "account": "Total Current Liabilities",
+    "score": 0.999156,
+    "accepted": true
+   },
+   "prompt": "Statement: statement of financial position\nSection: liabilities / current\nLevel: leaf\nMagnitude: rank 10 of 20, 11% of block maximum, positive, equals another row\nAbove: Payables [amount] | Deferred RPT/SEF Income [amount]\nRow: Total Current Liabilities\nBelow: Long-Term Liabilities [text-only] | Loans payable [amount]\nWhich face-statement line is this row?"
+  },
+  {
+   "row": 34,
+   "caption": "Long-Term Liabilities",
+   "cell": null,
+   "value": null,
+   "earlier": null,
+   "model": null,
+   "prompt": null
+  },
+  {
+   "row": 35,
+   "caption": "Loans payable",
+   "cell": "E35",
+   "value": "19658672.83",
+   "earlier": "6500000.00",
+   "model": {
+    "account": "Other Lines",
+    "score": 0.734178,
+    "accepted": false
+   },
+   "prompt": "Statement: statement of financial position\nSection: liabilities / current\nLevel: leaf\nMagnitude: rank 9 of 20, 25% of block maximum, positive\nAbove: Total Current Liabilities [amount] | Long-Term Liabilities [text-only]\nRow: Loans payable\nBelow: Total Liabilities [amount] | Equity [text-only]\nWhich face-statement line is this row?"
+  },
+  {
+   "row": 36,
+   "caption": "Total Liabilities",
+   "cell": "E36",
+   "value": "28352801.35",
+   "earlier": "17530755.09",
+   "model": {
+    "account": "Total Liabilities",
+    "score": 0.99957,
+    "accepted": true
+   },
+   "prompt": "Statement: statement of financial position\nSection: liabilities / current\nLevel: leaf\nMagnitude: rank 6 of 20, 35% of block maximum, positive\nAbove: Long-Term Liabilities [text-only] | Loans payable [amount]\nRow: Total Liabilities\nBelow: Equity [text-only] | Government Equity [amount]\nWhich face-statement line is this row?"
+  },
+  {
+   "row": 38,
+   "caption": "Equity",
+   "cell": null,
+   "value": null,
+   "earlier": null,
+   "model": null,
+   "prompt": null
+  },
+  {
+   "row": 39,
+   "caption": "Government Equity",
+   "cell": "E39",
+   "value": "51927700.93",
+   "earlier": "49946329.46",
+   "model": {
+    "account": "Net Assets/Equity",
+    "score": 0.999415,
+    "accepted": true
+   },
+   "prompt": "Statement: statement of financial position\nSection: equity\nLevel: leaf\nMagnitude: rank 4 of 20, 65% of block maximum, positive\nAbove: Total Liabilities [amount] | Equity [text-only]\nRow: Government Equity\nBelow: TOTAL LIABILITIES & EQUITY [amount] | ( See accompanying notes to financial statements) [text-only]\nWhich face-statement line is this row?"
+  },
+  {
+   "row": 40,
+   "caption": "TOTAL LIABILITIES & EQUITY",
+   "cell": "E40",
+   "value": "80235502.28",
+   "earlier": "67477084.55",
+   "model": {
+    "account": "Other Lines",
+    "score": 0.999512,
+    "accepted": true
+   },
+   "prompt": "Statement: statement of financial position\nSection: equity\nLevel: leaf\nMagnitude: rank 1 of 20, 100% of block maximum, positive, equals another row\nAbove: Equity [text-only] | Government Equity [amount]\nRow: TOTAL LIABILITIES & EQUITY\nBelow: ( See accompanying notes to financial statements) [text-only]\nWhich face-statement line is this row?"
+  },
+  {
+   "row": 42,
+   "caption": "( See accompanying notes to financial statements)",
+   "cell": null,
+   "value": null,
+   "earlier": null,
+   "model": null,
+   "prompt": null
+  }
+ ],
+ "equations": [
+  {
+   "total": "E24",
+   "parts": [
+    "E17",
+    "E18",
+    "E19",
+    "E20",
+    "E21",
+    "E22",
+    "E23"
+   ],
+   "sum": "53818157.49",
+   "printed": "53818157.49",
+   "gap": "0.00",
+   "holds": true
+  },
+  {
+   "total": "E25",
+   "parts": [
+    "E14",
+    "E24"
+   ],
+   "sum": "80235502.28",
+   "printed": "80235502.28",
+   "gap": "0.00",
+   "holds": true
+  },
+  {
+   "total": "E14",
+   "parts": [
+    "E10",
+    "E11",
+    "E12",
+    "E13"
+   ],
+   "sum": "26417344.79",
+   "printed": "26417344.79",
+   "gap": "0.00",
+   "holds": true
+  },
+  {
+   "total": "E32",
+   "parts": [
+    "E30"
+   ],
+   "sum": "8694128.52",
+   "printed": "8694128.52",
+   "gap": "0.00",
+   "holds": true
+  },
+  {
+   "total": "E36",
+   "parts": [
+    "E32",
+    "E35"
+   ],
+   "sum": "28352801.35",
+   "printed": "28352801.35",
+   "gap": "0.00",
+   "holds": true
+  },
+  {
+   "total": "E40",
+   "parts": [
+    "E36",
+    "E39"
+   ],
+   "sum": "80280502.28",
+   "printed": "80235502.28",
+   "gap": "45000.00",
+   "holds": false
+  },
+  {
+   "total": "E25",
+   "parts": [
+    "E36",
+    "E39"
+   ],
+   "sum": "80280502.28",
+   "printed": "80235502.28",
+   "gap": "45000.00",
+   "holds": false
+  }
+ ],
+ "finding": {
+  "caption": "TOTAL LIABILITIES & EQUITY",
+  "row": 40,
+  "lines": [
+   {
+    "row": 36,
+    "caption": "Total Liabilities"
+   },
+   {
+    "row": 39,
+    "caption": "Government Equity"
+   }
+  ],
+  "columns": [
+   {
+    "label": "2014",
+    "amounts": [
+     "28352801.35",
+     "51927700.93"
+    ],
+    "sum": "80280502.28",
+    "printed": "80235502.28",
+    "gap": "45000.00",
+    "holds": false
+   },
+   {
+    "label": "2013",
+    "amounts": [
+     "17530755.09",
+     "49946329.46"
+    ],
+    "sum": "67477084.55",
+    "printed": "67477084.55",
+    "gap": "0.00",
+    "holds": true
+   }
+  ]
+ },
+ "pdf": {
+  "picture": "santa-teresita-executive-summary-2014-page-2.webp",
+  "page": 2,
+  "width": 612.0,
+  "height": 792.0,
+  "figures": [
+   {
+    "caption": "Assets",
+    "value": "80235502.28",
+    "place": {
+     "x": 21.964,
+     "y": 35.331,
+     "width": 27.118,
+     "height": 1.258
+    },
+    "row": 25,
+    "gap": "0.00"
+   },
+   {
+    "caption": "Liabilities",
+    "value": "28352801.35",
+    "place": {
+     "x": 21.964,
+     "y": 36.748,
+     "width": 27.196,
+     "height": 1.326
+    },
+    "row": 36,
+    "gap": "0.00"
+   },
+   {
+    "caption": "Govt. Equity",
+    "value": "51927700.93",
+    "place": {
+     "x": 21.964,
+     "y": 38.232,
+     "width": 27.196,
+     "height": 1.326
+    },
+    "row": 39,
+    "gap": "0.00"
+   }
+  ]
+ },
+ "compared": {
+  "year": 2014,
+  "marked": "Assets",
+  "lines": [
+   {
+    "caption": "Assets",
+    "own": "80235502.28",
+    "later": "80235502.28",
+    "gap": "0.00"
+   },
+   {
+    "caption": "Liabilities",
+    "own": "28352801.35",
+    "later": "28352801.35",
+    "gap": "0.00"
+   },
+   {
+    "caption": "Govt. Equity",
+    "own": "51927700.93",
+    "later": "51927700.93",
+    "gap": "0.00"
+   },
+   {
+    "caption": "Income",
+    "own": "62293172.98",
+    "later": "62293172.98",
+    "gap": "0.00"
+   },
+   {
+    "caption": "Expense",
+    "own": "60398499.50",
+    "later": "60398499.50",
+    "gap": "0.00"
+   }
+  ],
+  "reports": [
+   {
+    "report": 2014,
+    "picture": "santa-teresita-executive-summary-2014-financial-position.webp",
+    "page": 2,
+    "mark": {
+     "x": 30.895,
+     "y": 42.663,
+     "width": 18.448,
+     "height": 16.096
+    }
+   },
+   {
+    "report": 2015,
+    "picture": "santa-teresita-executive-summary-2015-financial-position.webp",
+    "page": 1,
+    "mark": {
+     "x": 60.509,
+     "y": 42.558,
+     "width": 17.446,
+     "height": 13.738
+    }
+   }
+  ]
+ }
+}

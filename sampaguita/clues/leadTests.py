@@ -1,5 +1,3 @@
-"""How well the clues work, saved for the page: planted errors, and one comparison with COA's reports."""
-
 import json
 
 from sampaguita.clues import plantedErrors
@@ -10,7 +8,6 @@ MARKED = ("Unusual", "Very Unusual")
 
 
 def against_coa(records):
-    """The one comparison chosen before looking: marked reports against observations a statement could show."""
     from sampaguita.reports.builders.answerKeyReport import OBSERVATIONS, TYPED, TYPES, overlap
 
     observations = [json.loads(line) for line in OBSERVATIONS.read_text(encoding="utf8").splitlines()]

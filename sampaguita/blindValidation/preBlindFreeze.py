@@ -1,5 +1,3 @@
-"""Sampaguita 2.5P pre-blind freeze: every file that can change a prediction or a score, hashed once."""
-
 import hashlib
 import json
 import platform
@@ -9,7 +7,6 @@ from pathlib import Path
 FREEZE = Path("artifacts/freezeManifest.json")
 DIGEST = FREEZE.with_suffix(".sha256")
 WEIGHTS = Path("artifacts/qwen3-0.6b")
-# Digest of the last freeze, deleted 2026-12-31; the next freeze names it.
 DELETED_FREEZE = "ceef8131ace7db5010d85b8b4bed6144781b925d8351b16e8dc55be979857f80"
 FILES = (
     "run.py",
@@ -23,7 +20,6 @@ FILES = (
     "private-records/blind-audit-instructions.md",
     "private-records/remediation-blind-protocol.md",
     "sampaguita/discovery/unknownCaptions.py",
-    "sampaguita/reports/builders/studyPages.py",
     f"{WEIGHTS}/source.json",
 )
 TREES = (

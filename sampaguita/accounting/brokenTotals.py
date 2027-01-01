@@ -1,10 +1,3 @@
-"""Totals that do not add up: which equation fails, by how much, and which printed figures could explain it.
-
-A grouping of lines under a total is trusted only when the sheet itself proves it: by the total's own formula, or
-because the same lines add up to the centavo in the other year's column. Nothing is corrected and no figure is
-named as the error; every figure that would settle all the failed equations is listed.
-"""
-
 import json
 import re
 from collections import defaultdict
@@ -34,7 +27,6 @@ RECORDS = RESULTS / "brokenTotals" / "records.json"
 
 
 def figure(block, row, year):
-    """The single printed amount of a row for a year: None when blank, False when unreadable or doubled."""
     amount = row["amounts"].get(year)
     if not amount:
         return None
@@ -54,7 +46,6 @@ def figure(block, row, year):
 
 
 def equation(name, total, parts, evidence):
-    """total minus the parts; the gap is judged on exact and on displayed amounts, and the smaller one counts."""
     gap = min(
         display(total["exact"]) - display(sum(part["exact"] for part in parts)),
         total["value"] - sum(part["value"] for part in parts),
@@ -64,14 +55,11 @@ def equation(name, total, parts, evidence):
 
 
 def shown_as_deduction(block, item):
-    """Income statements may print the total of deducted lines as a negative; the amount itself still adds up."""
     lines = sum(part["value"] for part in item["parts"])
     return block["role"] == "performance" and abs(item["total"]["value"] + lines) <= TOLERANCE
 
 
 def shown_as_result(row, item):
-    """A line without "total" may be a result that adds some lines, deducts some and only shows others.
-    It is broken only when no such reading gives the printed amount."""
     if TOTAL_CAPTION.fullmatch(row["norm"] or ""):
         return False
     reachable = {Decimal(0)}
@@ -84,13 +72,11 @@ def shown_as_result(row, item):
 
 
 def typed_beside(block, rows, year, item):
-    """A blank line whose amount stands one column off explains the gap to the centavo. Any other amount there does not."""
     amounts = [Decimal(amount) for row in rows if figure(block, row, year) is None for amount in row["beside"]]
     return any(abs(amount - item["gap"]) <= TOLERANCE for amount in [*amounts, sum(amounts)] if amount)
 
 
 def _figures(block, rows, year):
-    """Printed figures of the rows, or None when any of them cannot be read."""
     found = [figure(block, row, year) for row in rows]
     if any(reading is False for reading in found):
         return None
@@ -113,7 +99,6 @@ def formula_groups(block, year):
 
 
 def _adds_up(total, parts):
-    """A total of zero, or a line beside its own negative, adds up by chance and proves no grouping."""
     amounts = [part["value"] for part in parts if part["value"]]
     if not total or not total["value"] or len(amounts) < 2 or any(-amount in amounts for amount in amounts):
         return False
@@ -125,8 +110,6 @@ def _same_heading(row, other):
 
 
 def _zero_lines(block, rows, start, member, proved, firstLine):
-    """Lines just above a proven group that are zero in the proving years, so may belong to it unseen.
-    An opening balance stands above the first heading and has none of its own."""
     found, cursor = [], start - 1
     while cursor >= 0 and cursor not in firstLine and (_same_heading(rows[cursor], member) or not rows[cursor]["section"]):
         readings = [figure(block, rows[cursor], year) for year in proved]
@@ -147,8 +130,6 @@ def _years_holding(block, row, members, years):
 
 
 def printed_groups(block):
-    """Lines under each total that add up to the centavo in a year; only a "total" caption may repeat one line.
-    A line zero in the proving year is placed as suits most years: an alarm means no grouping works."""
     years = [year for year, axis in block["axes"].items() if axis["columns"]]
     rows = [row for row in block["rows"] if any(amount["cells"] for amount in row["amounts"].values())]
     firstLine, groups = {}, []
@@ -183,7 +164,6 @@ def printed_groups(block):
 
 
 def statement_equations(block, year):
-    """A = L + E and the current plus non-current totals, only when each account has exactly one candidate row."""
     options = defaultdict(list)
     wanted = {"assets", "liabilities", "equity"} | {child for pair in PARENTS.values() for child in pair}
     for row in block["rows"]:
@@ -207,7 +187,6 @@ def statement_equations(block, year):
 
 
 def equations(block, year):
-    """Every equation the sheet supports for one year, one per total cell and set of lines."""
     found = [item for _, item in formula_groups(block, year)]
     for row, members, proved in printed_groups(block):
         total, parts = figure(block, row, year), _figures(block, members, year)
@@ -233,7 +212,6 @@ def _coefficient(item, cell):
 
 
 def _changes(cells, items):
-    """The one change per cell that makes every equation hold, or None when there is none or more than one."""
     rows = [[Fraction(_coefficient(item, cell)) for cell in cells] + [-Fraction(0 if item["holds"] else item["gap"])] for item in items]
     pivots = 0
     for column in range(len(cells)):
@@ -254,7 +232,6 @@ def _changes(cells, items):
 
 
 def hint(value, corrected):
-    """An exact description of the change, or an empty string."""
     if corrected == -value:
         return "opposite sign"
     before, after = (f"{abs(amount):.2f}".replace(".", "") for amount in (value, corrected))
@@ -269,7 +246,6 @@ def hint(value, corrected):
 
 
 def candidates(items):
-    """The fewest printed figures whose change would settle every failed equation without breaking one that holds."""
     figures = {}
     for item in items:
         if not item["holds"]:
@@ -293,7 +269,6 @@ def candidates(items):
 
 
 def line_hint(item):
-    """Whether the gap equals exactly one line: left out of the total, or counted twice in it."""
     same = [part for part in item["parts"] if part["value"] and abs(abs(part["value"]) - abs(item["gap"])) <= Decimal("0.005")]
     if len(same) != 1:
         return None
@@ -301,7 +276,6 @@ def line_hint(item):
 
 
 def _linked(items):
-    """Failed equations that share a figure belong to one finding."""
     groups = []
     for item in items:
         cells = {item["total"]["cell"], *(part["cell"] for part in item["parts"])}
@@ -314,7 +288,6 @@ def _linked(items):
 
 
 def broken_totals(blocks):
-    """One record per group of linked failed equations, for each readable statement and year."""
     found = []
     for block in blocks:
         if block.get("status") != "ok" or block["role"] not in CHECKED:
@@ -341,7 +314,6 @@ def broken_totals(blocks):
 
 
 def raw_values(sheets):
-    """Cell values by sheet and address, with numbers as the workbook stores them."""
     return {
         sheet["sheet"]: {
             cell["address"]: float(cell["value"]) if cell["type"] == "n" and cell.get("value") not in (None, "") else cell.get("value")
@@ -353,7 +325,6 @@ def raw_values(sheets):
 
 
 def accepted_amounts(workbook, sheets, blocks, reportYear):
-    """Accepted figures by account and year, read by the rules alone."""
     raw = raw_values(sheets)
     base = workbookPipeline.baseline(workbook, sheets, raw, reportYear)
     decided = workbookPipeline.extract(workbook, blocks, base, raw, ("alias", "pattern"), EXPANDED, (), reportYear)
@@ -365,7 +336,6 @@ def accepted_amounts(workbook, sheets, blocks, reportYear):
 
 
 def review():
-    """Check every development workbook and record what does not add up, with the cell behind each figure."""
     books = [("Cagayan", workbook, sheets) for workbook, sheets in cagayan_books()]
     books += [("Region I", workbook, sheets) for workbook, sheets, _ in development_books().values()]
     broken, exchanged, reports, checked = [], [], {}, 0

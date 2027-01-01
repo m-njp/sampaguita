@@ -1,5 +1,3 @@
-"""Bringing in COA files and model weights by hash, and refusing to share private files."""
-
 import hashlib
 import io
 import zipfile

@@ -1,10 +1,3 @@
-"""Every printed figure of a worksheet, with what its row and column say about it.
-
-One reader for all sheets: statements, budget comparisons, obligation reports, trial balances and schedules. A column
-means what the headings above it say, and new headings further down replace old ones. Nothing is guessed about an amount:
-a figure whose year or fund is not printed says so.
-"""
-
 import re
 from collections import Counter
 
@@ -80,7 +73,6 @@ BARE_TOTALS = ("total", "totals", "sub total", "subtotal", "grand total")
 
 
 def plain(text):
-    """A row label without numbering, note references and typing differences that carry no meaning."""
     words = NOTE.sub(" ", norm((text or "").replace("&", " and ")))
     words = ENUMERATOR.sub("", re.sub(r"\s+", " ", words).strip())
     return re.sub(r"^(?:less|add|php|p) (?=[a-zñ]{3})", "", words).strip()
@@ -103,7 +95,6 @@ def is_text(cell):
 
 
 def printed_year(cell):
-    """The year a heading cell prints, or None. An amount never counts as a year."""
     value = str(cell.get("value") or "").strip()
     if cell["type"] == "n":
         return int(float(value)) if re.fullmatch(r"20[0-3]\d(?:\.0+)?", value) else None
@@ -114,7 +105,6 @@ def printed_year(cell):
 
 
 def code_columns(sheet):
-    """Columns of typed numbers that are nearly all account codes. A round amount can look like a code; a whole column cannot."""
     counts = {}
     for row in sheet["rows"]:
         for cell in row["cells"]:
@@ -141,7 +131,6 @@ def title_of(sheet):
 
 
 def fund_of(sheet, title, tab):
-    """The one fund a sheet covers, or "all". A title that ends in a fund means that fund, even when it says consolidated."""
     named = {
         first_match(FUND_TITLES, text)
         for row in sheet["rows"][:TITLE_ROWS]
@@ -156,7 +145,6 @@ def fund_of(sheet, title, tab):
 
 
 def title_year(sheet, reportYear):
-    """The latest year printed in the title rows, when it is not later than the report; otherwise nothing."""
     years = [
         int(year)
         for row in sheet["rows"][:TITLE_ROWS]
@@ -177,8 +165,6 @@ def spans(sheet):
 
 
 class Columns:
-    """What each column holds, from the latest headings above it."""
-
     def __init__(self, sheet, reportYear):
         self.spans = spans(sheet)
         self.labels = min(
@@ -190,7 +176,6 @@ class Columns:
         self.by_fund = False
 
     def heading(self, row):
-        """Remember the headings of a row. A row that names the General Fund and another one prints funds side by side."""
         named = {fund_named(norm(str(cell.get("value") or ""))) for cell in row["cells"] if is_text(cell)} & set(ONE_FUND)
         self.by_fund = self.by_fund or ("gf" in named and len(named) >= 2)
         for cell in row["cells"]:
@@ -202,8 +187,6 @@ class Columns:
                 self.group.setdefault(column, []).append((text, year))
 
     def settle(self):
-        """Apply headings read since the last figures; unmentioned columns keep their meaning. "General" alone is
-        the General Fund; "Total" means the whole town only beside columns of two or more funds."""
         totals = []
         for column, entries in self.group.items():
             texts = [text for text, _ in entries]
@@ -224,7 +207,6 @@ class Columns:
 
 
 def read_sheet(sheet, reportYear):
-    """(description of the sheet, its figures). Hidden rows are left out; a hidden sheet is read and marked."""
     title, tab = title_of(sheet), norm(sheet.get("sheet", ""))
     statement = first_match(STATEMENTS, f"{title} {tab}") or "schedule"
     fund = fund_of(sheet, title, tab)
@@ -290,7 +272,6 @@ def column(figure):
 
 
 def drop_dates(figures):
-    """Excel stores a date as a count of days. A column of nothing but whole day counts holds dates, not money."""
     columns = {}
     for figure in figures:
         columns.setdefault(column(figure), []).append(float(figure["amount"]))
@@ -301,7 +282,6 @@ def drop_dates(figures):
 
 
 def drop_notes(figures):
-    """The first number column holds note numbers, not money, when nearly all of them are small and whole."""
     if not figures:
         return figures
     first = min(map(column, figures))
@@ -312,8 +292,6 @@ def drop_notes(figures):
 
 
 def mark_workings(figures, about):
-    """Mark columns aside: another fund on a one-fund page, statement debits, or a second copy. A same-meaning
-    column is a copy only if it mostly fills the same rows; else it holds parts or totals of the table."""
     if about["statement"] not in PAGES:
         return [figure | dict(aside=False) for figure in figures]
     rows, printed = {}, {}
@@ -337,8 +315,6 @@ def mark_workings(figures, about):
 
 
 def mark_old_years(figures, about, reportYear):
-    """Set aside a fund with two or more columns, none headed with the report year: headings left from last year
-    cannot be trusted, and guessing this year's column would invent a difference."""
     if about["statement"] not in PAGES:
         return figures
     columns, years = {}, {}
@@ -353,9 +329,6 @@ def mark_old_years(figures, about, reportYear):
 
 
 def name_repeats(figures):
-    """A label repeated in one column is told apart by its heading, or marked as repeated.
-    A bare "Total" is always marked."""
-
     def place(figure, line):
         return figure["aside"], figure["measure"], figure["fund"], figure["year"], line
 

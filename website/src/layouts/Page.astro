@@ -1,0 +1,58 @@
+---
+import "@/styles/base.css";
+import Logo from "@/assets/sampaguita.svg";
+import Footer from "@/components/frame/Footer.astro";
+import Header from "@/components/frame/Header.astro";
+import { home, site } from "@/words/site";
+
+interface Props {
+  title: string;
+  description: string;
+  bare?: boolean;
+}
+
+const { title, description, bare = false } = Astro.props;
+const address = new URL(Astro.url.pathname, Astro.site);
+const picture = new URL(`${home}${site.picture.file}`, Astro.site);
+const policy = [
+  "default-src 'none'",
+  "script-src 'self'",
+  "style-src 'self'",
+  "img-src 'self' data:",
+  "font-src 'self'",
+  "connect-src 'self'",
+  "base-uri 'none'",
+  "form-action 'none'",
+].join("; ");
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    {import.meta.env.PROD && <meta http-equiv="Content-Security-Policy" content={policy} />}
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <script is:inline src={`${home}light.js`}></script>
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {bare ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={address} />}
+    <link rel="icon" type="image/svg+xml" href={Logo.src} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={address} />
+    <meta property="og:image" content={picture} />
+    <meta property="og:image:width" content={site.picture.width} />
+    <meta property="og:image:height" content={site.picture.height} />
+    <meta property="og:image:alt" content={site.picture.alt} />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <a href="#content" class="sr-only z-30 bg-surface p-3 focus:not-sr-only focus:fixed">Skip to Content</a>
+    {!bare && <Header />}
+    <main id="content" class:list={{ "bg-sunken": !bare && Astro.url.pathname !== home }}><slot /></main>
+    {!bare && <Footer />}
+  </body>
+</html>

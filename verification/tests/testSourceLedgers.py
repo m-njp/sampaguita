@@ -1,5 +1,3 @@
-"""Recheck the published source ledger counts, evidence files and dependency boundary."""
-
 import json
 import subprocess
 import sys

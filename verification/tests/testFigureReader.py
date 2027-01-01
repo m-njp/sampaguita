@@ -1,5 +1,3 @@
-"""Every printed figure keeps its line, year, fund and meaning."""
-
 from sampaguita.facts.figureReader import plain, read_sheet
 from sampaguita.facts.figureStore import really_scaled
 

@@ -1,5 +1,3 @@
-"""Compare fund statements with audit passages. A balance alone cannot prove receipt."""
-
 import json
 import re
 from collections import Counter, defaultdict

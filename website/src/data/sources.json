@@ -1,0 +1,21 @@
+{
+ "artifacts/model/decisions_v25p.json": "73c8468a0e3c48e026fe2858dad716f7bca6a8115d098d31c82293fae61682fb",
+ "artifacts/qwen3-0.6b/config.json": "660db3b73d788119c04535e48cf9be5f55bc3100841a718637ae695b442f27dd",
+ "data/towns/finances/documents.csv": "5e3554d81b91637d5e78697847ac6352ab29d6a76a8e1b180fbd7e6de6c4f9b6",
+ "reference/cagayanZipCodes.csv": "0c95479d5245e84be1c63b266f893ba818d21a71858765bd5dd6be4eb102bff3",
+ "results/brokenTotals/records.json": "97b85895570c6102861b718c9a118d428ee82a77a7d6fdff6af18764bdd22f7a",
+ "results/dashboard/development/training_multitaskRecipe.json": "db4675582131639cbe01e481390ee8d7adff129075ce1bd80a7a633b0fb78180",
+ "results/publishedSummaries/summary_position.csv": "e1284565911112e94bd386ad2841e1edaed398ba958bc2c9d6aa9f705cc7d8d0",
+ "results/statementReader/gates.json": "13f9e4fccd9360e88840ba2b1b4b0e6be4cd480df3d2dd4cb6ca429243516783",
+ "results/stressTests/layoutStress.json": "92193ee155194bf8bdcfdfcc7c82edbb863443abdd9b87b8c2e14072c1193866",
+ "sampaguita/accounting/brokenTotals.py": "66b3d71bfbd3e538572cd09426cc9f659cd1edfa6791c45121bfc17b031d6769",
+ "sampaguita/accounting/yearContinuity.py": "1a30e6d8bf2926a52fc769dbbbbdd03fd2b7de076ced60b70f497cf0ba37893c",
+ "sampaguita/model/rowPrompts.py": "e426fbc773f20571be31846d72bc00fdedc180ac67c59ffa99a1d4b4ccf8e3b9",
+ "sampaguita/website/accountNames.py": "eb2579549cc354ef0651b6110e3234905297913c6138edb43ee28397f8922248",
+ "sampaguita/website/freshness.py": "71ebf24db9f49f1954784a95909a09a3cffc349222f2db38b3db5ed8bf5d223e",
+ "sampaguita/website/pdfPage.py": "05b1b64cfdc306ad57cd392491da243cd63ee349e9809ddf4a9059e0d5b88e34",
+ "sampaguita/website/replayCases.py": "daf4735e02a3ce74af76d26a300a6f050b90bb71bea6b50e5233c777ad08fcfc",
+ "sampaguita/website/siteData.py": "149cc14bdc9b039697630f65026023d259a1faa03573c202790507db6922ff55",
+ "sampaguita/website/statementCase.py": "d1c98103f2e3d6831d4e644aff1033e84d5257e44ec14d13eff1ff33a6c5fce9",
+ "sampaguita/website/townFigures.py": "445f99586c383d6cd3bfae91179f5971f155895f24733439650559cc194b140b"
+}

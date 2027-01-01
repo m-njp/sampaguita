@@ -1,5 +1,3 @@
-"""Ensure source identities disappear without changing accounting language."""
-
 import pytest
 
 from sampaguita.core.entityScrub import scrub

@@ -1,10 +1,3 @@
-"""When the statement reader may be believed.
-
-Three conditions, all fitted on towns and phrases the reader never saw. The conformal set holds one account only. The
-page is not unusual for the reader (energy). And the reader is surer than a bar set per phrase, not per row: a caption
-printed in 300 workbooks counts once, because a new statement brings new captions, not more copies of old ones.
-"""
-
 from collections import defaultdict
 from pathlib import Path
 
@@ -21,7 +14,6 @@ VOTES = 3
 
 
 def calibration_rows(folds=range(SPLITS), root=ROOT):
-    """Held-out lines as printed and in held-out wording, with their scores."""
     lines = {line["id"]: (page, line) for page in read_pages() for line in page["lines"] if line["amount"]}
     rows, logits = [], []
     for fold in folds:
@@ -48,7 +40,6 @@ def calibration_rows(folds=range(SPLITS), root=ROOT):
 
 
 def phrase_bar(rows, probs, risk=PHRASE_RISK, confidence=0.9):
-    """The lowest bar at which the share of phrases ever accepted wrongly stays under the risk, with the given confidence."""
     best = defaultdict(lambda: [0.0, 0.0])
     for row, values in zip(rows, probs, strict=True):
         top = LABELS[int(values.argmax())]
@@ -66,8 +57,6 @@ def phrase_bar(rows, probs, risk=PHRASE_RISK, confidence=0.9):
 
 
 class Trust:
-    """Everything fitted once on the calibration rows."""
-
     def fit(self, rows, logits):
         mask = mondrianConformal.allowed_mask(rows)
         folds = sorted({row["fold"] for row in rows})
@@ -84,7 +73,6 @@ class Trust:
         return self
 
     def decide(self, rows, logits, folds=None):
-        """logits is one array per row, or one stack per fold for lines no fold has seen."""
         mask = mondrianConformal.allowed_mask(rows)
         stacked = logits.ndim == 3
         layers = logits if stacked else logits[None]
@@ -101,14 +89,12 @@ class Trust:
 
 
 def accepted(decision):
-    """The account the reader may fill, or None. Saying none of these is always allowed."""
     if decision["ood"] or decision["cls"] is None:
         return None
     return decision["cls"] if decision["cls"] == NONE or decision["sure"] else None
 
 
 def learned(rows, trust, root=ROOT):
-    """Decisions for the training panel's own rows, each by the fold that never saw its town, and the accounts safe to fill."""
     scores = {}
     for fold in range(SPLITS):
         arrays = np.load(root / f"oof{fold}.npz")

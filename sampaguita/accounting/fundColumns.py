@@ -1,5 +1,3 @@
-"""Read visible, current-year statement amounts without substituting a comparative or a blank."""
-
 import re
 from collections import defaultdict
 from decimal import Decimal, InvalidOperation

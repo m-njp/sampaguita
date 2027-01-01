@@ -7,7 +7,7 @@
 | Variables, parameters | camelCase, fully descriptive | `currentDate`, `workbookPath`, `foldMatrix` |
 | Loop variables | descriptive, like any variable | `for workbookPath in workbookPaths` |
 | Coordinates | `x`, `y` only for real coordinates | `rect(x, y, width, height)` |
-| Functions, methods | snake_case, named for what they do | `build_all`, `build_findings_page` |
+| Functions, methods | snake_case, named for what they do | `build_all`, `report_page` |
 | Classes | PascalCase | `ConformalPredictor` |
 | Module constants | UPPER_SNAKE | `RESULTS`, `FREEZE` |
 | Python files, packages | camelCase | `qwenClassifier.py`, `blindValidation/` |
@@ -41,13 +41,12 @@ Recorded paths resolve through `pathMap.json` with `sampaguita.core.movedPaths.c
   and run as bare scripts.
 - Classes are `@dataclass`es or functions; `nn.Module` subclasses keep `__init__` because PyTorch requires it.
 - Page layout and static prose are hand-written HTML in `sampaguita/reports/pages/`; Python computes the
-  data and fills the slots (`$name` in older templates, `{{name}}` where the page contains `$`).
+  data and fills the slots (`$name`).
 
 ## Comments
 
-- A comment or docstring states something the code cannot show: an accounting or statistical rule, what a return value means,
-  a hazard in the data. At most two lines for a function or class.
-- It never narrates the code, repeats the name, defends a design or keeps old code. Rewrite the code instead.
+- Code holds no comments and no docstrings. Clear names and short functions say what it does.
+- Two things stay: directives for a tool, such as `# noqa`, and the text a command prints with `--help`.
 
 ## Tooling
 

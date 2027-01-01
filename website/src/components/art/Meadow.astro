@@ -1,0 +1,85 @@
+---
+interface Props {
+  clouds?: boolean;
+}
+
+const { clouds = false } = Astro.props;
+---
+
+<div class="meadow" aria-hidden="true">
+  <slot name="sky" />
+  {clouds && ["first", "second"].map((place) => <div class:list={["cloud", place]} />)}
+  <div class="hills"></div>
+  <slot />
+</div>
+
+<style>
+  .meadow {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .hills,
+  .cloud {
+    position: absolute;
+    background-size: 100% 100%;
+    image-rendering: pixelated;
+  }
+
+  .hills {
+    --scene: calc(860 * var(--dot));
+    bottom: 0;
+    left: clamp(100% - var(--scene), 50% - var(--scene-center) * var(--dot), 0px);
+    width: var(--scene);
+    height: calc(150 * var(--dot));
+    background-image: var(--art-hills);
+  }
+
+  .cloud {
+    width: calc(136 * var(--dot));
+    height: calc(44 * var(--dot));
+    background-image: var(--art-cloud);
+    animation: drift var(--time-cloud) ease-in-out infinite alternate;
+  }
+
+  .first {
+    top: 34%;
+    left: 4%;
+  }
+
+  .second {
+    top: 38%;
+    right: 12%;
+    animation-duration: calc(var(--time-cloud) * 0.8);
+    animation-direction: alternate-reverse;
+  }
+
+  @keyframes drift {
+    from {
+      translate: -16px 0;
+    }
+    to {
+      translate: 56px 0;
+    }
+  }
+
+  @media (width < 80rem) {
+    .second {
+      top: 46%;
+      right: 16%;
+    }
+  }
+
+  @media (width < 48rem) {
+    .first {
+      display: none;
+    }
+
+    .second {
+      top: 50%;
+      right: -16%;
+    }
+  }
+</style>

@@ -1,0 +1,44 @@
+---
+interface Props {
+  small?: boolean;
+  class?: string;
+}
+
+const { small = false, class: place } = Astro.props;
+---
+
+<div class:list={["plant", { small }, place]} aria-hidden="true" data-plant></div>
+
+<style>
+  .plant {
+    --size: 150;
+    position: absolute;
+    width: calc(var(--size) * var(--dot));
+    height: calc(var(--size) * var(--dot));
+    background: var(--art-flower) 100% 0 / 2400% 100% no-repeat;
+    image-rendering: pixelated;
+    pointer-events: auto;
+    cursor: pointer;
+  }
+
+  .small {
+    --size: 86;
+    background-image: var(--art-sprout);
+  }
+
+  :global([data-moving]) .plant {
+    background-position: 0 0;
+  }
+
+  :global([data-moving]) .growing {
+    animation: grow var(--time-grow) steps(23) var(--later, 0ms) both;
+  }
+
+  @keyframes grow {
+    to {
+      background-position: 100% 0;
+    }
+  }
+</style>
+
+<script src="../../scripts/grow.ts"></script>

@@ -1,0 +1,43 @@
+---
+import LowSun from "@/components/art/LowSun.astro";
+import Meadow from "@/components/art/Meadow.astro";
+import Plant from "@/components/art/Plant.astro";
+---
+
+<div class="picture" data-palette="sunset">
+  <Meadow>
+    <LowSun slot="sky" />
+    <Plant class="bloom" />
+  </Meadow>
+</div>
+
+<style>
+  .picture {
+    --dot: 1px;
+    --color-page: var(--band-1);
+    --sun-height: 92;
+    --sun-left: calc(58% - 40 * var(--dot));
+    position: relative;
+    flex: none;
+    height: 8rem;
+    background: var(--sky);
+  }
+
+  .picture :global(.bloom) {
+    --later: 1200ms;
+    bottom: calc(-22 * var(--dot));
+    left: -1rem;
+  }
+
+  @media (width >= 48rem) {
+    .picture {
+      --dot: 3px;
+      width: 38%;
+      height: auto;
+    }
+
+    .picture :global(.bloom) {
+      left: -3rem;
+    }
+  }
+</style>

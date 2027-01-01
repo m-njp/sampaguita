@@ -1,5 +1,3 @@
-"""Check all decoded sources before comparing workbooks and PDFs."""
-
 from pathlib import Path
 
 from sampaguita.core.shared import ARCHIVE, CACHE, read, sha

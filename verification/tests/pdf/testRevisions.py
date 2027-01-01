@@ -1,5 +1,3 @@
-"""Cross-period controls and archive regression tests for the PDF-only lab."""
-
 from collections import Counter
 from decimal import Decimal
 from zipfile import ZipFile

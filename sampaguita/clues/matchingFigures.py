@@ -1,10 +1,3 @@
-"""Figures that should be the same wherever a report prints them, learned from the other towns.
-
-No list says which lines must agree. Two lines on different statements belong together when nearly every report that
-prints both prints the same amount. A report that breaks such a habit gets a clue, and the habit is always measured
-without the town in question.
-"""
-
 from collections import Counter, defaultdict
 
 from sampaguita.facts.figureStore import NOT_STATED
@@ -18,13 +11,11 @@ MOST_LINES_PER_AMOUNT = 12
 
 
 def slot(figure):
-    """What a figure is, independent of the town: statement, line, fund, meaning and this year or the one before."""
     age = figure["report_year"] - figure["year"] if figure["year"] else None
     return figure["statement"], figure["name"], figure["fund"], figure["measure"], age
 
 
 def reports(figures):
-    """(province, town, report year) to every slot, with the amounts printed for it and where."""
     out = defaultdict(lambda: defaultdict(list))
     for figure in figures:
         if figure["hidden"] or figure["repeated"] or figure["aside"] or figure["fund"] == NOT_STATED:
@@ -38,18 +29,15 @@ def reports(figures):
 
 
 def settled(printed):
-    """The amount of a slot when every sheet that prints it agrees; otherwise None."""
     amounts = [figure["amount"] for figure in printed]
     return amounts[0] if max(amounts) - min(amounts) <= CLOSE else None
 
 
 def comparable(first, second):
-    """Pairs across statements, or across funds of one statement never: a fund is not the whole town."""
     return first[0] != second[0] and first[2] == second[2]
 
 
 def habits(byReport):
-    """Pairs of slots that agree in nearly every report: pair to its agreeing and all reports, by town."""
     together = Counter()
     for slots in byReport.values():
         byAmount = defaultdict(list)
@@ -87,7 +75,6 @@ def strong(towns, without=None):
 
 
 def broken(slots, known, town):
-    """Habits this report breaks, each with the share of other reports that keep it."""
     out = []
     for (first, second), towns in known.items():
         if first not in slots or second not in slots or not strong(towns, town):
@@ -110,8 +97,6 @@ SIDE_BY_SIDE = 0.02
 
 
 def bridges(byReport, known):
-    """Labels of one statement that different towns use for the line a matching figure (e.g. cash flow) agrees
-    with. Labels printed side by side on one sheet are never joined."""
     present, matched = defaultdict(Counter), defaultdict(set)
     beside, reportsOf = Counter(), Counter()
     for (province, town, _), slots in byReport.items():

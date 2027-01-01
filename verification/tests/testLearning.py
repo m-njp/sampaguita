@@ -1,5 +1,3 @@
-"""Learning from wording, COA's observations and the owner: nothing leaks between folds, and answers land where they should."""
-
 import json
 import random
 from collections import Counter
@@ -14,7 +12,7 @@ from sampaguita.model.observationTypes import OBSERVATIONS, closeness, learn
 from sampaguita.model.statementWording import SPLITS, Wording, misplaced, norm, reworded, with_feedback
 from sampaguita.pdfReview.auditObservations import observations
 from sampaguita.reports.builders.answerKeyReport import independent, overlap, same_amounts
-from sampaguita.reports.builders.questionPage import render, with_questions
+from sampaguita.reports.builders.questionPage import render
 
 PAGE = dict(
     id="page",
@@ -109,7 +107,7 @@ def test_answers_join_their_question_and_strangers_are_refused(tmp_path, monkeyp
 
 def test_the_page_never_shows_the_guess():
     question = dict(id="x", kind="problem", title="What?", place="Buguey, 2019", quote="A </script> trap – kept", choices=["a"], all=[dict(key="a", name="A", hint="")])
-    page = with_questions(render([question]), [question])
+    page = render([question])
     assert "guess" not in page and "A </script> trap" not in page and "trap – kept" in page
 
 

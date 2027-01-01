@@ -1,10 +1,3 @@
-"""Sheets without a statement title: what they are, when their own totals prove it.
-
-A sheet is a financial position when its assets equal its liabilities and equity, and a financial performance when its
-revenue less its expenses is a printed result. Lines alone prove nothing. When two sheets fit, they may cover different
-funds, so neither is used.
-"""
-
 import re
 from collections import defaultdict
 
@@ -22,7 +15,6 @@ LINES = dict(
 
 
 def amounts(block, year):
-    """(printed line, amount) of every row with one readable amount for the year."""
     for row in block["rows"]:
         cells = row["amounts"].get(year, {}).get("cells", [])
         if len(cells) == 1 and (value := number(cells[0])) is not None:
@@ -30,7 +22,6 @@ def amounts(block, year):
 
 
 def proved_role(block, year):
-    """position, performance or None, from one column of amounts."""
     printed = list(amounts(block, year))
     found = defaultdict(set)
     for line, amount in printed:
@@ -52,7 +43,6 @@ def proved_role(block, year):
 
 
 def settle(blocks):
-    """Give sheets without a title the role their totals prove. Returns the names of those sheets by role."""
     titled = {block["role"] for block in blocks if block.get("status") == "ok"}
     fitting = defaultdict(list)
     for block in blocks:

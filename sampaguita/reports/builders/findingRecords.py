@@ -1,5 +1,3 @@
-"""Prepare display records for the offline discrepancy browser."""
-
 from collections import defaultdict
 from decimal import Decimal
 from pathlib import Path

@@ -1,5 +1,3 @@
-"""Orient physical columns only with explicit, reproducible evidence."""
-
 from collections import Counter, defaultdict
 from decimal import Decimal
 

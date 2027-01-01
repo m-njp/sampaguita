@@ -1,5 +1,3 @@
-"""Two models together: a line is only likely when both agree and the less sure one is sure enough."""
-
 import numpy as np
 
 from sampaguita.model.classNames import LABELS, NONE

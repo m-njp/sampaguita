@@ -1,5 +1,3 @@
-"""The statement reader is believed only when it earned it, and may replace the deployed model only when every gate holds."""
-
 import json
 
 import numpy as np
@@ -25,7 +23,6 @@ def sure_of(label, chance):
 
 
 def test_the_bar_counts_phrases_and_not_rows():
-    """A caption repeated 5,000 times is one piece of evidence, so it cannot buy trust for new wording."""
     repeated = [dict(phrase="cash", label="cash")] * 5000
     assert phrase_bar(repeated, np.array([sure_of("cash", 0.999)] * 5000)) == 1.0
     many = [dict(phrase=f"phrase {number}", label="cash") for number in range(400)]

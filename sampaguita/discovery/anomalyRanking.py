@@ -1,5 +1,3 @@
-"""Rank town-years by how unusual their account ratios are. A reading order, never a finding."""
-
 from itertools import combinations
 
 import numpy as np

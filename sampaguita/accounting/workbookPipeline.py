@@ -1,5 +1,3 @@
-"""Per-workbook orchestration of Sampaguita 2.5P, shared by the development and the blind runs."""
-
 from collections import defaultdict
 from decimal import Decimal
 

@@ -1,9 +1,3 @@
-"""Property that grew by more than the year's purchases explain.
-
-closing = opening + purchases - non-cash expenses + everything else. The usual size of everything else comes from the
-other towns.
-"""
-
 from collections import defaultdict
 
 import numpy as np
@@ -20,14 +14,11 @@ FEWEST_CHANGES = 60
 
 
 def added_up(lines):
-    """The sum of the lines. A line equal to all the others together is their subtotal and counts once."""
     amounts = [abs(line["amount"]) for line in lines]
     return max(amounts) if len(amounts) > 1 and abs(2 * max(amounts) - sum(amounts)) <= CLOSE else sum(amounts)
 
 
 def purchases(slots):
-    """The purchase lines of property on one cash flow page; empty when a line is printed with two amounts,
-    or when two pages add up differently."""
     pages = defaultdict(lambda: defaultdict(list))
     for place, printed in slots.items():
         if place[0] == "cash" and place[2:] == ("all", "amount", 0) and place[1].startswith(("purchase", "acquisition")) and PROPERTY in place[1]:
@@ -41,7 +32,6 @@ def purchases(slots):
 
 
 def unexplained(byReport, report):
-    """(share of the opening balance, amount, printed figures) that purchases do not explain, or None."""
     slots = byReport[report]
     closing, bought, lost = slots.get((*HELD, 0)), purchases(slots), slots.get(WRITTEN_OFF)
     if not closing or not bought or not lost or settled(closing) is None or settled(lost) is None:
@@ -61,7 +51,6 @@ def shares(byReport):
 
 
 def property_not_explained(contents, usual, report):
-    """usual is shares() of the untouched reports; the town that is judged is left out of it."""
     found = unexplained(contents.reports, report)
     others = np.array([share for other, share in usual.items() if other[:2] != report[:2]])
     if not found or len(others) < FEWEST_CHANGES:

@@ -1,5 +1,3 @@
-"""Each clue appears where it was planted, and nowhere else."""
-
 import random
 
 from sampaguita.clues import contradictions, expectedAmounts, leads, propertyFlow
@@ -44,7 +42,6 @@ def figure(town, reportYear, statement, line, amount, year=None, **changes):
 
 
 def ordinary_towns():
-    """Ten towns that grow by about a tenth every year and print the same share on two statements."""
     chooser = random.Random(5)
     figures = []
     for position, town in enumerate(TOWNS):
@@ -135,7 +132,6 @@ def test_spending_over_the_budget_needs_its_own_difference_column():
 
 
 def towns_with_property(extra=0.0):
-    """Ten towns whose property follows purchases and write-offs; Town D's last closing gets the extra amount."""
     figures = []
     for position, town in enumerate(TOWNS):
         held = 100_000_000.0 + 3_000_000 * position

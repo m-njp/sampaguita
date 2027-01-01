@@ -1,0 +1,68 @@
+---
+interface Props {
+  value: string;
+  from?: number;
+  spins?: boolean;
+}
+
+const { from = Infinity, spins = false } = Astro.props;
+const characters = [...Astro.props.value];
+const digits = "0123456789";
+const strip = [...(spins ? digits + digits : digits)];
+---
+
+<span class="sr-only">{Astro.props.value}</span>
+<span class="reels" aria-hidden="true">{characters.map((character, place) => digits.includes(character) ? <span class:list={["reel", { spins, differs: place >= from }]} data-digit={character}><span>{strip.map((digit) => <span>{digit}</span>)}</span></span> : <span class:list={{ differs: place >= from }}>{character}</span>)}</span>
+
+<style>
+  .reels {
+    display: inline-flex;
+    line-height: 1.25;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .reel {
+    height: 1.25em;
+    overflow: hidden;
+  }
+
+  .differs {
+    background: var(--color-gap-mark);
+    color: var(--color-gap);
+  }
+
+  .reel > span {
+    display: block;
+    translate: 0 calc(-1.25em * (var(--digit, 0) + var(--round, 0)));
+    transition: translate var(--time-roll) var(--curve-out) calc(var(--late, 0ms) + var(--next, 0ms));
+  }
+
+  .spins {
+    --round: 10;
+  }
+
+  .reel > span > span {
+    display: block;
+    height: 1.25em;
+  }
+
+  .reel:nth-child(3n + 2) { --next: 80ms; }
+  .reel:nth-child(3n + 3) { --next: 160ms; }
+  .reel:nth-child(3n + 4) { --next: 240ms; }
+
+  [data-digit="1"] { --digit: 1; }
+  [data-digit="2"] { --digit: 2; }
+  [data-digit="3"] { --digit: 3; }
+  [data-digit="4"] { --digit: 4; }
+  [data-digit="5"] { --digit: 5; }
+  [data-digit="6"] { --digit: 6; }
+  [data-digit="7"] { --digit: 7; }
+  [data-digit="8"] { --digit: 8; }
+  [data-digit="9"] { --digit: 9; }
+
+  :global(.waiting) .reel,
+  :global([data-at]:not(.shown)) .reel {
+    --digit: 0;
+    --round: 0;
+  }
+</style>

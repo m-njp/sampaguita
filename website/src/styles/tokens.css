@@ -1,0 +1,126 @@
+@theme {
+  --color-*: initial;
+  --font-*: initial;
+  --text-*: initial;
+  --radius-*: initial;
+  --breakpoint-*: initial;
+
+  --breakpoint-tablet: 48rem;
+  --breakpoint-laptop: 64rem;
+  --breakpoint-desktop: 80rem;
+
+  --color-page: light-dark(#ffffff, #0b1317);
+  --color-surface: light-dark(#ffffff, #18252b);
+  --color-sunken: light-dark(#edf3ea, #111c21);
+  --color-track: light-dark(#dfe9dc, #0c1519);
+  --color-line: light-dark(#d5e0d3, #2c3f46);
+  --color-text: light-dark(#192e2c, #eaf2ec);
+  --color-muted: light-dark(#4d625d, #a9bcb5);
+  --color-action: light-dark(#006647, #7ce5b2);
+  --color-on-action: light-dark(#ffffff, #07251a);
+  --color-tint: light-dark(#dcefe0, #1d463a);
+  --color-gap: light-dark(#a83a1c, #ffab8c);
+  --color-gap-tint: light-dark(#fbe7de, #45271e);
+  --color-gap-mark: light-dark(#ffd5c4, #7a3d2a);
+  --color-bed: light-dark(#14503c, #16443a);
+  --color-bed-plot: light-dark(#0f4231, #10342c);
+  --color-on-bed: light-dark(#ffffff, #eaf2ec);
+  --color-blossom: light-dark(#ffffff, #f4f8ec);
+  --color-on-blossom: #14342b;
+  --color-marker: #ffe066;
+  --color-differs: #ffb59a;
+  --color-equity: light-dark(#1f7a54, #3aa878);
+  --color-liabilities: light-dark(#c98518, #c4851f);
+
+  --font-text: "Geist", system-ui, sans-serif;
+  --font-code: "Geist Mono", ui-monospace, monospace;
+  --font-title: "Geist Pixel", "Geist", system-ui, sans-serif;
+
+  --text-tiny: 0.6875rem;
+  --text-small: 0.75rem;
+  --text-small--line-height: 1rem;
+  --text-label: 0.8125rem;
+  --text-label--line-height: 1.125rem;
+  --text-body: 0.9375rem;
+  --text-body--line-height: 1.375rem;
+  --text-lead: 1rem;
+  --text-lead--line-height: 1.5rem;
+  --text-heading: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+  --text-heading--line-height: 1.25;
+  --text-figure: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
+  --text-title: clamp(1.375rem, 1.1rem + 1vw, 1.875rem);
+  --text-title--line-height: 1.2;
+  --text-quote: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+  --text-display: clamp(2rem, 1.1rem + 3.4vw, 4rem);
+  --text-display--line-height: 1.1;
+
+  --radius-small: 4px;
+  --radius-control: 8px;
+  --radius-panel: 12px;
+}
+
+:root {
+  color-scheme: light;
+
+  --dot: 2px;
+  --scene-center: 706;
+  --width-page: 70rem;
+  --space-side: 1rem;
+  --space-section: 2.5rem;
+  --space-page: 1.25rem;
+  --height-control: 2.75rem;
+  --height-header: 3rem;
+
+  --time-press: 100ms;
+  --time-accept: 200ms;
+  --time-open: 300ms;
+  --time-settle: 320ms;
+  --time-roll: 700ms;
+  --time-mark: 500ms;
+  --time-travel: 1200ms;
+  --time-grow: 3200ms;
+  --time-letter: 2400ms;
+  --time-unfold: 800ms;
+  --time-cloud: 64s;
+  --curve-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --curve-both: cubic-bezier(0.6, 0, 0.3, 1);
+}
+
+[data-light="night"] {
+  color-scheme: dark;
+}
+
+@media (width >= 48rem) {
+  :root {
+    --dot: 3px;
+    --scene-center: 560;
+    --space-side: 1.5rem;
+    --space-section: 4rem;
+    --space-page: 1.5rem;
+  }
+}
+
+@media (width >= 64rem) {
+  :root {
+    --height-section: min(100svh - var(--height-header), 33rem);
+  }
+}
+
+@media (width >= 160rem) {
+  :root {
+    --dot: 4px;
+  }
+}
+
+@media (pointer: fine) {
+  :root {
+    --height-control: 2rem;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --color-muted: light-dark(#2f423e, #d3e0d9);
+    --color-line: light-dark(#7f9389, #6c8279);
+  }
+}

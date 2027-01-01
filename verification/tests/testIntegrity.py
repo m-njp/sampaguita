@@ -1,5 +1,3 @@
-"""Regression checks for incomplete input and output manifests."""
-
 from zipfile import ZipFile
 
 import pytest

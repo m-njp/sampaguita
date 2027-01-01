@@ -1,0 +1,157 @@
+---
+import { money } from "@/words/amounts";
+import { statement } from "@/words/home";
+import type { Case } from "@/words/statementCase";
+
+interface Props {
+  view: Case;
+}
+
+const { record, finding, figures, fromPdf, changed, place } = Astro.props.view;
+const inFinding = new Set(finding.lines.map(({ row }) => row));
+const differing = new Set(figures.filter(({ agrees }) => !agrees).map(({ row }) => row));
+const broken = !finding.columns[0].holds && !fromPdf;
+const isTotal = (caption: string) => /^total\b/i.test(caption);
+const lines = record.rows.filter(({ caption }) => !caption.startsWith("("));
+---
+
+<div class="sheet framed">
+  <table>
+    <caption>
+      <strong>{statement.sheet}</strong>
+      {place}
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col">Line</th>
+        {[record.year, record.year - 1].map((year) => <th scope="col">{year}</th>)}
+      </tr>
+    </thead>
+    <tbody>
+      {
+        lines.map((line) => (
+          <tr
+            data-row={line.row}
+            class:list={[
+              {
+                heading: !line.model,
+                sum: isTotal(line.caption),
+                part: inFinding.has(line.row) || (!broken && line.row === finding.row),
+                broken: broken && line.row === finding.row,
+                differs: differing.has(line.row),
+                changed: line.earlier && changed.has(line.earlier),
+              },
+            ]}
+          >
+            <th scope="row">{line.model ? <button type="button" data-line={line.row}>{line.caption}</button> : line.caption}</th>
+            <td>{line.value && money(line.value)}</td>
+            <td class="earlier">{line.earlier && money(line.earlier)}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .sheet {
+    height: 100%;
+    padding: 0.75rem 0;
+  }
+
+  table {
+    width: 100%;
+    font-size: var(--text-small);
+    line-height: var(--text-small--line-height);
+  }
+
+  caption {
+    padding: 0 0.75rem 0.5rem;
+    text-align: left;
+    color: var(--color-muted);
+  }
+
+  caption strong {
+    display: block;
+    font-size: var(--text-label);
+    color: var(--color-text);
+  }
+
+  thead th {
+    padding-block: 0.25rem;
+    border-block: 1px solid var(--color-line);
+    font-weight: 700;
+    text-align: right;
+  }
+
+  tr > th:first-child {
+    padding-left: 0.75rem;
+    text-align: left;
+  }
+
+  :is(th, td):last-child {
+    padding-right: 0.75rem;
+  }
+
+  tbody tr {
+    height: 1.5rem;
+    transition: background-color var(--time-accept);
+  }
+
+  tbody th {
+    font-weight: 500;
+  }
+
+  td {
+    padding-left: 0.5rem;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .heading th,
+  .earlier {
+    color: var(--color-muted);
+  }
+
+  .sum :is(th, td) {
+    font-weight: 700;
+  }
+
+  button {
+    width: 100%;
+    min-height: 1.5rem;
+    text-align: left;
+  }
+
+  button:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  tr:global(.matched) :is(th, td:not(.earlier)),
+  :global([data-step="compare"]) .changed .earlier {
+    background: var(--color-marker);
+    color: var(--color-on-blossom);
+  }
+
+  .differs:global(.matched) :is(th, td:not(.earlier)) {
+    background: var(--color-differs);
+  }
+
+  tr:global(.current) {
+    background: var(--color-tint);
+  }
+
+  :global(.finding-open) .part {
+    background: var(--color-tint);
+  }
+
+  :global(.finding-open) .broken {
+    background: var(--color-gap-tint);
+  }
+
+  :global(.finding-open) .broken td:not(.earlier) {
+    color: var(--color-gap);
+  }
+</style>

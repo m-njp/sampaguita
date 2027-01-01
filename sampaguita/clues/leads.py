@@ -1,5 +1,3 @@
-"""Clues brought together: which places in which reports deserve a look first."""
-
 import json
 from collections import defaultdict
 
@@ -18,7 +16,6 @@ SAME_FIGURE = {propertyFlow.KIND: "far from expected"}
 
 
 def collect(contents, reports=None, expected=None):
-    """Every clue by report. Clues from comparing whole pages are only looked for when no report is singled out."""
     out = defaultdict(list)
     pages = expected is None
     expected = expected or expectedAmounts.Expected(contents.reports)
@@ -38,7 +35,6 @@ def collect(contents, reports=None, expected=None):
 
 
 def places(contents, clues, size):
-    """Clues about one quantity together, each with its level, the most telling first."""
     groups = defaultdict(list)
     for item in clues:
         groups[contents.family(item["statement"], item["name"])].append(item)
@@ -52,13 +48,10 @@ def places(contents, clues, size):
 
 
 def contradicts(item):
-    """A figure that disagrees with another print of itself. A line that was only grouped in another way does not."""
     return item["kind"] in CONTRADICTIONS and not item.get("regrouped")
 
 
 def by_kind(items, size):
-    """The largest gap of each kind of clue as a share of the town's size, the largest kind first.
-    Kinds that judge the same figure count as one and never confirm each other."""
     largest = defaultdict(float)
     for item in items:
         kind = SAME_FIGURE.get(item["kind"], item["kind"])
@@ -82,7 +75,6 @@ def level(items, size):
 
 
 def judge(contents, reports=None, expected=None):
-    """One record per report: its level and the places behind it."""
     found = collect(contents, reports, expected)
     out = []
     for report in sorted(set(contents.reports) if reports is None else reports):

@@ -1,9 +1,3 @@
-"""COA's own audit observations from the Executive Summary PDFs: exact words, page, amounts and a suggested type.
-
-The text is cut only at the numbering and headings COA prints. Every observation is a word-for-word stretch of one
-document, so each can be checked against its page.
-"""
-
 import json
 import re
 from collections import defaultdict
@@ -45,7 +39,6 @@ def documents():
 
 
 def joined(pages):
-    """The whole document as one text, with the start of each page."""
     text, starts = "", []
     for page in pages:
         starts.append((len(text), page["page"]))
@@ -58,7 +51,6 @@ def page_at(starts, position):
 
 
 def section_of(text):
-    """The stretch of text under COA's observations heading, or None when no such heading is printed."""
     best = None
     for heading in SECTION.finditer(text):
         after = AFTER.search(text, heading.end())
@@ -69,8 +61,6 @@ def section_of(text):
 
 
 def numbered(text, start, end):
-    """Top-level items (1, 2, 3; a, b, c; A, B, C; 4.1, 4.2). Recommendation lists sit inside observations, so the
-    list starting first is the outer one. A single number is a list only when the report has no other."""
     marks = [mark for mark in ITEM.finditer(text, start, end) if not ADVICE.match(text, mark.end())]
     lists = []
     for number in STYLES:

@@ -1,5 +1,3 @@
-"""Reconcile printed totals against consolidated statements and named transfers."""
-
 import json
 import re
 from collections import defaultdict

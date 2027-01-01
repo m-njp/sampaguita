@@ -1,5 +1,3 @@
-"""Checks of the published columns alone. No workbook-selected values or signed-off labels."""
-
 import json
 from collections import defaultdict
 from decimal import Decimal
@@ -133,12 +131,9 @@ def calculate(rows, hits):
 
 
 def report(cache=CACHE, output=ARCHIVE):
-    from sampaguita.reports.builders.summaryPage import render
-
     ledger, positions = calculate(read(output / "pairs.csv"), read(output / "candidates.csv"))
     save("summary_lines", ledger, folder=output)
     save("summary_position", positions, folder=output)
     with (cache / "pages.jsonl").open(encoding="utf8") as stream:
         leads = list(candidates(json.loads(line) for line in stream))
     save("fund_contrasts", leads, ("town", "year", "file", "sha256", "page", "excerpt"), folder=output)
-    render(output, ledger, positions, leads)

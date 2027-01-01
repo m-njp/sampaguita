@@ -1,5 +1,3 @@
-"""Screen DRRMF transfer lines against Trust Fund closing liabilities using only workbooks."""
-
 import re
 
 from .fundColumns import readings, resolve

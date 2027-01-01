@@ -1,5 +1,3 @@
-"""Post-run source checks. Never imported by the extraction or orientation code."""
-
 from collections import defaultdict
 from decimal import ROUND_HALF_UP, Decimal
 

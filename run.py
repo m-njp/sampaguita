@@ -1,4 +1,4 @@
-"""Sampaguita 2.5P: integrity checks, fresh blind validation, dashboards, saved report audits, and verification tests.
+"""Sampaguita 2.5P: integrity checks, fresh blind validation, reading workbooks, the website, saved report audits, and verification tests.
 
 python -B run.py                   run the verification tests
 python -B run.py COMMAND [...]     run one command (listed below)
@@ -19,7 +19,7 @@ from sampaguita.commands import (
     lookHere,
     modelTraining,
     qualityChecks,
-    reports,
+    website,
 )
 
 ROOT = Path(__file__).resolve().parent
@@ -47,6 +47,7 @@ COMMANDS = {
     "town-history": answerKey.town_history,
     "answer-key": answerKey.compare_answers,
     "owner-questions": answerKey.owner_questions,
+    "teach-page": answerKey.teach_page,
     "feedback": answerKey.feedback,
     "develop": modelTraining.develop,
     "broken-totals": qualityChecks.broken_totals,
@@ -58,7 +59,7 @@ COMMANDS = {
     "read-figures": lookHere.read_figures,
     "where-to-look": lookHere.where_to_look,
     "analyse": lookHere.analyse,
-    "dashboard": reports.dashboard,
+    "website": website.website,
 }
 
 
@@ -89,7 +90,6 @@ def arguments():
         action="store_true",
         help="verify the answer key seal, the model weights and the pre-blind freeze",
     )
-    mode.add_argument("--dashboard", action="store_true", help="rebuild every offline HTML report")
     mode.add_argument(
         "--blind",
         nargs=argparse.REMAINDER,
@@ -147,9 +147,6 @@ def main():
         return
     if options.check:
         integrity.check([])
-        return
-    if options.dashboard:
-        reports.dashboard([])
         return
     if options.blind is not None:
         blindRun.blind_step(options.blind)
