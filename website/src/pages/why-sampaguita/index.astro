@@ -1,0 +1,50 @@
+---
+import FigureColumns from "@/components/parts/FigureColumns.astro";
+import YearsCompared from "@/components/replay/YearsCompared.astro";
+import Page from "@/layouts/Page.astro";
+import { cases } from "@/words/cases";
+import { whySampaguita as words } from "@/words/whySampaguita";
+---
+
+<Page {...words.page}>
+  <div class="page-width page-space parts">
+    <section class="words">
+      <h1 class="text-heading">{words.title}</h1>
+      {words.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+    </section>
+    <section><YearsCompared view={cases[0]} still /></section>
+    <section class="panel measured">
+      <h2>{words.figures}</h2>
+      <p>{words.note}</p>
+      <FigureColumns columns={words.columns} />
+    </section>
+  </div>
+</Page>
+
+<style>
+  .parts {
+    display: grid;
+    gap: 1rem 2rem;
+    align-items: start;
+  }
+
+  .words p {
+    margin-top: 0.5rem;
+  }
+
+  .measured p {
+    margin-bottom: 0.75rem;
+    font-size: var(--text-small);
+    color: var(--color-muted);
+  }
+
+  @media (width >= 64rem) {
+    .parts {
+      grid-template-columns: 5fr 6fr;
+    }
+
+    .measured {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

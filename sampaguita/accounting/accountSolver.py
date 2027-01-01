@@ -1,5 +1,3 @@
-"""Cascade steps 5 and 6 of Sampaguita 2.5P: account classes, then a jointly verified assignment."""
-
 import re
 from collections import Counter, defaultdict
 from decimal import Decimal

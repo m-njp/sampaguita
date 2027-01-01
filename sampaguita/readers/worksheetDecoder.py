@@ -1,5 +1,3 @@
-"""Decode every stored worksheet. Keep coordinates, formulas and caches together."""
-
 import json
 import posixpath
 import re

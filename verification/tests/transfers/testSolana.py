@@ -1,5 +1,3 @@
-"""Check Solana's 2022 transfer against the following reports and municipal Form 8, page 1."""
-
 from contextlib import ExitStack
 from decimal import Decimal
 

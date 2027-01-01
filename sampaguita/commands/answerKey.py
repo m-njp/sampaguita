@@ -1,11 +1,8 @@
-"""Commands for the answer key made from COA's own published observations."""
-
 import json
 from collections import Counter
 
 
 def observations(arguments):
-    """run.py observations"""
     from sampaguita.model.observationTypes import OBSERVATIONS
     from sampaguita.pdfReview.auditObservations import build
 
@@ -17,21 +14,25 @@ def observations(arguments):
 
 
 def observation_types(arguments):
-    """run.py observation-types"""
     from sampaguita.model.observationTypes import choose
 
     print(dict(Counter(item["type"] for item in choose().values()).most_common()))
 
 
 def owner_questions(arguments):
-    """run.py owner-questions"""
     from sampaguita.model.ownerQuestions import build
 
     print(dict(Counter(question["kind"] for question, _ in build())))
+    teach_page([])
+
+
+def teach_page(arguments):
+    from sampaguita.reports.builders.questionPage import write
+
+    print("Open", write().resolve())
 
 
 def feedback(arguments):
-    """run.py feedback ANSWERS"""
     from sampaguita.model.ownerQuestions import agreement, take_answers
 
     if len(arguments) != 1:
@@ -43,18 +44,14 @@ def feedback(arguments):
 
 
 def compare_answers(arguments):
-    """run.py answer-key"""
     from sampaguita.reports.builders.answerKeyReport import compare
-    from sampaguita.reports.builders.dashboardBuilder import (
-        build_unified_findings,
-        compute_region1_unsupervised,
-    )
+    from sampaguita.reports.builders.panelReading import read_panel
+    from sampaguita.reports.builders.reviewFindings import all_findings
 
-    print(json.dumps(compare(build_unified_findings(compute_region1_unsupervised())), ensure_ascii=False, indent=1))
+    print(json.dumps(compare(all_findings(read_panel())), ensure_ascii=False, indent=1))
 
 
 def town_history(arguments):
-    """run.py town-history"""
     from sampaguita.accounting.townHistory import review
 
     records = review()

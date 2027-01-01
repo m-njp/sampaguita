@@ -1,5 +1,3 @@
-"""Learning from wording, COA's observations and the owner: nothing leaks between folds, and answers land where they should."""
-
 import json
 import random
 from collections import Counter
@@ -11,10 +9,10 @@ from sampaguita.accounting.townHistory import ACCOUNTS, held_out_scores
 from sampaguita.model import ownerQuestions, statementWording
 from sampaguita.model.classNames import LABELS, NONE
 from sampaguita.model.observationTypes import OBSERVATIONS, closeness, learn
-from sampaguita.model.statementWording import SPLITS, Wording, norm, reworded, with_feedback
+from sampaguita.model.statementWording import SPLITS, Wording, misplaced, norm, reworded, with_feedback
 from sampaguita.pdfReview.auditObservations import observations
 from sampaguita.reports.builders.answerKeyReport import independent, overlap, same_amounts
-from sampaguita.reports.builders.questionPage import render, with_questions
+from sampaguita.reports.builders.questionPage import render
 
 PAGE = dict(
     id="page",
@@ -56,6 +54,24 @@ def test_rewording_keeps_labels_and_never_adds_amounts(answers):
     assert not any(any(letter.isdigit() for letter in line["caption"]) for line in out["lines"])
 
 
+def test_a_misplaced_phrase_brings_its_own_label(answers):
+    wording = Wording(0, heldOut=False)
+    meaning = {norm(phrase): label for label, phrases in wording.accounts.items() for phrase in phrases}
+    page = dict(PAGE, lines=[dict(line, allowed=["cash", "receivable", "none"]) for line in PAGE["lines"]])
+    for seed in range(20):
+        for before, line in zip(page["lines"], misplaced(page, wording, random.Random(seed), rate=1.0)["lines"], strict=True):
+            if not before["amount"]:
+                assert line == before
+            else:
+                assert line["label"] in line["allowed"] and line["label"] == meaning.get(norm(line["caption"]), NONE)
+
+
+def test_every_everyday_line_is_held_out_once(answers):
+    held = [phrase for fold in range(SPLITS) for phrase in Wording(fold, heldOut=True).everyday]
+    assert sorted(held) == sorted(json.loads(statementWording.EVERYDAY.read_text(encoding="utf8"))) and len(set(held)) == len(held)
+    assert not set(Wording(0, heldOut=False).everyday) & set(Wording(0, heldOut=True).everyday)
+
+
 def test_the_owner_overrules_the_wording_bank(answers):
     phrase = Wording(0, heldOut=False).accounts["cash"][0]
     answers(dict(kind="meaning", row="b", caption=phrase, printed=False, role="position", guess="cash", answer="receivable"))
@@ -91,7 +107,7 @@ def test_answers_join_their_question_and_strangers_are_refused(tmp_path, monkeyp
 
 def test_the_page_never_shows_the_guess():
     question = dict(id="x", kind="problem", title="What?", place="Buguey, 2019", quote="A </script> trap – kept", choices=["a"], all=[dict(key="a", name="A", hint="")])
-    page = with_questions(render([question]), [question])
+    page = render([question])
     assert "guess" not in page and "A </script> trap" not in page and "trap – kept" in page
 
 

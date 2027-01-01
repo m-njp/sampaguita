@@ -1,5 +1,3 @@
-"""PDF-only scope and arithmetic checks. No fitted parameters or place names."""
-
 import re
 
 INTERNAL = re.compile(
@@ -22,7 +20,6 @@ def contrasts(text):
 
 
 def scope(text):
-    """A general phrase about another account is insufficient on its own."""
     for clause in re.split(r"(?:\.\s+|;|\[…\])", text):
         if INTERNAL.search(clause):
             return "internal balance"

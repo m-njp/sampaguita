@@ -27,12 +27,12 @@
    "blank": 2
   },
   "layout: no statement titles, plain tab names": {
-   "blank": 1281,
-   "right": 66
+   "right": 1345,
+   "blank": 2
   },
   "layout: private company wording": {
-   "right": 634,
-   "blank": 713
+   "right": 1045,
+   "blank": 302
   },
   "title: (in thousand pesos)": {
    "blank": 1347
@@ -89,6 +89,36 @@
    "planted": 116,
    "reported": 32,
    "changed_cell_listed": 1
+  },
+  "planted: two digits swapped in a line, equity and cash flow, with formulas": {
+   "planted": 123,
+   "reported": 123,
+   "changed_cell_listed": 121
+  },
+  "planted: two digits swapped in a line, equity and cash flow, typed only": {
+   "planted": 123,
+   "reported": 76,
+   "changed_cell_listed": 76
+  },
+  "planted: two digits swapped in a total, equity and cash flow, with formulas": {
+   "planted": 124,
+   "reported": 124,
+   "changed_cell_listed": 121
+  },
+  "planted: two digits swapped in a total, equity and cash flow, typed only": {
+   "planted": 124,
+   "reported": 110,
+   "changed_cell_listed": 110
+  },
+  "planted: two lines exchanged in one group, equity and cash flow, with formulas": {
+   "planted": 95,
+   "reported": 31,
+   "changed_cell_listed": 0
+  },
+  "planted: two lines exchanged in one group, equity and cash flow, typed only": {
+   "planted": 95,
+   "reported": 14,
+   "changed_cell_listed": 0
   }
  }
 }

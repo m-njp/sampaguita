@@ -1,0 +1,81 @@
+---
+import Logo from "@/assets/sampaguita.svg";
+import Icon from "@/components/parts/Icon.astro";
+import { github, home, menu, site } from "@/words/site";
+import LightSwitch from "./LightSwitch.astro";
+---
+
+<header>
+  <div class="page-width bar">
+    <a href={home} class="brand" aria-label={`${site.name}, home`}>
+      <Logo width="24" height="24" aria-hidden="true" />
+      <span>{site.name}</span>
+    </a>
+    <nav aria-label="Main">
+      {
+        menu.map(({ label, href, phone }) => (
+          <a href={href} class:list={["item", { wide: !phone }]} aria-current={Astro.url.pathname === href ? "page" : undefined}>
+            {label}
+          </a>
+        ))
+      }
+    </nav>
+    <LightSwitch />
+    <a href={github.href} class="item wide" aria-label={github.label} title={github.label}><Icon name="github" /></a>
+  </div>
+</header>
+
+<style>
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    height: var(--height-header);
+    background: var(--color-page);
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    height: 100%;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: var(--height-control);
+    font-weight: 700;
+  }
+
+  nav {
+    display: flex;
+    margin-inline: auto 0.25rem;
+  }
+
+  .item {
+    display: flex;
+    align-items: center;
+    min-height: var(--height-control);
+    padding-inline: 0.625rem;
+    border-radius: var(--radius-control);
+    font-size: var(--text-label);
+    white-space: nowrap;
+  }
+
+  .item[aria-current] {
+    background: var(--color-tint);
+    font-weight: 700;
+  }
+
+  .item:not([aria-current]):hover {
+    background: color-mix(in srgb, var(--color-text) 8%, transparent);
+  }
+
+  @media (width < 48rem) {
+    .wide,
+    .brand span {
+      display: none;
+    }
+  }
+</style>

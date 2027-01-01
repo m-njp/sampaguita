@@ -1,5 +1,3 @@
-"""Formatting helpers for printed prior-change evidence notes."""
-
 from decimal import Decimal
 
 
@@ -28,7 +26,3 @@ def prior_change_note(row):
     if Decimal(row["previous_change"]) == Decimal(row["change"]):
         return f"The {year} change is the same, but a verified repeat could not be established."
     return f"The {year} report printed a different change of ₱{peso(row['previous_change'])}."
-
-
-def outcome_title(value):
-    return "Next Report Kept the Amount" if value == "amount repeated" else value.title()

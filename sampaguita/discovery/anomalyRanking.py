@@ -1,5 +1,3 @@
-"""Rank town-years by how unusual their account ratios are. A reading order, never a finding."""
-
 from itertools import combinations
 
 import numpy as np
@@ -156,14 +154,3 @@ def conformal(reference, queries):
     if not len(referenceScores) or not np.isfinite(referenceScores).all():
         raise ValueError("Invalid calibration scores")
     return (1 + (referenceScores[:, None] >= np.asarray(queries)).sum(axis=0)) / (len(referenceScores) + 1)
-
-
-def benjamini_hochberg(pValues):
-    pValues = np.asarray(pValues, dtype=float)
-    if not np.isfinite(pValues).all() or ((pValues < 0) | (pValues > 1)).any():
-        raise ValueError("Invalid p-values")
-    order = np.argsort(pValues, kind="stable")
-    values = pValues[order] * len(pValues) / np.arange(1, len(pValues) + 1)
-    qValues = np.empty_like(pValues)
-    qValues[order] = np.minimum.accumulate(values[::-1])[::-1].clip(0, 1)
-    return qValues

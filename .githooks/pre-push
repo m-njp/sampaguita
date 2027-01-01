@@ -1,5 +1,6 @@
 #!/bin/sh
+python=python
 if [ -x .venv/Scripts/python.exe ]; then
-  exec .venv/Scripts/python.exe -B run.py public-files
+  python=.venv/Scripts/python.exe
 fi
-exec python -B run.py public-files
+"$python" -B run.py public-files && "$python" -B run.py website --check

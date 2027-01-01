@@ -1,5 +1,3 @@
-"""Unit and raw workbook controls for the structural checks."""
-
 from collections import Counter
 from decimal import Decimal
 from zipfile import ZipFile

@@ -1,5 +1,3 @@
-"""Independent page text and word positions from the original PDFs."""
-
 import json
 
 import pdfplumber

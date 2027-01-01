@@ -1,5 +1,3 @@
-"""Verify a saved revision package without executing any code from the ZIP."""
-
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile

@@ -1,0 +1,31 @@
+{
+ "about": "Final wording test, written before the retraining it judges and used once. Nothing may learn from these phrases.",
+ "accounts": {
+  "cash": ["Cash in the hands of the treasurer and in depositories", "Money in bank and on hand", "Cash on deposit and undeposited collections", "Cash and highly liquid placements"],
+  "receivable": ["Amounts owed to the local government", "Unpaid claims of the municipality", "Receivables from taxpayers and others", "Money still to come in from debtors"],
+  "inventories": ["Supplies not yet issued", "Goods and supplies in storage", "Warehouse stocks", "Inventory of materials and medicines"],
+  "current_assets": ["Sum of current assets", "Assets convertible within one year, total", "Current assets, overall", "Total of short-term assets"],
+  "ppe": ["Land, buildings, vehicles and equipment", "Roads, buildings and equipment, net of wear", "Tangible fixed assets", "Property and equipment owned by the municipality"],
+  "noncurrent_assets": ["Sum of non-current assets", "Assets held beyond one year, total", "Overall long-lived assets", "Total of long-term assets"],
+  "assets": ["Everything owned, total", "Assets taken together", "Asset total", "Full amount of assets"],
+  "trust_liabilities": ["Money kept for others", "Obligations for funds received in trust", "Funds entrusted to the municipality, payable", "Trust obligations"],
+  "current_liabilities": ["Sum of current liabilities", "Obligations due within one year, total", "Current liabilities, overall", "Total of short-term obligations"],
+  "noncurrent_liabilities": ["Sum of non-current liabilities", "Obligations due beyond one year, total", "Overall long-term debts", "Total of long-term liabilities"],
+  "liabilities": ["Everything owed, total", "Liabilities taken together", "Liability total", "Full amount of liabilities"],
+  "equity": ["What remains after debts", "Residual interest of the municipality", "Government's net worth", "Closing equity of the local government"],
+  "tax": ["Earnings from local taxation", "Taxes collected by the municipality", "Proceeds of local taxes", "Local taxes, total"],
+  "revenue": ["Sum of all revenues", "Overall income for the year", "Everything earned, total", "Revenues taken together"],
+  "personnel": ["Pay of officials and employees", "Cost of employees", "Staff pay and allowances", "Spending on personnel"],
+  "mooe": ["Costs of keeping offices running", "Costs of maintaining and operating offices", "Upkeep and operations spending", "Operating and upkeep expenses"],
+  "financial_expenses": ["Interest and charges paid to banks", "Cost of money borrowed", "Loan interest and bank fees", "Expenses on loans"],
+  "noncash_expenses": ["Wear and tear of assets for the year", "Depreciation and impairment of assets", "Costs without cash payment", "Write-down and depreciation of property"],
+  "expense": ["Sum of all expenses", "Overall spending for operations", "Everything spent, total", "Expense total"],
+  "transfer_in": ["Help received from other governments", "Grants and subsidies coming in", "Support received from national agencies and others", "Aid that came from other offices"],
+  "transfer_out": ["Help given to barangays and others", "Grants and subsidies handed out", "Support extended to other governments", "Subsidies released"],
+  "surplus": ["What was left of the year's income", "Excess or shortfall for the year", "Net result of the year", "Bottom line for the period"]
+ },
+ "other_lines": {
+  "position": ["Goats and carabaos", "Deposits made to suppliers", "Shares of stock held", "Checks not yet claimed", "Taxes withheld from employees", "Bond discount not yet amortized", "Computer programs and licenses", "Equity at the start of the year", "Equipment under lease", "Loan from the provincial government", "Advance rentals received", "Projects not yet finished"],
+  "performance": ["Tricycle permit fees", "Burial permit fees", "Cemetery lot rentals", "Gasoline for the dump truck", "Honoraria of teachers", "Repair of the municipal gym", "Income from the slaughterhouse", "Interest earned on time deposits", "Loss from stolen property", "Overtime pay", "Assistance to fire victims", "Result before subsidies"]
+ }
+}

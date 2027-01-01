@@ -1,0 +1,178 @@
+.view {
+  display: grid;
+  gap: 0.75rem;
+  padding-block: 1rem;
+}
+
+nav h2 {
+  margin-top: 1.25rem;
+}
+
+nav h2:first-child {
+  margin-top: 0;
+}
+
+nav h3 {
+  margin: 0.75rem 0 0.25rem;
+  color: var(--color-muted);
+}
+
+nav a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 2.5rem;
+  margin-inline: -0.625rem;
+  padding: 0.25rem 0.625rem;
+  border-radius: 6px;
+  color: inherit;
+  text-decoration: none;
+}
+
+nav a:hover {
+  background: var(--color-sunken);
+}
+
+nav a[aria-current] {
+  background: var(--color-tint);
+  font-weight: 700;
+}
+
+nav a span {
+  font-size: var(--text-small);
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+
+article {
+  display: grid;
+  gap: 1rem;
+  scroll-margin-top: 1rem;
+}
+
+article > p {
+  max-width: 44rem;
+}
+
+.table {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+th,
+td {
+  padding: 0.3125rem 1rem 0.3125rem 0;
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  font-size: var(--text-label);
+  color: var(--color-muted);
+}
+
+.amount {
+  padding-right: 0;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.amount + td,
+.amount + th {
+  padding-left: 1.5rem;
+}
+
+.total {
+  font-weight: 700;
+}
+
+.gap td {
+  color: var(--color-gap);
+  font-weight: 700;
+}
+
+.reasons li + li {
+  margin-top: 0.25rem;
+}
+
+.reasons h3 {
+  margin-bottom: 0.25rem;
+}
+
+svg.years {
+  display: block;
+  width: 100%;
+  max-width: 34rem;
+}
+
+.years text {
+  font-size: 11px;
+  fill: var(--color-muted);
+}
+
+.years .now {
+  font-weight: 700;
+  fill: var(--color-text);
+}
+
+.years polyline {
+  fill: none;
+  stroke: var(--color-muted);
+  stroke-width: 2;
+}
+
+.years circle {
+  fill: var(--color-muted);
+}
+
+.years circle.now {
+  fill: var(--color-action);
+}
+
+.years .usual {
+  fill: var(--color-action);
+  opacity: 0.35;
+}
+
+@media (width >= 48rem) {
+  .view {
+    grid-template-columns: 18rem minmax(0, 1fr);
+    align-items: start;
+  }
+
+  nav {
+    position: sticky;
+    top: 1rem;
+    max-height: calc(100svh - 2rem);
+    overflow: auto;
+  }
+
+  nav a {
+    min-height: 2rem;
+    font-size: var(--text-label);
+    line-height: var(--text-label--line-height);
+  }
+
+  article {
+    min-height: 28rem;
+    align-content: start;
+    padding: 1.25rem;
+    scroll-margin-top: calc(var(--height-header) + 1rem);
+  }
+}
+
+@media print {
+  nav {
+    display: none;
+  }
+
+  article[hidden] {
+    display: grid !important;
+  }
+}

@@ -1,5 +1,3 @@
-"""Reproduce the reviewed accounting equations offline. No expression evaluation."""
-
 import json
 import re
 from collections import Counter, defaultdict

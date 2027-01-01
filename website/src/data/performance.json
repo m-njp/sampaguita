@@ -1,0 +1,36 @@
+{
+ "swappedInLine": {
+  "part": 112,
+  "whole": 123
+ },
+ "swappedInTotal": {
+  "part": 122,
+  "whole": 124
+ },
+ "falseAlarms": {
+  "part": 0,
+  "whole": 33
+ },
+ "exchanged": {
+  "part": 35,
+  "whole": 116
+ },
+ "reworded": {
+  "part": 73,
+  "whole": 528
+ },
+ "movedColumns": {
+  "part": 1345,
+  "whole": 1347
+ },
+ "companyWording": {
+  "part": 1045,
+  "whole": 1347
+ },
+ "inThousands": {
+  "part": 0,
+  "whole": 1347
+ },
+ "millisecondsPerLine": 11.6,
+ "modelLayers": 28
+}

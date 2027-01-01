@@ -1,5 +1,3 @@
-"""The statement reader is believed only when it earned it, and may replace the deployed model only when every gate holds."""
-
 import json
 
 import numpy as np
@@ -25,7 +23,6 @@ def sure_of(label, chance):
 
 
 def test_the_bar_counts_phrases_and_not_rows():
-    """A caption repeated 5,000 times is one piece of evidence, so it cannot buy trust for new wording."""
     repeated = [dict(phrase="cash", label="cash")] * 5000
     assert phrase_bar(repeated, np.array([sure_of("cash", 0.999)] * 5000)) == 1.0
     many = [dict(phrase=f"phrase {number}", label="cash") for number in range(400)]
@@ -80,6 +77,15 @@ def test_scores_come_from_the_fold_that_never_saw_the_town():
     scores = dict(ids=np.array(["b", "a"]), logits=np.arange(20.0).reshape(5, 2, 2))
     assert own_scores([dict(id="a", fold=3)], scores).tolist() == [[14.0, 15.0]]
     assert own_scores([dict(id="a", fold=None)], scores).shape == (5, 1, 2)
+
+
+def test_lines_that_share_an_id_keep_their_own_scores_and_missing_ones_stop_the_run():
+    logits = np.full((5, 2, 2), np.nan)
+    logits[1, 0], logits[4, 1] = (1, 2), (3, 4)
+    scores = dict(ids=np.array(["a", "a"]), logits=logits)
+    assert own_scores([dict(id="a", fold=1), dict(id="a", fold=4)], scores).tolist() == [[1.0, 2.0], [3.0, 4.0]]
+    with pytest.raises(ValueError, match="1 lines have no score"):
+        own_scores([dict(id="a", fold=2)], scores)
 
 
 def test_wrong_acceptances_and_silence_are_counted_apart():

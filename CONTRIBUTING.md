@@ -1,11 +1,12 @@
 # Contributing
 
-Help is welcome, and you do not have to write code. The most useful things right now:
+The most useful things right now:
 
 - **You know COA accounting:** answer the questions in `results/dashboard/Teach.html` and attach the saved answers to an
   issue. "Not Sure" is a fine answer.
 - **You found a wrong finding:** open an issue with the town, the year and what the original report says.
-- **You write Python:** pick something from [Findings and next plans](docs/findings-and-next-plans.md).
+- **You write Python:** pick an open [issue](https://github.com/m-njp/sampaguita/issues) or one of the
+  [known limits](README.md#known-limits).
 
 ## Making a change
 
@@ -22,11 +23,27 @@ Help is welcome, and you do not have to write code. The most useful things right
 .\.venv\Scripts\python.exe -B run.py public-files
 ```
 
-To run the last check before every push, turn on the hook once:
+To check for private files and an outdated website before every push, turn on the hook once:
 
 ```powershell
 git config core.hooksPath .githooks
 ```
+
+## Updating the website
+
+The website in `website/` needs Node 24. Every number on it is written from the saved results, never by hand. The words are
+in `website/src/words`, and the colors and sizes in `website/src/styles/tokens.css`.
+
+```powershell
+npm --prefix website ci
+.\.venv\Scripts\python.exe -B run.py website
+npm --prefix website run build
+npm --prefix website test
+```
+
+`run.py website` needs the COA files and the model answers on your computer. `run.py website --check` only tells
+whether the website still shows the saved results, and works everywhere. GitHub publishes the website after each merge into
+`main`.
 
 ## Please keep
 

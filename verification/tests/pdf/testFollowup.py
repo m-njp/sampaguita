@@ -1,5 +1,3 @@
-"""Only PDF data may enter the publication follow-up checks."""
-
 from collections import Counter
 from pathlib import Path
 

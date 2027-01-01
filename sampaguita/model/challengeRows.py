@@ -46,7 +46,6 @@ class Books:
 
     @classmethod
     def load(cls):
-        """Every Cagayan and development workbook by hash, with statement blocks built on first use."""
         meta = {workbook["book_sha"]: (workbook, sheets, workbook["report_year"]) for workbook, sheets in cagayan_books()}
         for workbook, sheets, _ in development_books().values():
             meta[workbook["book_sha"]] = (workbook, sheets, 2024)

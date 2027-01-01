@@ -1,9 +1,3 @@
-"""The gates for the statement reader: the same held-out challenges put to it and to the deployed model.
-
-Every challenge line sits inside its real statement, and each model answers with the fold that never saw that town.
-Lines from other countries' statements were seen by no fold, so all five vote.
-"""
-
 import json
 import random
 from collections import Counter, defaultdict
@@ -40,14 +34,12 @@ def write_rows(path, rows):
 
 
 def torn_text(prompt, side, place):
-    """The neighbouring line without an amount, which may be half of a caption torn over two rows."""
     found = next((line for line in prompt.split("\n") if line.startswith(side + ": ")), "")
     part = found[len(side) + 2 :].split(" | ")[place]
     return part.removesuffix(" [text-only]") if part.endswith(" [text-only]") else None
 
 
 def challenge_page(row, page):
-    """The challenge line in its own statement, with a torn half beside it when the challenge has one."""
     lines, known = [], {norm(line["caption"]) for line in page["lines"]}
     for line in page["lines"]:
         if line["id"] != row["host"]:
@@ -65,7 +57,6 @@ def challenge_page(row, page):
 
 
 def wording_rows(rows):
-    """Test phrases put on held-out lines of every fold: one line, the whole sheet, and lines to be refused."""
     test, chooser = json.loads(WORDING_TEST.read_text(encoding="utf8")), random.Random(5)
     out = []
 
@@ -93,7 +84,6 @@ def wording_rows(rows):
 
 
 def outside_rows(statements):
-    """Row prompts for the deployed model, in the form it was trained on, with each line's relative size."""
     out, sizes = [], json.loads(MAGNITUDES.read_text(encoding="utf8"))
     for page in statements:
         lines = page["lines"]
@@ -127,12 +117,15 @@ def outside_rows(statements):
 
 
 def build():
-    """run.py reader-challenges --build: pages for the reader and rows for the deployed model."""
     pages = read_pages()
     host = {line["id"]: page for page in pages for line in page["lines"]}
     counts = {}
     for name in RECORDED:
-        rows = [row for row in read_rows(DEPLOYED / "challenges" / f"{name}.jsonl") if row["host"] in host]
+        rows = [
+            dict(row, id=f"{row['id']}|{row['host']}", recorded=row["id"])
+            for row in read_rows(DEPLOYED / "challenges" / f"{name}.jsonl")
+            if row["host"] in host
+        ]
         write_rows(FOLDER / f"{name}.jsonl", rows)
         write_rows(FOLDER / f"{name}Pages.jsonl", [challenge_page(row, host[row["host"]]) for row in rows])
         counts[name] = len(rows)
@@ -150,12 +143,20 @@ def build():
 
 
 def own_scores(rows, scores):
-    """Each row's scores from the fold that never saw its town, or every fold's when no fold did."""
-    places = {str(row): position for position, row in enumerate(scores["ids"])}
-    picked = np.asarray(scores["logits"], dtype=float)[:, [places[row["id"]] for row in rows]]
+    places, seen = defaultdict(list), Counter()
+    for position, name in enumerate(scores["ids"]):
+        places[str(name)].append(position)
+    chosen = []
+    for row in rows:
+        chosen.append(places[row["id"]][seen[row["id"]]])
+        seen[row["id"]] += 1
+    picked = np.asarray(scores["logits"], dtype=float)[:, chosen]
     if rows[0]["fold"] is None:
         return picked
-    return picked[[row["fold"] for row in rows], np.arange(len(rows))]
+    own = picked[[row["fold"] for row in rows], np.arange(len(rows))]
+    if np.isnan(own).any():
+        raise ValueError(f"{int(np.isnan(own).any(1).sum())} lines have no score from the fold that never saw their town")
+    return own
 
 
 def tally(rows, answers):
@@ -172,15 +173,19 @@ def tally(rows, answers):
 
 
 def deployed_answers(name, rows):
+    recorded = DEPLOYED / "challenges" / f"{name}.npz"
+    rows = [dict(row, id=row.get("recorded", row["id"])) for row in rows]
+    return classifier_answers(rows, np.load(recorded if recorded.exists() else FOLDER / f"{name}Deployed.npz"), DEPLOYED)
+
+
+def classifier_answers(rows, scores, root):
     from sampaguita.model import freshDecisions
 
-    recorded = DEPLOYED / "challenges" / f"{name}.npz"
-    scores = np.load(recorded if recorded.exists() else FOLDER / f"{name}Deployed.npz")
     logits = own_scores(rows, scores)
-    calibration, limits, temperatures, _, words = freshDecisions.calibration(DEPLOYED)
+    calibration, limits, temperatures, _, words = freshDecisions.calibration(root)
     mask = mondrianConformal.allowed_mask(rows)
     if rows[0]["fold"] is None:
-        chosen, _ = freshDecisions.decide(rows, dict(scores), root=DEPLOYED)
+        chosen, _ = freshDecisions.decide(rows, dict(scores), root=root)
         return [None if chosen[row["id"]]["ood"] else chosen[row["id"]]["cls"] for row in rows]
     probs = mondrianConformal.softmax(logits / np.array([[temperatures[row["fold"]]] for row in rows]), mask)
     energy = mondrianConformal.energy(logits, mask)
@@ -194,17 +199,14 @@ def deployed_answers(name, rows):
     ]
 
 
-def audited(trust):
-    """The reader inside the real extraction, scored on the sealed answer key and on every highlight."""
+def audited(decisions, eligible):
     from sampaguita.blindValidation.expandedGoldAudit import check_seal
     from sampaguita.blindValidation.highlightScoring import assess, sample
     from sampaguita.model import developmentRun
 
     check_seal()
-    rows = read_rows(DEPLOYED / "rows.jsonl")
-    decisions, risk = learned(rows, trust)
     inventory, books, base = developmentRun.panel()
-    predicted, wide, _, _ = developmentRun.run_arm("v25p", inventory, books, base, decisions, tuple(risk["eligible"]))
+    predicted, wide, _, _ = developmentRun.run_arm("v25p", inventory, books, base, decisions, tuple(eligible))
     gold = developmentRun.load(developmentRun.PANEL / "review.json")
     printed = {(row["town"], row["line"]): row for row in developmentRun.load(developmentRun.PANEL / "pdf.json")}
     key = developmentRun.load(developmentRun.OUT / "expanded_gold.json")
@@ -214,7 +216,7 @@ def audited(trust):
         highlights=developmentRun._brief(metrics, census),
         answer_key=developmentRun.score_expanded(wide, key, slots)["counts"],
         filled=developmentRun.fills(wide),
-        eligible=list(risk["eligible"]),
+        eligible=list(eligible),
         same_as_recorded={
             name: sum(new.get(slot, {}).get("cell") != old.get("cell") for slot, old in recorded.items())
             for name, new, recorded in (
@@ -226,7 +228,6 @@ def audited(trust):
 
 
 def compare():
-    """run.py reader-challenges: both models on every challenge, and whether the reader may replace the deployed one."""
     rows, logits = calibration_rows()
     trust = Trust().fit(rows, logits)
     printed = [position for position, row in enumerate(rows) if row["printed"]]
@@ -247,7 +248,8 @@ def compare():
             for row, answer in zip(challenge, answers, strict=True)
             if answer not in (None, NONE) and answer != row["expect"]
         ]
-    result["audited"] = audited(trust)
+    decisions, risk = learned(read_rows(DEPLOYED / "rows.jsonl"), trust)
+    result["audited"] = audited(decisions, risk["eligible"])
     result["gates"] = gates(result["challenges"])
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(result, ensure_ascii=False, indent=1) + "\n", encoding="utf8", newline="\n")
@@ -259,7 +261,6 @@ def total(counts, field):
 
 
 def gates(challenges):
-    """The reader may take over only when no challenge has more wrong acceptances and new wording is accepted more often."""
     both = {name: item for name, item in challenges.items() if "deployed" in item and name != "outside"}
     wording = challenges["wording"]
     return dict(

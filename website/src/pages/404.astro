@@ -1,0 +1,41 @@
+---
+import Meadow from "@/components/art/Meadow.astro";
+import Plant from "@/components/art/Plant.astro";
+import Button from "@/components/parts/Button.astro";
+import Page from "@/layouts/Page.astro";
+import { home, notFound, site } from "@/words/site";
+---
+
+<Page title={`${notFound.title} | ${site.name}`} description={notFound.description} bare>
+  <section>
+    <Meadow>
+      <Plant class="tall" />
+    </Meadow>
+    <h1 class="font-title text-display">{notFound.title}</h1>
+    <Button kind="filled" href={home}>{notFound.back}</Button>
+  </section>
+</Page>
+
+<style>
+  section {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    min-height: 100svh;
+    padding: 6rem var(--space-side) 0;
+    background: var(--sky);
+    text-align: center;
+    overflow: clip;
+  }
+
+  section > :global(:not(:first-child)) {
+    position: relative;
+  }
+
+  section :global(.tall) {
+    bottom: calc(-22 * var(--dot));
+    left: max(-28 * var(--dot), 50% - 40rem);
+  }
+</style>

@@ -1,0 +1,55 @@
+---
+import Icon from "@/components/parts/Icon.astro";
+---
+
+<button type="button" aria-pressed="false" aria-label="Dark Mode" title="Dark Mode" data-light-switch>
+  <span class="to-night"><Icon name="moon" /></span>
+  <span class="to-day"><Icon name="sun" /></span>
+</button>
+
+<style>
+  button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: var(--height-control);
+    min-height: var(--height-control);
+    padding-inline: 0.5rem;
+    border-radius: var(--radius-control);
+  }
+
+  button:hover {
+    background: color-mix(in srgb, var(--color-text) 8%, transparent);
+  }
+
+  [aria-pressed="false"] .to-day,
+  [aria-pressed="true"] .to-night {
+    display: none;
+  }
+</style>
+
+<script>
+  import { prepare } from "@/scripts/paintings";
+
+  const root = document.documentElement;
+  const button = document.querySelector<HTMLElement>("[data-light-switch]")!;
+  const show = () => button.setAttribute("aria-pressed", String(root.dataset.light === "night"));
+  const other = () => (root.dataset.light === "night" ? "day" : "night");
+  addEventListener("load", () => setTimeout(() => prepare(other()), 1500));
+
+  function change() {
+    const light = other();
+    root.classList.add("switching");
+    root.dataset.light = light;
+    requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove("switching")));
+    try {
+      localStorage.setItem("light", light);
+    } catch {
+      root.dataset.light = light;
+    }
+    show();
+  }
+
+  button.addEventListener("click", change);
+  show();
+</script>

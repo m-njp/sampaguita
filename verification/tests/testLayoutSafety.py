@@ -1,5 +1,3 @@
-"""New layouts must be read correctly or left blank; a wrong unit, fund, column or year is never accepted silently."""
-
 from copy import deepcopy
 
 import pytest
@@ -44,7 +42,6 @@ def with_title(sheet, title, tab=None):
 
 
 def with_headers(sheet, current, prior, extra=()):
-    """Replace the two year headings; extra puts words such as Budget in the row above them."""
     changed = deepcopy(sheet)
     headerRow = changed["rows"][4]
     for cell in headerRow["cells"]:
@@ -58,7 +55,6 @@ def with_headers(sheet, current, prior, extra=()):
 
 
 def read(sheet):
-    """(expanded answers, statement figures) read by both the cascade and the older column resolver."""
     sheets = [sheet]
     base = workbookPipeline.baseline(SAMPLE_WORKBOOK, sheets, raw_of(sheets), 2024)
     blocks, _ = structure(SAMPLE_WORKBOOK, sheets, 2024)

@@ -1,0 +1,179 @@
+---
+import Icon from "@/components/parts/Icon.astro";
+import { letter } from "@/words/letter";
+import Envelope from "./Envelope.astro";
+import LetterPicture from "./LetterPicture.astro";
+---
+
+<dialog aria-labelledby="letter-title" autofocus data-letter>
+  <div class="arrival"><Envelope opens /></div>
+  <article>
+    <form method="dialog"><button aria-label="Close" title="Close"><Icon name="close" /></button></form>
+    <div class="words scrolls">
+      <h2 id="letter-title">{letter.title}</h2>
+      {letter.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+      <p class="signature">{letter.signature}</p>
+    </div>
+    <LetterPicture />
+  </article>
+</dialog>
+
+<style>
+  dialog {
+    max-width: none;
+    max-height: none;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    background: none;
+    outline: none;
+    overflow: hidden;
+    overscroll-behavior: contain;
+  }
+
+  dialog[open] {
+    display: grid;
+    place-items: center;
+  }
+
+  dialog::backdrop {
+    background: var(--letter-night);
+  }
+
+  .arrival,
+  article {
+    grid-area: 1 / 1;
+  }
+
+  .arrival {
+    opacity: 0;
+    pointer-events: none;
+    animation: stay calc(var(--time-letter) + 250ms);
+  }
+
+  article {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: min(72rem, 100% - 1.5rem);
+    max-height: calc(100svh - 1.5rem);
+    padding: 10px;
+    background: repeating-linear-gradient(
+      -45deg,
+      var(--letter-green) 0 14px,
+      var(--letter-paper) 0 28px,
+      var(--letter-red) 0 42px,
+      var(--letter-paper) 0 56px
+    );
+    color: var(--letter-word);
+    box-shadow: 0 1.5rem 4rem rgb(0 0 0 / 0.35);
+    animation: unfold var(--time-unfold) calc(var(--time-letter) + 150ms) backwards;
+  }
+
+  form {
+    position: absolute;
+    top: 1.25rem;
+    right: 1.25rem;
+    z-index: 1;
+  }
+
+  button {
+    display: grid;
+    place-items: center;
+    width: var(--height-control);
+    height: var(--height-control);
+    border-radius: var(--radius-control);
+    background: var(--letter-button);
+  }
+
+  .words {
+    flex: 1 1 auto;
+    min-height: 0;
+    padding: 1.25rem;
+    background: var(--letter-paper);
+    outline: none;
+  }
+
+  h2 {
+    font-family: var(--font-title);
+    font-size: var(--text-heading);
+    line-height: var(--text-heading--line-height);
+  }
+
+  p {
+    margin-top: 0.875rem;
+  }
+
+  .signature {
+    font-weight: 700;
+  }
+
+  @media (width >= 48rem) {
+    article {
+      flex-direction: row;
+    }
+
+    .words {
+      flex-basis: 0;
+      padding: 2.5rem;
+    }
+
+    p {
+      max-width: 38rem;
+      font-size: 1.0625rem;
+      line-height: 1.75rem;
+    }
+  }
+
+  .words > * {
+    animation: write 1ms calc(var(--time-letter) + var(--time-unfold) + var(--turn, 0) * 140ms) backwards;
+  }
+
+  .words > :nth-child(2) { --turn: 1; }
+  .words > :nth-child(3) { --turn: 2; }
+  .words > :nth-child(4) { --turn: 3; }
+  .words > :nth-child(5) { --turn: 4; }
+  .words > :nth-child(n + 6) { --turn: 5; }
+
+  @keyframes stay {
+    from,
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes unfold {
+    from {
+      opacity: 0;
+      transform: translateY(-4rem) scale(0.36, 0.22);
+      animation-timing-function: step-end;
+    }
+    1% {
+      opacity: 1;
+      transform: translateY(-4rem) scale(0.36, 0.22);
+      animation-timing-function: steps(4);
+    }
+    50% {
+      transform: translateY(-2rem) scale(1, 0.3);
+      animation-timing-function: steps(4);
+    }
+  }
+
+  @keyframes write {
+    from {
+      opacity: 0;
+    }
+  }
+</style>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>("[data-letter]")!;
+  for (const button of document.querySelectorAll("[data-open-letter]"))
+    button.addEventListener("click", () => {
+      dialog.showModal();
+      dialog.querySelector(".words")!.scrollTop = 0;
+    });
+  dialog.addEventListener("click", ({ target }) => {
+    if (target === dialog) dialog.close();
+  });
+</script>

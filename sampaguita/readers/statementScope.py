@@ -1,5 +1,3 @@
-"""What a statement covers and what its columns mean, read only from its printed title, tab name and headings."""
-
 import re
 
 WHOLE_TOWN = re.compile(r"consolidated|all funds")
@@ -18,11 +16,6 @@ NOT_STATED = "scope not stated"
 
 
 def one_fund(title, tabName=""):
-    """True when the title or tab names a fund and nothing says the sheet covers all of them.
-
-    A sheet that heads its columns General, SEF and Trust covers every fund, so all three names count as all funds,
-    unless the statement title itself ends in one fund.
-    """
     if WHOLE_TOWN.search(title) or WHOLE_TOWN.search(tabName):
         return False
     if FUND_NAMES.search(title) or FUND_TITLE.search(title):
@@ -38,5 +31,4 @@ def coverage(title, tabName=""):
 
 
 def not_actual(headings):
-    """True when a heading over the column says it holds a budget, an estimate or a variance, not the actual amount."""
     return any(NOT_ACTUAL.search(heading) for heading in headings)

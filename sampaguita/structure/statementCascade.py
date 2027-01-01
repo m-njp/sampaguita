@@ -1,5 +1,3 @@
-"""Cascade steps 1 to 4: statement blocks, year axes, captions, sections and row levels."""
-
 import re
 from decimal import Decimal
 
@@ -17,6 +15,7 @@ from sampaguita.readers.statementScope import LAST_YEAR, THIS_YEAR, coverage, no
 
 HEAD_ROWS = 15
 TOLERANCE = Decimal("0.05")
+SMALLEST_BESIDE = 1000
 WIDE = 10**6
 
 YEAR = re.compile(
@@ -232,7 +231,6 @@ def axis(sheet, block, year, reportYear, captionRows=None):
 
 
 def worded_years(head, reportYear):
-    """This Year and Last Year headings as dates; both must appear once, and the title must print the year."""
     found = [
         [cell for cell in head if pattern.fullmatch(norm(cell.get("value") or ""))] for pattern in (THIS_YEAR, LAST_YEAR)
     ]
@@ -269,6 +267,17 @@ def band(sheet, block, axes):
 def caption_of(cells, leftmost, notes):
     texts = [cell for cell in cells if index(cell) < leftmost and index(cell) not in notes and is_caption(cell)]
     return max(texts, key=index) if texts else None
+
+
+def beside(cells, used):
+    return [
+        str(amount)
+        for cell in cells
+        if index(cell) not in used
+        and (amount := number(cell)) is not None
+        and abs(amount) >= SMALLEST_BESIDE
+        and not CODE.fullmatch(squash(cell.get("value")))
+    ]
 
 
 def records(sheet, block, axes, end, notes, local=True):
@@ -326,6 +335,7 @@ def records(sheet, block, axes, end, notes, local=True):
                 note=note,
                 code=code,
                 amounts=amounts,
+                beside=beside(cells, used | notes) if used else [],
             )
         )
     return out

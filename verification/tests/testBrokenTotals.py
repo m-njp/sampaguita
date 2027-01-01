@@ -1,11 +1,11 @@
-"""Totals that do not add up are reported with every figure that could settle them, and clean sheets stay silent."""
-
 import json
+import re
 from decimal import Decimal
 
 import openpyxl
 import pytest
 from testModel import SAMPLE_WORKBOOK, extract, performance, position
+from testModel import sheet as make_sheet
 
 from sampaguita.accounting.brokenTotals import RECORDS, broken_totals, hint
 from sampaguita.accounting.yearContinuity import exchanged_years
@@ -67,6 +67,84 @@ def test_a_deduction_total_printed_as_a_negative_is_not_an_alarm():
     assert found(changed(sheet, cell, -3500.00)) == []
 
 
+def cash_flow(loans=0.00):
+    return make_sheet(
+        "SCF",
+        [
+            ["MUNICIPALITY OF SAMPLE"],
+            ["STATEMENT OF CASH FLOWS"],
+            ["For the Year Ended December 31, 2024"],
+            [],
+            ["", "Note", "2024", "2023"],
+            ["Cash Flows from Investing Activities"],
+            ["Cash Outflows"],
+            ["Purchase of Property, Plant and Equipment", "", 500.00, 400.00],
+            ["Purchase of Intangible Assets", "", 70.00, 30.00],
+            ["Total Cash Outflows", "", 570.00, 430.00],
+            ["Net Cash Flows from Investing Activities", "", -570.00, -430.00],
+            ["Cash Flows from Financing Activities"],
+            ["Proceeds from Loans", "", loans, 0.00],
+        ],
+    )
+
+
+def equity(opening=6000.00, errors=24.00, misplaced=""):
+    return make_sheet(
+        "SCNAE",
+        [
+            ["MUNICIPALITY OF SAMPLE"],
+            ["STATEMENT OF CHANGES IN NET ASSETS/EQUITY"],
+            ["For the Year Ended December 31, 2024"],
+            [],
+            ["", "", "2024", "2023"],
+            ["Balance at January 1", "", opening, 5000.00],
+            ["Prior Period Errors", misplaced, errors, 3.00],
+            ["Other Adjustments", "", 10.00, 7.00],
+            ["Restated Balance", "", 6034.00, 5010.00],
+        ],
+    )
+
+
+def test_lines_that_cancel_out_prove_no_group():
+    assert found(cash_flow()) == []
+    assert found(cash_flow(loans=250.00)) == []
+
+
+def test_cash_flow_and_equity_totals_are_checked():
+    (record,) = found(changed(cash_flow(), "C8", 50.00))
+    assert record["role"] == "cashflow" and "C8" in suspects(record)
+    assert found(equity()) == []
+    (record,) = found(equity(opening=6900.00))
+    assert record["role"] == "changes" and record["failed"][0]["gap"] == Decimal("-900.00")
+
+
+def test_an_amount_typed_beside_its_column_is_no_alarm_only_when_it_closes_the_gap():
+    assert found(equity(opening=4700.00, errors="", misplaced=1324.00)) == []
+    assert len(found(equity(opening=4700.00, errors="", misplaced=2500.00))) == 1
+    assert len(found(equity(opening=4700.00, errors=""))) == 1
+
+
+@pytest.mark.parametrize("opening", [0.00, ""])
+def test_an_opening_balance_that_was_empty_last_year_still_belongs_to_the_total(opening):
+    sheet = make_sheet(
+        "SCNAE",
+        [
+            ["MUNICIPALITY OF SAMPLE"],
+            ["STATEMENT OF CHANGES IN NET ASSETS/EQUITY"],
+            ["For the Year Ended December 31, 2024"],
+            [],
+            ["", "", "2024", "2023"],
+            ["Balance at January 1", "", 6000.00, opening],
+            ["Add (Deduct):"],
+            ["Surplus for the Period", "", 2400.00, 5900.00],
+            ["Other Adjustments", "", 100.00, 100.00],
+            ["Balance at December 31", "", 8500.00, 6000.00],
+        ],
+    )
+    assert found(sheet) == []
+    assert len(found(changed(sheet, "C10", 8600.00))) == 1
+
+
 @pytest.mark.parametrize(
     "value,corrected,words",
     [
@@ -96,12 +174,16 @@ def test_exchanged_year_columns_need_two_agreeing_accounts():
     assert exchanged_years(previous, {"assets": swapped["assets"]}, 2024) == []
 
 
+def typed(value):
+    return Decimal(re.sub(r"[P\s,]", "", value) if isinstance(value, str) else str(value))
+
+
 def test_recorded_figures_match_the_source_workbooks():
     for record in json.loads(RECORDS.read_text(encoding="utf8"))["broken"]:
         assert record["region"] == "Cagayan"
         sheet = openpyxl.load_workbook(DATA / record["file"], data_only=True)[record["sheet"]]
         for item in record["failed"]:
-            read = {part["cell"]: Decimal(str(sheet[part["cell"]].value)) for part in (item["total"], *item["parts"])}
+            read = {part["cell"]: typed(sheet[part["cell"]].value) for part in (item["total"], *item["parts"])}
             assert all(abs(read[part["cell"]] - Decimal(part["value"])) < Decimal("0.01") for part in (item["total"], *item["parts"]))
             gap = read[item["total"]["cell"]] - sum(read[part["cell"]] for part in item["parts"])
             assert abs(gap - Decimal(item["gap"])) < Decimal("0.01")

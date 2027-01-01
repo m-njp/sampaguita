@@ -1,0 +1,15 @@
+---
+import { icons, type IconName } from "./icons";
+
+interface Props {
+  name: IconName;
+  weight?: "regular" | "bold";
+  size?: "small" | "normal";
+}
+
+const { name, weight = "bold", size = "normal" } = Astro.props;
+const weights: { bold: typeof icons.check.bold; regular?: typeof icons.check.bold } = icons[name];
+const Drawing = weights[weight] ?? weights.bold;
+---
+
+<Drawing class:list={["shrink-0", size === "small" ? "size-4" : "size-5"]} aria-hidden="true" />

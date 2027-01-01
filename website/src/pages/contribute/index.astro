@@ -1,0 +1,95 @@
+---
+import Sunset from "@/components/art/Sunset.astro";
+import Button from "@/components/parts/Button.astro";
+import Page from "@/layouts/Page.astro";
+import { contributePage as words } from "@/words/contribute";
+
+const { run } = words;
+---
+
+<Page {...words.page}>
+  <div class="page-width page-space parts">
+    <section>
+      <h1 class="text-heading">{words.title}</h1>
+      <p class="mt-1">{words.lead}</p>
+      <ul>
+        {
+          words.ways.map(({ title, text, label, href }) => (
+            <li>
+              <h2>{title}</h2>
+              <p>{text}</p>
+              <a class="link inline-block py-1 font-bold" href={href}>{label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+    <section class="panel">
+      <h2>{run.title}</h2>
+      <p>{run.lead}</p>
+      <ol>
+        {
+          run.steps.map(({ title, code }) => (
+            <li>
+              <h3>{title}</h3>
+              <div class="code">
+                <pre class="scrolls" tabindex="0" data-code>{code}</pre>
+                <Button data-copy data-copied={run.copied}>{run.copy}</Button>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+  </div>
+  <Sunset />
+</Page>
+
+<style>
+  .parts {
+    display: grid;
+    gap: 1.25rem 2rem;
+    align-items: start;
+  }
+
+  .parts > * {
+    min-width: 0;
+  }
+
+  ul,
+  ol {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+  }
+
+  h3 {
+    font-size: var(--text-label);
+  }
+
+  .code {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.25rem;
+    padding: 0.25rem 0.25rem 0.25rem 0.75rem;
+    border-radius: var(--radius-control);
+    background: var(--color-sunken);
+  }
+
+  pre {
+    flex: 1;
+    min-width: 0;
+    font-family: var(--font-code);
+    font-size: var(--text-small);
+    line-height: 1.25rem;
+  }
+
+  @media (width >= 64rem) {
+    .parts {
+      grid-template-columns: 2fr 3fr;
+    }
+  }
+</style>
+
+<script src="../../scripts/copyCode.ts"></script>

@@ -1,0 +1,187 @@
+---
+import Icon from "@/components/parts/Icon.astro";
+import { checkTown } from "@/words/site";
+import { type Town, townList, towns, townWords } from "@/words/towns";
+import YearChart from "./YearChart.astro";
+import YearFigures from "./YearFigures.astro";
+
+interface Props {
+  town: Town;
+  list?: boolean;
+}
+
+const { town, list = false } = Astro.props;
+const Title = list ? "h1" : "p";
+const Name = list ? "h2" : "h1";
+---
+
+<div class:list={["page-width view", list ? "list-first" : "town-first"]}>
+  <nav aria-label={townList.title}>
+    <Title class="text-heading title">{townList.title}</Title>
+    <label class="search">
+      <Icon name="search" size="small" />
+      <input type="search" aria-label={townList.search} placeholder={townList.search} autocomplete="off" spellcheck="false" data-search />
+    </label>
+    <ul class="scrolls" data-towns>
+      {
+        towns.map(({ name, zip, href }) => (
+          <li data-town={`${name} ${zip}`}>
+            <a href={href} aria-current={name === town.name ? "page" : undefined}>
+              {name}<span class="figures">{zip}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <p role="status" data-none hidden>{townList.none}</p>
+  </nav>
+  <section>
+    <a href={checkTown.href} class="link back">{townWords.all}</a>
+    <header>
+      <Name class="text-heading">{town.name}</Name>
+      <p class="figures">Cagayan {town.zip}</p>
+    </header>
+    <YearChart years={town.years} />
+    <div class="year" aria-live="polite">
+      {town.years.map((year) => <YearFigures year={year} hidden={year !== town.newest} />)}
+    </div>
+  </section>
+</div>
+
+<style>
+  .view {
+    --height-panel: min(40rem, 100svh - var(--height-header) - 2rem);
+    display: grid;
+    gap: 0.75rem;
+    padding-block: 1rem;
+  }
+
+  nav,
+  section {
+    min-width: 0;
+    padding: 0.75rem;
+    border-radius: var(--radius-panel);
+    background: var(--color-surface);
+  }
+
+  .title {
+    font-weight: 700;
+  }
+
+  .search {
+    position: relative;
+    display: block;
+    margin-block: 0.5rem;
+    color: var(--color-muted);
+  }
+
+  .search :global(svg) {
+    position: absolute;
+    top: 50%;
+    left: 0.625rem;
+    translate: 0 -50%;
+    pointer-events: none;
+  }
+
+  input {
+    display: block;
+    width: 100%;
+    height: var(--height-control);
+    padding-inline: 2rem 0.5rem;
+    border: 1px solid var(--color-muted);
+    border-radius: var(--radius-control);
+    background: var(--color-surface);
+    color: var(--color-text);
+    font-size: var(--text-body);
+  }
+
+  input::placeholder {
+    color: var(--color-muted);
+    opacity: 1;
+  }
+
+  li a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 2.5rem;
+    padding-inline: 0.625rem;
+    border-radius: 6px;
+  }
+
+  li a:hover {
+    background: var(--color-sunken);
+  }
+
+  li span,
+  header p {
+    font-size: var(--text-small);
+    color: var(--color-muted);
+  }
+
+  header {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .year {
+    margin-top: 1rem;
+  }
+
+  .back {
+    display: inline-block;
+    padding-block: 0.5rem;
+  }
+
+  @media (width < 48rem) {
+    .list-first section,
+    .town-first nav {
+      display: none;
+    }
+  }
+
+  @media (width >= 48rem) {
+    .view {
+      grid-template-columns: 14.5rem minmax(0, 1fr);
+      align-items: start;
+    }
+
+    nav {
+      position: sticky;
+      top: calc(var(--height-header) + 1rem);
+      display: flex;
+      flex-direction: column;
+      height: max(28rem, var(--height-panel));
+    }
+
+    section {
+      --height-chart: calc(max(28rem, var(--height-panel)) - 12.875rem);
+      padding: 1rem;
+    }
+
+    ul {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+    }
+
+    li a {
+      min-height: 1.75rem;
+      font-size: var(--text-label);
+    }
+
+    li a[aria-current] {
+      background: var(--color-tint);
+      font-weight: 700;
+    }
+
+    .back {
+      display: none;
+    }
+  }
+</style>
+
+<script src="../../scripts/townSearch.ts"></script>
+<script src="../../scripts/townYears.ts"></script>

@@ -1,6 +1,3 @@
-"""Validate the saved dashboard, its evidence and the displayed differences."""
-
-import json
 import re
 from collections import Counter
 from decimal import Decimal
@@ -10,13 +7,12 @@ import pypdfium2 as pdfium
 import pytest
 
 from sampaguita.core.shared import DATA, RESULTS, read
-from sampaguita.reports.builders.branding import asset
 from sampaguita.reports.builders.findingRecords import findings
 from sampaguita.reports.builders.followupNotes import prior_change_note
 from sampaguita.reports.builders.fundCases import FORM_8
 
 
-def test_index_matches_current_evidence():
+def test_findings_match_the_saved_evidence():
     cases = findings()
     assert len(cases) == 186
     assert Counter(case["status"] for case in cases) == {
@@ -24,10 +20,6 @@ def test_index_matches_current_evidence():
         "Inferred": 7,
         "Unresolved": 174,
     }
-    page = (RESULTS / "dashboard/index.html").read_text(encoding="utf8")
-    payload = page.split('<script type="application/json" id="records">', 1)[1].split("</script>", 1)[0]
-    shown = Counter((case["town"], case["year"], case["title"], case["amount"]) for case in json.loads(payload))
-    assert not Counter((case["town"], case["year"], case["title"], case["amount"]) for case in cases) - shown
     assert Counter(case["kind"] for case in cases) == {
         "Revision": 117,
         "Balance": 22,
@@ -117,21 +109,6 @@ def test_evidence_links():
                 assert label.endswith("p. " + urlParts.fragment.removeprefix("page="))
             else:
                 assert path.suffix.lower() == ".xlsx" and re.search(r"\b[A-Z]+\d+\b", label)
-
-
-def test_dashboard_is_self_contained():
-    dashboard = RESULTS / "dashboard"
-    pages = sorted(dashboard.glob("*.html"))
-    assert {page.name for page in pages} >= {"index.html", "Architecture.html", "Runbook.html"}
-    for page in pages:
-        content = page.read_text(encoding="utf8")
-        assert content.count('id="theme"') == 1 and content.count("<h1") == 1
-        assert asset("sampaguita.svg") in content and asset("theme.js") in content
-        assert "<script src=" not in content and '<link rel="stylesheet"' not in content
-        for link in re.findall(r'href="([^"#?:]+\.html)', content):
-            target = (dashboard / link).resolve()
-            assert target.parent == dashboard.resolve() and target.is_file(), (page.name, link)
-    assert not [page for page in RESULTS.glob("*.html")], "report pages belong in results/dashboard"
 
 
 def test_repeat_notes_only_for_matching_prior_changes():

@@ -1,5 +1,3 @@
-"""Workbook panels and cascade steps 1 to 4 per workbook."""
-
 import hashlib
 import json
 from collections import defaultdict

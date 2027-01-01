@@ -1,5 +1,3 @@
-"""One structured neighbourhood prompt per statement row, built from the cascade IR."""
-
 import re
 
 from sampaguita.core.shared import display, number

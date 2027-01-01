@@ -42,6 +42,8 @@ LORA = dict(
     lora_dropout=0.05,
     target_modules=r"(?:.*\.)?layers\.(?:1[4-9]|2[0-7])\.self_attn\.(?:q|k|v|o)_proj",
 )
+LORA_ALL = dict(LORA, target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"])
+RECIPES = {"upper": LORA, "all": LORA_ALL}
 ROLE_NAMES = {"position": "Statement of financial position", "performance": "Statement of financial performance"}
 ROLE_LABELS = {"position": POSITION, "performance": PERFORMANCE}
 
@@ -75,7 +77,7 @@ class Reader(torch.nn.Module):
         return scale * lineView @ accounts.T, scale * sectionView @ sections.T
 
 
-def new_reader(folder=None):
+def new_reader(folder=None, recipe="upper"):
     from peft import LoraConfig, PeftModel, get_peft_model
     from safetensors.torch import load_file
     from transformers import Qwen3Model
@@ -84,7 +86,9 @@ def new_reader(folder=None):
     core = Qwen3Model.from_pretrained(qwenClassifier.WEIGHTS, dtype=torch.bfloat16, local_files_only=True, use_kernels=False)
     core.config.use_cache = False
     size = core.config.hidden_size
-    core = PeftModel.from_pretrained(core, folder) if folder else get_peft_model(core, LoraConfig(**LORA))
+    if recipe == "all" and not folder:
+        core.activation_checkpointing_enable(activation_checkpointing_kwargs={"use_reentrant": False})
+    core = PeftModel.from_pretrained(core, folder) if folder else get_peft_model(core, LoraConfig(**RECIPES[recipe]))
     reader = Reader(core, size)
     if folder:
         reader.load_state_dict(load_file(Path(folder) / "heads.safetensors"), strict=False)
@@ -103,8 +107,6 @@ def save_reader(reader, folder):
 
 
 class Encoder:
-    """Turns pages and definitions into tokens, remembering where each line ends on the second reading."""
-
     def __init__(self):
         self.tokenizer = qwenClassifier.tokenizer()
         self.pad = self.tokenizer.pad_token_id
@@ -141,7 +143,6 @@ class Encoder:
 
 
 def allowed_mask(page, strict):
-    """Accounts a line may hold: by printed structure when strict, otherwise any account of the statement."""
     rows = []
     for line in page["lines"]:
         names = line["allowed"] if strict and line["allowed"] else (*ROLE_LABELS[page["role"]], NONE)
@@ -166,15 +167,14 @@ def class_weights(pages):
 
 
 def feedback_loss(logits, preferences):
-    """The owner preferred one meaning over another for a line, so the preferred one must score higher by a margin."""
     losses = [torch.nn.functional.softplus(2.0 - (logits[line, better] - logits[line, worse])) for line, better, worse in preferences]
     return torch.stack(losses).mean() if losses else logits.new_tensor(0.0)
 
 
-def train_reader(encoder, pages, fold, log=print, epochs=EPOCHS):
+def train_reader(encoder, pages, fold, log=print, epochs=EPOCHS, recipe="upper"):
     training = with_feedback([page for page in pages if page["fold"] != fold])
     wording, chooser = Wording(fold, heldOut=False), random.Random(qwenClassifier.SEED + (fold if fold is not None else 99))
-    reader = new_reader()
+    reader = new_reader(recipe=recipe)
     heads = [value for name, value in reader.named_parameters() if value.requires_grad and not name.startswith("core.")]
     adapters = [value for name, value in reader.named_parameters() if value.requires_grad and name.startswith("core.")]
     optimizer = torch.optim.AdamW([dict(params=adapters, lr=LEARNING_RATE), dict(params=heads, lr=HEAD_RATE)], weight_decay=0.02)
@@ -224,7 +224,6 @@ def train_reader(encoder, pages, fold, log=print, epochs=EPOCHS):
 
 @torch.no_grad()
 def infer(reader, encoder, pages, showTitle=True):
-    """Row ids, account scores and section scores for every line that carries an amount."""
     reader.eval()
     meanings = reader.meanings(encoder.meanings(), encoder.pad)
     ids, logits, sectionLogits = [], [], []
@@ -247,17 +246,18 @@ def scores_of(reader, encoder, pages):
         logits=logits,
         sec_logits=sectionLogits,
         phrases=np.array([line.get("phrase") or "" for line in lines]),
+        labels=np.array([line["label"] or "" for line in lines]),
         maha=np.zeros(len(ids)),
         base_cos=np.full(len(ids), np.nan),
     )
 
 
-def train(folds, root=ROOT):
-    """run.py reader --train: one reader per fold of towns, each scored on towns and phrases it never saw."""
+def train(folds, root=ROOT, recipe="upper"):
     qwenClassifier.verify_weights()
     encoder, pages = Encoder(), read_pages()
     for fold in folds:
-        reader = train_reader(encoder, pages, fold, qwenClassifier.print_log)
+        torch.cuda.reset_peak_memory_stats()
+        reader = train_reader(encoder, pages, fold, qwenClassifier.print_log, recipe=recipe)
         save_reader(reader, root / f"fold{fold}")
         held = [page for page in pages if page["fold"] == fold]
         np.savez(root / f"oof{fold}.npz", **scores_of(reader, encoder, held))
@@ -267,7 +267,6 @@ def train(folds, root=ROOT):
 
 
 def score_challenges(folder=ROOT / "challenges", root=ROOT):
-    """run.py reader --challenges: each challenge page by the fold that never saw its town, outside pages by every fold."""
     encoder = Encoder()
     challenges = {path.name.removesuffix("Pages.jsonl"): read_pages(path) for path in sorted(Path(folder).glob("*Pages.jsonl"))}
     stacks = {}
@@ -289,7 +288,6 @@ def score_challenges(folder=ROOT / "challenges", root=ROOT):
 
 
 def score(pagesPath, out, folds=range(SPLITS), root=ROOT):
-    """run.py reader --score: scores for new pages from every fold, stacked."""
     encoder, pages, stacked = Encoder(), read_pages(pagesPath), []
     for fold in folds:
         reader = new_reader(root / f"fold{fold}")

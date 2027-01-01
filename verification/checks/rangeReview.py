@@ -1,5 +1,3 @@
-"""Independently recalculate direct vertical SUMs on source XML cells for the review ledger."""
-
 import re
 from decimal import Decimal
 

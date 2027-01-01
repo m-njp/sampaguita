@@ -1,10 +1,3 @@
-"""Errors that still balance: is this year's mix of accounts surprising for this town, given its own past?
-
-Each account is written as a log share of its statement. Its change from the town's previous year is compared with the
-changes of the other towns in the same account, and then with what the town's other accounts would predict. Scales are
-pooled across towns and shrunk, because one town has only a few years. A high score is a reason to look, not proof.
-"""
-
 import json
 import math
 from pathlib import Path
@@ -34,7 +27,6 @@ FREEDOM = 4.0
 
 
 def shares(amounts):
-    """Log share of each account in its statement, for one town and year; missing accounts stay empty."""
     out = np.full(len(ACCOUNTS), np.nan)
     for position, account in enumerate(ACCOUNTS):
         value, base = amounts.get(account), amounts.get(BASES[account])
@@ -44,10 +36,6 @@ def shares(amounts):
 
 
 def change(panel, town, year, amounts):
-    """How far a year stands from its neighbours: the year before and, once it is known, the year after.
-
-    A one-time error usually reverses the next year, while real growth stays, so two neighbours tell them apart.
-    """
     around = [shares(panel[town, near]) for near in (year - 1, year + 1) if (town, near) in panel]
     if (town, year - 1) not in panel:
         return None
@@ -57,7 +45,6 @@ def change(panel, town, year, amounts):
 
 
 def changes(panel, bothSides):
-    """(town, year) to its distance from its neighbours, for years with or without a following report."""
     return {
         (town, year): change(panel, town, year, amounts)
         for (town, year), amounts in panel.items()
@@ -66,8 +53,6 @@ def changes(panel, bothSides):
 
 
 class History:
-    """Robust centre and scale of yearly changes, with the dependence between accounts, learned from other towns."""
-
     def fit(self, rows):
         values = np.array(list(rows))
         self.centre = np.nanmedian(values, axis=0)
@@ -80,7 +65,6 @@ class History:
         return self
 
     def surprise(self, change):
-        """Per account, the squared surprise given the other accounts, on a heavy-tailed scale."""
         seen = ~np.isnan(change)
         standard = np.nan_to_num((change - self.centre) / self.scale)
         clipped = np.clip(standard, -12, 12)
@@ -93,11 +77,6 @@ class History:
 
 
 def held_out_scores(panel, transform=None):
-    """Each town-year scored by a model that never saw that town, with the share of clean years that score lower.
-
-    Years with and without a following report have their own model, because their usual distances differ. transform
-    may change the amounts of the scored year.
-    """
     out = {}
     for bothSides in (True, False):
         clean = changes(panel, bothSides)
@@ -122,7 +101,6 @@ def held_out_scores(panel, transform=None):
 
 
 def cagayan_panel():
-    """(town, year) to the amounts the rules alone accept in that year's workbook."""
     from sampaguita.accounting.brokenTotals import accepted_amounts
     from sampaguita.structure.workbookPanels import cagayan_books, structure
 

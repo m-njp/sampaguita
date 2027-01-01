@@ -1,5 +1,3 @@
-"""Fail closed on a missing source, an altered formula or an incomplete cache."""
-
 import json
 from zipfile import ZipFile
 

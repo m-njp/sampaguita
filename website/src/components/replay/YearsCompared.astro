@@ -1,0 +1,108 @@
+---
+import { Image } from "astro:assets";
+import { firstDifference, money, pesos } from "@/words/amounts";
+import { pictureOf } from "@/words/pictures";
+import type { Case } from "@/words/statementCase";
+
+interface Props {
+  view: Case;
+  still?: boolean;
+}
+
+const { view, still = false } = Astro.props;
+const { line, year, reports } = view.compared;
+const appears = ["appears", { shown: still }];
+const same = !Number(line.gap);
+const amounts = [money(line.own), money(line.later)];
+const from = firstDifference(amounts[0], amounts[1]);
+---
+
+<div class="compared framed">
+  <h4>{line.caption} of {year}</h4>
+  {
+    reports.map(({ report, picture, page, mark }, position) => (
+      <figure class:list={appears} data-step-at="compare" data-at={(0.3 + position * 1.5).toFixed(1)}>
+        <figcaption>
+          <span>In the {report} Report</span>
+          <strong class="figures">
+            {amounts[position].slice(0, from)}
+            <mark class="differing-digits">{amounts[position].slice(from)}</mark>
+          </strong>
+        </figcaption>
+        <div class="strip">
+          <div class="rows">
+            <Image src={pictureOf(picture)} alt={`The rows of the ${report} report, page ${page}`} loading="lazy" />
+            <svg class="highlighter" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <rect x={mark.x - 0.6} y={mark.y - 1} width={mark.width + 1.2} height={mark.height + 2} />
+            </svg>
+          </div>
+        </div>
+      </figure>
+    ))
+  }
+  <p class:list={["outcome", appears, { none: same }]} data-step-at="compare" data-at="3.3">
+    <span>{same ? "Same Year, Same Amount" : "Same Year, Different Amount"}</span>
+    <strong class="figures">{same ? money(line.gap) : pesos(line.gap)}</strong>
+  </p>
+</div>
+
+<style>
+  .compared {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    height: 100%;
+    padding: 1rem;
+  }
+
+  figcaption,
+  .outcome {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    column-gap: 1rem;
+  }
+
+  figcaption {
+    margin-bottom: 0.25rem;
+    font-size: var(--text-label);
+  }
+
+  figcaption strong {
+    display: flex;
+    font-size: var(--text-body);
+  }
+
+  .strip {
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-small);
+    overflow: hidden;
+  }
+
+  .rows {
+    position: relative;
+  }
+
+  @media (width < 48rem) {
+    .rows {
+      width: 129%;
+    }
+  }
+
+  .rows :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .outcome {
+    align-items: center;
+    padding: 0.625rem 0.75rem;
+  }
+
+  .outcome strong {
+    font-size: var(--text-lead);
+    line-height: var(--text-lead--line-height);
+  }
+</style>

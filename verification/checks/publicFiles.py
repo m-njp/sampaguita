@@ -1,12 +1,10 @@
-"""Refuse to share private files, large files, local paths or keys. Reads the files git tracks."""
-
 import re
 import subprocess
 from pathlib import Path, PurePosixPath
 
 LIMIT = 5_000_000
 PRIVATE_NAMES = {"claude.md", "claude.local.md", "agents.md", "skill.md"}
-PRIVATE_FOLDERS = {".claude", ".agents", ".venv", ".venv-neural", "cache"}
+PRIVATE_FOLDERS = {".claude", ".agents", ".venv", ".venv-neural", "cache", "private-records"}
 PRIVATE_SUFFIXES = {".safetensors", ".npz", ".zip", ".xls", ".xlsx", ".pdf", ".pem", ".key"}
 CONTENT = {
     "local user path": re.compile(rb"[A-Za-z]:(?:\\|/)+Users(?:\\|/)+\w|/(?:home|Users)/\w+/"),

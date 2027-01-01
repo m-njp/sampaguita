@@ -1,5 +1,3 @@
-"""Training views that teach meaning instead of spelling: glosses, typos, wrapped captions and opposites."""
-
 import random
 import re
 from collections import defaultdict

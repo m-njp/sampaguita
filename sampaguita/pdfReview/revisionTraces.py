@@ -1,5 +1,3 @@
-"""Follow checked amounts across adjacent reports using exact peso arithmetic."""
-
 from collections import defaultdict
 from decimal import Decimal
 

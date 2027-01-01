@@ -1,5 +1,3 @@
-"""Compare reported interfund receivables and payables."""
-
 import re
 from decimal import Decimal
 

@@ -1,0 +1,99 @@
+---
+import { Image } from "astro:assets";
+import { pictureOf } from "@/words/pictures";
+import type { Case } from "@/words/statementCase";
+
+interface Props {
+  view: Case;
+}
+
+const { record, figures, document, place } = Astro.props.view;
+const appear = (position: number) => (2 + position * 0.8).toFixed(1);
+---
+
+<div class="desk" data-desk>
+  <div class="page" data-page>
+    <Image src={pictureOf(record.pdf.picture)} alt={`${document}, ${place}, page ${record.pdf.page}`} loading="lazy" />
+    <svg class="highlighter" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      {
+        figures.map(({ place, row, agrees }, position) => (
+          <rect
+            class:list={["marker", { differs: !agrees }]}
+            data-at={appear(position)}
+            data-step-at="read"
+            data-match={row}
+            x={place.x - 0.4}
+            y={place.y - 0.15}
+            width={place.width + 0.8}
+            height={place.height + 0.3}
+          />
+        ))
+      }
+    </svg>
+  </div>
+  <p class="name">{document}</p>
+</div>
+
+<style>
+  .desk {
+    position: relative;
+    height: 100%;
+    border-radius: var(--radius-panel);
+    background: var(--color-bed);
+    overflow: hidden;
+  }
+
+  .page {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: var(--near-width, 100%);
+    transform-origin: 0 0;
+    transform: translate(var(--far-x, 0), var(--far-y, 0)) scale(var(--far-scale, 1));
+    transition: transform var(--time-travel) var(--curve-both);
+  }
+
+  .page:global(.near) {
+    transform: translate(var(--near-x, 0), var(--near-y, 0));
+  }
+
+  .page :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .marker {
+    transform-box: fill-box;
+    transform-origin: 0 50%;
+    transition: transform var(--time-mark) var(--curve-both);
+  }
+
+  .marker.differs {
+    fill: var(--color-differs);
+  }
+
+  .marker:not(:global(.shown)) {
+    transform: scaleX(0);
+  }
+
+  .desk::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px var(--color-line);
+  }
+
+  .name {
+    position: absolute;
+    bottom: 0.5rem;
+    left: 0.5rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: var(--radius-small);
+    background: var(--color-bed);
+    color: var(--color-on-bed);
+    font-size: var(--text-small);
+    line-height: var(--text-small--line-height);
+  }
+</style>

@@ -1,9 +1,3 @@
-"""Skip, with the reason, the tests that need files the repository does not include.
-
-Where the evidence exists nothing is skipped. SAMPAGUITA_MINIMUM_PASSED makes a run fail when fewer tests pass,
-so a skip can never hide a loss.
-"""
-
 import os
 from pathlib import Path
 
@@ -11,12 +5,11 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
 LOCAL_EVIDENCE = ROOT / "cache/sheets.jsonl"
-EVIDENCE_FOLDERS = ("artifacts", "cache", "data", "docs", "results")
+EVIDENCE_FOLDERS = ("artifacts", "cache", "data", "private-records", "results")
 MINIMUM = "SAMPAGUITA_MINIMUM_PASSED"
 
 
 def missing_evidence(error):
-    """The absent evidence file behind an error, or None when the error is a real failure."""
     if isinstance(error, ModuleNotFoundError) and error.name == "xlrd":
         return "xlrd"
     if not isinstance(error, FileNotFoundError) or not error.filename:

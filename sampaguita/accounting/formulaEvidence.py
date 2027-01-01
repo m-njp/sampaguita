@@ -1,5 +1,3 @@
-"""Separate a printed caption, a workbook calculation and an inferred cross-document link."""
-
 import re
 from collections import defaultdict
 from decimal import Decimal

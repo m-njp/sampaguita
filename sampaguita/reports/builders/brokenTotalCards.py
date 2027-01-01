@@ -1,5 +1,3 @@
-"""Cards for totals that do not add up, built from results/brokenTotals/records.json."""
-
 import json
 from decimal import Decimal
 from urllib.parse import quote
@@ -18,7 +16,6 @@ FOLDERS = {"Cagayan": "../../data/towns/", "Region I": "../regionOnePanel/"}
 
 
 def _same_figures(record):
-    """A later report that reprints the same figures shows the same problem, so both belong on one card."""
     amounts = tuple((item["total"]["value"], item["gap"]) for item in record["failed"])
     return record["region"], record["town"], record["year"], amounts
 
@@ -48,6 +45,7 @@ def cards():
                 region="Cagayan" if isCagayan else "Region I (Unsupervised)",
                 town=first["town"] if isCagayan else f"{first['town']} ({first['province']})",
                 year=first["year"],
+                report_year=first["report_year"],
                 kind=KIND,
                 title=f"{caption} Does Not Add Up",
                 status="Unresolved",

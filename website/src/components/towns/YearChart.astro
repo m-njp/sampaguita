@@ -1,0 +1,173 @@
+---
+import Icon from "@/components/parts/Icon.astro";
+import { needsCheck, shortPesos, townWords, type Year } from "@/words/towns";
+
+interface Props {
+  years: Year[];
+}
+
+const { years } = Astro.props;
+const { equity, liabilities } = townWords.accounts;
+const HEIGHT = 100;
+const GAP = 0.8;
+const most = Math.max(...years.map((year) => Number(year.liabilities) + Number(year.equity)));
+const bars = years.map((year) => {
+  const lower = (Number(year.equity) / most) * HEIGHT;
+  const upper = (Number(year.liabilities) / most) * HEIGHT;
+  return { lower, upper: Math.max(0, upper - GAP), top: HEIGHT - lower - upper };
+});
+---
+
+<fieldset>
+  <legend class="sr-only">Year</legend>
+  <p class="names" aria-hidden="true"><span class="liabilities">{liabilities}</span><span class="equity">{equity}</span></p>
+  <div class="plot">
+    <svg viewBox={`0 0 ${years.length} ${HEIGHT}`} preserveAspectRatio="none" aria-hidden="true">
+      {
+        bars.map(({ lower, upper, top }, place) => (
+          <g>
+            <rect class="liabilities" x={place + 0.2} y={top} width="0.6" height={upper} />
+            <rect class="equity" x={place + 0.2} y={HEIGHT - lower} width="0.6" height={lower} />
+          </g>
+        ))
+      }
+    </svg>
+    <div class="years">
+      {
+        years.map((year, place) => (
+          <label>
+            <input type="radio" name="year" value={year.year} checked={place === years.length - 1} class="sr-only" data-year />
+            <span class="assets figures">{year.assets ? shortPesos(year.assets) : townWords.blank}</span>
+            <span class="year figures">{year.year}</span>
+            <span class="mark">{needsCheck(year) && <><Icon name="warning" size="small" /><span class="sr-only">To Check</span></>}</span>
+          </label>
+        ))
+      }
+    </div>
+  </div>
+</fieldset>
+
+<style>
+  .names {
+    display: flex;
+    gap: 1rem;
+    font-size: var(--text-label);
+  }
+
+  .names span::before {
+    content: "";
+    display: inline-block;
+    width: 0.75rem;
+    height: 0.75rem;
+    margin-right: 0.375rem;
+    background: var(--part);
+  }
+
+  .liabilities {
+    --part: var(--color-liabilities);
+  }
+
+  .equity {
+    --part: var(--color-equity);
+  }
+
+  rect {
+    fill: var(--part);
+  }
+
+  .plot {
+    position: relative;
+    height: var(--height-chart, 15rem);
+    margin-top: 0.5rem;
+  }
+
+  svg:not(.mark svg) {
+    position: absolute;
+    inset: 1.75rem 0 3rem;
+    width: 100%;
+    height: calc(100% - 4.75rem);
+  }
+
+  .years {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  label {
+    position: relative;
+    display: grid;
+    grid-template-rows: 1fr 1.5rem 1.5rem;
+    justify-items: center;
+    border-radius: var(--radius-control);
+    cursor: pointer;
+  }
+
+  label:hover {
+    background: color-mix(in srgb, var(--color-text) 6%, transparent);
+  }
+
+  label:has(:checked) {
+    background: color-mix(in srgb, var(--color-action) 14%, transparent);
+  }
+
+  label:has(:focus-visible) {
+    outline: 2px solid var(--color-action);
+    outline-offset: -2px;
+  }
+
+  .assets {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    padding: 0.125rem 0.5rem;
+    border-radius: var(--radius-small);
+    background: var(--color-text);
+    color: var(--color-page);
+    font-size: var(--text-small);
+    line-height: var(--text-small--line-height);
+    font-weight: 700;
+    white-space: nowrap;
+    translate: -50% 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  label:first-child .assets {
+    left: 0;
+    translate: 0 0;
+  }
+
+  label:last-child .assets {
+    left: auto;
+    right: 0;
+    translate: 0 0;
+  }
+
+  label:hover .assets,
+  .years:not(:hover) label:has(:checked) .assets {
+    opacity: 1;
+  }
+
+  .year {
+    grid-row: 2;
+    font-size: var(--text-label);
+    line-height: 1.5rem;
+  }
+
+  label:has(:checked) .year {
+    font-weight: 700;
+  }
+
+  .mark {
+    grid-row: 3;
+    color: var(--color-gap);
+  }
+
+  @media (width < 48rem) {
+    .year {
+      font-size: var(--text-tiny);
+    }
+  }
+</style>

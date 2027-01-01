@@ -1,0 +1,191 @@
+---
+import Icon from "@/components/parts/Icon.astro";
+import excerpts from "@/data/codeExcerpts.json";
+import { money } from "@/words/amounts";
+import { statement } from "@/words/home";
+import { type Case, result } from "@/words/statementCase";
+import { steps } from "@/words/steps";
+
+interface Props {
+  view: Case;
+}
+
+const { checks, compared, facts, figures } = Astro.props.view;
+const lists = [
+  { step: "read", items: figures.map(({ caption, value, agrees }) => ({ name: caption, holds: agrees, result: money(value) })) },
+  { step: "verify", items: checks.map(({ name, holds, gap }) => ({ name, holds, result: result(gap) })) },
+  { step: "compare", items: compared.lines.map(({ caption, gap }) => ({ name: caption, holds: !Number(gap), result: result(gap) })) },
+];
+---
+
+<div class="detail">
+  <div class="tabs">
+    <div class="segmented">
+      <button type="button" aria-pressed="true" data-tab="facts">
+        <Icon name="list" size="small" />
+        {steps.map(({ step }) => <span class:list={["in", `in-${step}`]}>{facts[step]}</span>)}
+      </button>
+      <button type="button" aria-pressed="false" data-tab="code"><Icon name="code" size="small" />{statement.code}</button>
+      <button type="button" aria-pressed="false" class="on-phone" data-tab="statement"><Icon name="table" size="small" />Lines</button>
+    </div>
+  </div>
+
+  <div class="facts in in-classify">
+    <p class="answer">
+      <strong data-answer></strong>
+      <span class="figures" data-score></span>
+    </p>
+    <pre tabindex="0" class="scrolls shows-bar wraps" aria-label={facts.classify} data-prompt></pre>
+  </div>
+
+  {
+    lists.map(({ step, items }) => (
+      <ul class:list={["facts in scrolls", `in-${step}`]}>
+        {items.map(({ name, holds, result }) => (
+          <li class:list={{ failed: !holds }}>
+            <Icon name={holds ? "check" : "warning"} size="small" />
+            <span>{name}</span>
+            <span class="figures">{result}</span>
+          </li>
+        ))}
+      </ul>
+    ))
+  }
+
+  {
+    steps.map(({ step }) => (
+      <figure class:list={["code in", `in-${step}`]}>
+        <figcaption>{excerpts[step].path}</figcaption>
+        <pre tabindex="0" class="scrolls shows-bar" aria-label={statement.code}>{excerpts[step].code}</pre>
+      </figure>
+    ))
+  }
+</div>
+
+<style>
+  .detail {
+    display: flex;
+    flex-direction: column;
+    height: 15rem;
+    border-radius: var(--radius-panel);
+    background: var(--color-sunken);
+    overflow: hidden;
+  }
+
+  .tabs {
+    display: flex;
+    padding: 0.5rem 0.5rem 0;
+  }
+
+  .facts,
+  .code {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+    padding: 0.5rem 0.5rem 0.5rem 1rem;
+  }
+
+  :global([data-detail="code"]) .facts,
+  :global(.replay:not([data-detail="code"])) .code,
+  :global([data-step="read"]) .in:not(.in-read),
+  :global([data-step="classify"]) .in:not(.in-classify),
+  :global([data-step="verify"]) .in:not(.in-verify),
+  :global([data-step="compare"]) .in:not(.in-compare) {
+    display: none;
+  }
+
+  .answer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    column-gap: 1rem;
+    padding-right: 0.75rem;
+    font-size: var(--text-label);
+  }
+
+  .answer span,
+  figcaption {
+    color: var(--color-muted);
+  }
+
+  figcaption {
+    font-size: var(--text-small);
+  }
+
+  pre {
+    flex: 1;
+    min-height: 0;
+    margin-top: 0.25rem;
+    font-family: var(--font-code);
+    font-size: var(--text-small);
+    line-height: 1.25rem;
+  }
+
+  .wraps {
+    white-space: pre-wrap;
+  }
+
+  ul {
+    font-size: var(--text-label);
+  }
+
+  li {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 1.625rem;
+    padding-right: 0.25rem;
+  }
+
+  li > :last-child {
+    margin-left: auto;
+  }
+
+  li :global(svg) {
+    color: var(--color-action);
+  }
+
+  .failed,
+  .failed :global(svg) {
+    color: var(--color-gap);
+    font-weight: 700;
+  }
+
+  @media (width < 64rem) {
+    .segmented {
+      width: 100%;
+    }
+
+    .segmented > button {
+      padding-inline: 0.25rem;
+      font-size: var(--text-small);
+    }
+
+    .segmented :global(svg) {
+      display: none;
+    }
+
+    :global([data-detail="statement"]) .detail {
+      height: auto;
+      padding-bottom: 0.5rem;
+    }
+
+    :global([data-detail="statement"]) .facts {
+      display: none;
+    }
+  }
+
+  @media (width >= 64rem) {
+    .detail {
+      position: absolute;
+      inset: 0;
+      height: auto;
+    }
+
+    .on-phone {
+      display: none !important;
+    }
+  }
+</style>

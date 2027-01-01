@@ -1,5 +1,3 @@
-"""Curated workbook follow-ups, kept separate from the PDF-only findings."""
-
 from contextlib import closing
 from decimal import Decimal
 

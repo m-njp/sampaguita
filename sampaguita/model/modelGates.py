@@ -1,5 +1,3 @@
-"""The development gates G1 to G9: what the model must achieve before it is used."""
-
 import json
 from pathlib import Path
 

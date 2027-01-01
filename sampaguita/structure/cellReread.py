@@ -1,5 +1,3 @@
-"""Workbook decoding and the independent raw cell re-read."""
-
 import sys
 from pathlib import Path
 from zipfile import ZipFile, is_zipfile

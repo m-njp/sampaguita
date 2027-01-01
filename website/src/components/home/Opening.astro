@@ -1,0 +1,71 @@
+---
+import Meadow from "@/components/art/Meadow.astro";
+import Plant from "@/components/art/Plant.astro";
+import SunAndMoon from "@/components/art/SunAndMoon.astro";
+import Button from "@/components/parts/Button.astro";
+import { opening } from "@/words/home";
+import { github } from "@/words/site";
+---
+
+<section class="opening">
+  <Meadow clouds>
+    <SunAndMoon slot="sky" />
+    <Plant class="tall" />
+    <Plant small class="beside" />
+  </Meadow>
+  <div class="page-width intro">
+    <h1 class="font-title text-display">{opening.title}</h1>
+    <p class="mt-3 text-quote text-balance">{opening.lead}</p>
+    <div class="mt-4 flex flex-wrap justify-center gap-2">
+      <Button kind="filled" icon="play" data-see>{opening.start}</Button>
+      <Button href={github.href} icon="github">{github.label}</Button>
+    </div>
+  </div>
+</section>
+
+<style>
+  .opening {
+    position: relative;
+    min-height: 100svh;
+    margin-top: calc(-1 * var(--height-header));
+    padding-top: var(--height-header);
+    background: var(--sky);
+    overflow: clip;
+  }
+
+  h1 {
+    max-width: 12em;
+  }
+
+  .intro {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: clamp(2rem, 9svh, 7rem);
+    text-align: center;
+  }
+
+  .opening :global(.tall) {
+    bottom: calc(-22 * var(--dot));
+    left: max(-28 * var(--dot), 50% - 40rem);
+  }
+
+  .opening :global(.beside) {
+    --later: 700ms;
+    bottom: calc(-4 * var(--dot));
+    left: calc(max(-28 * var(--dot), 50% - 40rem) + 112 * var(--dot));
+  }
+
+  @media (width < 48rem) {
+    .opening :global(.tall) {
+      display: none;
+    }
+
+    .opening :global(.beside) {
+      --dot: 3px;
+      --later: 0ms;
+      left: calc(-20 * var(--dot));
+    }
+  }
+</style>

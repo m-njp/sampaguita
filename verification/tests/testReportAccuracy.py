@@ -1,5 +1,3 @@
-"""Check saved findings against the original PDF text, arithmetic and rendered reports."""
-
 import re
 from collections import Counter, defaultdict
 from decimal import Decimal

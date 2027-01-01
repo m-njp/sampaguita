@@ -1,10 +1,7 @@
-"""Checks on how safely statements are read and whether their totals add up."""
-
 import json
 
 
 def broken_totals(arguments):
-    """run.py broken-totals"""
     from sampaguita.accounting.brokenTotals import review
 
     result = review()
@@ -12,7 +9,6 @@ def broken_totals(arguments):
 
 
 def stress_test(arguments):
-    """run.py stress-test"""
     from verification.checks.layoutStress import run, run_part
 
     if arguments[:1] == ["--part"]:

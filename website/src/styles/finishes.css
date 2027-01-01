@@ -1,0 +1,30 @@
+:root {
+  --art-hills: url("../assets/meadow/day/hills.webp");
+  --art-flower: url("../assets/meadow/day/flower.webp");
+  --art-sprout: url("../assets/meadow/day/sprout.webp");
+  --art-cloud: url("../assets/meadow/day/cloud.webp");
+  --art-light: url("../assets/meadow/day/sun.webp");
+  --art-envelope: url("../assets/meadow/day/envelope.webp");
+}
+
+[data-light="night"] {
+  --art-hills: url("../assets/meadow/night/hills.webp");
+  --art-flower: url("../assets/meadow/night/flower.webp");
+  --art-sprout: url("../assets/meadow/night/sprout.webp");
+  --art-cloud: url("../assets/meadow/night/cloud.webp");
+  --art-light: url("../assets/meadow/night/moon.webp");
+}
+
+[data-palette="sunset"] {
+  --art-hills: url("../assets/meadow/dusk/hills.webp");
+  --art-flower: url("../assets/meadow/dusk/flower.webp");
+  --art-sprout: url("../assets/meadow/dusk/sprout.webp");
+  --art-light: url("../assets/meadow/dusk/lowSun.webp");
+}
+
+[data-light="night"] [data-palette="sunset"] {
+  --art-hills: url("../assets/meadow/afterglow/hills.webp");
+  --art-flower: url("../assets/meadow/afterglow/flower.webp");
+  --art-sprout: url("../assets/meadow/afterglow/sprout.webp");
+  --art-light: url("../assets/meadow/afterglow/lowSun.webp");
+}

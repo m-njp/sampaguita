@@ -1,5 +1,3 @@
-"""Workbook screens: raw source checks and small adversarial statements."""
-
 from decimal import Decimal
 from zipfile import ZipFile
 

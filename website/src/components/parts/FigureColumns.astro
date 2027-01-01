@@ -1,0 +1,74 @@
+---
+import RollingNumber from "./RollingNumber.astro";
+
+interface Props {
+  columns: { title: string; figures: { value: string; unit: string; name: string }[] }[];
+}
+
+const { columns } = Astro.props;
+---
+
+<div class="columns">
+  {
+    columns.map(({ title, figures }) => (
+      <section>
+        <h3>{title}</h3>
+        <dl data-roll>
+          {figures.map(({ value, unit, name }) => (
+            <div>
+              <dt>{name}</dt>
+              <dd><RollingNumber value={value} spins />{unit}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    ))
+  }
+</div>
+
+<style>
+  .columns {
+    display: grid;
+    gap: 1rem 3rem;
+  }
+
+  dl {
+    --time-roll: 1500ms;
+    margin-top: 0.25rem;
+  }
+
+  dl > div {
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    min-height: 2.25rem;
+  }
+
+  dl > :nth-child(2) { --late: 150ms; }
+  dl > :nth-child(3) { --late: 300ms; }
+  dl > :nth-child(4) { --late: 450ms; }
+
+  dt {
+    flex: 1;
+  }
+
+  dd {
+    flex: none;
+    width: 6.25rem;
+    font-size: var(--text-figure);
+    line-height: 1.25;
+    font-weight: 700;
+    color: var(--color-action);
+    white-space: pre;
+  }
+
+  @media (width >= 48rem) {
+    .columns {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>
+
+<script src="../../scripts/rollIn.ts"></script>

@@ -1,10 +1,7 @@
-"""Integrity commands: the pre-blind freeze, the answer key seal, the disk budget."""
-
 import json
 
 
 def check(arguments):
-    """run.py check (same as --check): answer key seal, model weights, pre-blind freeze."""
     from sampaguita.blindValidation.expandedGoldAudit import OUT, check_seal
     from sampaguita.blindValidation.preBlindFreeze import FREEZE, weights
     from sampaguita.blindValidation.preBlindFreeze import verify as verify_freeze
@@ -18,7 +15,6 @@ def check(arguments):
 
 
 def freeze(arguments):
-    """run.py freeze write|verify"""
     from sampaguita.blindValidation.preBlindFreeze import DIGEST, verify, write
 
     if arguments == ["write"]:
@@ -31,7 +27,6 @@ def freeze(arguments):
 
 
 def disk_usage(arguments):
-    """run.py disk-usage"""
     from verification.checks.diskUsage import LIMIT, measure
 
     result = measure()
@@ -41,7 +36,6 @@ def disk_usage(arguments):
 
 
 def public_files(arguments):
-    """run.py public-files"""
     from verification.checks.publicFiles import check as check_public_files
 
     check_public_files()

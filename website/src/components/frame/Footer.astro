@@ -1,0 +1,128 @@
+---
+import Logo from "@/assets/sampaguita.svg";
+import Icon from "@/components/parts/Icon.astro";
+import { letter } from "@/words/letter";
+import { creator, github, home, linkedin, menu, projectLinks, site } from "@/words/site";
+
+const columns = [
+  { title: "Explore", links: menu },
+  { title: "Project", links: [github, ...projectLinks] },
+];
+---
+
+<footer>
+  <div class="page-width parts">
+    <div class="brand">
+      <Logo width="40" height="40" aria-hidden="true" />
+      <div>
+        <p class="name">{site.name}</p>
+        <p class="quiet">{site.tagline}</p>
+        <p class="quiet">{site.independence}</p>
+      </div>
+    </div>
+    {
+      columns.map(({ title, links }) => (
+        <nav aria-label={title}>
+          <h2>{title}</h2>
+          {links.map(({ label, href }) => <a href={href}>{label}</a>)}
+        </nav>
+      ))
+    }
+    <div class="maker">
+      <h2>{creator.bio}</h2>
+      <p class="line">{creator.name}</p>
+      <a href={linkedin.href} rel="me noopener"><Icon name="linkedin" weight="regular" size="small" />{linkedin.label}</a>
+      {
+        Astro.url.pathname === home ? (
+          <button type="button" data-open-letter><Icon name="letter" weight="regular" size="small" />{letter.title}</button>
+        ) : (
+          <a href={`${home}#why`}><Icon name="letter" weight="regular" size="small" />{letter.title}</a>
+        )
+      }
+    </div>
+  </div>
+</footer>
+
+<style>
+  footer {
+    flex: none;
+    background: var(--color-surface);
+    font-size: var(--text-label);
+    line-height: var(--text-label--line-height);
+  }
+
+  .parts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem 1rem;
+    padding-block: 1.5rem;
+  }
+
+  .brand,
+  .maker {
+    grid-column: 1 / -1;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .brand :global(svg) {
+    flex: none;
+  }
+
+  .name {
+    font-size: var(--text-lead);
+    font-weight: 700;
+  }
+
+  .quiet {
+    max-width: 15rem;
+    font-size: var(--text-small);
+    line-height: var(--text-small--line-height);
+    color: var(--color-muted);
+  }
+
+  .quiet + .quiet {
+    margin-top: 0.25rem;
+  }
+
+  a,
+  button,
+  .line {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    min-height: 2.5rem;
+    text-underline-offset: 3px;
+  }
+
+  a:hover,
+  button:hover {
+    text-decoration: underline;
+  }
+
+  @media (width >= 48rem) {
+    .parts {
+      grid-template-columns: 2fr 1fr 1fr auto;
+      column-gap: 2rem;
+    }
+
+    .brand,
+    .maker {
+      grid-column: auto;
+    }
+
+    .brand {
+      align-items: start;
+    }
+
+    a,
+    button,
+    .line {
+      min-height: 1.625rem;
+    }
+  }
+</style>
