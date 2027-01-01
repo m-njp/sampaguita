@@ -5,7 +5,8 @@ Help is welcome, and you do not have to write code. The most useful things right
 - **You know COA accounting:** answer the questions in `results/dashboard/Teach.html` and attach the saved answers to an
   issue. "Not Sure" is a fine answer.
 - **You found a wrong finding:** open an issue with the town, the year and what the original report says.
-- **You write Python:** pick something from [Findings and next plans](docs/findings-and-next-plans.md).
+- **You write Python:** pick an open [issue](https://github.com/m-njp/sampaguita/issues) or one of the
+  [known limits](README.md#known-limits).
 
 ## Making a change
 
@@ -22,7 +23,7 @@ Help is welcome, and you do not have to write code. The most useful things right
 .\.venv\Scripts\python.exe -B run.py public-files
 ```
 
-To run the last check before every push, turn on the hook once:
+To check for private files before every push, turn on the hook once:
 
 ```powershell
 git config core.hooksPath .githooks

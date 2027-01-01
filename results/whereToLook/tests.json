@@ -1,0 +1,42 @@
+{
+ "planted": {
+  "one page 30% higher": {
+   "reports": 240,
+   "noticed": 238,
+   "among_first_three": 240,
+   "area": 0.807
+  },
+  "one page, two digits swapped": {
+   "reports": 240,
+   "noticed": 239,
+   "among_first_three": 238,
+   "area": 0.851
+  },
+  "last year 10% higher": {
+   "reports": 255,
+   "noticed": 165,
+   "among_first_three": 165,
+   "area": 0.502
+  },
+  "30% of personnel booked as other expenses": {
+   "reports": 259,
+   "noticed": 137,
+   "among_first_three": 124,
+   "area": 0.886
+  },
+  "property and equity 30% higher": {
+   "reports": 252,
+   "noticed": 153,
+   "among_first_three": 155,
+   "area": 0.594
+  }
+ },
+ "coa": {
+  "flagged": 145,
+  "with_observation": 111,
+  "rate": 0.7655,
+  "by_chance": 0.7604,
+  "chance_of_this_or_more": 0.4747,
+  "reports": 301
+ }
+}

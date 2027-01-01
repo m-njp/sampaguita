@@ -29,6 +29,7 @@ TOTAL_CAPTION = re.compile(r"(?:grand |sub ?)?total\b.*")
 MOST_LINES = 60
 MOST_CANDIDATES = 8
 MOST_READINGS = 60_000
+CHECKED = ("position", "performance", "changes", "cashflow")
 RECORDS = RESULTS / "brokenTotals" / "records.json"
 
 
@@ -69,10 +70,8 @@ def shown_as_deduction(block, item):
 
 
 def shown_as_result(row, item):
-    """A line that does not say total may be a result, where some lines are added, some deducted and some only shown.
-
-    It is called broken only when no such reading gives the printed amount.
-    """
+    """A line without "total" may be a result that adds some lines, deducts some and only shows others.
+    It is broken only when no such reading gives the printed amount."""
     if TOTAL_CAPTION.fullmatch(row["norm"] or ""):
         return False
     reachable = {Decimal(0)}
@@ -82,6 +81,12 @@ def shown_as_result(row, item):
         if len(reachable) > MOST_READINGS:
             return True
     return any(abs(amount - item["total"]["value"]) <= TOLERANCE for amount in reachable)
+
+
+def typed_beside(block, rows, year, item):
+    """A blank line whose amount stands one column off explains the gap to the centavo. Any other amount there does not."""
+    amounts = [Decimal(amount) for row in rows if figure(block, row, year) is None for amount in row["beside"]]
+    return any(abs(amount - item["gap"]) <= TOLERANCE for amount in [*amounts, sum(amounts)] if amount)
 
 
 def _figures(block, rows, year):
@@ -99,13 +104,20 @@ def formula_groups(block, year):
         if level.get("level") != "total" or level.get("evidence") != "formula":
             continue
         total = figure(block, row, year)
-        parts = _figures(block, [rowByNumber[child] for child in level["children"]], year)
+        lines = [rowByNumber[child] for child in level["children"]]
+        parts = _figures(block, lines, year)
         if total and parts:
-            yield row, equation("lines add up to the total", total, parts, "formula")
+            item = equation("lines add up to the total", total, parts, "formula")
+            item["holds"] = item["holds"] or typed_beside(block, lines, year, item)
+            yield row, item
 
 
 def _adds_up(total, parts):
-    return bool(total) and sum(bool(part["value"]) for part in parts) >= 2 and equation("", total, parts, "")["holds"]
+    """A total of zero, or a line beside its own negative, adds up by chance and proves no grouping."""
+    amounts = [part["value"] for part in parts if part["value"]]
+    if not total or not total["value"] or len(amounts) < 2 or any(-amount in amounts for amount in amounts):
+        return False
+    return equation("", total, parts, "")["holds"]
 
 
 def _same_heading(row, other):
@@ -113,9 +125,10 @@ def _same_heading(row, other):
 
 
 def _zero_lines(block, rows, start, member, proved, firstLine):
-    """Lines just above a proven group that are zero in the proving years, so may belong to it unseen."""
+    """Lines just above a proven group that are zero in the proving years, so may belong to it unseen.
+    An opening balance stands above the first heading and has none of its own."""
     found, cursor = [], start - 1
-    while cursor >= 0 and cursor not in firstLine and _same_heading(rows[cursor], member):
+    while cursor >= 0 and cursor not in firstLine and (_same_heading(rows[cursor], member) or not rows[cursor]["section"]):
         readings = [figure(block, rows[cursor], year) for year in proved]
         if any(reading is False or (reading and reading["value"]) for reading in readings):
             break
@@ -134,14 +147,8 @@ def _years_holding(block, row, members, years):
 
 
 def printed_groups(block):
-    """Lines under each printed total, accepted once they add up to the centavo in at least one year's column.
-
-    The arithmetic decides what is a total, whatever its caption says. Only a caption that says total may repeat a
-    single line, because equal amounts alone prove nothing.
-
-    A line that is zero in the proving year could sit inside or outside the group, so the reading that suits the
-    most years is used: an alarm means that no reading of the group makes the total work.
-    """
+    """Lines under each total that add up to the centavo in a year; only a "total" caption may repeat one line.
+    A line zero in the proving year is placed as suits most years: an alarm means no grouping works."""
     years = [year for year, axis in block["axes"].items() if axis["columns"]]
     rows = [row for row in block["rows"] if any(amount["cells"] for amount in row["amounts"].values())]
     firstLine, groups = {}, []
@@ -207,7 +214,7 @@ def equations(block, year):
         if total and parts:
             otherYears = ", ".join(str(provedYear) for provedYear in proved)
             item = equation("lines add up to the total", total, parts, f"same lines add up in {otherYears}")
-            item["holds"] = item["holds"] or shown_as_result(row, item)
+            item["holds"] = item["holds"] or shown_as_result(row, item) or typed_beside(block, members, year, item)
             found.append(item)
     if block["role"] == "position":
         found += statement_equations(block, year)
@@ -310,7 +317,7 @@ def broken_totals(blocks):
     """One record per group of linked failed equations, for each readable statement and year."""
     found = []
     for block in blocks:
-        if block.get("status") != "ok" or block["role"] not in ("position", "performance"):
+        if block.get("status") != "ok" or block["role"] not in CHECKED:
             continue
         for year, axis in block["axes"].items():
             if not axis["columns"]:
@@ -367,7 +374,7 @@ def review():
         blocks, _ = structure(workbook, sheets, reportYear)
         source = dict(region=region, province=workbook["province"], town=workbook["town"], report_year=reportYear, file=workbook.get("file") or workbook["book"])
         for block in blocks:
-            if block.get("status") == "ok" and block["role"] in ("position", "performance"):
+            if block.get("status") == "ok" and block["role"] in CHECKED:
                 checked += sum(len(equations(block, year)) for year, axis in block["axes"].items() if axis["columns"])
         broken.extend(source | record for record in broken_totals(blocks))
         if region == "Cagayan":

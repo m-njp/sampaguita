@@ -132,7 +132,11 @@ def build():
     host = {line["id"]: page for page in pages for line in page["lines"]}
     counts = {}
     for name in RECORDED:
-        rows = [row for row in read_rows(DEPLOYED / "challenges" / f"{name}.jsonl") if row["host"] in host]
+        rows = [
+            dict(row, id=f"{row['id']}|{row['host']}", recorded=row["id"])
+            for row in read_rows(DEPLOYED / "challenges" / f"{name}.jsonl")
+            if row["host"] in host
+        ]
         write_rows(FOLDER / f"{name}.jsonl", rows)
         write_rows(FOLDER / f"{name}Pages.jsonl", [challenge_page(row, host[row["host"]]) for row in rows])
         counts[name] = len(rows)
@@ -150,12 +154,22 @@ def build():
 
 
 def own_scores(rows, scores):
-    """Each row's scores from the fold that never saw its town, or every fold's when no fold did."""
-    places = {str(row): position for position, row in enumerate(scores["ids"])}
-    picked = np.asarray(scores["logits"], dtype=float)[:, [places[row["id"]] for row in rows]]
+    """Each row's scores from the fold that never saw its town, or every fold's when no fold did.
+    Lines that share an id are told apart by their order, and a missing score stops the run."""
+    places, seen = defaultdict(list), Counter()
+    for position, name in enumerate(scores["ids"]):
+        places[str(name)].append(position)
+    chosen = []
+    for row in rows:
+        chosen.append(places[row["id"]][seen[row["id"]]])
+        seen[row["id"]] += 1
+    picked = np.asarray(scores["logits"], dtype=float)[:, chosen]
     if rows[0]["fold"] is None:
         return picked
-    return picked[[row["fold"] for row in rows], np.arange(len(rows))]
+    own = picked[[row["fold"] for row in rows], np.arange(len(rows))]
+    if np.isnan(own).any():
+        raise ValueError(f"{int(np.isnan(own).any(1).sum())} lines have no score from the fold that never saw their town")
+    return own
 
 
 def tally(rows, answers):
@@ -172,15 +186,20 @@ def tally(rows, answers):
 
 
 def deployed_answers(name, rows):
+    recorded = DEPLOYED / "challenges" / f"{name}.npz"
+    rows = [dict(row, id=row.get("recorded", row["id"])) for row in rows]
+    return classifier_answers(rows, np.load(recorded if recorded.exists() else FOLDER / f"{name}Deployed.npz"), DEPLOYED)
+
+
+def classifier_answers(rows, scores, root):
+    """What a trained set of folds may accept, by its own calibration; None where it must stay silent."""
     from sampaguita.model import freshDecisions
 
-    recorded = DEPLOYED / "challenges" / f"{name}.npz"
-    scores = np.load(recorded if recorded.exists() else FOLDER / f"{name}Deployed.npz")
     logits = own_scores(rows, scores)
-    calibration, limits, temperatures, _, words = freshDecisions.calibration(DEPLOYED)
+    calibration, limits, temperatures, _, words = freshDecisions.calibration(root)
     mask = mondrianConformal.allowed_mask(rows)
     if rows[0]["fold"] is None:
-        chosen, _ = freshDecisions.decide(rows, dict(scores), root=DEPLOYED)
+        chosen, _ = freshDecisions.decide(rows, dict(scores), root=root)
         return [None if chosen[row["id"]]["ood"] else chosen[row["id"]]["cls"] for row in rows]
     probs = mondrianConformal.softmax(logits / np.array([[temperatures[row["fold"]]] for row in rows]), mask)
     energy = mondrianConformal.energy(logits, mask)
@@ -194,17 +213,15 @@ def deployed_answers(name, rows):
     ]
 
 
-def audited(trust):
-    """The reader inside the real extraction, scored on the sealed answer key and on every highlight."""
+def audited(decisions, eligible):
+    """A model's decisions inside the real extraction, scored on the sealed answer key and on every highlight."""
     from sampaguita.blindValidation.expandedGoldAudit import check_seal
     from sampaguita.blindValidation.highlightScoring import assess, sample
     from sampaguita.model import developmentRun
 
     check_seal()
-    rows = read_rows(DEPLOYED / "rows.jsonl")
-    decisions, risk = learned(rows, trust)
     inventory, books, base = developmentRun.panel()
-    predicted, wide, _, _ = developmentRun.run_arm("v25p", inventory, books, base, decisions, tuple(risk["eligible"]))
+    predicted, wide, _, _ = developmentRun.run_arm("v25p", inventory, books, base, decisions, tuple(eligible))
     gold = developmentRun.load(developmentRun.PANEL / "review.json")
     printed = {(row["town"], row["line"]): row for row in developmentRun.load(developmentRun.PANEL / "pdf.json")}
     key = developmentRun.load(developmentRun.OUT / "expanded_gold.json")
@@ -214,7 +231,7 @@ def audited(trust):
         highlights=developmentRun._brief(metrics, census),
         answer_key=developmentRun.score_expanded(wide, key, slots)["counts"],
         filled=developmentRun.fills(wide),
-        eligible=list(risk["eligible"]),
+        eligible=list(eligible),
         same_as_recorded={
             name: sum(new.get(slot, {}).get("cell") != old.get("cell") for slot, old in recorded.items())
             for name, new, recorded in (
@@ -247,7 +264,8 @@ def compare():
             for row, answer in zip(challenge, answers, strict=True)
             if answer not in (None, NONE) and answer != row["expect"]
         ]
-    result["audited"] = audited(trust)
+    decisions, risk = learned(read_rows(DEPLOYED / "rows.jsonl"), trust)
+    result["audited"] = audited(decisions, risk["eligible"])
     result["gates"] = gates(result["challenges"])
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(result, ensure_ascii=False, indent=1) + "\n", encoding="utf8", newline="\n")

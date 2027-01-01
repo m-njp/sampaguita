@@ -16,6 +16,7 @@ from sampaguita.commands import (
     blindRun,
     downloads,
     integrity,
+    lookHere,
     modelTraining,
     qualityChecks,
     reports,
@@ -34,6 +35,9 @@ COMMANDS = {
     "expanded-gold": blindRun.expanded_gold,
     "training-rows": modelTraining.training_rows,
     "challenge-rows": modelTraining.challenge_rows,
+    "wording-rows": modelTraining.wording_rows,
+    "wording-gates": modelTraining.wording_gates,
+    "pack-model": modelTraining.pack_model,
     "classifier": modelTraining.classifier,
     "reader-pages": modelTraining.reader_pages,
     "reader": modelTraining.reader,
@@ -51,6 +55,9 @@ COMMANDS = {
     "learning-gates": modelTraining.learning_gates,
     "explain": modelTraining.explain,
     "unknown-captions": modelTraining.unknown_captions,
+    "read-figures": lookHere.read_figures,
+    "where-to-look": lookHere.where_to_look,
+    "analyse": lookHere.analyse,
     "dashboard": reports.dashboard,
 }
 
@@ -103,7 +110,7 @@ def check_environment():
                 continue
         except PackageNotFoundError:
             pass
-        raise SystemExit(f"Expected {requirement}. See results/dashboard/Runbook.html.")
+        raise SystemExit(f"Expected {requirement}. Run Install.cmd.")
 
 
 def run_tests(*targets):

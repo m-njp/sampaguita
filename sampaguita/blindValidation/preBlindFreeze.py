@@ -9,7 +9,7 @@ from pathlib import Path
 FREEZE = Path("artifacts/freezeManifest.json")
 DIGEST = FREEZE.with_suffix(".sha256")
 WEIGHTS = Path("artifacts/qwen3-0.6b")
-# The last freeze, deleted with its predecessors at the owner's request on 2026-12-31; the next one names it.
+# Digest of the last freeze, deleted 2026-12-31; the next freeze names it.
 DELETED_FREEZE = "ceef8131ace7db5010d85b8b4bed6144781b925d8351b16e8dc55be979857f80"
 FILES = (
     "run.py",
@@ -19,9 +19,9 @@ FILES = (
     "requirements.txt",
     "verification/tests/testModel.py",
     "verification/checks/diskUsage.py",
-    "docs/blind-validation-protocol.md",
-    "docs/blind-audit-instructions.md",
-    "docs/remediation-blind-protocol.md",
+    "private-records/blind-validation-protocol.md",
+    "private-records/blind-audit-instructions.md",
+    "private-records/remediation-blind-protocol.md",
     "sampaguita/discovery/unknownCaptions.py",
     "sampaguita/reports/builders/studyPages.py",
     f"{WEIGHTS}/source.json",

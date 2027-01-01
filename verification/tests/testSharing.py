@@ -3,10 +3,12 @@
 import hashlib
 import io
 import zipfile
+from pathlib import Path
 
 import pytest
 
 from sampaguita.commands import downloads
+from sampaguita.model import releasePackage
 from verification.checks.publicFiles import LIMIT, file_problems
 
 
@@ -56,12 +58,53 @@ def test_weights_with_another_hash_are_refused(tmp_path, monkeypatch):
     assert target.read_bytes() == b"weights"
 
 
+def test_the_training_is_unpacked_once_and_only_into_its_own_folder(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+
+    def record(**members):
+        content = zipped(**members)
+        monkeypatch.setattr(downloads, "open_url", lambda url: io.BytesIO(content))
+        return dict(url="address", sha256=digest(content), bytes=len(content), folder="artifacts/model/trained")
+
+    for outside in ("artifacts/model/other/file", "artifacts/model/trained/../../run.py", "/run.py"):
+        with pytest.raises(SystemExit, match="nothing was unpacked"):
+            downloads.fetch_trained(record(**{"artifacts/model/trained/good": b"1", outside: b"2"}))
+        assert not (tmp_path / "artifacts/model/trained").exists() and not (tmp_path / "run.py").exists()
+    downloads.fetch_trained(record(**{"artifacts/model/trained/fold0/weights": b"first"}))
+    weights = tmp_path / "artifacts/model/trained/fold0/weights"
+    assert weights.read_bytes() == b"first"
+    assert [path.name for path in (tmp_path / "artifacts/model").iterdir()] == ["trained"]
+    downloads.fetch_trained(record(**{"artifacts/model/trained/fold0/weights": b"second"}))
+    assert weights.read_bytes() == b"first"
+
+
+def test_a_release_holds_the_calibration_or_is_not_packed(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    folder = Path("artifacts/model/trained")
+    for path in releasePackage.release_files(folder).values():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(b"{}")
+    record = releasePackage.pack(folder, Path("first.zip"))
+    assert record["sha256"] == releasePackage.pack(folder, Path("second.zip"))["sha256"]
+    with zipfile.ZipFile("first.zip") as archive:
+        names = set(archive.namelist())
+    assert {f"{folder.as_posix()}/{name}" for name in ("rows.jsonl", "oof0.npz", "oof_sec4.npz", "fold4/vocab.json", "LICENSE")} <= names
+    (folder / "rows.jsonl").write_bytes(b"C:/Us" + b"ers/someone/file")
+    with pytest.raises(SystemExit, match="must not be published"):
+        releasePackage.pack(folder, Path("third.zip"))
+    (folder / "oof3.npz").unlink()
+    with pytest.raises(SystemExit, match="oof3.npz"):
+        releasePackage.pack(folder, Path("fourth.zip"))
+    assert not Path("third.zip").exists() and not Path("fourth.zip").exists()
+
+
 @pytest.mark.parametrize(
     "name, content",
     [
         ("CLAUDE.md", b""),
         ("docs/AGENTS.md", b""),
         (".claude/skills/one.md", b""),
+        ("private-records/notes.md", b""),
         ("data/report.xlsx", b""),
         ("reference/large.csv", b"0" * (LIMIT + 1)),
         ("docs/notes.md", b"C:" + b"\\Users\\someone\\Documents"),

@@ -16,8 +16,8 @@ PACKAGES = [
     ("revisionTraces/Sampaguita-Phase-F.zip", "verify_f.py"),
 ]
 
-# Each shipped script, pinned to the reviewed source it was packaged from. The naming cleanup renamed
-# those sources (successor shown), so the sealed copies are checked by hash rather than against live files.
+# Each shipped script, pinned by hash to the reviewed source it was packaged from (current file name shown).
+# Sealed copies are not compared with live files.
 PACKAGED_SOURCES = {
     ("extractionArchive/Sampaguita-Phase-A.zip", "verify.py"): ("verification/packages/verifyExtraction.py", "a6729d94ac246418c39dbb988ff675dd8c476b2f0019af68a5dd7378996c3900"),
     ("extractionArchive/Sampaguita-Phase-B.zip", "verify_b.py"): ("verification/packages/verifyFormulaEvidence.py", "9ab7c130a9d9ae7f00569e39efe5c8971eb9461dc1d3a0108a4afdef5e405341"),

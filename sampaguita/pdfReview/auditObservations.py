@@ -69,11 +69,8 @@ def section_of(text):
 
 
 def numbered(text, start, end):
-    """Top-level items in printed order: 1, 2, 3 or a, b, c or A, B, C or 4.1, 4.2.
-
-    A report may number its recommendations too. Those lists stand inside an observation, so the list that starts first
-    is the outer one. A single number is a list only when the report has no other.
-    """
+    """Top-level items (1, 2, 3; a, b, c; A, B, C; 4.1, 4.2). Recommendation lists sit inside observations, so the
+    list starting first is the outer one. A single number is a list only when the report has no other."""
     marks = [mark for mark in ITEM.finditer(text, start, end) if not ADVICE.match(text, mark.end())]
     lists = []
     for number in STYLES:

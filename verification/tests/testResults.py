@@ -24,7 +24,7 @@ def test_index_matches_current_evidence():
         "Inferred": 7,
         "Unresolved": 174,
     }
-    page = (RESULTS / "dashboard/index.html").read_text(encoding="utf8")
+    page = (RESULTS / "dashboard/Findings.html").read_text(encoding="utf8")
     payload = page.split('<script type="application/json" id="records">', 1)[1].split("</script>", 1)[0]
     shown = Counter((case["town"], case["year"], case["title"], case["amount"]) for case in json.loads(payload))
     assert not Counter((case["town"], case["year"], case["title"], case["amount"]) for case in cases) - shown
@@ -122,7 +122,7 @@ def test_evidence_links():
 def test_dashboard_is_self_contained():
     dashboard = RESULTS / "dashboard"
     pages = sorted(dashboard.glob("*.html"))
-    assert {page.name for page in pages} >= {"index.html", "Architecture.html", "Runbook.html"}
+    assert {page.name for page in pages} >= {"index.html", "Findings.html", "Profile.html", "Extraction.html"}
     for page in pages:
         content = page.read_text(encoding="utf8")
         assert content.count('id="theme"') == 1 and content.count("<h1") == 1

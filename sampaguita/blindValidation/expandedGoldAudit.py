@@ -18,7 +18,7 @@ PREFIX = "qwen-expanded|"
 PER_CLASS = 14
 YEARS = (2024, 2023)
 XLRD = Path("artifacts/regionOnePanel/xlrd-2.0.2.zip")
-INSTRUCTIONS = Path("docs/remediation-audit-instructions.md")
+INSTRUCTIONS = Path("private-records/remediation-audit-instructions.md")
 LABEL = "AI-reviewed, pending independent sign-off"
 
 

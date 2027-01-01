@@ -103,9 +103,9 @@ function render() {
 function update() {
   const terms = normalize($("#query").value).replace(/\brevenue\b/g, "income").trim().split(/\s+/);
   filtered = data.filter((item) => {
-    const search = normalize([item.town, item.year, item.kind, item.title, item.amount, ...item.figures.map(([label]) => label)].join(" "));
+    const search = normalize([item.region, item.town, item.year, item.kind, item.title, item.amount, ...item.figures.map(([label]) => label)].join(" "));
     return terms.every(term => search.includes(term))
-      && ["year", "kind", "status"].every(key => !$("#" + key).value || $("#" + key).value === String(item[key]));
+      && ["region", "year", "kind", "status"].every(key => !$("#" + key).value || $("#" + key).value === String(item[key]));
   });
   filtered.sort((a, b) => {
     if (a[sortBy] === null || b[sortBy] === null) return (a[sortBy] === null) - (b[sortBy] === null);
@@ -124,7 +124,7 @@ function update() {
   render();
 }
 
-for (const name of ["year", "kind", "status"]) {
+for (const name of ["region", "year", "kind", "status"]) {
   const options = [...new Set(data.map(row => row[name]))];
   if (name !== "year") options.sort();
   for (const value of options) $("#" + name).add(new Option(value, value));

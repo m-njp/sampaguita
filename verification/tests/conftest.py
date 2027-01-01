@@ -11,7 +11,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
 LOCAL_EVIDENCE = ROOT / "cache/sheets.jsonl"
-EVIDENCE_FOLDERS = ("artifacts", "cache", "data", "docs", "results")
+EVIDENCE_FOLDERS = ("artifacts", "cache", "data", "private-records", "results")
 MINIMUM = "SAMPAGUITA_MINIMUM_PASSED"
 
 

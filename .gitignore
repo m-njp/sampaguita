@@ -17,12 +17,13 @@ SKILL.md
 *.pem
 *.key
 
+/private-records/
+
 # Docs are private unless named here
 /docs/*.md
 !/docs/architecture.md
 !/docs/conventions.md
 !/docs/evidence.md
-!/docs/findings-and-next-plans.md
 !/docs/runbook.md
 
 # Downloaded or generated: only the files named below are shared
@@ -95,6 +96,8 @@ SKILL.md
 !/results/statementReader/gates.json
 !/results/stressTests/*
 !/results/brokenTotals/records.json
+!/results/whereToLook/leads.json
+!/results/whereToLook/tests.json
 
 # Never shared, wherever they are
 *.safetensors

@@ -27,8 +27,10 @@ def calibration_rows(folds=range(SPLITS), root=ROOT):
     for fold in folds:
         for name in ("oof", "reworded"):
             scores = np.load(root / f"{name}{fold}.npz")
-            for row, values, phrase in zip(scores["ids"], scores["logits"], scores["phrases"], strict=True):
+            labels = scores["labels"] if "labels" in scores else [lines[str(row)][1]["label"] for row in scores["ids"]]
+            for row, values, phrase, label in zip(scores["ids"], scores["logits"], scores["phrases"], labels, strict=True):
                 page, line = lines[str(row)]
+                line = dict(line, label=str(label) if label else None)
                 if line["label"] and line["allowed"] and line["label"] in line["allowed"]:
                     rows.append(
                         dict(
