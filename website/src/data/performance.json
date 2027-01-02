@@ -16,21 +16,43 @@
   "whole": 116
  },
  "reworded": {
-  "part": 73,
+  "part": 472,
   "whole": 528
  },
  "movedColumns": {
-  "part": 1345,
-  "whole": 1347
+  "part": 1361,
+  "whole": 1363
  },
  "companyWording": {
-  "part": 1045,
-  "whole": 1347
+  "part": 1061,
+  "whole": 1363
  },
  "inThousands": {
   "part": 0,
-  "whole": 1347
+  "whole": 1363
  },
- "millisecondsPerLine": 11.6,
- "modelLayers": 28
+ "secondsPerStatement": 21,
+ "regionOne": {
+  "workbooks": 33,
+  "wrong": 0,
+  "right": {
+   "part": 305,
+   "whole": 308
+  }
+ },
+ "regionTwo": {
+  "workbooks": 238,
+  "same": {
+   "part": 1068,
+   "whole": 1174
+  },
+  "different": {
+   "part": 68,
+   "whole": 1174
+  },
+  "blank": {
+   "part": 38,
+   "whole": 1174
+  }
+ }
 }

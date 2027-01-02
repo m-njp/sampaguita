@@ -4,20 +4,19 @@ from pathlib import Path
 
 RECORD = Path("website/src/data/sources.json")
 RESULTS = (
-    "artifacts/model/decisions_v25p.json",
-    "artifacts/qwen3-0.6b/config.json",
     "data/towns/finances/documents.csv",
     "reference/cagayanZipCodes.csv",
     "results/brokenTotals/records.json",
-    "results/dashboard/development/training_multitaskRecipe.json",
+    "results/graphBinder/benchmark.json",
+    "results/graphBinder/regionTwo.json",
+    "results/graphBinder/websiteReadings.json",
     "results/publishedSummaries/summary_position.csv",
-    "results/statementReader/gates.json",
     "results/stressTests/layoutStress.json",
 )
 CODE = (
     "sampaguita/accounting/brokenTotals.py",
     "sampaguita/accounting/yearContinuity.py",
-    "sampaguita/model/rowPrompts.py",
+    "sampaguita/structure/mathGraph.py",
 )
 
 

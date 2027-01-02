@@ -22,7 +22,6 @@ from sampaguita.commands import (
     liveWork,
     localRuntime,
     lookHere,
-    modelTraining,
     qualityChecks,
     summaryMatching,
     website,
@@ -32,7 +31,6 @@ ROOT = Path(__file__).resolve().parent
 
 COMMANDS = {
     "add-data": downloads.add_data,
-    "fetch-model": downloads.fetch_model,
     "fetch-local-model": downloads.fetch_local_model,
     "llm-check": localRuntime.llm_check,
     "public-files": integrity.public_files,
@@ -41,15 +39,6 @@ COMMANDS = {
     "disk-usage": integrity.disk_usage,
     "blind": blindRun.blind_step,
     "expanded-gold": blindRun.expanded_gold,
-    "training-rows": modelTraining.training_rows,
-    "challenge-rows": modelTraining.challenge_rows,
-    "wording-rows": modelTraining.wording_rows,
-    "wording-gates": modelTraining.wording_gates,
-    "pack-model": modelTraining.pack_model,
-    "classifier": modelTraining.classifier,
-    "reader-pages": modelTraining.reader_pages,
-    "reader": modelTraining.reader,
-    "reader-challenges": modelTraining.reader_challenges,
     "observations": answerKey.observations,
     "observation-types": answerKey.observation_types,
     "town-history": answerKey.town_history,
@@ -57,17 +46,13 @@ COMMANDS = {
     "owner-questions": answerKey.owner_questions,
     "teach-page": answerKey.teach_page,
     "feedback": answerKey.feedback,
-    "develop": modelTraining.develop,
     "broken-totals": qualityChecks.broken_totals,
     "stress-test": qualityChecks.stress_test,
     "graph-benchmark": qualityChecks.graph_benchmark,
     "restatement-audit": auditCommands.restatement_audit,
     "lead-briefs": auditCommands.lead_briefs,
     "audit-chat": auditCommands.audit_chat,
-    "gates": modelTraining.gates,
-    "learning-gates": modelTraining.learning_gates,
-    "explain": modelTraining.explain,
-    "unknown-captions": modelTraining.unknown_captions,
+    "unknown-captions": qualityChecks.unknown_captions,
     "read-figures": lookHere.read_figures,
     "where-to-look": lookHere.where_to_look,
     "summary-gaps": lookHere.summary_gaps,
@@ -103,7 +88,7 @@ def arguments():
     )
     mode.add_argument("--tests", action="store_true", help="test the saved results without rebuilding")
     mode.add_argument(
-        "--verify", action="store_true", help="check the saved revision ZIP with standard Python"
+        "--verify", action="store_true", help="check every evidence ZIP with its own verifier and standard Python"
     )
     mode.add_argument(
         "--check",
@@ -114,7 +99,7 @@ def arguments():
         "--blind",
         nargs=argparse.REMAINDER,
         metavar="MODE",
-        help="fresh blind validation step: ingest, first-pass, rows, v25p, audit-package, audit-import, score, discover",
+        help="fresh blind validation step: ingest, first-pass, graph, audit-package, audit-import, score, discover",
     )
     options = parser.parse_args()
     if not __debug__:
@@ -161,9 +146,10 @@ def main():
         run()
         return
     if options.verify:
-        from verification.packageReview import verify_package
+        from verification.packageReview import PACKAGES, verify_package
 
-        verify_package()
+        for name in PACKAGES:
+            verify_package(name)
         return
     if options.check:
         integrity.check([])

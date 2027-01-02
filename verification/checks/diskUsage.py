@@ -29,7 +29,6 @@ def measure():
     kernel.CloseHandle.argtypes = [wintypes.HANDLE]
     root = Path(__file__).resolve().parents[2]
     total = Counter()
-    neural = Counter()
     for path in root.rglob("*"):
         if not path.is_file():
             continue
@@ -44,12 +43,7 @@ def measure():
             kernel.CloseHandle(handle)
         sizes = {"files": 1, "allocated_bytes": info.allocation_size, "logical_bytes": info.end_of_file}
         total.update(sizes)
-        if path.is_relative_to(root / ".venv-neural"):
-            neural.update(sizes)
-    if not neural:
-        raise RuntimeError("Missing .venv-neural")
     return {
-        "neural": neural,
         "whole_sibling": total,
         "budget_bytes": LIMIT,
         "original_budget_bytes": ORIGINAL_LIMIT,

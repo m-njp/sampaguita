@@ -5,7 +5,6 @@ from decimal import Decimal
 from urllib.parse import quote
 
 from sampaguita.core.shared import CENT, RESULTS
-from sampaguita.model.auditExplainer import discrepancies
 from sampaguita.reports.builders import brokenTotalCards, panelReading
 from sampaguita.reports.builders.findingRecords import findings as recorded_findings
 from sampaguita.reports.builders.findingWording import (
@@ -17,6 +16,7 @@ from sampaguita.reports.builders.findingWording import (
     ratio_check,
     restatement_pair,
 )
+from sampaguita.reports.builders.ledgerDiscrepancies import discrepancies
 
 SHOWN_RATIOS = 12
 REGION_ONE = "Region I (Unsupervised)"

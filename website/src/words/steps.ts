@@ -10,4 +10,6 @@ export const steps = STEP_NAMES.map(([step, name]) => {
 });
 export const LENGTH = start;
 export const clockTime = (seconds: number) => `0:${String(Math.floor(seconds)).padStart(2, "0")}`;
-export const UNSORTED = "Left Unsorted";
+export const OTHER_LINES = "Other Lines";
+export const proofOf = ({ account, proven }: { account: string; proven: boolean }) =>
+  proven ? "Proven by Arithmetic" : account === OTHER_LINES ? "Not One of the Main Accounts" : "Named by Its Words and Place";

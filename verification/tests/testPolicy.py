@@ -24,13 +24,7 @@ from sampaguita.core.policy import (
     role_definitions_text,
     upper_bound,
 )
-from sampaguita.model import (
-    jointReading,
-    matchingScores,
-    mondrianConformal,
-    readerDecisions,
-    wordingGates,
-)
+from sampaguita.model import matchingScores
 from sampaguita.model.classNames import LABELS, NONE, PERFORMANCE, POSITION
 from sampaguita.model.faceStatementOntology import (
     CLASS,
@@ -46,7 +40,6 @@ from sampaguita.structure import statementCascade
 from verification.checks import rangeReview
 
 POLICY = load_policy()
-LEARNED = Path("results/dashboard/development/learned_v25p.json")
 
 
 def saved_policy():
@@ -79,6 +72,9 @@ def test_ontology_section_and_subsection_parity():
     assert {label: account["requiredSection"] for label, account in accounts.items() if account["requiredSection"]} == SECTION
     assert {label: account["requiredSubsection"] for label, account in accounts.items() if account["requiredSubsection"]} == SUBSECTION
     assert {label: frozenset(account["forbiddenSections"]) for label, account in accounts.items() if account["forbiddenSections"]} == FORBIDDEN
+    assert set(ROLE) == {*POSITION, *PERFORMANCE} and ROLE["cash"] == "position" and ROLE["tax"] == "performance"
+    assert SUBSECTION == dict.fromkeys(("cash", "receivable", "inventories"), "current")
+    assert SECTION["trust_liabilities"] == "liabilities" and FORBIDDEN["surplus"] == {"assets", "liabilities", "equity", "revenue"}
     assert accounts["ppe"]["subsection"] == "noncurrent" and not accounts["ppe"]["requiredSubsection"]
     assert POLICY.highlights == HIGHLIGHTS and POLICY.highlightClassMap == CLASS
     assert POLICY.outsideAccounts == tuple(OUTSIDE)
@@ -97,7 +93,8 @@ def test_equations_agree_with_the_account_solver():
     assert equations["expense_composition"]["plus"] == accountSolver.COMPONENTS
     links = {link["name"]: link for link in POLICY.crossLinks}
     assert len(links) == 3
-    for account, (statement, _, _) in accountSolver.CROSS.items():
+    assert set(accountSolver.CLOSING) == {"equity", "cash"}
+    for account, (statement, _) in accountSolver.CLOSING.items():
         assert links[f"closing_{account}"]["account"] == account and links[f"closing_{account}"]["otherStatement"] == statement
 
 
@@ -111,20 +108,8 @@ def test_every_consumer_reads_its_tolerance_from_the_policy():
     assert statementChecks.ONE_PESO == tableSlips.PESO == 100 and summaryGaps.SMALLEST_GAP == 5
 
 
-def test_risk_limits_are_the_ones_behind_the_recorded_answers():
-    recorded = json.loads(LEARNED.read_text(encoding="utf8"))
-    assert (mondrianConformal.ALPHA, mondrianConformal.CLASS_RISK, mondrianConformal.ROLE_RISK) == (
-        recorded["alpha"],
-        recorded["class_risk"],
-        recorded["role_risk"],
-    )
-
-
-def test_reading_limits_keep_their_values():
-    assert (mondrianConformal.ALPHA, mondrianConformal.CLASS_RISK, mondrianConformal.ROLE_RISK) == (0.01, 0.025, 0.01)
-    assert (jointReading.RISK, jointReading.CONFIDENCE) == (0.02, 0.9)
-    assert (readerDecisions.PHRASE_RISK, readerDecisions.CONFIDENCE) == (0.01, 0.9)
-    assert (matchingScores.MOST_WRONG, matchingScores.MOST_WRONG_SEALED, wordingGates.MOST_WRONG) == (0.01, 0.02, 0.01)
+def test_matching_limits_keep_their_values():
+    assert matchingScores.MOST_WRONG == 0.01
 
 
 @pytest.mark.parametrize("trials", [1, 30, 300])
@@ -134,7 +119,6 @@ def test_upper_bound_matches_the_closed_form_without_mistakes(trials):
 
 
 def test_upper_bound_has_one_home_and_admits_ignorance():
-    assert mondrianConformal.upper is upper_bound
     assert upper_bound(0, 0) == upper_bound(5, 5) == upper_bound(6, 5) == 1.0
     assert upper_bound(1, 300) > upper_bound(0, 300)
 

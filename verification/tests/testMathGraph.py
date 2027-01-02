@@ -268,7 +268,7 @@ def test_a_group_printed_as_a_single_line_keeps_its_name(tmp_path):
         ("Deferred Credits", "5.00", "3.00"), ("Total Liabilities", "20.00", "16.00"), ("Government Equity", "40.00", "35.00"), ("Both", "60.00", "51.00"),
     ]  # fmt: skip
     _, graphs = graphs_of(sheet_of("position", lines))
-    binding, server = bind(tmp_path, graphs["position"], {**NAMES, "Current Liabilities (Note 11)": "current_liabilities", "Long-term Liabilities": "noncurrent_liabilities"})
+    binding, _ = bind(tmp_path, graphs["position"], {**NAMES, "Current Liabilities (Note 11)": "current_liabilities", "Long-term Liabilities": "noncurrent_liabilities"})
     assert binding.rows["current_liabilities"] == 8 and binding.gear == 1
     assert "more groups" in binding.refused["noncurrent_liabilities"]
 
@@ -482,10 +482,9 @@ def test_the_command_never_falls_back_in_silence(tmp_path, monkeypatch):
 
     monkeypatch.setattr("sampaguita.model.localLlm.LocalServer", Missing)
     path = save(tmp_path / "new.xlsx", *workbook_pages(POSITION))
-    with pytest.raises(SystemExit, match="Nothing was read"):
-        lookHere.analyse([str(path), "--engine", "graph"])
-    with pytest.raises(SystemExit):
-        lookHere.analyse([str(path), "--engine", "graph", "--each"])
+    for options in ([], ["--engine", "graph"], ["--each"]):
+        with pytest.raises(SystemExit, match="The reading stopped. Add --engine rules"):
+            lookHere.analyse([str(path), *options])
 
 
 def test_the_benchmark_counts_a_second_name_as_wrong_and_starts_with_every_phrase():

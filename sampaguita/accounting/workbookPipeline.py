@@ -1,12 +1,10 @@
 from collections import defaultdict
 from decimal import Decimal
 
-from sampaguita.accounting.accountSolver import TIER1, TIER1_UNSCOPED, assign, classify, position_checks
+from sampaguita.accounting.accountSolver import assign, classify, position_checks
 from sampaguita.core.shared import display
-from sampaguita.model.faceStatementOntology import CLASS, EXPANDED, HIGHLIGHTS, NONE
+from sampaguita.model.faceStatementOntology import CLASS, EXPANDED, HIGHLIGHTS
 from sampaguita.structure.cellReread import reread
-
-LEARNED = ("model", "head")
 
 
 def accepted(answer):
@@ -53,57 +51,19 @@ def missing(workbook, reportYear=2024):
     }
 
 
-def annotate(blocks, decisions, source="model"):
-    for block in blocks:
-        for row in block["rows"]:
-            if row["id"] in decisions:
-                row[source] = decisions[row["id"]]
-
-
-def vote(source):
-    def learned(row):
-        learnedAnswer = row.get(source) or {}
-        cls = learnedAnswer.get("cls")
-        return cls if cls and cls != NONE and not learnedAnswer.get("ood") else None
-
-    return learned
-
-
-def extract(workbook, blocks, base, raw, tiers, classes, eligible=(), reportYear=2024):
-    learned = {source: vote(source) for source in LEARNED if source in tiers}
-
+def extract(workbook, blocks, base, raw, classes, reportYear=2024):
     def source(sheet, cell):
         return reread(raw.get(sheet, {}).get(cell))
 
     for block in blocks:
         for row in block["rows"]:
-            row["account"] = classify(block, row, None, learned, tiers)
+            row["account"] = classify(block, row)
     out = {}
     for year in (reportYear, reportYear - 1):
         fixed = {
             CLASS[line]: base[slotKey] for line in HIGHLIGHTS if accepted(base.get(slotKey := slot(workbook, line, year), {}))
         }
-        for cls, record in assign(blocks, year, fixed, classes, source, True).items():
-            if (
-                record.get("cell")
-                and record["tier"] in LEARNED
-                and record["evidence"] not in (TIER1, TIER1_UNSCOPED)
-                and cls not in eligible
-            ):
-                record = dict(
-                    reason="unverified",
-                    cell="",
-                    tier=record["tier"],
-                    proposals=[
-                        dict(
-                            row=record["row"],
-                            caption=record["caption"],
-                            tier=record["tier"],
-                            rejected="class outside the risk-controlled set",
-                            p=record.get("p"),
-                        )
-                    ],
-                )
+        for cls, record in assign(blocks, year, fixed, classes, source).items():
             out[cls, year] = record
     return out
 
@@ -179,7 +139,6 @@ def expanded(workbook, decided, reportYear=2024):
                     checks=decision["checks"],
                     checked=True,
                     row=decision["row"],
-                    p=decision.get("p"),
                 )
             else:
                 out[slotKey] = dict(

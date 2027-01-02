@@ -31,7 +31,7 @@ const { view, hidden } = Astro.props;
     <div class="scene classify">
       <p class="model" data-model>
         <strong>{model.name}</strong>{model.facts.map((fact) => <span>{fact}</span>)}
-        <span class="live figures"><span data-live-lines></span><strong data-live-time></strong></span>
+        <span class="live figures" data-live-lines></span>
       </p>
       <StatementBuckets view={view} />
     </div>
@@ -103,15 +103,7 @@ const { view, hidden } = Astro.props;
   }
 
   .live {
-    display: flex;
-    gap: 0.75rem;
     margin-left: auto;
-  }
-
-  .live strong {
-    min-width: 4.5rem;
-    text-align: right;
-    color: var(--color-action);
   }
 
   @media (width < 64rem) {

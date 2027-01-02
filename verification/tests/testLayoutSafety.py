@@ -59,7 +59,7 @@ def read(sheet):
     base = workbookPipeline.baseline(SAMPLE_WORKBOOK, sheets, raw_of(sheets), 2024)
     blocks, _ = structure(SAMPLE_WORKBOOK, sheets, 2024)
     decided = workbookPipeline.extract(
-        SAMPLE_WORKBOOK, blocks, base, raw_of(sheets), ("alias", "pattern"), EXPANDED
+        SAMPLE_WORKBOOK, blocks, base, raw_of(sheets), EXPANDED
     )
     return workbookPipeline.expanded(SAMPLE_WORKBOOK, decided), blocks
 

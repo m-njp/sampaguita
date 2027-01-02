@@ -1,4 +1,3 @@
-import json
 import sqlite3
 from itertools import groupby
 from pathlib import Path
@@ -121,11 +120,3 @@ def load(path=STORE):
         store.close()
 
 
-def summary(path=STORE):
-    store = sqlite3.connect(path)
-    rows = store.execute(
-        "select statement, count(distinct sheets.id), count(*), sum(year_printed), sum(repeated) "
-        "from figures join sheets on sheets.id = figures.sheet_id group by statement order by 3 desc"
-    ).fetchall()
-    store.close()
-    return json.dumps([dict(zip(("statement", "sheets", "figures", "year_printed", "repeated"), row, strict=True)) for row in rows], indent=1)

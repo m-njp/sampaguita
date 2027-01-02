@@ -1,11 +1,13 @@
 import json
 import re
 from collections import Counter, defaultdict
+from decimal import Decimal
 
 from sampaguita.accounting.summaryGaps import centavos, pesos
 from sampaguita.core.policy import load_policy
 from sampaguita.core.shared import ARCHIVE, RESULTS, read
 from sampaguita.facts import figureStore
+from sampaguita.structure import mathGraph
 
 FOLDER = RESULTS / "statementChecks"
 ONE_PESO = centavos(load_policy().tolerances["summaryPesos"])
@@ -17,9 +19,6 @@ WITHIN = "Workbook: obligations stay within the appropriation or allotment"
 CHECKS = (SUMMARY_EQUATION, NET_SURPLUS, BALANCE, WITHIN)
 OPERATING_RESULT = re.compile(r"surplus.*current operation|income from operations|operating income", re.IGNORECASE)
 PERIOD_RESULT = re.compile(r"surplus.*period|^net income$", re.IGNORECASE)
-TAKEN_OUT = re.compile(r"\bto\b|\bloss(?:es)?\b|\bless\b|\bexpenses?\b|\bdonations?\b", re.IGNORECASE)
-SUBTOTAL = re.compile(r"^\W*(?:net|total|sub-?total)\b", re.IGNORECASE)
-RESULT_SO_FAR = re.compile(r"^\W*income before\b", re.IGNORECASE)
 
 
 def near(first, second):
@@ -42,19 +41,20 @@ def summary_equations(rows):
             yield check(SUMMARY_EQUATION, town, year, f"{'This' if side == 'current' else 'Last'} year's column", lines["assets"], right, near(lines["assets"], right))
 
 
-def possible_changes(between):
-    lines = [(caption, amount) for caption, amount in between if not SUBTOTAL.search(caption)]
-    nets = [amount for caption, amount in between if SUBTOTAL.search(caption)]
-    yield sum(-abs(amount) if TAKEN_OUT.search(caption) else amount for caption, amount in lines)
-    yield sum(amount for _, amount in lines)
-    yield -sum(abs(amount) for _, amount in lines)
-    yield sum(nets)
-    yield sum(amount for _, amount in between)
-    yield from nets
+def graph_of_column(sheet, year, figures):
+    nodes = {
+        int(figure["row"]): mathGraph.Node(int(figure["row"]), figure["cell"], figure["caption"] or "", 0, {year: Decimal(figure["amount"])}, {year: figure["cell"]})
+        for figure in figures
+    }
+    graph = mathGraph.MathGraph(sheet, figures[-1]["cell"], "performance", (year,), nodes)
+    mathGraph.mark_single_child_totals(graph)
+    mathGraph.printed_sum_edges(graph)
+    mathGraph.printed_difference_edges(graph)
+    return graph
 
 
 def net_surplus(key, figures):
-    figures = sorted(figures, key=lambda figure: figure["row"])
+    figures = sorted(figures, key=lambda figure: int(figure["row"]))
     captions = [(figure["caption"] or figure["line"] or "") for figure in figures]
     start = next((place for place, caption in enumerate(captions) if OPERATING_RESULT.search(caption)), None)
     if start is None:
@@ -62,15 +62,11 @@ def net_surplus(key, figures):
     end = next((place for place in range(start + 1, len(captions)) if PERIOD_RESULT.search(captions[place])), None)
     if end is None:
         return None
+    town, year, sheet, fiscalYear, *_ = key
     result, first = centavos(figures[end]["amount"]), centavos(figures[start]["amount"])
-    between = [
-        (caption, centavos(figure["amount"]))
-        for figure, caption in zip(figures[start + 1 : end], captions[start + 1 : end], strict=True)
-        if not RESULT_SO_FAR.search(caption)
-    ]
-    total = min((first + change for change in possible_changes(between)), key=lambda amount: abs(amount - result))
-    town, year, sheet, *_ = key
-    return check(NET_SURPLUS, town, year, f"{sheet} {figures[end]['cell']}", total, result, near(total, result))
+    graph = graph_of_column(sheet, fiscalYear, figures[: end + 1])
+    addsUp = near(first, result) or int(figures[start]["row"]) in graph.below(int(figures[end]["row"]))
+    return check(NET_SURPLUS, town, year, f"{sheet} {figures[end]['cell']}", result if addsUp else first, result, addsUp)
 
 
 def obligation_rows(key, measures):

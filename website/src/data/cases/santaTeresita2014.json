@@ -29,10 +29,9 @@
    "earlier": "27336516.95",
    "model": {
     "account": "Cash",
-    "score": 0.999773,
-    "accepted": true
+    "proven": true
    },
-   "prompt": "Statement: statement of financial position\nSection: assets / current\nLevel: leaf\nMagnitude: rank 8 of 20, 32% of block maximum, positive\nAbove: ASSETS [text-only] | Current Assets [text-only]\nRow: Cash (Note)\nBelow: Receivables [amount] | Prepayments [amount]\nWhich face-statement line is this row?"
+   "prompt": "Statement of Financial Position, sheet \"BS\"\nr7 [HEADER] ASSETS\nr9 [HEADER] Current Assets\n  r10 Cash (Note) (part of r14; [CLOSING_MATCH] last line of the Statement of Cash Flows)\n  r11 Receivables (part of r14)\n  r12 Prepayments (part of r14)\n  r13 Other Receivables (part of r14)"
   },
   {
    "row": 11,
@@ -42,10 +41,9 @@
    "earlier": "-507736.09",
    "model": {
     "account": "Receivables",
-    "score": 0.999318,
-    "accepted": false
+    "proven": false
    },
-   "prompt": "Statement: statement of financial position\nSection: assets / current\nLevel: leaf\nMagnitude: rank 20 of 20, 0% of block maximum, positive\nAbove: Current Assets [text-only] | Cash (Note) [amount]\nRow: Receivables\nBelow: Prepayments [amount] | Other Receivables [amount]\nWhich face-statement line is this row?"
+   "prompt": "r7 [HEADER] ASSETS\nr9 [HEADER] Current Assets\n  r10 Cash (Note) (part of r14; [CLOSING_MATCH] last line of the Statement of Cash Flows)\n  r11 Receivables (part of r14)\n  r12 Prepayments (part of r14)\n  r13 Other Receivables (part of r14)\nr14 Total Current Assets (total of r10, r11, r12, r13; part of r25)"
   },
   {
    "row": 12,
@@ -55,10 +53,9 @@
    "earlier": "149844.33",
    "model": {
     "account": "Other Lines",
-    "score": 0.997749,
-    "accepted": true
+    "proven": false
    },
-   "prompt": "Statement: statement of financial position\nSection: assets / current\nLevel: leaf\nMagnitude: rank 19 of 20, 0% of block maximum, positive\nAbove: Cash (Note) [amount] | Receivables [amount]\nRow: Prepayments\nBelow: Other Receivables [amount] | Total Current Assets [amount]\nWhich face-statement line is this row?"
+   "prompt": "r9 [HEADER] Current Assets\n  r10 Cash (Note) (part of r14; [CLOSING_MATCH] last line of the Statement of Cash Flows)\n  r11 Receivables (part of r14)\n  r12 Prepayments (part of r14)\n  r13 Other Receivables (part of r14)\nr14 Total Current Assets (total of r10, r11, r12, r13; part of r25)\nr16 [HEADER] Property, Plant and Equipment"
   },
   {
    "row": 13,
@@ -67,11 +64,10 @@
    "value": "229695.44",
    "earlier": null,
    "model": {
-    "account": "Receivables",
-    "score": 0.996856,
-    "accepted": false
+    "account": "Other Lines",
+    "proven": false
    },
-   "prompt": "Statement: statement of financial position\nSection: assets / current\nLevel: leaf\nMagnitude: rank 18 of 20, 0% of block maximum, positive\nAbove: Receivables [amount] | Prepayments [amount]\nRow: Other Receivables\nBelow: Total Current Assets [amount] | Property, Plant and Equipment [text-only]\nWhich face-statement line is this row?"
+   "prompt": "  r10 Cash (Note) (part of r14; [CLOSING_MATCH] last line of the Statement of Cash Flows)\n  r11 Receivables (part of r14)\n  r12 Prepayments (part of r14)\n  r13 Other Receivables (part of r14)\nr14 Total Current Assets (total of r10, r11, r12, r13; part of r25)\nr16 [HEADER] Property, Plant and Equipment\n  r17 Land and Land Improvements (part of r24)"
   },
   {
    "row": 14,
@@ -81,10 +77,9 @@
    "earlier": "26978625.19",
    "model": {
     "account": "Total Current Assets",
-    "score": 0.99971,
-    "accepted": true
+    "proven": false
    },
-   "prompt": "Statement: statement of financial position\nSection: assets / current\nLevel: leaf\nMagnitude: rank 7 of 20, 33% of block maximum, positive\nAbove: Prepayments [amount] | Other Receivables [amount]\nRow: Total Current Assets\nBelow: Property, Plant and Equipment [text-only] | Land and Land Improvements [amount]\nWhich face-statement line is this row?"
+   "prompt": "  r11 Receivables (part of r14)\n  r12 Prepayments (part of r14)\n  r13 Other Receivables (part of r14)\nr14 Total Current Assets (total of r10, r11, r12, r13; part of r25)\nr16 [HEADER] Property, Plant and Equipment\n  r17 Land and Land Improvements (part of r24)\n  r18 Buildings, Net (part of r24)"
   },
   {
    "row": 16,
@@ -102,11 +97,10 @@
    "value": "2513958.32",
    "earlier": "1519981.71",
    "model": {
-    "account": "Property, Plant and Equipment",
-    "score": 0.614545,
-    "accepted": false
+    "account": "Other Lines",
+    "proven": false
    },
-   "prompt": "Statement: statement of financial position\nSection: assets / current\nLevel: leaf\nMagnitude: rank 12 of 20, 3% of block maximum, positive\nAbove: Total Current Assets [amount] | Property, Plant and Equipment [text-only]\nRow: Land and Land Improvements\nBelow: Buildings, Net [amount] | Office Equipment, furnitures and Fixtures, Net [amount]\nWhich face-statement line is this row?"
+   "prompt": "  r13 Other Receivables (part of r14)\nr14 Total Current Assets (total of r10, r11, r12, r13; part of r25)\nr16 [HEADER] Property, Plant and Equipment\n  r17 Land and Land Improvements (part of r24)\n  r18 Buildings, Net (part of r24)\n  r19 Office Equipment, furnitures and Fixtures, Net (part of r24)\n  r20 Machineries & Equipment, net (part of r24)"
   },
   {
    "row": 18,
@@ -115,11 +109,10 @@
    "value": "43502297.96",
    "earlier": "31503037.15",
    "model": {
-    "account": "Property, Plant and Equipment",
-    "score": 0.977629,
-    "accepted": false
+    "account": "Other Lines",
+    "proven": false
    },
-   "prompt": "Statement: statement of financial position\nSection: assets / current\nLevel: leaf\nMagnitude: rank 5 of 20, 54% of block maximum, positive\nAbove: Property, Plant and Equipment [text-only] | Land and Land Improvements [amount]\nRow: Buildings, Net\nBelow: Office Equipment, furnitures and Fixtures, Net [amount] | Machineries & Equipment, net [amount]\nWhich face-statement line is this row?"
+   "prompt": "r14 Total Current Assets (total of r10, r11, r12, r13; part of r25)\nr16 [HEADER] Property, Plant and Equipment\n  r17 Land and Land Improvements (part of r24)\n  r18 Buildings, Net (part of r24)\n  r19 Office Equipment, furnitures and Fixtures, Net (part of r24)\n  r20 Machineries & Equipment, net (part of r24)\n  r21 Transportation equipment, Net (part of r24)"
   },
   {
    "row": 19,
@@ -128,11 +121,10 @@
    "value": "1947879.88",
    "earlier": "1779534.73",
    "model": {
-    "account": "Property, Plant and Equipment",
-    "score": 0.970256,
-    "accepted": false
+    "account": "Other Lines",
+    "proven": false
    },
-   "prompt": "Statement: statement of financial position\nSection: assets / current\nLevel: leaf\nMagnitude: rank 15 of 20, 2% of block maximum, positive\nAbove: Land and Land Improvements [amount] | Buildings, Net [amount]\nRow: Office Equipment, furnitures and Fixtures, Net\nBelow: Machineries & Equipment, net [amount] | Transportation equipment, Net [amount]\nWhich face-statement line is this row?"
+   "prompt": "r16 [HEADER] Property, Plant and Equipment\n  r17 Land and Land Improvements (part of r24)\n  r18 Buildings, Net (part of r24)\n  r19 Office Equipment, furnitures and Fixtures, Net (part of r24)\n  r20 Machineries & Equipment, net (part of r24)\n  r21 Transportation equipment, Net (part of r24)\n  r22 Other Property, Plant and Equipment (part of r24)"
   },
   {
    "row": 20,
@@ -141,11 +133,10 @@
    "value": "2137956.78",
    "earlier": "2272144.74",
    "model": {
-    "account": "Inventories",
-    "score": 0.541451,
-    "accepted": false
+    "account": "Other Lines",
+    "proven": false
    },
-   "prompt": "Statement: statement of financial position\nSection: assets / current\nLevel: leaf\nMagnitude: rank 14 of 20, 3% of block maximum, positive\nAbove: Buildings, Net [amount] | Office Equipment, furnitures and Fixtures, Net [amount]\nRow: Machineries & Equipment, net\nBelow: Transportation equipment, Net [amount] | Other Property, Plant and Equipment [amount]\nWhich face-statement line is this row?"
+   "prompt": "  r17 Land and Land Improvements (part of r24)\n  r18 Buildings, Net (part of r24)\n  r19 Office Equipment, furnitures and Fixtures, Net (part of r24)\n  r20 Machineries & Equipment, net (part of r24)\n  r21 Transportation equipment, Net (part of r24)\n  r22 Other Property, Plant and Equipment (part of r24)\n  r23 Other public infrastructure, Net (part of r24)"
   },
   {
    "row": 21,
@@ -154,11 +145,10 @@
    "value": "2479170.02",
    "earlier": "2001510.28",
    "model": {
-    "account": "Property, Plant and Equipment",
-    "score": 0.807186,
-    "accepted": false
+    "account": "Other Lines",
+    "proven": false
    },
-   "prompt": "Statement: statement of financial position\nSection: assets / current\nLevel: leaf\nMagnitude: rank 13 of 20, 3% of block maximum, positive\nAbove: Office Equipment, furnitures and Fixtures, Net [amount] | Machineries & Equipment, net [amount]\nRow: Transportation equipment, Net\nBelow: Other Property, Plant and Equipment [amount] | Other public infrastructure, Net [amount]\nWhich face-statement line is this row?"
+   "prompt": "  r18 Buildings, Net (part of r24)\n  r19 Office Equipment, furnitures and Fixtures, Net (part of r24)\n  r20 Machineries & Equipment, net (part of r24)\n  r21 Transportation equipment, Net (part of r24)\n  r22 Other Property, Plant and Equipment (part of r24)\n  r23 Other public infrastructure, Net (part of r24)\n    r24 Total Property, Plant and Equipment (total of r17, r18, r19, r20, r21, r22, r23; part of r25)"
   },
   {
    "row": 22,
@@ -167,11 +157,10 @@
    "value": "400350.00",
    "earlier": "442740.00",
    "model": {
-    "account": "Property, Plant and Equipment",
-    "score": 0.995727,
-    "accepted": false
+    "account": "Other Lines",
+    "proven": false
    },
-   "prompt": "Statement: statement of financial position\nSection: assets / current\nLevel: leaf\nMagnitude: rank 17 of 20, 0% of block maximum, positive\nAbove: Machineries & Equipment, net [amount] | Transportation equipment, Net [amount]\nRow: Other Property, Plant and Equipment\nBelow: Other public infrastructure, Net [amount] | Total Property, Plant and Equipment [amount]\nWhich face-statement line is this row?"
+   "prompt": "  r19 Office Equipment, furnitures and Fixtures, Net (part of r24)\n  r20 Machineries & Equipment, net (part of r24)\n  r21 Transportation equipment, Net (part of r24)\n  r22 Other Property, Plant and Equipment (part of r24)\n  r23 Other public infrastructure, Net (part of r24)\n    r24 Total Property, Plant and Equipment (total of r17, r18, r19, r20, r21, r22, r23; part of r25)\n  r25 TOTAL ASSETS (total of r14, r24; same amount as r40)"
   },
   {
    "row": 23,
@@ -181,10 +170,9 @@
    "earlier": "979510.75",
    "model": {
     "account": "Other Lines",
-    "score": 0.679035,
-    "accepted": false
+    "proven": false
    },
-   "prompt": "Statement: statement of financial position\nSection: assets / current\nLevel: leaf\nMagnitude: rank 16 of 20, 1% of block maximum, positive\nAbove: Transportation equipment, Net [amount] | Other Property, Plant and Equipment [amount]\nRow: Other public infrastructure, Net\nBelow: Total Property, Plant and Equipment [amount] | TOTAL ASSETS [amount]\nWhich face-statement line is this row?"
+   "prompt": "  r20 Machineries & Equipment, net (part of r24)\n  r21 Transportation equipment, Net (part of r24)\n  r22 Other Property, Plant and Equipment (part of r24)\n  r23 Other public infrastructure, Net (part of r24)\n    r24 Total Property, Plant and Equipment (total of r17, r18, r19, r20, r21, r22, r23; part of r25)\n  r25 TOTAL ASSETS (total of r14, r24; same amount as r40)\nr27 [HEADER] LIABILITIES AND EQUITY"
   },
   {
    "row": 24,
@@ -194,10 +182,9 @@
    "earlier": "40498459.36",
    "model": {
     "account": "Property, Plant and Equipment",
-    "score": 0.999082,
-    "accepted": true
+    "proven": false
    },
-   "prompt": "Statement: statement of financial position\nSection: assets / current\nLevel: total, 7 children\nMagnitude: rank 3 of 20, 67% of block maximum, positive\nAbove: Other Property, Plant and Equipment [amount] | Other public infrastructure, Net [amount]\nRow: Total Property, Plant and Equipment\nBelow: TOTAL ASSETS [amount] | LIABILITIES AND EQUITY [text-only]\nWhich face-statement line is this row?"
+   "prompt": "  r21 Transportation equipment, Net (part of r24)\n  r22 Other Property, Plant and Equipment (part of r24)\n  r23 Other public infrastructure, Net (part of r24)\n    r24 Total Property, Plant and Equipment (total of r17, r18, r19, r20, r21, r22, r23; part of r25)\n  r25 TOTAL ASSETS (total of r14, r24; same amount as r40)\nr27 [HEADER] LIABILITIES AND EQUITY\nr29 [HEADER] Current Liabilities"
   },
   {
    "row": 25,
@@ -207,10 +194,9 @@
    "earlier": "67477084.55",
    "model": {
     "account": "Total Assets",
-    "score": 0.999144,
-    "accepted": true
+    "proven": true
    },
-   "prompt": "Statement: statement of financial position\nSection: assets / current\nLevel: total, 2 children\nMagnitude: rank 1 of 20, 100% of block maximum, positive, equals another row\nAbove: Other public infrastructure, Net [amount] | Total Property, Plant and Equipment [amount]\nRow: TOTAL ASSETS\nBelow: LIABILITIES AND EQUITY [text-only] | Current Liabilities [text-only]\nWhich face-statement line is this row?"
+   "prompt": "  r22 Other Property, Plant and Equipment (part of r24)\n  r23 Other public infrastructure, Net (part of r24)\n    r24 Total Property, Plant and Equipment (total of r17, r18, r19, r20, r21, r22, r23; part of r25)\n  r25 TOTAL ASSETS (total of r14, r24; same amount as r40)\nr27 [HEADER] LIABILITIES AND EQUITY\nr29 [HEADER] Current Liabilities\n  r30 Payables (part of r32)"
   },
   {
    "row": 27,
@@ -238,10 +224,9 @@
    "earlier": "11557891.18",
    "model": {
     "account": "Other Lines",
-    "score": 0.997265,
-    "accepted": true
+    "proven": false
    },
-   "prompt": "Statement: statement of financial position\nSection: liabilities / current\nLevel: leaf\nMagnitude: rank 10 of 20, 11% of block maximum, positive, equals another row\nAbove: LIABILITIES AND EQUITY [text-only] | Current Liabilities [text-only]\nRow: Payables\nBelow: Deferred RPT/SEF Income [amount] | Total Current Liabilities [amount]\nWhich face-statement line is this row?"
+   "prompt": "  r25 TOTAL ASSETS (total of r14, r24; same amount as r40)\nr27 [HEADER] LIABILITIES AND EQUITY\nr29 [HEADER] Current Liabilities\n  r30 Payables (part of r32)\n  r31 Deferred RPT/SEF Income (part of r32)\n  r32 Total Current Liabilities (total of r30, r31; part of r36)\nr34 [HEADER] Long-Term Liabilities"
   },
   {
    "row": 31,
@@ -249,12 +234,8 @@
    "cell": null,
    "value": null,
    "earlier": "-527136.09",
-   "model": {
-    "account": "Other Lines",
-    "score": 0.999867,
-    "accepted": true
-   },
-   "prompt": "Statement: statement of financial position\nSection: liabilities / current\nLevel: leaf\nMagnitude: rank 17 of 20, 1% of block maximum, negative\nAbove: Current Liabilities [text-only] | Payables [amount]\nRow: Deferred RPT/SEF Income\nBelow: Total Current Liabilities [amount] | Long-Term Liabilities [text-only]\nWhich face-statement line is this row?"
+   "model": null,
+   "prompt": null
   },
   {
    "row": 32,
@@ -264,10 +245,9 @@
    "earlier": "11030755.09",
    "model": {
     "account": "Total Current Liabilities",
-    "score": 0.999156,
-    "accepted": true
+    "proven": false
    },
-   "prompt": "Statement: statement of financial position\nSection: liabilities / current\nLevel: leaf\nMagnitude: rank 10 of 20, 11% of block maximum, positive, equals another row\nAbove: Payables [amount] | Deferred RPT/SEF Income [amount]\nRow: Total Current Liabilities\nBelow: Long-Term Liabilities [text-only] | Loans payable [amount]\nWhich face-statement line is this row?"
+   "prompt": "r29 [HEADER] Current Liabilities\n  r30 Payables (part of r32)\n  r31 Deferred RPT/SEF Income (part of r32)\n  r32 Total Current Liabilities (total of r30, r31; part of r36)\nr34 [HEADER] Long-Term Liabilities\n  r35 Loans payable (part of r36)\n  r36 Total Liabilities (total of r32, r35; part of r40)"
   },
   {
    "row": 34,
@@ -286,10 +266,9 @@
    "earlier": "6500000.00",
    "model": {
     "account": "Other Lines",
-    "score": 0.734178,
-    "accepted": false
+    "proven": false
    },
-   "prompt": "Statement: statement of financial position\nSection: liabilities / current\nLevel: leaf\nMagnitude: rank 9 of 20, 25% of block maximum, positive\nAbove: Total Current Liabilities [amount] | Long-Term Liabilities [text-only]\nRow: Loans payable\nBelow: Total Liabilities [amount] | Equity [text-only]\nWhich face-statement line is this row?"
+   "prompt": "  r31 Deferred RPT/SEF Income (part of r32)\n  r32 Total Current Liabilities (total of r30, r31; part of r36)\nr34 [HEADER] Long-Term Liabilities\n  r35 Loans payable (part of r36)\n  r36 Total Liabilities (total of r32, r35; part of r40)\n  r38 [HEADER] Equity\n  r39 Government Equity (part of r40)"
   },
   {
    "row": 36,
@@ -299,10 +278,9 @@
    "earlier": "17530755.09",
    "model": {
     "account": "Total Liabilities",
-    "score": 0.99957,
-    "accepted": true
+    "proven": false
    },
-   "prompt": "Statement: statement of financial position\nSection: liabilities / current\nLevel: leaf\nMagnitude: rank 6 of 20, 35% of block maximum, positive\nAbove: Long-Term Liabilities [text-only] | Loans payable [amount]\nRow: Total Liabilities\nBelow: Equity [text-only] | Government Equity [amount]\nWhich face-statement line is this row?"
+   "prompt": "  r32 Total Current Liabilities (total of r30, r31; part of r36)\nr34 [HEADER] Long-Term Liabilities\n  r35 Loans payable (part of r36)\n  r36 Total Liabilities (total of r32, r35; part of r40)\n  r38 [HEADER] Equity\n  r39 Government Equity (part of r40)\nr40 TOTAL LIABILITIES & EQUITY (total of r36, r39; does not add up in every year; same amount as r25)"
   },
   {
    "row": 38,
@@ -321,10 +299,9 @@
    "earlier": "49946329.46",
    "model": {
     "account": "Net Assets/Equity",
-    "score": 0.999415,
-    "accepted": true
+    "proven": false
    },
-   "prompt": "Statement: statement of financial position\nSection: equity\nLevel: leaf\nMagnitude: rank 4 of 20, 65% of block maximum, positive\nAbove: Total Liabilities [amount] | Equity [text-only]\nRow: Government Equity\nBelow: TOTAL LIABILITIES & EQUITY [amount] | ( See accompanying notes to financial statements) [text-only]\nWhich face-statement line is this row?"
+   "prompt": "  r35 Loans payable (part of r36)\n  r36 Total Liabilities (total of r32, r35; part of r40)\n  r38 [HEADER] Equity\n  r39 Government Equity (part of r40)\nr40 TOTAL LIABILITIES & EQUITY (total of r36, r39; does not add up in every year; same amount as r25)\nr42 [HEADER] ( See accompanying notes to financial statements)"
   },
   {
    "row": 40,
@@ -334,10 +311,9 @@
    "earlier": "67477084.55",
    "model": {
     "account": "Other Lines",
-    "score": 0.999512,
-    "accepted": true
+    "proven": false
    },
-   "prompt": "Statement: statement of financial position\nSection: equity\nLevel: leaf\nMagnitude: rank 1 of 20, 100% of block maximum, positive, equals another row\nAbove: Equity [text-only] | Government Equity [amount]\nRow: TOTAL LIABILITIES & EQUITY\nBelow: ( See accompanying notes to financial statements) [text-only]\nWhich face-statement line is this row?"
+   "prompt": "  r36 Total Liabilities (total of r32, r35; part of r40)\n  r38 [HEADER] Equity\n  r39 Government Equity (part of r40)\nr40 TOTAL LIABILITIES & EQUITY (total of r36, r39; does not add up in every year; same amount as r25)\nr42 [HEADER] ( See accompanying notes to financial statements)"
   },
   {
    "row": 42,

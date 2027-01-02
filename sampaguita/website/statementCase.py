@@ -1,16 +1,15 @@
 from decimal import Decimal
-from pathlib import Path
 
 from sampaguita.accounting import brokenTotals
 from sampaguita.core.shared import display, number
-from sampaguita.model import rowPrompts
-from sampaguita.structure.workbookPanels import load, structure
+from sampaguita.model.classNames import NONE
 from sampaguita.website.accountNames import ACCOUNT_NAMES
+from sampaguita.website.caseReadings import statement_of
 from sampaguita.website.pdfPage import pdf_page, printed_values, report_strip
 from sampaguita.website.replayCases import check
 
-DECISIONS = Path("artifacts/model/decisions_v25p.json")
 POSITION = ("assets", "liabilities", "equity")
+AROUND = 3
 
 
 def _difference(one, other):
@@ -22,16 +21,23 @@ def _amount(row, year):
     return (cells[0]["address"], f"{display(number(cells[0])):.2f}") if len(cells) == 1 else (None, None)
 
 
-def _shown_row(block, row, decision, year):
+def _around(outline, row):
+    lines = outline.splitlines()
+    place = next(place for place, line in enumerate(lines) if line.lstrip().startswith(f"r{row} "))
+    return "\n".join(lines[max(0, place - AROUND) : place + AROUND + 1])
+
+
+def _shown_row(row, reading, year):
     cell, value = _amount(row, year)
+    answer = reading["rows"].get(str(row["row"]), dict(account=NONE, proven=False))
     return dict(
         row=row["row"],
         caption=row["caption"],
         cell=cell,
         value=value,
         earlier=_amount(row, year - 1)[1],
-        model=decision and dict(account=ACCOUNT_NAMES[decision["top"]], score=decision["p"], accepted=decision["cls"] is not None),
-        prompt=rowPrompts.prompt(block, row) if decision else None,
+        model=cell and dict(account=ACCOUNT_NAMES[answer["account"]], proven=answer["proven"]),
+        prompt=_around(reading["outline"], row["row"]) if cell else None,
     )
 
 
@@ -94,14 +100,13 @@ def compared_years(case):
     return dict(year=year, marked=marked, lines=lines, reports=strips)
 
 
-def statement_case(books, case):
-    workbook, sheets = next(book for book in books if (book[0]["town"], int(book[0]["report_year"])) == (case.town, case.year))
-    blocks, _ = structure(workbook, sheets, case.year)
-    block = next(block for block in blocks if block["role"] == "position")
-    decisions = load(DECISIONS)
+def statement_case(books, case, reading):
+    workbook, _, _, block = statement_of(books, case)
+    if reading["refused"]:
+        raise SystemExit(f"{case.town} {case.year}: the model left {sorted(reading['refused'])} open. Choose another case.")
     equations = brokenTotals.equations(block, case.year)
-    rows = [_shown_row(block, row, decisions.get(row["id"]), case.year) for row in block["rows"] if row["caption"]]
-    answers = {row["row"]: decisions[row["id"]]["top"] for row in block["rows"] if row["id"] in decisions}
+    rows = [_shown_row(row, reading, case.year) for row in block["rows"] if row["caption"]]
+    answers = {int(row): answer["account"] for row, answer in reading["rows"].items()}
     pdf = pdf_page(case.town, case.year, case.page, case.captions[:3])
     pdf["figures"] = list(_matched(pdf["figures"], rows, answers))
     content = dict(

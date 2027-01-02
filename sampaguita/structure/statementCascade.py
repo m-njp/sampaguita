@@ -1,11 +1,6 @@
 import re
 
-from openpyxl.utils.cell import (
-    column_index_from_string,
-    coordinate_from_string,
-    get_column_letter,
-    range_boundaries,
-)
+from openpyxl.utils.cell import column_index_from_string, coordinate_from_string, range_boundaries
 
 from sampaguita.accounting.staticRollup import static_trees
 from sampaguita.core.policy import load_policy
@@ -24,11 +19,7 @@ YEAR = re.compile(
     re.I,
 )
 RESTATED = re.compile(r"re-?stated", re.I)
-PERIOD = re.compile(
-    r"(?:as\s+(?:at|of)|ended|for\s+the\s+(?:year|period))\D{0,40}?"
-    r"dec(?:ember|\.)?\s*31\s*,?\s*(20\d\d)",
-    re.I,
-)
+PERIOD = re.compile(r"(?:as\s+(?:at|of)|ended|for\s+the\s+(?:year|period))\D{0,40}?dec(?:ember|\.)?\s*31\s*,?\s*(20\d\d)", re.I)
 COMPARATIVE = re.compile(r"\b(?:comparative|corresponding)\b", re.I)
 ANNOTATION = re.compile(
     r"[(\[]?\s*(?:as\s+)?re-?stated\s*[)\]]?|notes?|total|all funds|consolidated|gf|sef|tf|"
@@ -36,6 +27,7 @@ ANNOTATION = re.compile(
     r"\(?in (?:philippine )?pesos\)?",
     re.I,
 )
+ONE_FUND_COLUMN = re.compile(r"f\d{3}|general fund|special education fund|trust fund")
 CODE = re.compile(r"([1-5])[\s.\-]?\d{2}[\s.\-]?\d{2}[\s.\-]?\d{2,3}")
 ELEMENT = {"1": "assets", "2": "liabilities", "3": "equity", "4": "revenue", "5": "expenses"}
 SECTIONS = (
@@ -55,14 +47,30 @@ SECTIONS = (
         r"other non ?operating income.*|gains?|losses|financial assistance.*",
     ),
 )
-COMBINED = re.compile(
-    r"total liabilities and (?:net assets(?: equity)?|equity|government equity|"
-    r"net assets equity|fund balances?)"
+COMBINED = re.compile(r"total liabilities and (?:net assets(?: equity)?|equity|government equity|net assets equity|fund balances?)")
+REF = re.compile(r"\$?([A-Z]{1,3})\$?(\d+)(?:\s*:\s*\$?([A-Z]{1,3})\$?(\d+))?")
+STATEMENTS = (
+    ("position", r"\bfinancial position\b|balance sheets?\b"),
+    ("performance", r"\bfinancial performance\b|income (?:and )?expenses\b"),
+    ("notes", r"\bnotes to (?:the )?financial statements\b"),
+)
+OTHER_STATEMENTS = (
+    ("changes", r"changes in (?:net ?assets?|equity)|statement of net ?assets? equity"),
+    ("cashflow", r"\bcash flows?\b"),
+    ("budget", r"comparison of budget|\breconciliation\b"),
 )
 
 
 def squash(text):
     return re.sub(r"\s+", " ", text or "").strip()
+
+
+def printed(cell):
+    return squash(cell.get("value"))
+
+
+def label_of(cell):
+    return norm(cell.get("value") or "")
 
 
 def index(cell):
@@ -78,195 +86,150 @@ def visible(sheet):
 
 
 def merged(sheet):
-    out = {}
-    for mergedRange in sheet.get("merges") or []:
-        left, _, right, _ = range_boundaries(mergedRange)
-        out[mergedRange.split(":")[0]] = (left, right)
-    return out
+    bounds = {mergedRange.split(":")[0]: range_boundaries(mergedRange) for mergedRange in sheet.get("merges") or []}
+    return {address: (left, right) for address, (left, _, right, _) in bounds.items()}
 
 
-def inside(block, cell):
-    return block["first"] <= index(cell) <= block["last"]
+def inside(block, row):
+    return [cell for cell in row["cells"] if block["first"] <= index(cell) <= block["last"]]
 
 
 def is_caption(cell):
     value = cell.get("value") or ""
-    return (
-        cell["type"] in ("s", "str", "inlineStr")
-        and not value.lstrip().startswith("#")
-        and re.search(r"[A-Za-zñÑ]{2}", value) is not None
-    )
+    isText = cell["type"] in ("s", "str", "inlineStr") and not value.lstrip().startswith("#")
+    return isText and re.search(r"[A-Za-zñÑ]{2}", value) is not None
 
 
-def blocks(sheet, sheetId, split=True):
-    spans = merged(sheet)
-    anchors = {}
-    for row in visible(sheet)[:HEAD_ROWS]:
-        for cell in row["cells"]:
-            text = squash(cell.get("value"))
-            periodMatch = PERIOD.search(text)
-            if periodMatch and not COMPARATIVE.search(text):
-                left = spans.get(cell["address"], (index(cell), index(cell)))[0]
-                anchors.setdefault(left, []).append(int(periodMatch[1]))
+def blocks(sheet, sheetId):
+    spans, anchors = merged(sheet), {}
+    for cell in [cell for row in visible(sheet)[:HEAD_ROWS] for cell in row["cells"]]:
+        period = PERIOD.search(printed(cell))
+        if period and not COMPARATIVE.search(printed(cell)):
+            anchors.setdefault(spans.get(cell["address"], (index(cell),))[0], []).append(int(period[1]))
     groups = []
     for start in sorted(anchors):
         if groups and start - groups[-1][0] < 3:
             groups[-1][1].extend(anchors[start])
         else:
-            groups.append((start, list(anchors[start])))
+            groups.append((start, anchors[start]))
     groups = groups or [(1, [])]
-    if not split:
-        groups = [(1, [year for _, groupYears in groups for year in groupYears])]
-    out = []
-    for position, (start, years) in enumerate(groups):
-        out.append(
-            dict(
-                id=f"{sheetId}:b{position}",
-                first=1 if position == 0 else start,
-                last=groups[position + 1][0] - 1 if position + 1 < len(groups) else WIDE,
-                period=max(years) if years else None,
-                anchors=sorted(set(years)),
-            )
+    ends = [start - 1 for start, _ in groups[1:]] + [WIDE]
+    return [
+        dict(
+            id=f"{sheetId}:b{position}",
+            first=start if position else 1,
+            last=end,
+            period=max(years, default=None),
+            anchors=sorted(set(years)),
         )
-    return out
+        for position, ((start, years), end) in enumerate(zip(groups, ends, strict=True))
+    ]
 
 
 def heading(sheet, block):
-    return " ".join(
-        squash(cell.get("value")).lower()
-        for row in visible(sheet)[:12]
-        for cell in row["cells"]
-        if cell["type"] != "n" and inside(block, cell)
-    )
+    return " ".join(printed(cell).lower() for row in visible(sheet)[:12] for cell in inside(block, row) if cell["type"] != "n")
 
 
 def classify(text, tabName=""):
     normalized = norm(text)
-    if re.search(r"changes in (?:net ?assets?|equity)|statement of net ?assets? equity", normalized):
-        return "changes"
-    if re.search(r"\bcash flows?\b", normalized):
-        return "cashflow"
-    if re.search(r"comparison of budget|\breconciliation\b", normalized):
-        return "budget"
+    for role, pattern in OTHER_STATEMENTS:
+        if re.search(pattern, normalized):
+            return role
     if one_fund(normalized, norm(tabName)):
         return "individual fund"
-    if re.search(r"\bfinancial position\b|balance sheets?\b", normalized):
-        return "position"
-    if re.search(r"\bfinancial performance\b|income (?:and )?expenses\b", normalized):
-        return "performance"
-    if re.search(r"\bnotes to (?:the )?financial statements\b", normalized):
-        return "notes"
-    return "other"
+    return next((role for role, pattern in STATEMENTS if re.search(pattern, normalized)), "other")
 
 
 def header_cells(sheet, block):
-    return [cell for row in visible(sheet)[:HEAD_ROWS] for cell in row["cells"] if inside(block, cell)]
+    return [cell for row in visible(sheet)[:HEAD_ROWS] for cell in inside(block, row)]
 
 
-def axis(sheet, block, year, reportYear, captionRows=None):
-    spans = merged(sheet)
-    head = header_cells(sheet, block)
+def axis(sheet, block, year, reportYear):
+    spans, head = merged(sheet), header_cells(sheet, block)
 
     def span(cell):
         left, right = spans.get(cell["address"], (index(cell), index(cell)))
-        return {columnNumber for columnNumber in range(left, right + 1) if block["first"] <= columnNumber <= block["last"]}
+        return set(range(max(left, block["first"]), min(right, block["last"]) + 1))
 
-    dates = [(cell, int(yearMatch[1])) for cell in head if (yearMatch := YEAR.fullmatch(squash(cell.get("value"))))]
+    def found(how, cell, columns=(), row=None, **more):
+        return dict(columns=set(columns), ref=cell["address"], row=row or rowof(cell), how=how) | more
+
+    dates = [(cell, int(match[1])) for cell in head if (match := YEAR.fullmatch(printed(cell)))]
     if not dates and block["anchors"] == [reportYear]:
         dates = worded_years(head, reportYear)
     hits = [cell for cell, dateYear in dates if dateYear == year]
     if len(hits) > 1:
-        group = set()
-        for cell in head:
-            if squash(cell.get("value")).lower() in ("all funds", "consolidated"):
-                group |= span(cell)
-        funds = {index(cell) for cell in head if re.fullmatch(r"F\d{3}", squash(cell.get("value")), re.I)}
+        group = set().union(*(span(cell) for cell in head if printed(cell).lower() in ("all funds", "consolidated")))
+        funds = {index(cell) for cell in head if re.fullmatch(r"F\d{3}", printed(cell), re.I)}
         combined = [hit for hit in hits if index(hit) in group - funds]
         if len(combined) == 1 and funds:
-            cell = combined[0]
-            return dict(columns=span(cell), ref=cell["address"], row=rowof(cell), how="all funds")
+            return found("all funds", combined[0], span(combined[0]))
         return dict(columns=set(), ref="", row=max(map(rowof, hits)), how="duplicate_year")
     if hits:
-        cell = hits[0]
-        columns = span(cell)
-        printed = squash(cell.get("value"))
-        if not_actual(norm(headerCell.get("value") or "") for headerCell in head if index(headerCell) in columns):
-            return dict(columns=set(), ref=cell["address"], row=rowof(cell), how="column_meaning_conflict")
-        if len(columns) == 1 and any(
-            index(headerCell) in columns
-            and re.fullmatch(
-                r"f\d{3}|general fund|special education fund|trust fund", norm(headerCell.get("value") or "")
-            )
-            for headerCell in head
-        ):
-            return dict(columns=set(), ref=cell["address"], row=rowof(cell), how="fund_column_only")
-        totals = [
-            headerCell
-            for headerCell in head
-            if index(headerCell) in columns and rowof(headerCell) == rowof(cell) + 1 and norm(headerCell.get("value") or "") == "total"
-        ]
+        cell, columns = hits[0], span(hits[0])
+        own = [other for other in head if index(other) in columns]
+        if not_actual(map(label_of, own)):
+            return found("column_meaning_conflict", cell)
+        if len(columns) == 1 and any(ONE_FUND_COLUMN.fullmatch(label_of(other)) for other in own):
+            return found("fund_column_only", cell)
+        totals = [other for other in own if rowof(other) == rowof(cell) + 1 and label_of(other) == "total"]
         if len(totals) == 1:
-            return dict(columns={index(totals[0])}, ref=cell["address"], row=rowof(cell) + 1, how="fund total")
-        dateKind = "restated" if RESTATED.search(printed) else "dated"
-        return dict(columns=columns, ref=cell["address"], row=rowof(cell), how=dateKind, printed=printed)
+            return found("fund total", cell, {index(totals[0])}, rowof(cell) + 1)
+        return found("restated" if RESTATED.search(printed(cell)) else "dated", cell, columns, printed=printed(cell))
+    columns = single_column(sheet, block, year, notes_of(head)) if not dates and year == reportYear else set()
+    return dict(columns=columns, ref="", row=None, how="single dated column" if columns else "year_unresolved")
+
+
+def single_column(sheet, block, year, notes):
     text = heading(sheet, block)
-    if (
-        not dates
-        and year == reportYear
-        and captionRows is not None
-        and re.search(r"december\s+31,?\s+" + str(year), text)
-        and "comparative" not in text
-    ):
-        notes = notes_of(head)
-        values = [
-            {index(cell) for cell in row["cells"] if number(cell) is not None and inside(block, cell)} - notes
-            for row, caption in captionRows
-            if norm(caption).startswith("total ")
-            or norm(caption) in ("current operating expenses", "surplus deficit for the period")
-        ]
-        values = [value for value in values if value]
-        if len(values) >= 2 and len(values[0]) == 1 and all(value == values[0] for value in values):
-            return dict(columns=values[0], ref="", row=None, how="single dated column")
-    return dict(columns=set(), ref="", row=None, how="year_unresolved")
+    if not re.search(rf"december\s+31,?\s+{year}", text) or "comparative" in text:
+        return set()
+    values = []
+    for row in visible(sheet):
+        cells = inside(block, row)
+        label = next((label_of(cell) for cell in cells if is_caption(cell)), "")
+        if label.startswith("total ") or label in ("current operating expenses", "surplus deficit for the period"):
+            values.append({index(cell) for cell in cells if number(cell) is not None} - notes)
+    values = [value for value in values if value]
+    isSame = len(values) >= 2 and len(values[0]) == 1 and all(value == values[0] for value in values)
+    return values[0] if isSame else set()
 
 
 def worded_years(head, reportYear):
-    found = [
-        [cell for cell in head if pattern.fullmatch(norm(cell.get("value") or ""))] for pattern in (THIS_YEAR, LAST_YEAR)
-    ]
-    if any(len(cells) != 1 for cells in found):
-        return []
-    return [(found[0][0], reportYear), (found[1][0], reportYear - 1)]
+    found = [[cell for cell in head if pattern.fullmatch(label_of(cell))] for pattern in (THIS_YEAR, LAST_YEAR)]
+    isPair = all(len(cells) == 1 for cells in found)
+    return [(cells[0], reportYear - age) for age, cells in enumerate(found)] if isPair else []
 
 
 def notes_of(head):
-    return {index(cell) for cell in head if norm(cell.get("value") or "") in ("note", "notes")}
+    return {index(cell) for cell in head if label_of(cell) in ("note", "notes")}
 
 
-def band(sheet, block, axes):
-    rows = [yearAxis["row"] for yearAxis in axes.values() if yearAxis.get("row")]
-    if not rows:
-        return 0
-    end = max(rows)
-    columns = set().union(*(yearAxis["columns"] for yearAxis in axes.values()))
-    for row in visible(sheet):
-        rowNumber = int(row["row"])
-        if rowNumber <= end:
+def amount_columns(block):
+    return set().union(*(yearAxis["columns"] for yearAxis in block["axes"].values()))
+
+
+def leftmost(block):
+    return min(amount_columns(block), default=block["last"] + 1)
+
+
+def band(sheet, block):
+    end = max((yearAxis["row"] for yearAxis in block["axes"].values() if yearAxis["row"]), default=0)
+    columns = amount_columns(block)
+    for row in visible(sheet) if end else []:
+        if int(row["row"]) <= end:
             continue
-        cells = [cell for cell in row["cells"] if inside(block, cell)]
-        if any(index(cell) in columns and number(cell) is not None for cell in cells):
+        cells = inside(block, row)
+        texts = [printed(cell) for cell in cells if printed(cell)]
+        hasAmount = any(index(cell) in columns and number(cell) is not None for cell in cells)
+        if hasAmount or not texts or not all(ANNOTATION.fullmatch(text) or YEAR.fullmatch(text) for text in texts):
             break
-        texts = [squash(cell.get("value")) for cell in cells if squash(cell.get("value"))]
-        if texts and all(ANNOTATION.fullmatch(text) or YEAR.fullmatch(text) for text in texts):
-            end = rowNumber
-            continue
-        break
+        end = int(row["row"])
     return end
 
 
-def caption_of(cells, leftmost, notes):
-    texts = [cell for cell in cells if index(cell) < leftmost and index(cell) not in notes and is_caption(cell)]
-    return max(texts, key=index) if texts else None
+def caption_of(cells, limit, notes):
+    return max((cell for cell in cells if index(cell) < limit and index(cell) not in notes and is_caption(cell)), key=index, default=None)
 
 
 def beside(cells, used):
@@ -276,116 +239,63 @@ def beside(cells, used):
         if index(cell) not in used
         and (amount := number(cell)) is not None
         and abs(amount) >= SMALLEST_BESIDE
-        and not CODE.fullmatch(squash(cell.get("value")))
+        and not CODE.fullmatch(printed(cell))
     ]
 
 
-def records(sheet, block, axes, end, notes, local=True):
-    columns = {year: yearAxis["columns"] for year, yearAxis in axes.items() if yearAxis["columns"]}
-    used = set().union(*columns.values()) if columns else set()
-    leftmost = min(used) if used else block["last"] + 1
-    out = []
+def amounts_in(cells, columns):
+    present = [cell for cell in cells if index(cell) in columns]
+    return dict(
+        cells=[cell for cell in present if number(cell) is not None],
+        errors=[cell["address"] for cell in present if cell["type"] == "e"],
+        uncached=[cell["address"] for cell in present if "formula" in cell and not (cell.get("value") or "").strip()],
+    )
+
+
+def records(sheet, block, notes):
+    used, limit, out = amount_columns(block), leftmost(block), []
     for row in visible(sheet):
-        rowNumber = int(row["row"])
-        if rowNumber <= end:
+        rowNumber, cells = int(row["row"]), inside(block, row)
+        if rowNumber <= block["band"] or not cells:
             continue
-        cells = [cell for cell in row["cells"] if inside(block, cell)]
-        if not cells:
-            continue
-        caption = (
-            caption_of(cells, leftmost, notes)
-            if local
-            else next((cell for cell in cells if is_caption(cell)), None)
-        )
-        amounts = {}
-        for year, cols in columns.items():
-            present = [cell for cell in cells if index(cell) in cols]
-            found = [cell for cell in present if number(cell) is not None]
-            amounts[year] = dict(
-                cells=found,
-                errors=[cell["address"] for cell in present if cell["type"] == "e"],
-                uncached=[
-                    cell["address"]
-                    for cell in present
-                    if "formula" in cell and not (cell.get("value") or "").strip()
-                ],
-            )
-        code = next(
-            (
-                ELEMENT[codeMatch[1]]
-                for cell in cells
-                if index(cell) < leftmost and (codeMatch := CODE.fullmatch(squash(cell.get("value"))))
-            ),
-            "",
-        )
-        note = next(
-            (squash(cell.get("value")) for cell in cells if index(cell) in notes and squash(cell.get("value"))),
-            "",
-        )
+        caption = caption_of(cells, limit, notes) or dict(address="", value="")
+        text = caption["value"]
+        codes = [match[1] for cell in cells if index(cell) < limit and (match := CODE.fullmatch(printed(cell)))]
         out.append(
             dict(
                 id=f"{block['id']}:r{rowNumber}",
                 row=rowNumber,
-                caption=squash(caption.get("value")) if caption else "",
-                caption_cell=caption["address"] if caption else "",
-                norm=norm(caption.get("value") or "") if caption else "",
-                indent=(index(caption) - block["first"]) * 4 + len(caption["value"]) - len(caption["value"].lstrip())
-                if caption
-                else 0,
-                note=note,
-                code=code,
-                amounts=amounts,
+                caption=squash(text),
+                caption_cell=caption["address"],
+                norm=norm(text),
+                indent=(index(caption) - block["first"]) * 4 + len(text) - len(text.lstrip()) if text else 0,
+                code=ELEMENT[codes[0]] if codes else "",
+                amounts={year: amounts_in(cells, yearAxis["columns"]) for year, yearAxis in block["axes"].items() if yearAxis["columns"]},
                 beside=beside(cells, used | notes) if used else [],
             )
         )
     return out
 
 
-def seed_section(sheet, block, axes, end, notes):
-    if end <= 0:
-        return ("", "", "")
-    columns = [axis["columns"] for axis in axes.values() if axis["columns"]]
-    used = set().union(*columns) if columns else set()
-    leftmost = min(used) if used else block["last"] + 1
-    state, sub, source = "", "", ""
-    for row in visible(sheet):
-        rowNumber = int(row["row"])
-        if rowNumber < max(1, end - 1) or rowNumber > end:
-            continue
-        cells = [cell for cell in row["cells"] if inside(block, cell)]
-        caption = caption_of(cells, leftmost, notes)
-        if not caption:
-            continue
-        label = norm(caption.get("value") or "")
-        if not label:
-            continue
-        hit = next(((section, subsection) for section, subsection, pattern in SECTIONS if re.fullmatch(pattern, label)), None)
-        if hit:
-            state, sub, source = hit[0], hit[1], f"{block['id']}:h{rowNumber}"
-    return (state, sub, source)
+def section_of(label):
+    return next(((section, subsection) for section, subsection, pattern in SECTIONS if re.fullmatch(pattern, label)), None)
 
 
-def sections(rows, initial=("", "", "")):
-    state, sub, source = initial
+def seed_section(sheet, block, notes):
+    end, state = block["band"], ("", "")
+    for row in visible(sheet) if end else []:
+        if max(1, end - 1) <= int(row["row"]) <= end:
+            caption = caption_of(inside(block, row), leftmost(block), notes)
+            state = (caption and section_of(label_of(caption))) or state
+    return state
+
+
+def sections(rows, state):
     for row in rows:
         hasAmount = any(amount["cells"] for amount in row["amounts"].values())
-        hit = None
-        if row["norm"] and not hasAmount:
-            hit = next(
-                ((section, subsection) for section, subsection, pattern in SECTIONS if re.fullmatch(pattern, row["norm"])),
-                None,
-            )
-        if hit:
-            state, sub, source = hit[0], hit[1], row["id"]
-        row["section"], row["subsection"], row["section_source"] = state, sub, source
-        if row["code"] and state and row["code"] != state:
-            row["section_conflict"] = row["code"]
-        elif row["code"] and not state:
-            row["section"], row["section_source"] = row["code"], "account code"
+        state = (not hasAmount and section_of(row["norm"])) or state
+        row["section"], row["subsection"] = state if state[0] else (row["code"], "")
     return rows
-
-
-REF = re.compile(r"\$?([A-Z]{1,3})\$?(\d+)(?:\s*:\s*\$?([A-Z]{1,3})\$?(\d+))?")
 
 
 def terms(formula):
@@ -395,114 +305,74 @@ def terms(formula):
     cleaned = re.sub(r"^\+", "", cleaned)
     while (sumMatch := re.fullmatch(r"SUM\((.*)\)", cleaned)) and sumMatch[1].count("(") == sumMatch[1].count(")"):
         cleaned = sumMatch[1]
-    cleaned = cleaned.replace("SUM(", "(").replace(",", "+")
     out = []
-    for sign, token in re.findall(r"([+\-]?)\(?([^+\-()]+)\)?", cleaned):
-        sumMatch = REF.fullmatch(token)
-        if not sumMatch:
+    for sign, token in re.findall(r"([+\-]?)\(?([^+\-()]+)\)?", cleaned.replace("SUM(", "(").replace(",", "+")):
+        reference = REF.fullmatch(token)
+        if not reference or reference[3] not in (None, reference[1]):
             return None
-        startRow, endRow = int(sumMatch[2]), int(sumMatch[4] or sumMatch[2])
-        if sumMatch[3] and sumMatch[3] != sumMatch[1]:
-            return None
-        out.append((sign or "+", sumMatch[1], min(startRow, endRow), max(startRow, endRow)))
+        ends = sorted((int(reference[2]), int(reference[4] or reference[2])))
+        out.append((sign or "+", reference[1], *ends))
     return out or None
 
 
 def rollups(sheet, rows, used):
-    synthetic = dict(
-        file=sheet.get("file", ""),
-        sha256=sheet.get("sha256", ""),
-        sheet=sheet.get("sheet", ""),
-        town="",
-        report_year=sheet.get("report_year", ""),
-        rows=[
-            dict(
-                row=str(row["row"]),
-                hidden="0",
-                cells=[
-                    cell
-                    for amount in row["amounts"].values()
-                    for cell in amount["cells"]
-                    if cell["type"] == "n" and index(cell) in used
-                ]
-                + ([dict(address=f"A{row['row']}", type="s", value=row["caption"])] if row["caption"] else []),
-            )
-            for row in rows
-        ],
-    )
+    def numbers_of(row):
+        return [cell for amount in row["amounts"].values() for cell in amount["cells"] if cell["type"] == "n" and index(cell) in used]
+
+    def named(row):
+        return [dict(address=f"A{row['row']}", type="s", value=row["caption"])] if row["caption"] else []
+
+    about = {name: sheet.get(name, "") for name in ("file", "sha256", "sheet", "report_year")} | dict(town="")
+    plain = [dict(row=str(row["row"]), hidden="0", cells=numbers_of(row) + named(row)) for row in rows]
     return {
-        staticTree["cell"]: [int(childAddress.lstrip("ABCDEFGHIJKLMNOPQRSTUVWXYZ")) for childAddress in staticTree["children"]]
-        for staticTree in static_trees(synthetic)
-        if staticTree["status"] == "VERIFIED_ROLLUP"
+        tree["cell"]: [coordinate_from_string(child)[1] for child in tree["children"]]
+        for tree in static_trees(about | dict(rows=plain))
+        if tree["status"] == "VERIFIED_ROLLUP"
     }
 
 
-def levels(sheet, block, rows):
+def level_of(amount, byRow, verified):
+    if len(amount["cells"]) != 1:
+        return dict(level="ambiguous" if amount["cells"] else "header")
+    cell = amount["cells"][0]
+    letter, found = coordinate_from_string(cell["address"])[0], terms(cell.get("formula"))
+    if found and all(column == letter for _, column, _, _ in found):
+        children = sorted({row for _, _, start, end in found for row in range(start, end + 1) if row in byRow})
+        return dict(level="difference" if any(sign == "-" for sign, *_ in found) else "total", children=children, evidence="formula")
+    if cell["address"] in verified:
+        return dict(level="total", children=verified[cell["address"]], evidence="Decimal roll-up")
+    return dict(level="leaf")
+
+
+def levels(sheet, block):
+    rows, used = block["rows"], amount_columns(block)
     byRow = {row["row"]: row for row in rows}
-    columns = [yearAxis["columns"] for yearAxis in block["axes"].values() if yearAxis["columns"]]
-    verified = rollups(sheet, rows, set().union(*columns)) if columns else {}
+    verified = rollups(sheet, rows, used) if used else {}
     for row in rows:
-        row["levels"] = {}
-        for year, amount in row["amounts"].items():
-            if len(amount["cells"]) != 1:
-                row["levels"][year] = dict(level="header" if not amount["cells"] else "ambiguous")
-                continue
-            cell = amount["cells"][0]
-            letter = coordinate_from_string(cell["address"])[0]
-            formulaTerms = terms(cell.get("formula"))
-            level = dict(level="leaf")
-            if formulaTerms and all(column == letter for _, column, _, _ in formulaTerms):
-                children = sorted({rowNumber for _, _, startRow, endRow in formulaTerms for rowNumber in range(startRow, endRow + 1) if rowNumber in byRow})
-                kind = "difference" if any(sign == "-" for sign, *_ in formulaTerms) else "total"
-                level = dict(level=kind, children=children, evidence="formula")
-            elif cell["address"] in verified:
-                level = dict(level="total", children=verified[cell["address"]], evidence="Decimal roll-up")
-            row["levels"][year] = level
-        kids = {child for level in row["levels"].values() for child in level.get("children", ())}
-        secs = {byRow[child]["section"] for child in kids}
-        row["combined"] = bool(COMBINED.fullmatch(row["norm"])) or {"liabilities", "equity"} <= secs
-    return rows
+        row["levels"] = {year: level_of(amount, byRow, verified) for year, amount in row["amounts"].items()}
+        children = {child for level in row["levels"].values() for child in level.get("children", ())}
+        row["combined"] = bool(COMBINED.fullmatch(row["norm"])) or {"liabilities", "equity"} <= {byRow[child]["section"] for child in children}
 
 
-def analyse(sheet, sheetId, reportYear, *, split=True, header=True, local=True):
+def status_of(block, reportYear):
+    current = block["axes"][reportYear]
+    if block["period"] not in (None, reportYear) and not current["columns"]:
+        return "stale_block"
+    if scaled(block["heading"]):
+        return "scale_unresolved"
+    return "ok" if current["columns"] else current["how"]
+
+
+def analyse(sheet, sheetId, reportYear):
     if sheet.get("state", "visible") != "visible":
         return [dict(id=f"{sheetId}:b0", role="hidden", status="hidden", rows=[], axes={})]
-    out = []
-    for block in blocks(sheet, sheetId, split):
-        block["sheet"] = sheet.get("sheet", "")
-        block["heading"] = heading(sheet, block)
-        block["role"] = classify(block["heading"], block["sheet"])
-        block["scope"] = coverage(norm(block["heading"]), norm(block["sheet"]))
-        block["scaled"] = scaled(block["heading"])
-        head = header_cells(sheet, block)
-        notes = notes_of(head)
-        captions = [
-            (row, caption["value"])
-            for row in visible(sheet)
-            if (caption := next((cell for cell in row["cells"] if inside(block, cell) and is_caption(cell)), None))
-        ]
-        block["axes"] = {
-            year: axis(sheet, block, year, reportYear, captions) for year in (reportYear, reportYear - 1)
-        }
-        current = block["axes"][reportYear]["columns"]
-        block["stale"] = bool(block["period"] and block["period"] != reportYear and not current)
-        block["status"] = (
-            "stale_block"
-            if block["stale"]
-            else "scale_unresolved"
-            if block["scaled"]
-            else block["axes"][reportYear]["how"]
-            if not current
-            else "ok"
-        )
-        block["band"] = band(sheet, block, block["axes"]) if header else 0
-        block["notes"] = sorted(get_column_letter(noteColumn) for noteColumn in notes)
-        initial = (
-            seed_section(sheet, block, block["axes"], block["band"], notes) if header else ("", "", "")
-        )
-        block["rows"] = sections(
-            records(sheet, block, block["axes"], block["band"], notes, local), initial
-        )
-        levels(sheet, block, block["rows"])
-        out.append(block)
+    out, name = blocks(sheet, sheetId), sheet.get("sheet", "")
+    for block in out:
+        words, notes = heading(sheet, block), notes_of(header_cells(sheet, block))
+        block |= dict(sheet=name, heading=words, role=classify(words, name), scope=coverage(norm(words), norm(name)))
+        block["axes"] = {year: axis(sheet, block, year, reportYear) for year in (reportYear, reportYear - 1)}
+        block["status"] = status_of(block, reportYear)
+        block["band"] = band(sheet, block)
+        block["rows"] = sections(records(sheet, block, notes), seed_section(sheet, block, notes))
+        levels(sheet, block)
     return out

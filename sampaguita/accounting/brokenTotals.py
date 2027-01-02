@@ -169,7 +169,7 @@ def statement_equations(block, year):
     options = defaultdict(list)
     wanted = {"assets", "liabilities", "equity"} | {child for pair in PARENTS.values() for child in pair}
     for row in block["rows"]:
-        account = (row.get("account") or classify(block, row, tiers=("alias", "pattern"))).get("cls")
+        account = (row.get("account") or classify(block, row)).get("cls")
         if account in wanted and account in EXPANDED:
             if found := candidate(block, row, account, year, "alias"):
                 options[account].append(found | dict(source=row))
@@ -329,7 +329,7 @@ def raw_values(sheets):
 def accepted_amounts(workbook, sheets, blocks, reportYear):
     raw = raw_values(sheets)
     base = workbookPipeline.baseline(workbook, sheets, raw, reportYear)
-    decided = workbookPipeline.extract(workbook, blocks, base, raw, ("alias", "pattern"), EXPANDED, (), reportYear)
+    decided = workbookPipeline.extract(workbook, blocks, base, raw, EXPANDED, reportYear)
     amounts = defaultdict(dict)
     for (account, year), decision in decided.items():
         if decision.get("cell") and decision.get("checked"):

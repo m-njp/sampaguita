@@ -80,7 +80,7 @@ def observations(pages):
         return []
     items = numbered(text, *stretch)
     found = []
-    for position, (start, after) in enumerate(items):
+    for position, (_, after) in enumerate(items):
         end = items[position + 1][0] if position + 1 < len(items) else stretch[1]
         advice = ADVICE.search(text, after, end)
         body = text[after : advice.start() if advice else end]

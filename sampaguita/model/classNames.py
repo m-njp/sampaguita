@@ -28,5 +28,3 @@ EXPANDED = POSITION + PERFORMANCE
 NONE = "none"
 LABELS = EXPANDED + (NONE,)
 SECTIONS = ("assets", "liabilities", "equity", "revenue", "expenses", "other")
-POSITION_SECTIONS = ("assets", "liabilities", "equity")
-PERFORMANCE_SECTIONS = ("revenue", "expenses")

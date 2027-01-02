@@ -11,8 +11,8 @@ const { buckets } = Astro.props.view;
 
 <ul class="buckets">
   {
-    buckets.map(({ name, held, lines }) => (
-      <li class:list={{ wide: lines.length > 1, held }}>
+    buckets.map(({ name, lines }) => (
+      <li class:list={{ wide: lines.length > 1 }}>
         <h4>{name}</h4>
         <div class="plot">
           {lines.map(({ row, caption, value }) => (
@@ -46,15 +46,6 @@ const { buckets } = Astro.props.view;
 
   .wide {
     grid-column: 1 / -1;
-  }
-
-  .held,
-  .held .plot {
-    background: var(--color-gap-tint);
-  }
-
-  .held h4 {
-    color: var(--color-gap);
   }
 
   h4 {

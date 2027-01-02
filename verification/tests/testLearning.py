@@ -6,89 +6,21 @@ import numpy as np
 import pytest
 
 from sampaguita.accounting.townHistory import ACCOUNTS, held_out_scores
-from sampaguita.model import ownerQuestions, statementWording
-from sampaguita.model.classNames import LABELS, NONE
+from sampaguita.model import ownerQuestions
 from sampaguita.model.observationTypes import OBSERVATIONS, closeness, learn
-from sampaguita.model.statementWording import SPLITS, Wording, misplaced, norm, reworded, with_feedback
 from sampaguita.pdfReview.auditObservations import observations
 from sampaguita.reports.builders.answerKeyReport import independent, overlap, same_amounts
 from sampaguita.reports.builders.questionPage import render
 
-PAGE = dict(
-    id="page",
-    role="position",
-    lines=[
-        dict(id="a", caption="Current Assets", amount=False, level="heading", section="assets", allowed=None, label=None),
-        dict(id="b", caption="Cash", amount=True, level="leaf", section="assets", allowed=["cash", "none"], label="cash"),
-        dict(id="c", caption="Prepayments", amount=True, level="leaf", section="assets", allowed=["cash", "none"], label="none"),
-    ],
-)
 
-
-@pytest.fixture
-def answers(tmp_path, monkeypatch):
-    path = tmp_path / "answers.jsonl"
-    monkeypatch.setattr(statementWording, "FEEDBACK", path)
-    return lambda *records: path.write_text("".join(json.dumps(record) + "\n" for record in records), encoding="utf8")
-
-
-def test_the_wording_bank_is_clean():
-    bank = json.loads(statementWording.WORDING.read_text(encoding="utf8"))
-    phrases = Counter(norm(phrase) for group in bank["accounts"].values() for phrase in group)
-    assert set(bank["accounts"]) == set(LABELS) - {NONE}
-    assert not [phrase for phrase, count in phrases.items() if count > 1]
-    assert not set(phrases) & {norm(phrase) for group in bank["other_lines"].values() for phrase in group}
-
-
-@pytest.mark.parametrize("fold", range(SPLITS))
-def test_a_fold_never_trains_on_its_test_phrases(answers, fold):
-    learned, tested = Wording(fold, heldOut=False), Wording(fold, heldOut=True)
-    for label in learned.accounts:
-        assert tested.accounts[label] and not set(learned.accounts[label]) & set(tested.accounts[label])
-
-
-def test_rewording_keeps_labels_and_never_adds_amounts(answers):
-    out = reworded(PAGE, Wording(0, heldOut=False), random.Random(1), 1.0, 1.0)
-    assert [line["label"] for line in out["lines"]] == [None, "cash", "none"]
-    assert out["lines"][1]["caption"] != "Cash" and PAGE["lines"][1]["caption"] == "Cash"
-    assert not any(any(letter.isdigit() for letter in line["caption"]) for line in out["lines"])
-
-
-def test_a_misplaced_phrase_brings_its_own_label(answers):
-    wording = Wording(0, heldOut=False)
-    meaning = {norm(phrase): label for label, phrases in wording.accounts.items() for phrase in phrases}
-    page = dict(PAGE, lines=[dict(line, allowed=["cash", "receivable", "none"]) for line in PAGE["lines"]])
-    for seed in range(20):
-        for before, line in zip(page["lines"], misplaced(page, wording, random.Random(seed), rate=1.0)["lines"], strict=True):
-            if not before["amount"]:
-                assert line == before
-            else:
-                assert line["label"] in line["allowed"] and line["label"] == meaning.get(norm(line["caption"]), NONE)
-
-
-def test_every_everyday_line_is_held_out_once(answers):
-    held = [phrase for fold in range(SPLITS) for phrase in Wording(fold, heldOut=True).everyday]
-    assert sorted(held) == sorted(json.loads(statementWording.EVERYDAY.read_text(encoding="utf8"))) and len(set(held)) == len(held)
-    assert not set(Wording(0, heldOut=False).everyday) & set(Wording(0, heldOut=True).everyday)
-
-
-def test_the_owner_overrules_the_wording_bank(answers):
-    phrase = Wording(0, heldOut=False).accounts["cash"][0]
-    answers(dict(kind="meaning", row="b", caption=phrase, printed=False, role="position", guess="cash", answer="receivable"))
-    learned = Wording(0, heldOut=False)
-    assert phrase not in learned.accounts["cash"] and phrase in learned.accounts["receivable"]
-    assert learned.rejected == {norm(phrase): "cash"}
-    assert all(phrase not in Wording(fold, heldOut=True).accounts["cash"] for fold in range(SPLITS))
-
-
-def test_an_answer_about_a_printed_line_becomes_its_label(answers):
-    answers(
-        dict(kind="meaning", row="c", caption="Prepayments", printed=True, role="position", guess="none", answer="cash"),
-        dict(kind="meaning", row="b", caption="Cash", printed=True, role="position", guess="cash", answer="not_sure"),
-    )
-    [page] = with_feedback([PAGE])
-    assert (page["lines"][2]["label"], page["lines"][2]["rejected"]) == ("cash", "none")
-    assert page["lines"][1] == PAGE["lines"][1]
+def test_new_questions_keep_the_saved_statement_lines(tmp_path, monkeypatch):
+    line = dict(id="meaning|one", kind="meaning", title="What Does This Line Mean?")
+    for name, content in (("QUESTIONS", [line, dict(id="old", kind="problem")]), ("GUESSES", {line["id"]: dict(kind="meaning", guess="cash"), "old": {}})):
+        monkeypatch.setattr(ownerQuestions, name, tmp_path / name)
+        (tmp_path / name).write_text(json.dumps(content), encoding="utf8")
+    monkeypatch.setattr(ownerQuestions, "problem_questions", lambda: [(dict(id="new", kind="problem"), dict(guess="collections"))])
+    assert [question["id"] for question, _ in ownerQuestions.build()] == [line["id"], "new"]
+    assert set(json.loads((tmp_path / "GUESSES").read_text(encoding="utf8"))) == {line["id"], "new"}
 
 
 def test_answers_join_their_question_and_strangers_are_refused(tmp_path, monkeypatch):

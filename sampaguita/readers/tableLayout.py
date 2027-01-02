@@ -1,9 +1,8 @@
-import json
 import re
 from collections import defaultdict
 from decimal import Decimal
 
-from sampaguita.core.shared import CACHE, save, scaled
+from sampaguita.core.shared import scaled
 from sampaguita.readers.statementColumns import LINES
 
 TOKEN = re.compile(
@@ -14,7 +13,26 @@ ROW = re.compile(
     r"^(?:total\s+)?(?:(?:government|gov[’']?t\.?|gov\.)\s+)?(net assets(?:\s*/\s*equity)?|assets|liabilities|equity|income|revenues?|expenses?)\b",
     re.IGNORECASE,
 )
+KINDS = {"net assets": "equity", "income": "revenue", "revenues": "revenue", "expense": "expenses"}
 YEARS = re.compile(r"(?<![\d.,])(20\d\d)(?![\d.,])")
+ONE_YEAR = re.compile(r"(?i)(?:(?:particulars|description|financial position|financial performance)\s+)?(?:[cf]y\s*)?20\d\d")
+NEXT_YEAR = re.compile(r"(?i)^(?:[cf]y\s*)?20\d\d\b")
+NOT_HEADING = re.compile(r"(?i)\b(?:note|ended|as of|with comparative|during|respectively)\b")
+INTRO = re.compile(r"(?is)(?:[:*/%\d .\-]*|\(.*\).*|\(?includes?.*|as restated.*)")
+STOP = re.compile(
+    r"(?i)appropriation|independent auditor|audit opinion|scope of audit|audit findings|suspensions|budget execution|operational highlights"
+)
+END = re.compile(
+    r"(?i)^(?:net (?:income|surplus|revenue)|surplus|results? of|financial (?:condition|performance)|operating surplus|appropriations)"
+)
+SPACING = (
+    (r"(?<=\d,)\s+(?=\d{3})", ""),
+    (r"(\d\.\d)\s+(\d)(?![\d,.])", r"\1\2"),
+    (r"(\d\.)\s+(\d\d)(?![\d,.])", r"\1\2"),
+    (r"(?<![\d.,])(\d)\s+(?=\d{0,2},\d{3})", r"\1"),
+    (r"(\d\.\d)(?=\s|$|\))", r"\g<1>0"),
+)
+FIELDS = ("page", "raw", "header", "header_page", "printed", "change", "left", "right", "selection", "spacing_repaired")
 
 
 def amount(token):
@@ -23,209 +41,115 @@ def amount(token):
 
 def lines(words):
     bins = []
-    for left, top, right, word in sorted(words, key=lambda wordBox: wordBox[1]):
+    for left, top, right, word in sorted(words, key=lambda box: box[1]):
         if not bins or abs(bins[-1][0] - top) > 3.5:
             bins.append((top, []))
         bins[-1][1].append((left, right, word))
     return [" ".join(word for _, _, word in sorted(group)) for _, group in bins]
 
 
-STOP = re.compile(
-    r"(?i)appropriation|independent auditor|audit opinion|scope of audit|audit findings|suspensions|budget execution|operational highlights"
-)
-END = re.compile(
-    r"(?i)^(?:net (?:income|surplus|revenue)|surplus|results? of|financial (?:condition|performance)|operating surplus|appropriations)"
-)
-
-
 def clean(raw):
-    raw = re.sub(r"(?<=\d,)\s+(?=\d{3})", "", raw)
-    raw = re.sub(r"(\d\.\d)\s+(\d)(?![\d,.])", r"\1\2", raw)
-    raw = re.sub(r"(\d\.)\s+(\d\d)(?![\d,.])", r"\1\2", raw)
+    for pattern, replacement in SPACING:
+        raw = re.sub(pattern, replacement, raw)
+    return raw
 
-    raw = re.sub(r"(?<![\d.,])(\d)\s+(?=\d{0,2},\d{3})", r"\1", raw)
-    return re.sub(r"(\d\.\d)(?=\s|$|\))", r"\g<1>0", raw)
+
+def heading_of(line, following, year):
+    dates = YEARS.findall(line)
+    if not dates or len(line) >= 110 or TOKEN.search(line) or NOT_HEADING.search(line):
+        return None
+    if len(dates) == 1 and ONE_YEAR.fullmatch(line) and NEXT_YEAR.match(following):
+        dates += YEARS.findall(following)
+        line += " " + following
+    if len(dates) != 2:
+        return None
+    isPair = sorted(map(int, dates)) == [year - 1, year]
+    return dict(header=line, printed="invalid" if not isPair else "left" if int(dates[0]) == year else "right")
+
+
+def joined_row(line, following):
+    for after in following:
+        startsRow = ROW.match(after) and not re.search(r"(?i)\(include", line)
+        if len(TOKEN.findall(clean(line))) >= 3 or len(line) > 320 or END.match(after) or STOP.search(after) or startsRow:
+            break
+        line += " " + after
+    return line
+
+
+def figures_in(body, start):
+    spans = list(TOKEN.finditer(body))
+    if len(spans) < 2:
+        return None
+    gaps = [body[left.end() : right.start()].strip() for left, right in zip(spans, spans[1:], strict=False)]
+    intro = body[start : spans[0].start()].strip()
+    isOpen = [("(" in span[0]) != (")" in span[0]) for span in spans]
+    if gaps[0] or re.search(r"\d", intro) or (intro and not INTRO.fullmatch(intro)) or any(isOpen[:2]):
+        return None
+    hasChange = len(spans) > 2 and not gaps[1] and not isOpen[2]
+    return dict(left=amount(spans[0][0]), right=amount(spans[1][0]), change=amount(spans[2][0]) if hasChange else "")
 
 
 def parse(text, year, carry, page, reader, rejected=None):
-    linesOfText = [" ".join(rawLine.split()) for rawLine in text if rawLine.strip()]
-    for index, line in enumerate(linesOfText):
+    textLines = [" ".join(line.split()) for line in text if line.strip()]
+    for number, line in enumerate(textLines, 1):
         if STOP.search(line):
             carry.clear()
             continue
-        dates = YEARS.findall(line)
-        if (
-            dates
-            and len(line) < 110
-            and not TOKEN.search(line)
-            and not re.search(r"(?i)\b(?:note|ended|as of|with comparative|during|respectively)\b", line)
-        ):
-            title = line
-            if (
-                len(dates) == 1
-                and re.fullmatch(
-                    r"(?i)(?:(?:particulars|description|financial position|financial performance)\s+)?(?:[cf]y\s*)?20\d\d",
-                    line,
-                )
-                and index + 1 < len(linesOfText)
-                and re.match(r"(?i)^(?:[cf]y\s*)?20\d\d\b", linesOfText[index + 1])
-            ):
-                dates += YEARS.findall(linesOfText[index + 1])
-                title += " " + linesOfText[index + 1]
-            if len(dates) == 2:
-                order = (
-                    ("left" if int(dates[0]) == year else "right")
-                    if sorted(map(int, dates)) == [year - 1, year]
-                    else "invalid"
-                )
-                carry.update(header=title, header_page=page, printed=order)
+        following = textLines[number : number + 9]
+        if heading := heading_of(line, (following or [""])[0], year):
+            carry.update(heading, header_page=page)
         match = ROW.match(line)
         if not match:
             continue
         tag = match[1].lower()
-        kind = (
-            "equity"
-            if tag.startswith("net asset")
-            else {"income": "revenue", "revenues": "revenue", "expense": "expenses"}.get(tag, tag)
-        )
-        raw = line
-        for follow in linesOfText[index + 1 : index + 10]:
-            if (
-                len(TOKEN.findall(clean(raw))) >= 3
-                or len(raw) > 320
-                or END.match(follow)
-                or STOP.search(follow)
-                or (ROW.match(follow) and not re.search(r"(?i)\(include", raw))
-            ):
-                break
-            raw += " " + follow
-        if rejected is not None and carry:
-            rejected.append(
-                (kind, dict(page=page, reader=reader, source_line=index + 1, raw=raw, **carry))
-            )
-        body = clean(raw)
-        spans = list(TOKEN.finditer(body))
-        amounts = [token[0] for token in spans]
-        if len(amounts) < 2:
-            continue
-        intro = TOKEN.split(body, 1)[0][match.end() :].strip()
-        if re.search(r"\d", intro) or body[spans[0].end() : spans[1].start()].strip():
-            continue
-        if len(amounts) > 2 and body[spans[1].end() : spans[2].start()].strip():
-            amounts = amounts[:2]
-        if intro and not re.fullmatch(
-            r"(?is)(?:[:*/%\d .\-]*|\(.*\).*|\(?includes?.*|as restated.*)", intro
-        ):
-            continue
-        if any(("(" in amount) != (")" in amount) for amount in amounts[:2]):
-            continue
-        delta = (
-            amount(amounts[2])
-            if len(amounts) >= 3 and ("(" in amounts[2]) == (")" in amounts[2])
-            else ""
-        )
-        if rejected is not None and carry:
-            rejected.pop()
-        yield (
-            kind,
-            dict(
-                normalized=body,
-                spacing_repaired=(raw != body),
-                page=page,
-                reader=reader,
-                source_line=index + 1,
-                raw=raw,
-                **(carry or {"header": "", "header_page": "", "printed": "absent"}),
-                left=amount(amounts[0]),
-                right=amount(amounts[1]),
-                change=delta,
-            ),
-        )
+        kind = "equity" if tag.startswith("net asset") else KINDS.get(tag, tag)
+        raw = joined_row(line, following)
+        body, reading = clean(raw), dict(page=page, reader=reader, source_line=number, raw=raw)
+        if figures := figures_in(body, match.end()):
+            printed = carry or dict(header="", header_page="", printed="absent")
+            yield kind, dict(normalized=body, spacing_repaired=raw != body) | reading | printed | figures
+        elif rejected is not None and carry:
+            rejected.append((kind, reading | carry))
 
 
 def choose(hits):
-    dated = [reading for reading in hits if reading["header"]]
-    options = dated or hits
+    options = [reading for reading in hits if reading["header"]] or hits
     if not options:
         return {"extraction": "no pair"}
     supported = [
-        reading
-        for reading in options
-        if reading["change"] != "" and abs(reading["left"] - reading["right"]) == abs(reading["change"])
+        reading for reading in options if reading["change"] != "" and abs(reading["left"] - reading["right"]) == abs(reading["change"])
     ]
-    resolved = bool(supported and len(supported) != len(options))
-    if len({reading["printed"] for reading in options}) > 1:
+    kept = supported or options
+    sides = {reading["printed"] for reading in options}
+    pairs = {(reading["left"], reading["right"]) for reading in kept}
+    changes = {reading["change"] for reading in kept if reading["change"] != ""}
+    if max(len(sides), len(pairs), len(changes)) > 1:
         return {"extraction": "reader conflict"}
-    if supported:
-        options = supported
-    if len({(reading["left"], reading["right"]) for reading in options}) != 1:
-        return {"extraction": "reader conflict"}
-    headers = {reading["printed"] for reading in options}
-    changes = {reading["change"] for reading in options if reading["change"] != ""}
-    if len(headers) > 1 or len(changes) > 1:
-        return {"extraction": "reader conflict"}
-    return max(options, key=lambda reading: reading["change"] != "") | {
-        "extraction": "pair",
-        "selection": "exact arithmetic breaks tie" if resolved else "unique reading",
-    }
+    selection = "exact arithmetic breaks tie" if supported and len(supported) != len(options) else "unique reading"
+    return max(kept, key=lambda reading: reading["change"] != "") | {"extraction": "pair", "selection": selection}
 
 
-def run(cache=CACHE, output=None):
-    skipped = defaultdict(list)
-    reports = {}
-    units = {}
-    carry = defaultdict(dict)
-    hits = defaultdict(list)
-    with (cache / "pages.jsonl").open(encoding="utf8") as stream:
-        for raw in stream:
-            page = json.loads(raw)
-            key = page["town"], page["year"]
-            reports[key] = {field: page[field] for field in ("town", "year", "file", "sha256")}
-            if page["page"] <= 4 and scaled(page["text"]):
-                units.setdefault(key, page["page"])
-            for reader, sourceLines in (
-                ("text", page["text"].splitlines()),
-                ("geometry", lines(page["words"])),
-            ):
-                rejected = []
-                for kind, candidate in parse(
-                    sourceLines, page["year"], carry[key, reader], page["page"], reader, rejected
-                ):
-                    hits[key, kind].append(candidate)
-                for kind, attempt in rejected:
-                    skipped[key, kind].append(attempt)
+def read_pairs(pages):
+    reports, units, carry = {}, {}, defaultdict(dict)
+    hits, skipped = defaultdict(list), defaultdict(list)
+    for page in pages:
+        key = page["town"], page["year"]
+        reports[key] = {field: page[field] for field in ("town", "year", "file", "sha256")}
+        if page["page"] <= 4 and scaled(page["text"]):
+            units.setdefault(key, page["page"])
+        for reader, text in (("text", page["text"].splitlines()), ("geometry", lines(page["words"]))):
+            rejected = []
+            for kind, reading in parse(text, page["year"], carry[key, reader], page["page"], reader, rejected):
+                hits[key, kind].append(reading)
+            for kind, attempt in rejected:
+                skipped[key, kind].append(attempt)
     rows = []
-    audit = []
     for key, report in reports.items():
+        unit = f"scale unresolved on page {units[key]}" if key in units else "PHP assumed"
         for line in LINES:
             found = hits[key, line]
-            meta = report | {
-                "line": line,
-                "hits": len(found),
-                "unit": ("scale unresolved on page " + str(units[key]))
-                if key in units
-                else "PHP assumed",
-            }
-            audit.extend(meta | attempt for attempt in found)
-            result = choose(found)
-            if not found:
-                attempts = skipped[key, line]
-                audit.extend(meta | attempt for attempt in attempts)
-                if attempts:
-                    result.update(attempts[0])
-            for field in [
-                "page",
-                "raw",
-                "header",
-                "header_page",
-                "printed",
-                "change",
-                "left",
-                "right",
-                "selection",
-                "spacing_repaired",
-            ]:
-                result.setdefault(field, "")
-            rows.append(meta | result)
-    save("candidates", audit, folder=output)
-    save("pairs", rows, folder=output)
+            attempt = skipped[key, line][0] if skipped[key, line] and not found else {}
+            about = report | dict(line=line, hits=len(found), unit=unit)
+            rows.append(about | dict.fromkeys(FIELDS, "") | choose(found) | attempt)
+    columns = dict.fromkeys(name for row in rows for name in row)
+    return [{name: str(row.get(name, "")) for name in columns} for row in rows]

@@ -59,14 +59,15 @@ test("headings, buttons and table headers are in Title Case", () => {
 
 test("the pages show the saved results", () => {
   const textOf = (page) => words(pages.find(({ name }) => name.replaceAll("\\", "/") === page).html);
-  const { swappedInLine, swappedInTotal, movedColumns, companyWording, exchanged, reworded, inThousands, millisecondsPerLine, modelLayers } = data("performance");
+  const { swappedInLine, swappedInTotal, movedColumns, companyWording, exchanged, reworded, inThousands, secondsPerStatement, regionOne, regionTwo } = data("performance");
+  assert.equal(regionTwo.same.part + regionTwo.different.part + regionTwo.blank.part, regionTwo.same.whole);
   const share = ({ part, whole }) => ((100 * part) / whole).toFixed(1);
   const missed = ({ part, whole }) => share({ part: whole - part, whole });
   const why = textOf("why-sampaguita/index.html");
-  for (const value of [...[swappedInLine, swappedInTotal, movedColumns].map(share), ...[companyWording, exchanged, reworded, inThousands].map(missed)])
+  for (const value of [...[swappedInLine, swappedInTotal, movedColumns, regionOne.right, regionTwo.same, regionTwo.different].map(share), ...[companyWording, exchanged, reworded, inThousands].map(missed)])
     assert.ok(why.includes(value), value);
   const home = textOf("index.html");
-  for (const value of [`${millisecondsPerLine} ms`, `${modelLayers} layers`, ...data("coverage").towns.flatMap(({ name, zip }) => [name, zip])])
+  for (const value of [`${secondsPerStatement} s per statement`, ...data("coverage").towns.flatMap(({ name, zip }) => [name, zip])])
     assert.ok(home.includes(value), value);
 });
 

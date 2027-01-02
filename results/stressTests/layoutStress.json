@@ -3,54 +3,54 @@
  "problems": [],
  "counts": {
   "layout: values only, no formulas": {
-   "right": 1345,
+   "right": 1361,
    "blank": 2
   },
   "layout: moved three columns right": {
-   "right": 1345,
+   "right": 1361,
    "blank": 2
   },
   "layout: title block twelve rows taller": {
-   "right": 1345,
+   "right": 1361,
    "blank": 2
   },
   "layout: prior year printed first": {
-   "right": 1345,
+   "right": 1361,
    "blank": 2
   },
   "layout: headings say This Year and Last Year": {
-   "right": 1325,
+   "right": 1341,
    "blank": 22
   },
   "layout: headings say 31 December": {
-   "right": 1345,
+   "right": 1361,
    "blank": 2
   },
   "layout: no statement titles, plain tab names": {
-   "right": 1345,
+   "right": 1361,
    "blank": 2
   },
   "layout: private company wording": {
-   "right": 1045,
+   "right": 1061,
    "blank": 302
   },
   "title: (in thousand pesos)": {
-   "blank": 1347
+   "blank": 1363
   },
   "title: (Amounts in '000)": {
-   "blank": 1347
+   "blank": 1363
   },
   "title: (000 omitted)": {
-   "blank": 1347
+   "blank": 1363
   },
   "title: - GF": {
-   "blank": 1347
+   "blank": 1363
   },
   "title: - SEF": {
-   "blank": 1347
+   "blank": 1363
   },
   "title: - General Fund": {
-   "blank": 1347
+   "blank": 1363
   },
   "untouched workbooks, with formulas": {
    "workbooks": 33,

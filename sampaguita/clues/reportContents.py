@@ -35,7 +35,7 @@ class Contents:
         for wanted in ("revenue", "assets"):
             amounts = [
                 abs(figure["amount"])
-                for (statement, name, fund, measure, age), printed in slots.items()
+                for (statement, name, _, measure, age), printed in slots.items()
                 if measure == "amount" and age == 0
                 for figure in printed
                 if (wanted == "revenue" and statement == "performance" and name in REVENUE)
@@ -60,9 +60,9 @@ def families(known):
     return {line: min(group, key=lambda member: (order.get(member[0], 2), member)) for line, group in groups.items()}
 
 
-def figures_of(path=figureStore.STORE):
+def figures_of():
     out = []
-    for figure in figureStore.load(path):
+    for figure in figureStore.load():
         figure["amount"] = float(figure["amount"])
         out.append(figure)
     return out

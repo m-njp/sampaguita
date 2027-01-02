@@ -45,7 +45,7 @@ def read(workbook, sheets, raw):
     base = workbookPipeline.baseline(workbook, deepcopy(sheets), raw)
     blocks, _ = structure(workbook, sheets)
     settle(blocks)
-    decided = workbookPipeline.extract(workbook, blocks, base, raw, ("alias", "pattern"), EXPANDED)
+    decided = workbookPipeline.extract(workbook, blocks, base, raw, EXPANDED)
     return workbookPipeline.expanded(workbook, decided), blocks
 
 

@@ -34,7 +34,6 @@ SKILL.md
 
 /artifacts/**
 !/artifacts/**/
-!/artifacts/qwen3-0.6b/source.json
 !/artifacts/qwen3.5-4b/source.json
 
 /results/**

@@ -10,16 +10,15 @@ export const page = {
 
 export const opening = {
   title: "Auditing the Already Audited Reports",
-  lead: "Built for and trained on Commission on Audit reports from Region 2.",
+  lead: "Built for and tested on Commission on Audit reports from Region 2.",
   start: "See It Work",
 };
 
 export const statement = { title: "Five Real Statements", sheet: "Statement of Financial Position", code: "Python Code" };
 
 export const model = {
-  name: "Qwen3 0.6B",
-  facts: [`${results.modelLayers} layers`, `${results.millisecondsPerLine} ms per line`],
-  millisecondsPerLine: results.millisecondsPerLine,
+  name: "Qwen3.5 4B",
+  facts: [`${results.secondsPerStatement} s per statement`, "sees no amounts"],
 };
 
 export const neuroSymbolic = {

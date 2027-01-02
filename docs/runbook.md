@@ -1,11 +1,9 @@
 # Runbook
 
-`run.py --help` lists every command. The examples use the two Python environments that
-[Install.cmd](../Install.cmd) creates:
+`run.py --help` lists every command. The examples use the Python environment that [Install.cmd](../Install.cmd) creates:
 
 ```powershell
 $py = ".\.venv\Scripts\python.exe"
-$neural = ".\.venv-neural\Scripts\python.exe"
 ```
 
 ## Read a workbook
@@ -23,6 +21,9 @@ To write one report for each town and year in a folder, name the folder and add 
 ```powershell
 & $py -B run.py analyse "<folder>" --each
 ```
+
+The local model names the accounts, which takes about 40 seconds for each workbook. Without the model, the command stops.
+Add `--engine rules` to read with fixed account names only. Lines in unusual words then stay blank.
 
 ## Check a change
 
@@ -43,22 +44,24 @@ These need the COA files, see [what is not in the repository](evidence.md).
 & $py -B run.py read-figures           # every figure of every workbook, kept in cache/
 & $py -B run.py where-to-look --test   # the clues, and how many planted errors they notice
 & $py -B run.py teach-page             # the questions for accountants
+& $py -B run.py website --read         # let the local model read the five statements shown on the website
 & $py -B run.py website                # the numbers and pictures of the website
 ```
+
+The first `where-to-look` also lets the local model read every known workbook, which takes hours. You can stop it, and the next
+run goes on where it ended. `--most 20` reads at most 20 more workbooks, and `--engine rules` reads none.
 
 ## Check the local model
 
 Qwen3.5-4B runs on this computer and answers nobody else. It needs Windows and an NVIDIA GPU with 6 GB of memory.
-`run.py analyse` uses it only when you ask for it with `--engine graph`. The model then says which row of each statement
-holds which account, and exact arithmetic on the same sheet accepts or refuses each answer. The model never sees an amount
-in that question. Without `--engine graph` nothing changes.
+It says which row of each statement holds which account, and exact arithmetic on the same sheet accepts or refuses each
+answer. The model never sees an amount in that question.
 
 ```powershell
 & $py -B run.py fetch-local-model          # download the model and its server, 4.9 GB
 & $py -B run.py llm-check                  # check every file, then ask questions with known answers
 & $py -B run.py llm-check --anti-lobotomy  # measure the five abilities a trained adapter must keep
 & $py -B run.py llm-check --bench-layers   # compare speed and graphics memory
-& $py -B run.py analyse "<workbook.xlsx>" --engine graph
 & $py -B run.py graph-benchmark            # test it on the answer keys, reworded lines and nonsense, several hours, can be stopped and continued
 & $py -B run.py graph-benchmark --score    # show what has been measured so far
 ```
@@ -81,19 +84,3 @@ quotes, not every word around them, so open the named cell or page before you us
 
 Each run leaves a record of what the model read and answered, in `cache/traces/` or in the `traces` folder beside its results.
 These folders stay on your computer.
-
-## Train the model
-
-Training needs the COA files and an NVIDIA GPU with 6 GB of memory. Use a new name for `<tag>`, so the model in use is not
-overwritten.
-
-```powershell
-& $py -B run.py wording-rows <tag>
-& $neural -B run.py classifier --train --tag <tag> --recipe multitask --rows artifacts\model\<tag>\trainingRows.jsonl
-& $py -B run.py wording-rows <tag> --judge
-```
-
-Training saves its progress every 250 steps in `artifacts\model\<tag>\progress`. If it stops, run the same command again with
-`--resume`. It continues after the last save and skips finished folds.
-
-A new model replaces the one in use only if it reads the audited figures at least as well and makes no new mistakes.

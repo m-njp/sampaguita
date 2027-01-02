@@ -3,7 +3,6 @@ from decimal import Decimal
 import pytest
 
 from sampaguita.core.shared import ARCHIVE, number, read
-from sampaguita.readers.columnOrientation import decide, evidence
 from sampaguita.readers.statementColumns import figures, resolve, role
 from sampaguita.readers.tableLayout import choose, lines, parse
 
@@ -19,8 +18,6 @@ def test_shifted_headers_page_break_and_negative_change():
     assert list(group) == ["revenue"]
     revenue = group["revenue"]
     assert (revenue["header_page"], revenue["page"], revenue["printed"], revenue["change"]) == (1, 2, "right", Decimal(-15))
-    assert evidence(revenue, None, None) == ("right", "")
-    assert decide("right", "right", "", False) == ("right", "as printed")
 
 
 def test_geometry_and_split_digits():
@@ -72,23 +69,7 @@ def test_malformed_or_unrelated_row(line):
     assert not list(parse(["2024 2023", line], 2024, {}, 1, "text"))
 
 
-@pytest.mark.parametrize(
-    "header,math,book,side",
-    [
-        ("left", "right", "right", ""),
-        ("left", "right", "", ""),
-        ("left", "left", "right", ""),
-        ("invalid", "left", "left", ""),
-        ("left", "", "", ""),
-        ("right", "left", "right", "right"),
-    ],
-)
-def test_no_unilateral_reversal(header, math, book, side):
-    assert decide(header, math, book, False)[0] == side
-
-
-def test_no_false_votes_from_zero():
-    assert evidence({"left": "0", "right": "0", "change": "0"}, Decimal(0), Decimal(0)) == ("", "")
+def test_a_printed_zero_is_an_amount():
     assert number(None) is None and number({"type": "n", "value": "0"}) == 0
 
 

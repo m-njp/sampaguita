@@ -271,7 +271,7 @@ class AuditTools:
             if block.get("status") != "ok":
                 continue
             for row in block["rows"]:
-                if classify(block, row, tiers=("alias", "pattern"))["cls"] != account:
+                if classify(block, row)["cls"] != account:
                     continue
                 amounts = {}
                 for year, amount in row["amounts"].items():

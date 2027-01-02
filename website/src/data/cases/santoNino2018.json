@@ -29,10 +29,9 @@
    "earlier": "72495025.95",
    "model": {
     "account": "Cash",
-    "score": 0.999616,
-    "accepted": true
+    "proven": true
    },
-   "prompt": "Statement: statement of financial position\nSection: assets / current\nLevel: leaf\nMagnitude: rank 8 of 20, 28% of block maximum, positive\nAbove: ASSETS [text-only] | Current Assets [text-only]\nRow: Cash and Cash Equivalents\nBelow: Receivables [amount] | Inventories [amount]\nWhich face-statement line is this row?"
+   "prompt": "Statement of Financial Position, sheet \"Financial Position\"\nr7 [HEADER] ASSETS\n  r8 [HEADER] Current Assets\n  r9 Cash and Cash Equivalents (part of r12; [CLOSING_MATCH] last line of the Statement of Cash Flows)\n  r10 Receivables (part of r12)\n  r11 Inventories (part of r12)\n  r12 Total Current Assets (total of r9, r10, r11; part of r18)"
   },
   {
    "row": 10,
@@ -42,10 +41,9 @@
    "earlier": "72050160.52",
    "model": {
     "account": "Receivables",
-    "score": 0.999613,
-    "accepted": true
+    "proven": false
    },
-   "prompt": "Statement: statement of financial position\nSection: assets / current\nLevel: leaf\nMagnitude: rank 9 of 20, 24% of block maximum, positive\nAbove: Current Assets [text-only] | Cash and Cash Equivalents [amount]\nRow: Receivables\nBelow: Inventories [amount] | Total Current Assets [amount]\nWhich face-statement line is this row?"
+   "prompt": "r7 [HEADER] ASSETS\n  r8 [HEADER] Current Assets\n  r9 Cash and Cash Equivalents (part of r12; [CLOSING_MATCH] last line of the Statement of Cash Flows)\n  r10 Receivables (part of r12)\n  r11 Inventories (part of r12)\n  r12 Total Current Assets (total of r9, r10, r11; part of r18)\n  r14 [HEADER] Non-Current Assets"
   },
   {
    "row": 11,
@@ -55,10 +53,9 @@
    "earlier": "2069996.10",
    "model": {
     "account": "Inventories",
-    "score": 0.999644,
-    "accepted": true
+    "proven": false
    },
-   "prompt": "Statement: statement of financial position\nSection: assets / current\nLevel: leaf\nMagnitude: rank 17 of 20, 1% of block maximum, positive\nAbove: Cash and Cash Equivalents [amount] | Receivables [amount]\nRow: Inventories\nBelow: Total Current Assets [amount] | Non-Current Assets [text-only]\nWhich face-statement line is this row?"
+   "prompt": "  r8 [HEADER] Current Assets\n  r9 Cash and Cash Equivalents (part of r12; [CLOSING_MATCH] last line of the Statement of Cash Flows)\n  r10 Receivables (part of r12)\n  r11 Inventories (part of r12)\n  r12 Total Current Assets (total of r9, r10, r11; part of r18)\n  r14 [HEADER] Non-Current Assets\n  r15 Property, Plant and Equipment (part of r16)"
   },
   {
    "row": 12,
@@ -68,10 +65,9 @@
    "earlier": "146615182.57",
    "model": {
     "account": "Total Current Assets",
-    "score": 0.999693,
-    "accepted": true
+    "proven": true
    },
-   "prompt": "Statement: statement of financial position\nSection: assets / current\nLevel: total, 3 children\nMagnitude: rank 4 of 20, 53% of block maximum, positive\nAbove: Receivables [amount] | Inventories [amount]\nRow: Total Current Assets\nBelow: Non-Current Assets [text-only] | Property, Plant and Equipment [amount]\nWhich face-statement line is this row?"
+   "prompt": "  r9 Cash and Cash Equivalents (part of r12; [CLOSING_MATCH] last line of the Statement of Cash Flows)\n  r10 Receivables (part of r12)\n  r11 Inventories (part of r12)\n  r12 Total Current Assets (total of r9, r10, r11; part of r18)\n  r14 [HEADER] Non-Current Assets\n  r15 Property, Plant and Equipment (part of r16)\nr16 Total Non-Current Assets (total of its only line r15; part of r18)"
   },
   {
    "row": 14,
@@ -90,10 +86,9 @@
    "earlier": "120882154.33",
    "model": {
     "account": "Property, Plant and Equipment",
-    "score": 0.999595,
-    "accepted": true
+    "proven": false
    },
-   "prompt": "Statement: statement of financial position\nSection: assets / noncurrent\nLevel: leaf\nMagnitude: rank 5 of 20, 47% of block maximum, positive, equals another row\nAbove: Total Current Assets [amount] | Non-Current Assets [text-only]\nRow: Property, Plant and Equipment\nBelow: Total Non-Current Assets [amount] | Total Assets [amount]\nWhich face-statement line is this row?"
+   "prompt": "  r11 Inventories (part of r12)\n  r12 Total Current Assets (total of r9, r10, r11; part of r18)\n  r14 [HEADER] Non-Current Assets\n  r15 Property, Plant and Equipment (part of r16)\nr16 Total Non-Current Assets (total of its only line r15; part of r18)\nr18 Total Assets (total of r12, r16; same amount as r39)\nr20 [HEADER] LIABILITIES"
   },
   {
    "row": 16,
@@ -103,10 +98,9 @@
    "earlier": "120882154.33",
    "model": {
     "account": "Total Non-Current Assets",
-    "score": 0.999582,
-    "accepted": true
+    "proven": true
    },
-   "prompt": "Statement: statement of financial position\nSection: assets / noncurrent\nLevel: leaf\nMagnitude: rank 5 of 20, 47% of block maximum, positive, equals another row\nAbove: Non-Current Assets [text-only] | Property, Plant and Equipment [amount]\nRow: Total Non-Current Assets\nBelow: Total Assets [amount] | LIABILITIES [text-only]\nWhich face-statement line is this row?"
+   "prompt": "  r12 Total Current Assets (total of r9, r10, r11; part of r18)\n  r14 [HEADER] Non-Current Assets\n  r15 Property, Plant and Equipment (part of r16)\nr16 Total Non-Current Assets (total of its only line r15; part of r18)\nr18 Total Assets (total of r12, r16; same amount as r39)\nr20 [HEADER] LIABILITIES\n  r21 [HEADER] Current Liabilities"
   },
   {
    "row": 18,
@@ -116,10 +110,9 @@
    "earlier": "267497336.90",
    "model": {
     "account": "Total Assets",
-    "score": 0.999585,
-    "accepted": true
+    "proven": true
    },
-   "prompt": "Statement: statement of financial position\nSection: assets / noncurrent\nLevel: total, 2 children\nMagnitude: rank 1 of 20, 100% of block maximum, positive, equals another row\nAbove: Property, Plant and Equipment [amount] | Total Non-Current Assets [amount]\nRow: Total Assets\nBelow: LIABILITIES [text-only] | Current Liabilities [text-only]\nWhich face-statement line is this row?"
+   "prompt": "  r14 [HEADER] Non-Current Assets\n  r15 Property, Plant and Equipment (part of r16)\nr16 Total Non-Current Assets (total of its only line r15; part of r18)\nr18 Total Assets (total of r12, r16; same amount as r39)\nr20 [HEADER] LIABILITIES\n  r21 [HEADER] Current Liabilities\n  r22 Financial Liabilities (part of r28)"
   },
   {
    "row": 20,
@@ -147,10 +140,9 @@
    "earlier": "3922505.97",
    "model": {
     "account": "Other Lines",
-    "score": 0.999501,
-    "accepted": true
+    "proven": false
    },
-   "prompt": "Statement: statement of financial position\nSection: liabilities / current\nLevel: leaf\nMagnitude: rank 16 of 20, 1% of block maximum, positive\nAbove: LIABILITIES [text-only] | Current Liabilities [text-only]\nRow: Financial Liabilities\nBelow: Inter-Agency Payables [amount] | Intra-Agency Payables [amount]\nWhich face-statement line is this row?"
+   "prompt": "r18 Total Assets (total of r12, r16; same amount as r39)\nr20 [HEADER] LIABILITIES\n  r21 [HEADER] Current Liabilities\n  r22 Financial Liabilities (part of r28)\n  r23 Inter-Agency Payables (part of r28)\n  r24 Intra-Agency Payables (part of r28)\n  r25 Trust Liabilities (part of r28)"
   },
   {
    "row": 23,
@@ -160,10 +152,9 @@
    "earlier": "26045012.23",
    "model": {
     "account": "Other Lines",
-    "score": 0.99959,
-    "accepted": true
+    "proven": false
    },
-   "prompt": "Statement: statement of financial position\nSection: liabilities / current\nLevel: leaf\nMagnitude: rank 14 of 20, 7% of block maximum, positive\nAbove: Current Liabilities [text-only] | Financial Liabilities [amount]\nRow: Inter-Agency Payables\nBelow: Intra-Agency Payables [amount] | Trust Liabilities [amount]\nWhich face-statement line is this row?"
+   "prompt": "r20 [HEADER] LIABILITIES\n  r21 [HEADER] Current Liabilities\n  r22 Financial Liabilities (part of r28)\n  r23 Inter-Agency Payables (part of r28)\n  r24 Intra-Agency Payables (part of r28)\n  r25 Trust Liabilities (part of r28)\n  r26 Deferred Credits/Unearned Income (part of r28)"
   },
   {
    "row": 24,
@@ -173,10 +164,9 @@
    "earlier": "75965.00",
    "model": {
     "account": "Other Lines",
-    "score": 0.999599,
-    "accepted": true
+    "proven": false
    },
-   "prompt": "Statement: statement of financial position\nSection: liabilities / current\nLevel: leaf\nMagnitude: rank 19 of 20, 0% of block maximum, positive\nAbove: Financial Liabilities [amount] | Inter-Agency Payables [amount]\nRow: Intra-Agency Payables\nBelow: Trust Liabilities [amount] | Deferred Credits/Unearned Income [amount]\nWhich face-statement line is this row?"
+   "prompt": "  r21 [HEADER] Current Liabilities\n  r22 Financial Liabilities (part of r28)\n  r23 Inter-Agency Payables (part of r28)\n  r24 Intra-Agency Payables (part of r28)\n  r25 Trust Liabilities (part of r28)\n  r26 Deferred Credits/Unearned Income (part of r28)\n  r27 Other Payables (part of r28)"
   },
   {
    "row": 25,
@@ -186,10 +176,9 @@
    "earlier": "1096483.24",
    "model": {
     "account": "Trust Liabilities",
-    "score": 0.9996,
-    "accepted": true
+    "proven": false
    },
-   "prompt": "Statement: statement of financial position\nSection: liabilities / current\nLevel: leaf\nMagnitude: rank 15 of 20, 2% of block maximum, positive\nAbove: Inter-Agency Payables [amount] | Intra-Agency Payables [amount]\nRow: Trust Liabilities\nBelow: Deferred Credits/Unearned Income [amount] | Other Payables [amount]\nWhich face-statement line is this row?"
+   "prompt": "  r22 Financial Liabilities (part of r28)\n  r23 Inter-Agency Payables (part of r28)\n  r24 Intra-Agency Payables (part of r28)\n  r25 Trust Liabilities (part of r28)\n  r26 Deferred Credits/Unearned Income (part of r28)\n  r27 Other Payables (part of r28)\n  r28 Total Current Liabilities (total of r22, r23, r24, r25, r26, r27; part of r34)"
   },
   {
    "row": 26,
@@ -199,10 +188,9 @@
    "earlier": "31054147.58",
    "model": {
     "account": "Other Lines",
-    "score": 0.999422,
-    "accepted": true
+    "proven": false
    },
-   "prompt": "Statement: statement of financial position\nSection: liabilities / current\nLevel: leaf\nMagnitude: rank 11 of 20, 10% of block maximum, positive\nAbove: Intra-Agency Payables [amount] | Trust Liabilities [amount]\nRow: Deferred Credits/Unearned Income\nBelow: Other Payables [amount] | Total Current Liabilities [amount]\nWhich face-statement line is this row?"
+   "prompt": "  r23 Inter-Agency Payables (part of r28)\n  r24 Intra-Agency Payables (part of r28)\n  r25 Trust Liabilities (part of r28)\n  r26 Deferred Credits/Unearned Income (part of r28)\n  r27 Other Payables (part of r28)\n  r28 Total Current Liabilities (total of r22, r23, r24, r25, r26, r27; part of r34)\nr30 [HEADER] Non-Current Liabilities"
   },
   {
    "row": 27,
@@ -212,10 +200,9 @@
    "earlier": "83027.95",
    "model": {
     "account": "Other Lines",
-    "score": 0.999494,
-    "accepted": true
+    "proven": false
    },
-   "prompt": "Statement: statement of financial position\nSection: liabilities / current\nLevel: leaf\nMagnitude: rank 18 of 20, 0% of block maximum, positive\nAbove: Trust Liabilities [amount] | Deferred Credits/Unearned Income [amount]\nRow: Other Payables\nBelow: Total Current Liabilities [amount] | Non-Current Liabilities [text-only]\nWhich face-statement line is this row?"
+   "prompt": "  r24 Intra-Agency Payables (part of r28)\n  r25 Trust Liabilities (part of r28)\n  r26 Deferred Credits/Unearned Income (part of r28)\n  r27 Other Payables (part of r28)\n  r28 Total Current Liabilities (total of r22, r23, r24, r25, r26, r27; part of r34)\nr30 [HEADER] Non-Current Liabilities\nr31 Financial Liabilities (part of r32)"
   },
   {
    "row": 28,
@@ -225,10 +212,9 @@
    "earlier": "62277141.97",
    "model": {
     "account": "Total Current Liabilities",
-    "score": 0.999537,
-    "accepted": true
+    "proven": true
    },
-   "prompt": "Statement: statement of financial position\nSection: liabilities / current\nLevel: total, 6 children\nMagnitude: rank 10 of 20, 20% of block maximum, positive\nAbove: Deferred Credits/Unearned Income [amount] | Other Payables [amount]\nRow: Total Current Liabilities\nBelow: Non-Current Liabilities [text-only] | Financial Liabilities [amount]\nWhich face-statement line is this row?"
+   "prompt": "  r25 Trust Liabilities (part of r28)\n  r26 Deferred Credits/Unearned Income (part of r28)\n  r27 Other Payables (part of r28)\n  r28 Total Current Liabilities (total of r22, r23, r24, r25, r26, r27; part of r34)\nr30 [HEADER] Non-Current Liabilities\nr31 Financial Liabilities (part of r32)\nr32 Total Non-Current Liabilities (total of its only line r31; part of r34)"
   },
   {
    "row": 30,
@@ -247,10 +233,9 @@
    "earlier": "2142909.61",
    "model": {
     "account": "Other Lines",
-    "score": 0.999342,
-    "accepted": true
+    "proven": false
    },
-   "prompt": "Statement: statement of financial position\nSection: liabilities / noncurrent\nLevel: leaf\nMagnitude: rank 12 of 20, 10% of block maximum, positive, equals another row\nAbove: Total Current Liabilities [amount] | Non-Current Liabilities [text-only]\nRow: Financial Liabilities\nBelow: Total Non-Current Liabilities [amount] | Total Liabilities [amount]\nWhich face-statement line is this row?"
+   "prompt": "  r27 Other Payables (part of r28)\n  r28 Total Current Liabilities (total of r22, r23, r24, r25, r26, r27; part of r34)\nr30 [HEADER] Non-Current Liabilities\nr31 Financial Liabilities (part of r32)\nr32 Total Non-Current Liabilities (total of its only line r31; part of r34)\nr34 Total Liabilities (total of r28, r32; part of r39)\nr36 [HEADER] NET ASSETS/EQUITY"
   },
   {
    "row": 32,
@@ -260,10 +245,9 @@
    "earlier": "2142909.61",
    "model": {
     "account": "Total Non-Current Liabilities",
-    "score": 0.999547,
-    "accepted": true
+    "proven": true
    },
-   "prompt": "Statement: statement of financial position\nSection: liabilities / noncurrent\nLevel: leaf\nMagnitude: rank 12 of 20, 10% of block maximum, positive, equals another row\nAbove: Non-Current Liabilities [text-only] | Financial Liabilities [amount]\nRow: Total Non-Current Liabilities\nBelow: Total Liabilities [amount] | NET ASSETS/EQUITY [text-only]\nWhich face-statement line is this row?"
+   "prompt": "  r28 Total Current Liabilities (total of r22, r23, r24, r25, r26, r27; part of r34)\nr30 [HEADER] Non-Current Liabilities\nr31 Financial Liabilities (part of r32)\nr32 Total Non-Current Liabilities (total of its only line r31; part of r34)\nr34 Total Liabilities (total of r28, r32; part of r39)\nr36 [HEADER] NET ASSETS/EQUITY\nr37 Government Equity (part of r39; [CLOSING_MATCH] last line of the Statement of Changes in Net Assets/Equity)"
   },
   {
    "row": 34,
@@ -273,10 +257,9 @@
    "earlier": "64420051.58",
    "model": {
     "account": "Total Liabilities",
-    "score": 0.999504,
-    "accepted": true
+    "proven": true
    },
-   "prompt": "Statement: statement of financial position\nSection: liabilities / noncurrent\nLevel: total, 2 children\nMagnitude: rank 7 of 20, 30% of block maximum, positive\nAbove: Financial Liabilities [amount] | Total Non-Current Liabilities [amount]\nRow: Total Liabilities\nBelow: NET ASSETS/EQUITY [text-only] | Government Equity [amount]\nWhich face-statement line is this row?"
+   "prompt": "r30 [HEADER] Non-Current Liabilities\nr31 Financial Liabilities (part of r32)\nr32 Total Non-Current Liabilities (total of its only line r31; part of r34)\nr34 Total Liabilities (total of r28, r32; part of r39)\nr36 [HEADER] NET ASSETS/EQUITY\nr37 Government Equity (part of r39; [CLOSING_MATCH] last line of the Statement of Changes in Net Assets/Equity)\nr39 Total Liabilities and Net Assets/Equity (total of r37, r34; same amount as r18)"
   },
   {
    "row": 36,
@@ -295,10 +278,9 @@
    "earlier": "203077285.32",
    "model": {
     "account": "Net Assets/Equity",
-    "score": 0.999471,
-    "accepted": true
+    "proven": true
    },
-   "prompt": "Statement: statement of financial position\nSection: equity\nLevel: leaf\nMagnitude: rank 3 of 20, 70% of block maximum, positive\nAbove: Total Liabilities [amount] | NET ASSETS/EQUITY [text-only]\nRow: Government Equity\nBelow: Total Liabilities and Net Assets/Equity [amount] | (See accompanying Notes to Financial Statements) [text-only]\nWhich face-statement line is this row?"
+   "prompt": "r32 Total Non-Current Liabilities (total of its only line r31; part of r34)\nr34 Total Liabilities (total of r28, r32; part of r39)\nr36 [HEADER] NET ASSETS/EQUITY\nr37 Government Equity (part of r39; [CLOSING_MATCH] last line of the Statement of Changes in Net Assets/Equity)\nr39 Total Liabilities and Net Assets/Equity (total of r37, r34; same amount as r18)\nr41 [HEADER] (See accompanying Notes to Financial Statements)\nr45 (no words)"
   },
   {
    "row": 39,
@@ -308,10 +290,9 @@
    "earlier": "267497336.90",
    "model": {
     "account": "Other Lines",
-    "score": 1.0,
-    "accepted": true
+    "proven": false
    },
-   "prompt": "Statement: statement of financial position\nSection: equity (combined total row)\nLevel: leaf\nMagnitude: rank 1 of 20, 100% of block maximum, positive, equals another row\nAbove: NET ASSETS/EQUITY [text-only] | Government Equity [amount]\nRow: Total Liabilities and Net Assets/Equity\nBelow: (See accompanying Notes to Financial Statements) [text-only]\nWhich face-statement line is this row?"
+   "prompt": "r34 Total Liabilities (total of r28, r32; part of r39)\nr36 [HEADER] NET ASSETS/EQUITY\nr37 Government Equity (part of r39; [CLOSING_MATCH] last line of the Statement of Changes in Net Assets/Equity)\nr39 Total Liabilities and Net Assets/Equity (total of r37, r34; same amount as r18)\nr41 [HEADER] (See accompanying Notes to Financial Statements)\nr45 (no words)"
   },
   {
    "row": 41,

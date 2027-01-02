@@ -9,27 +9,11 @@ def matcher_rows(arguments):
 
 
 def matcher(arguments):
-    parser = argparse.ArgumentParser(prog="run.py matcher", description="Train the summary matcher or score towns with it. Runs in the neural environment.")
-    action = parser.add_mutually_exclusive_group(required=True)
-    action.add_argument("--train", metavar="NAME", help="train on the training towns and save under this name")
-    action.add_argument("--score", metavar="NAME", help="score with a trained matcher, or with 'untrained' or 'rules'")
-    parser.add_argument("--recipe", default="upper", choices=("upper", "all"), help="which layers learn")
-    parser.add_argument("--rounds", type=int, default=6, help="how often the training amounts are seen")
+    from sampaguita.model import summaryRules
+
+    parser = argparse.ArgumentParser(prog="run.py matcher", description="Match the amounts of the Executive Summaries to workbook lines by fixed rules.")
     parser.add_argument("--towns", default="setting", choices=("setting", "sealed"), help="which towns to score")
-    options = parser.parse_args(arguments)
-    if options.score == "rules":
-        from sampaguita.model import summaryRules
-
-        summaryRules.score(options.towns)
-        return
-    from sampaguita.model import summaryMatcher
-
-    if options.train:
-        summaryMatcher.train(options.train, options.recipe, options.rounds)
-    elif options.score == "untrained":
-        summaryMatcher.score_untrained(options.towns)
-    else:
-        summaryMatcher.score_saved(options.score, options.towns)
+    summaryRules.score(parser.parse_args(arguments).towns)
 
 
 def matcher_bar(arguments):

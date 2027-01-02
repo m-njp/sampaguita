@@ -11,8 +11,9 @@
 </p>
 
 Sampaguita reads COA statement workbooks and Executive Summary PDFs and looks for figures that do not add up. A small
-language model (Qwen3-0.6B) proposes what each line means. Exact arithmetic or a second reading of the cell must support
-a figure before it is accepted, and anything unsupported stays blank. The model never receives a peso amount.
+language model on your own computer (Qwen3.5-4B) proposes which line holds which account. It sees the lines without their
+amounts. Exact arithmetic and a second reading of the cell must agree before a figure is accepted, and anything unsupported
+stays blank.
 
 It also shows **where to look**. Every figure in a workbook is compared with the other pages of the same report, with the
 town's past and with other towns. Each place to look comes with the reason in one sentence and the cell to open.
@@ -26,16 +27,20 @@ tested on any other region, and no accountant or auditor has checked its answer 
 
 | Check | Result |
 |---|---|
-| Figures read from Region I statements | 298 of 308 right, 10 left blank, 0 wrong |
+| Figures read from 33 Region I statements, against the answer key | 305 of 308 right, 3 left blank, 0 wrong |
+| Main totals read from 238 Cagayan statements, against COA's own summaries | 1,068 of 1,174 equal, 68 differ, 38 left blank |
 | Two digits swapped, typed numbers only | 234 of 247 found |
 | False alarms on 33 clean workbooks | 0 |
 | One page changed by 30% | 238 of 240 noticed |
 
-The errors were planted for these tests, and the answer key was reviewed by AI only.
+The errors were planted for these tests, and the answer key was reviewed by AI only. COA's summaries often count transfers in revenue and
+expenses, so those totals are compared with the transfers added. Where a total differs, an older reader found the same amount in the workbook.
+The model can leave a figure blank in one run and read it in the next.
 
 ## Known limits
 
-- **Unfamiliar wording:** a line worded in a new way is usually left blank. Sampaguita may suggest a meaning, which a person has to check.
+- **Unfamiliar wording:** about 9 in 10 lines worded in a new way get the right name in the test, and the rest stay blank. A person still has
+  to check those names.
 - **Errors that still add up:** two lines exchanged in one group are noticed about 3 times in 10. Personnel costs booked as other expenses
   are noticed about half the time.
 - **Where to look is a reading order:** unusual is not wrong. It does not predict what COA writes in its reports.
@@ -51,7 +56,7 @@ cd sampaguita
 .\Install.cmd
 ```
 
-That is enough to read a workbook. To run the tests, use `.\.venv\Scripts\python.exe -B run.py`. Tests that need files
+To run the tests, use `.\.venv\Scripts\python.exe -B run.py`. Tests that need files
 outside the repository are skipped and say which file is missing. Always run Python with `-B`.
 
 ### Add the COA files
@@ -66,15 +71,15 @@ files, then let Sampaguita recognise each one by its hash and put it in place.
 
 ### Add the model
 
-Only needed to classify new statements or to train. It takes an NVIDIA GPU with 6 GB of memory and about 6 GB of disk.
+It takes an NVIDIA GPU with 6 GB of memory and about 5 GB of disk.
 
 ```powershell
 .\Install.cmd model
 ```
 
-It downloads the GPU packages, Qwen3-0.6B (1.5 GB) from Hugging Face, and what Sampaguita was trained to add to it (39 MB)
-from the [releases](https://github.com/m-njp/sampaguita/releases). Every model file is checked by its hash. You do not have
-to train anything.
+It downloads Qwen3.5-4B from Hugging Face and the llama.cpp server from GitHub, and checks every file by its hash. You do
+not have to train anything. Without the model, add `--engine rules` when you read a workbook. Sampaguita then knows only the
+usual account names, and lines in other words stay blank.
 
 ## Read your own workbook
 
@@ -82,7 +87,7 @@ to train anything.
 .\.venv\Scripts\python.exe -B run.py analyse "$HOME\Downloads\statements.xlsx"
 ```
 
-It takes about half a minute and writes one page that opens in a browser: what was read, which totals do not add up, and
+It takes about 40 seconds and writes one page that opens in a browser: what was read, which totals do not add up, and
 where to look. Nothing leaves your computer. Add older workbooks of the same town to compare it with its own past. It is
 made for COA statements in Excel, not for company reports.
 

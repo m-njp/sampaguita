@@ -16,7 +16,6 @@ from sampaguita.clues.reportContents import Contents, figures_of
 from sampaguita.core.shared import DATA, display, read
 from sampaguita.facts import figureStore
 from sampaguita.facts.figureReader import is_text, read_sheet, title_year
-from sampaguita.model.statementPages import pages_of
 from sampaguita.model.trainingRows import rows_of
 from sampaguita.structure.cellReread import read_book, reread
 from sampaguita.structure.untitledStatements import settle
@@ -134,7 +133,7 @@ def downloaded():
 
 
 def read_accounts(server, source, blocks, sheets, raw):
-    from sampaguita.accounting import graphBinder
+    from sampaguita.accounting import equationTerms, graphBinder
     from sampaguita.model.auditTools import Source
 
     opened = Source(source["province"], source["town"], source["report_year"], source["kind"], Path(source["file"]), source["book"])
@@ -143,12 +142,12 @@ def read_accounts(server, source, blocks, sheets, raw):
     def again(sheet, cell):
         return reread(raw.get(sheet, {}).get(cell))
 
-    return graphBinder.bind_book(blocks, sheets, harness, again, (source["report_year"], source["report_year"] - 1))
+    return equationTerms.read_book(blocks, sheets, harness, again, (source["report_year"], source["report_year"] - 1))
 
 
 def graph_reading(server, source, blocks, sheets, raw, lines):
     from sampaguita.accounting import graphBinder
-    from sampaguita.model.likelyMeanings import suggestion
+    from sampaguita.clues.graphReadings import suggestion
 
     accounts, bindings = read_accounts(server, source, blocks, sheets, raw)
     graphBinder.name_rows(blocks, bindings)
@@ -187,8 +186,7 @@ def read_workbook(path, known=(), town="", province="", year=None, server=None):
             continue
         sheetFields = source | about | dict(sheet_id=f"{digest[:12]}:{position}", sheet_fund=about["fund"], sheet_year=about["year"])
         figures += [sheetFields | figure | dict(amount=float(figure["amount"])) for figure in found]
-    lines = rows_of(dict(book_sha=digest, town=town, province=province), blocks, year)
-    graphFields = graph_reading(server, source, blocks, sheets, raw, lines) if server else {}
+    graphFields = graph_reading(server, source, blocks, sheets, raw, rows_of(dict(book_sha=digest), blocks, year)) if server else {}
     return graphFields | dict(
         file=source["file"],
         report=(province, town, year),
@@ -196,8 +194,6 @@ def read_workbook(path, known=(), town="", province="", year=None, server=None):
         pages=pages,
         broken=[source | record for record in broken_totals(blocks)],
         slips=tableSlips.book_slips(sheets),
-        lines=lines,
-        statements=pages_of(blocks, lines),
     )
 
 
@@ -213,18 +209,21 @@ def analyse(paths, town="", province="", year=None, known=None, server=None):
     return records, workbooks, missing(contents, {workbook["report"] for workbook in workbooks}, others)
 
 
-def read_or_say_why(path, places):
+def read_or_say_why(path, places, server=None):
     try:
-        return read_workbook(path, places)
+        return read_workbook(path, places, server=server)
     except Unreadable as problem:
         return f"{Path(path).name}: {problem}"
 
 
-def analyse_each(paths, known=None):
-    known = known_figures() if known is None else known
+def analyse_each(paths, server=None):
+    known = known_figures()
     places = {(figure["province"], figure["town"]) for figure in known}
-    with ProcessPoolExecutor(READERS) as pool:
-        answers = list(pool.map(read_or_say_why, paths, repeat(places), chunksize=4))
+    if server:
+        answers = [read_or_say_why(path, places, server) for path in paths]
+    else:
+        with ProcessPoolExecutor(READERS) as pool:
+            answers = list(pool.map(read_or_say_why, paths, repeat(places), chunksize=4))
     workbooks = [answer for answer in answers if isinstance(answer, dict)]
     contents, others, records = compare(workbooks, known)
     pages = []

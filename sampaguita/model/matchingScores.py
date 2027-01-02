@@ -1,6 +1,6 @@
 import json
 import math
-from collections import Counter, defaultdict
+from collections import defaultdict
 from pathlib import Path
 
 import numpy as np
@@ -11,7 +11,6 @@ from sampaguita.model.summaryMentions import ROOT, load, read_rows, years_contra
 REVIEW = Path("private-records/summary-matching-review.json")
 BARS = ROOT / "bars.json"
 MOST_WRONG = load_policy().risk["mostWrongShare"]
-MOST_WRONG_SEALED = load_policy().risk["mostWrongShareSealed"]
 
 
 def decide(scores, nothing, groups):
@@ -78,13 +77,13 @@ def measure(rows, bar):
     )
 
 
-def lowest_bar(rows, limit=MOST_WRONG):
+def lowest_bar(rows):
     ranked = sorted((row for row in rows if row["cell"] is not None), key=lambda row: -row["sure"])
     bar, wrong = float("inf"), 0
     for place, row in enumerate(ranked):
         wrong += not row["right"]
         last = place + 1 == len(ranked) or ranked[place + 1]["sure"] < row["sure"]
-        if last and wrong <= limit * (place + 1):
+        if last and wrong <= MOST_WRONG * (place + 1):
             bar = row["sure"]
     return bar
 
@@ -98,11 +97,3 @@ def set_bar(system):
     result = measure(rows, bar)
     print(f"{system}: bar {bar:.4f}, {json.dumps(result)}")
     return result
-
-
-def mistakes(system, part, bar):
-    counts = Counter()
-    for row in judged(system, part):
-        if row["cell"] is not None and row["sure"] >= bar and not row["right"]:
-            counts[row["row"]] += 1
-    return counts

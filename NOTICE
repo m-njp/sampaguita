@@ -3,8 +3,9 @@ Copyright 2026-2027 m-njp
 
 Licensed under the Apache License, Version 2.0. See LICENSE.
 
-Sampaguita uses Qwen3-0.6B by the Qwen team, Alibaba Cloud, under the Apache License, Version 2.0. The weights are
-not part of this repository. `run.py fetch-model` downloads them from https://huggingface.co/Qwen/Qwen3-0.6B.
+Sampaguita uses Qwen3.5-4B by the Qwen team, Alibaba Cloud, under the Apache License, Version 2.0, in the GGUF files of
+Unsloth, and the llama.cpp server. None of them is part of this repository. `run.py fetch-local-model` downloads them from
+the addresses in artifacts/qwen3.5-4b/source.json.
 
 Figures and quoted observations come from reports published by the Philippine Commission on Audit at
 https://www.coa.gov.ph. This project is independent and is not affiliated with or endorsed by the Commission on Audit.

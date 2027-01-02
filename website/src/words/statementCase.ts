@@ -1,6 +1,6 @@
 import coverage from "../data/coverage.json";
 import { pesos } from "./amounts";
-import { UNSORTED } from "./steps";
+import { OTHER_LINES } from "./steps";
 
 export type Line = {
   row: number;
@@ -8,7 +8,7 @@ export type Line = {
   cell: string | null;
   value: string | null;
   earlier: string | null;
-  model: { account: string; score: number; accepted: boolean } | null;
+  model: { account: string; proven: boolean } | null;
   prompt: string | null;
 };
 type Sum = { sum: string; printed: string; gap: string; holds: boolean };
@@ -49,13 +49,12 @@ export function readCase(name: string, record: CaseRecord) {
     throw new Error(`${name}: the discrepancy is not the difference of its two amounts`);
 
   const classified = rows.filter((line) => line.model);
-  const sorted = classified.filter((line) => line.model!.accepted);
-  const unsorted = classified.filter((line) => !line.model!.accepted);
-  const accounts = [...new Set(sorted.map((line) => line.model!.account))].sort((one, other) => Number(one === "Other Lines") - Number(other === "Other Lines"));
-  const buckets = accounts.map((account) => ({ name: account, held: false, lines: sorted.filter((line) => line.model!.account === account) }));
-  if (unsorted.length) buckets.push({ name: UNSORTED, held: true, lines: unsorted });
+  const accounts = [...new Set(classified.map((line) => line.model!.account))].sort((one, other) => Number(one === OTHER_LINES) - Number(other === OTHER_LINES));
+  const buckets = accounts.map((account) => ({ name: account, lines: classified.filter((line) => line.model!.account === account) }));
 
   const earlierYear = compared.year < year;
+  const line = compared.lines.find(({ caption }) => caption === compared.marked)!;
+  const changedLater = compared.year === year && differs(line.gap);
   return {
     name,
     record,
@@ -64,10 +63,10 @@ export function readCase(name: string, record: CaseRecord) {
     checks: checksOf(record),
     fromPdf: first.label === "PDF",
     figures: record.pdf.figures.map((figure) => ({ ...figure, agrees: !differs(figure.gap) })),
-    compared: { ...compared, line: compared.lines.find(({ caption }) => caption === compared.marked)! },
+    compared: { ...compared, line },
     changed: new Set(earlierYear ? compared.lines.filter(({ gap }) => differs(gap)).map(({ later }) => later) : []),
-    sign: !first.holds ? pesos(first.gap) : unsorted.length ? `${unsorted.length} Lines Unsorted` : "No Discrepancy",
-    calm: first.holds,
+    sign: !first.holds ? pesos(first.gap) : changedLater ? "Changed a Year Later" : "No Discrepancy",
+    calm: first.holds && !changedLater,
     place: `${town}, ${province} ${coverage.towns.find((place) => place.name === town)!.zip}`,
     label: `${town} ${year}`,
     document: `Executive Summary ${year}`,

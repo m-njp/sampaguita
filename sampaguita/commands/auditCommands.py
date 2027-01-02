@@ -16,10 +16,10 @@ def adapter_option(parser):
     parser.add_argument("--lora", default="", metavar="NAME", help="use a trained adapter named in source.json")
 
 
-def text_server(lora, atOnce=AT_ONCE):
+def text_server(lora):
     from sampaguita.model.localLlm import LocalServer
 
-    return LocalServer(lora=lora or None, questionsAtOnce=atOnce, mmprojOffload=False)
+    return LocalServer(lora=lora or None, questionsAtOnce=AT_ONCE, mmprojOffload=False)
 
 
 def restatement_audit(arguments):

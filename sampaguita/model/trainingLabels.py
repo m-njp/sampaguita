@@ -3,23 +3,25 @@ from collections import defaultdict
 from decimal import Decimal
 
 from sampaguita.accounting.accountSolver import (
+    CLOSING,
     COMPONENTS,
-    CROSS,
     HIGHLIGHT_PATTERNS,
     assign,
     classify,
     close,
+    closing_amounts,
     conflict,
     proven,
 )
-from sampaguita.core.shared import display, number
-from sampaguita.model.faceStatementOntology import CLASS, EXPANDED, LOOKUP, NONE, ROLE, SECTION
+from sampaguita.core.shared import number
+from sampaguita.model.faceStatementOntology import CLASS, EXPANDED, NONE, ROLE, SECTION, account_of
+from sampaguita.model.rowPrompts import amount_in
 
 DETERMINISTIC = ("T", "M", "S")
 
 
 def text_vote(row):
-    cls = LOOKUP.get(row["norm"])
+    cls = account_of(row["norm"])
     if not cls and row["norm"]:
         cls = next((CLASS[line] for line, pattern in HIGHLIGHT_PATTERNS.items() if re.fullmatch(pattern, row["norm"])), None)
     if not cls:
@@ -42,11 +44,6 @@ def structure_vote(block, row, proposed):
     return NONE if rejected else None
 
 
-def value(row, year):
-    cells = row["amounts"].get(year, {}).get("cells", [])
-    return display(number(cells[0])) if len(cells) == 1 else None
-
-
 def cells(blocks):
     out = {}
     for block in blocks:
@@ -65,10 +62,10 @@ def math_votes(blocks, years):
     votes = defaultdict(set)
     for block in usable(blocks):
         for row in block["rows"]:
-            row["account"] = classify(block, row, tiers=("alias", "pattern"))
+            row["account"] = classify(block, row)
     lookup = cells(blocks)
     for year in years:
-        picks = assign(blocks, year, {}, EXPANDED, lambda sheetId, caption: lookup.get((sheetId, caption)), True)
+        picks = assign(blocks, year, {}, EXPANDED, lambda sheetId, caption: lookup.get((sheetId, caption)))
         exact, chosen = {}, {}
         for cls, pick in picks.items():
             if pick.get("cell") and pick.get("checked"):
@@ -87,28 +84,14 @@ def math_votes(blocks, years):
     return votes
 
 
-def closing(blocks, cls, year):
-    role, _, pattern = CROSS[cls]
-    found = {
-        rowValue
-        for block in usable_any(blocks, role)
-        for row in block["rows"]
-        if row["norm"] and pattern.fullmatch(row["norm"]) and (rowValue := value(row, year)) is not None
-    }
-    return next(iter(found)) if len(found) == 1 else None
-
-
-def usable_any(blocks, role):
-    return [block for block in blocks if block.get("status") == "ok" and block["role"] == role]
-
-
 def _cross(blocks, block, year, chosen, votes):
     if block["role"] != "position":
         return
-    for cls in CROSS:
-        want = closing(blocks, cls, year)
-        if not want:
+    for cls in CLOSING:
+        found = set(closing_amounts(blocks, cls, year))
+        if len(found) != 1:
             continue
+        want = found.pop()
         if cls in chosen and chosen[cls]["block"] == block["id"]:
             continue
         taken = {pick["row"] for pick in chosen.values() if pick["block"] == block["id"]}
@@ -124,7 +107,7 @@ def _hits(block, year, cls, want, taken):
         if row["id"] not in taken
         and row["section"] == SECTION[cls]
         and not conflict(block, row, cls)
-        and (rowValue := value(row, year)) is not None
+        and (rowValue := amount_in(row, year)) is not None
         and close(rowValue, want)
     ]
 

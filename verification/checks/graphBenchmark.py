@@ -6,23 +6,26 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from copy import deepcopy
 from pathlib import Path
 
-from sampaguita.accounting import graphBinder, workbookPipeline
+from sampaguita.accounting import equationTerms, graphBinder, workbookPipeline
 from sampaguita.accounting.accountSolver import TIER1, TIER1_UNSCOPED
+from sampaguita.clues.graphReadings import open_source
 from sampaguita.core.policy import load_policy
 from sampaguita.core.shared import RESULTS
-from sampaguita.model.auditTools import Source
 from sampaguita.model.classNames import NONE
+from sampaguita.model.modelHealth import ROW
+from sampaguita.pdfReview.restatementAudit import read_lines
 from sampaguita.structure.cellReread import reread
 from sampaguita.structure.mathGraph import MAIN, build_graphs
 from sampaguita.structure.workbookPanels import PANEL, cagayan_books, development_books, load, structure
 
 FOLDER = RESULTS / "graphBinder"
-CHALLENGES = Path("artifacts/model/statementReader/challenges")
+CHALLENGES = Path("artifacts/model/challenges/wholeSheet")
 NONSENSE_SHEETS = Path("results/cagayanProofs/ood_sheets.json")
 CODE = [
     *(Path("sampaguita") / name for name in ("accounting/graphBinder.py", "structure/mathGraph.py", "core/auditHarness.py")),
     Path("reference/auditPolicy.json"),
 ]
+TERMS = Path("sampaguita/accounting/equationTerms.py")
 GATES = dict(highlights=330, expanded=298, wording=420 / 528)
 PARTS = ("region", "wording", "nonsense", "sheets")
 REPORT_YEAR = 2024
@@ -32,16 +35,12 @@ def fingerprint(lora=""):
     return hashlib.sha256(b"".join(path.read_bytes() for path in CODE) + lora.encode()).hexdigest()[:12]
 
 
-def read_lines(path):
-    return [json.loads(line) for line in path.read_text(encoding="utf8").splitlines()] if path.exists() else []
-
-
-def opened_source(workbook, year):
-    return Source(workbook["province"], workbook["town"], year, "fs_workbook", Path("in-memory.xlsx"), workbook["book_sha"])
+def region_run(run):
+    return f"{run}-{hashlib.sha256(TERMS.read_bytes()).hexdigest()[:6]}"
 
 
 def harness_for(server, workbook, sheets, year):
-    return graphBinder.sheet_harness(server, opened_source(workbook, year), sheets, {}, FOLDER / "traces")
+    return graphBinder.sheet_harness(server, open_source(workbook, year), sheets, {}, FOLDER / "traces")
 
 
 def kept_answers(name, run):
@@ -77,7 +76,7 @@ def region(server, run):
         def again(sheet, cell):
             return reread(raw.get(sheet, {}).get(cell))
 
-        decided, bindings = graphBinder.bind_book(blocks, sheets, harness_for(server, workbook, sheets, REPORT_YEAR), again, (REPORT_YEAR, REPORT_YEAR - 1))
+        decided, bindings = equationTerms.read_book(blocks, sheets, harness_for(server, workbook, sheets, REPORT_YEAR), again, (REPORT_YEAR, REPORT_YEAR - 1))
         nothing = workbookPipeline.missing(workbook)
         return dict(
             id=ident,
@@ -92,11 +91,10 @@ def region(server, run):
 
 
 def region_scores(known):
-    from sampaguita.blindValidation.expandedGoldAudit import check_seal
+    from sampaguita.blindValidation import expandedGoldAudit
     from sampaguita.blindValidation.highlightScoring import assess
-    from sampaguita.model import developmentRun
 
-    check_seal()
+    expandedGoldAudit.check_seal()
     predicted, wide = {}, {}
     for workbook in load(PANEL / "inventory.json"):
         answer = known.get(str(workbook["id"]))
@@ -105,9 +103,9 @@ def region_scores(known):
     gold = load(PANEL / "review.json")
     printed = {(row["town"], row["line"]): row for row in load(PANEL / "pdf.json")}
     rows, metrics = assess(predicted, gold, printed, set(gold))
-    key = load(developmentRun.OUT / "expanded_gold.json")
-    slots = load(developmentRun.OUT / "auditPackage" / "slots.json")["slots"]["expanded"]
-    scored = developmentRun.score_expanded(wide, key, slots)
+    key = load(expandedGoldAudit.OUT / "expanded_gold.json")
+    slots = load(expandedGoldAudit.PACKAGE / "slots.json")["slots"]["expanded"]
+    scored = expandedGoldAudit.score_expanded(wide, key, slots)
     given = [answer for answer in wide.values() if answer.get("cell")]
     return dict(
         workbooks=len(known),
@@ -176,11 +174,7 @@ def wording_rows():
 
 
 def nonsense_rows():
-    from sampaguita.model.semanticAugmentation import extract_row_caption
-
-    rows = [
-        dict(row, id=f"{row['id']}|{row['host']}", phrase=extract_row_caption(row["prompt"]), expect=NONE) for row in read_lines(CHALLENGES / "ood.jsonl")
-    ]
+    rows = [dict(row, id=f"{row['id']}|{row['host']}", phrase=ROW.search(row["prompt"])[1], expect=NONE) for row in read_lines(CHALLENGES / "ood.jsonl")]
     return spread(rows, lambda row: row["phrase"])
 
 
@@ -229,7 +223,8 @@ def verdicts(result):
 
 
 def score(run):
-    answers = {part: {answer["id"]: answer for answer in read_lines(FOLDER / f"{part}.{run}.jsonl")} for part in PARTS}
+    runs = dict.fromkeys(PARTS, run) | dict(region=region_run(run))
+    answers = {part: {answer["id"]: answer for answer in read_lines(FOLDER / f"{part}.{runs[part]}.jsonl")} for part in PARTS}
     result = dict(
         run=run,
         policySha256=load_policy().policySha256,
@@ -245,7 +240,7 @@ def score(run):
 
 def measure(server, parts, most, run):
     steps = dict(
-        region=lambda: region(server, run),
+        region=lambda: region(server, region_run(run)),
         wording=lambda: one_line_changed(server, run, "wording", wording_rows(), most),
         nonsense=lambda: one_line_changed(server, run, "nonsense", nonsense_rows(), most),
         sheets=lambda: nonsense_sheets(server, run),

@@ -37,6 +37,28 @@ export const whySampaguita = {
     },
   ],
   note: "Development set. Not yet reviewed by an accountant.",
+  regions: {
+    title: "Benchmarked on Region I and Region II",
+    note: "Region I is checked against an answer key. Region II is checked against COA's own summaries, with transfers counted in.",
+    columns: [
+      {
+        title: `Region I, ${results.regionOne.workbooks} Workbooks`,
+        figures: [
+          { ...percent(results.regionOne.right), name: "Of Figures Right" },
+          { ...missed(results.regionOne.right), name: "Left Blank" },
+          { value: String(results.regionOne.wrong), unit: "", name: "Wrong Figures" },
+        ],
+      },
+      {
+        title: `Region II, ${results.regionTwo.workbooks} Workbooks`,
+        figures: [
+          { ...percent(results.regionTwo.same), name: "Of Totals Equal COA's Summary" },
+          { ...percent(results.regionTwo.different), name: "Differ From COA's Summary" },
+          { ...percent(results.regionTwo.blank), name: "Left Blank" },
+        ],
+      },
+    ],
+  },
   page: {
     title: `Why Sampaguita: What It Finds and What It Misses | ${site.name}`,
     description: "How well Sampaguita reads financial statements and finds errors in COA reports of Cagayan, and where its limits are.",

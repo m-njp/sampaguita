@@ -4,7 +4,6 @@ from pathlib import Path
 
 CODE_ROOTS = (Path("sampaguita"), Path("verification"))
 CODE_FILES = sorted([*(path for root in CODE_ROOTS for path in root.rglob("*.py")), Path("run.py")])
-PORTABLE_SCRIPTS = {Path("sampaguita/pdfReview/fiscalYearFollowup.py"), *Path("verification/packages").glob("*.py")}
 
 CAMEL = re.compile(r"^[a-z][a-zA-Z0-9]*$")
 SNAKE = re.compile(r"^_{0,2}[a-z][a-z0-9_]*$")
@@ -100,11 +99,7 @@ def test_packages_are_plain_folders():
 
 
 def test_entry_points_live_in_commands():
-    guarded = [
-        path.as_posix()
-        for path in CODE_FILES
-        if path not in PORTABLE_SCRIPTS and re.search(r"^if __name__ == .__main__.:", path.read_text(encoding="utf8"), re.M)
-    ]
+    guarded = [path.as_posix() for path in CODE_FILES if re.search(r"^if __name__ == .__main__.:", path.read_text(encoding="utf8"), re.M)]
     assert not guarded, guarded
 
 

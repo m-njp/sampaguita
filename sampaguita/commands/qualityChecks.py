@@ -12,7 +12,7 @@ def graph_benchmark(arguments):
     import argparse
 
     from sampaguita.model.localLlm import LocalServer, ModelUnavailable
-    from verification.checks import graphBenchmark
+    from verification.checks import graphBenchmark, regionTwoScore
 
     parser = argparse.ArgumentParser(prog="run.py graph-benchmark", description="Test how the local model names whole sheets: the answer keys of Region I, reworded lines, nonsense lines and nonsense sheets.")
     parser.add_argument("--part", action="append", choices=graphBenchmark.PARTS, help="measure only this part; can be given more than once")
@@ -34,6 +34,14 @@ def graph_benchmark(arguments):
         except ModelUnavailable as problem:
             raise SystemExit(str(problem)) from None
     print(json.dumps(graphBenchmark.score(run), indent=1))
+    print("Region II beside COA's summaries:", json.dumps(regionTwoScore.run()["outcomes"], indent=1))
+
+
+def unknown_captions(arguments):
+    from sampaguita.discovery.unknownCaptions import development
+
+    report = development()
+    print(report["captions"], "captions", report["rows"], "rows", len(report["clusters"]), "clusters")
 
 
 def stress_test(arguments):

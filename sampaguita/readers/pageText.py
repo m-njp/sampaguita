@@ -5,47 +5,33 @@ import pypdfium2 as pdfium
 
 from sampaguita.core.shared import CACHE, DATA, read, sha
 
+PAGES_WITH_WORDS = 4
+
+
+def pages_of(document):
+    path = DATA / document["file"]
+    assert sha(path) == document["sha256"]
+    about = dict(town=document["town"], year=int(document["fiscal_year"]), file=document["file"], sha256=document["sha256"])
+    with pdfium.PdfDocument(path) as pdf, pdfplumber.open(path) as layout:
+        assert len(layout.pages) == len(pdf)
+        for index, page in enumerate(layout.pages):
+            pdfPage = pdf[index]
+            textPage = pdfPage.get_textpage()
+            text = textPage.get_text_bounded()
+            textPage.close()
+            pdfPage.close()
+            found = page.extract_words(x_tolerance=2, y_tolerance=3) if index < PAGES_WITH_WORDS else []
+            words = [[*(round(word[side], 1) for side in ("x0", "top", "x1")), word["text"]] for word in found]
+            page.close()
+            yield about | dict(page=index + 1, text=text, words=words)
+
 
 def build(cache=CACHE):
     documents = read(DATA / "finances/documents.csv")
     with (cache / "pages.jsonl").open("w", encoding="utf8") as stream:
-        for reportIndex, document in enumerate(documents, 1):
-            path = DATA / document["file"]
-            assert sha(path) == document["sha256"]
-            pdf = pdfium.PdfDocument(path)
-            with pdfplumber.open(path) as layout:
-                assert len(layout.pages) == len(pdf)
-                for pageIndex, page in enumerate(layout.pages):
-                    pdfPage = pdf[pageIndex]
-                    textPage = pdfPage.get_textpage()
-                    raw = textPage.get_text_bounded()
-                    textPage.close()
-                    pdfPage.close()
-                    words = (
-                        [
-                            [
-                                round(word["x0"], 1),
-                                round(word["top"], 1),
-                                round(word["x1"], 1),
-                                word["text"],
-                            ]
-                            for word in page.extract_words(x_tolerance=2, y_tolerance=3)
-                        ]
-                        if pageIndex < 4
-                        else []
-                    )
-                    entry = {
-                        "town": document["town"],
-                        "year": int(document["fiscal_year"]),
-                        "file": document["file"],
-                        "sha256": document["sha256"],
-                        "page": pageIndex + 1,
-                        "text": raw,
-                        "words": words,
-                    }
-                    stream.write(json.dumps(entry, ensure_ascii=False, separators=(",", ":")) + "\n")
-                    page.close()
-            pdf.close()
-            if reportIndex % 25 == 0:
-                print(f"Read {reportIndex} of {len(documents)} PDFs", flush=True)
+        for count, document in enumerate(documents, 1):
+            for page in pages_of(document):
+                stream.write(json.dumps(page, ensure_ascii=False, separators=(",", ":")) + "\n")
+            if count % 25 == 0:
+                print(f"Read {count} of {len(documents)} PDFs", flush=True)
     print(f"Decoded {len(documents)} PDFs.")

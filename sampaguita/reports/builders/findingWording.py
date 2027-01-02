@@ -41,17 +41,72 @@ FUNDS = {"GF": "General Fund", "SEF": "Special Education Fund", "TF": "Trust Fun
 PERIODS = {"prior": "Prior-Year", "original": "First-Reported"}
 NAME = r"(\w+)"
 SHAPES = (
-    ("restatement", rf"\(prior_{NAME}-original_\1\)/abs\(original_\1\)"),
-    ("restatementShare", rf"\(abs\(prior_{NAME}\)-abs\(original_\1\)\)/abs\(original_{NAME}\)"),
-    ("velocity", rf"\({NAME}-prior_\1\)/abs\(prior_\1\)"),
-    ("gap", rf"positive\({NAME}-{NAME}\)/\(abs\(\1\)\+abs\(\2\)\)"),
-    ("offset", rf"\({NAME}-{NAME}\)/\(abs\(\1\)\+abs\(\2\)\)"),
-    ("pairShare", rf"{NAME}/\(abs\(\1\)\+abs\({NAME}\)\)"),
-    ("fundShare", rf"{NAME}/\({NAME}\+{NAME}\+{NAME}\)"),
-    ("balance", rf"\({NAME}-{NAME}-{NAME}\)/\1"),
-    ("movement", rf"abs\({NAME}-prior_\1-{NAME}\)/{NAME}"),
-    ("operating", rf"\({NAME}-{NAME}\+{NAME}\)/\2"),
-    ("share", rf"(?:abs\()?{NAME}\)?/{NAME}"),
+    (
+        "restatement",
+        rf"\(prior_{NAME}-original_\1\)/abs\(original_\1\)",
+        "Prior-Year {short[0]} Restated",
+        "{report} restates {prior}{short[0]} by {percent:+.1f}% from the amount first reported in {first}.",
+    ),
+    (
+        "restatementShare",
+        rf"\(abs\(prior_{NAME}\)-abs\(original_\1\)\)/abs\(original_{NAME}\)",
+        "Prior-Year {short[0]} Restated",
+        "{report} restates {prior}{short[0]} by an amount equal to {percent:+.1f}% of {prior}{short[1]} as first reported.",
+    ),
+    (
+        "velocity",
+        rf"\({NAME}-prior_\1\)/abs\(prior_\1\)",
+        "Unusual Year-over-Year Change in {short[0]}",
+        "{label[0]} changed by {percent:+.1f}% {period}.",
+    ),
+    (
+        "gap",
+        rf"positive\({NAME}-{NAME}\)/\(abs\(\1\)\+abs\(\2\)\)",
+        "{short[1]} Below {short[0]}",
+        "The {label[1]} is below the {label[0]} (gap ratio {actual:.2f}; 0 means they match).",
+    ),
+    (
+        "offset",
+        rf"\({NAME}-{NAME}\)/\(abs\(\1\)\+abs\(\2\)\)",
+        "{pair} Do Not Offset",
+        "{label[0]} and {label[1]} do not offset (imbalance ratio {actual:+.2f}; 0 means they offset).",
+    ),
+    (
+        "pairShare",
+        rf"{NAME}/\(abs\(\1\)\+abs\({NAME}\)\)",
+        "Unusual {short[0]} to {short[1]} Mix",
+        "{label[0]} is {percent:.1f}% of itself plus {label[1]}.",
+    ),
+    (
+        "fundShare",
+        rf"{NAME}/\({NAME}\+{NAME}\+{NAME}\)",
+        "Unusual {short[0]} Share Across Funds",
+        "The {fund} holds {percent:.1f}% of the {account} of all funds combined.",
+    ),
+    (
+        "balance",
+        rf"\({NAME}-{NAME}-{NAME}\)/\1",
+        "{short[0]} Differ from {short[1]} plus {short[2]}",
+        "{label[0]} differ from {label[1]} plus {label[2]} by {percent:+.1f}% of {label[0]}.",
+    ),
+    (
+        "movement",
+        rf"abs\({NAME}-prior_\1-{NAME}\)/{NAME}",
+        "{short[0]} Change Not Explained by {short[1]}",
+        "The change in {label[0]} differs from {label[1]} by {percent:.1f}% of {label[2]}.",
+    ),
+    (
+        "operating",
+        rf"\({NAME}-{NAME}\+{NAME}\)/\2",
+        "{short[0]} Differs from {short[1]} less {short[2]}",
+        "{label[0]} differs from {label[1]} minus {label[2]} by {percent:+.1f}% of {label[1]}.",
+    ),
+    (
+        "share",
+        rf"(?:abs\()?{NAME}\)?/{NAME}",
+        "Unusual {short[0]} to {short[1]} Ratio",
+        "{label[0]} is {percent:.1f}% of {label[1]}.",
+    ),
 )
 CHECKS = {("gap", ("sender", "closing")): "drrmf", ("offset", ("due_from", "due_to")): "reciprocal"}
 
@@ -88,97 +143,43 @@ def restatement_pair(operands):
 
 
 def _shape(formula):
-    for shape, pattern in SHAPES:
+    for shape, pattern, *wording in SHAPES:
         found = re.fullmatch(pattern, formula.replace(" ", ""))
         if found:
-            return shape, found.groups()
-    return None, ()
+            return shape, found.groups(), wording
+    return None, (), ("Unusual Account Ratio", "Ratio {formula} is {actual:.4f}.")
 
 
-def _fund_pair(first, second):
-    firstFund, secondFund = _split(first)[0], _split(second)[0]
-    if firstFund and firstFund == secondFund:
-        return firstFund + " ", first.split("_", 1)[1], second.split("_", 1)[1]
-    return "", first, second
+def _pair_title(names):
+    funds = {_split(name)[0] for name in names}
+    fund = funds.pop() if len(funds) == 1 else ""
+    shown = [name.split("_", 1)[1] if fund else name for name in names]
+    return f"{fund} ".lstrip() + " and ".join(operand_label(name, True) for name in shown)
 
 
 def ratio_check(formula):
-    shape, names = _shape(formula)
+    shape, names, _ = _shape(formula)
     return CHECKS.get((shape, names))
 
 
-def ratio_title(formula):
-    shape, names = _shape(formula)
-    label = {name: operand_label(name, short=True) for name in names}
-    if shape in ("restatement", "restatementShare"):
-        return f"Prior-Year {label[names[0]]} Restated"
-    if shape == "velocity":
-        return f"Unusual Year-over-Year Change in {label[names[0]]}"
-    if shape == "gap":
-        return f"{label[names[1]]} Below {label[names[0]]}"
-    if shape == "offset":
-        fund, first, second = _fund_pair(*names)
-        return f"{fund}{operand_label(first, True)} and {operand_label(second, True)} Do Not Offset"
-    if shape == "pairShare":
-        return f"Unusual {label[names[0]]} to {label[names[1]]} Mix"
-    if shape == "fundShare":
-        return f"Unusual {label[names[0]]} Share Across Funds"
-    if shape == "balance":
-        return f"{label[names[0]]} Differ from {label[names[1]]} plus {label[names[2]]}"
-    if shape == "movement":
-        return f"{label[names[0]]} Change Not Explained by {label[names[1]]}"
-    if shape == "operating":
-        return f"{label[names[0]]} Differs from {label[names[1]]} less {label[names[2]]}"
-    if shape == "share":
-        return f"Unusual {label[names[0]]} to {label[names[1]]} Ratio"
-    return "Unusual Account Ratio"
-
-
-def ratio_sentence(formula, actual, year=None):
-    shape, names = _shape(formula)
-    label = {name: operand_label(name) for name in names}
-    short = {name: operand_label(name, short=True) for name in names}
-    prior = f"{year - 1} " if year else "prior-year "
-    if shape == "restatement":
-        report = f"The {year} report" if year else "The next report"
-        first = f"the {year - 1} report" if year else "the original report"
-        return f"{report} restates {prior}{short[names[0]]} by {actual * 100:+.1f}% from the amount first reported in {first}."
-    if shape == "restatementShare":
-        report = f"The {year} report" if year else "The next report"
-        return (
-            f"{report} restates {prior}{short[names[0]]} by an amount equal to {actual * 100:+.1f}% of "
-            f"{prior}{short[names[1]]} as first reported."
-        )
-    if shape == "velocity":
-        period = f"from {year - 1} to {year}" if year else "from the prior year"
-        return f"{label[names[0]]} changed by {actual * 100:+.1f}% {period}."
-    if shape == "gap":
-        return f"The {label[names[1]]} is below the {label[names[0]]} (gap ratio {actual:.2f}; 0 means they match)."
-    if shape == "offset":
-        return f"{label[names[0]]} and {label[names[1]]} do not offset (imbalance ratio {actual:+.2f}; 0 means they offset)."
-    if shape == "pairShare":
-        return f"{label[names[0]]} is {actual * 100:.1f}% of itself plus {label[names[1]]}."
-    if shape == "fundShare":
-        fund, _, account = _split(names[0])
-        return f"The {fund} holds {actual * 100:.1f}% of the {operand_label(account)} of all funds combined."
-    if shape == "balance":
-        return (
-            f"{label[names[0]]} differ from {label[names[1]]} plus {label[names[2]]} "
-            f"by {actual * 100:+.1f}% of {label[names[0]]}."
-        )
-    if shape == "movement":
-        return (
-            f"The change in {label[names[0]]} differs from {label[names[1]]} "
-            f"by {actual * 100:.1f}% of {label[names[2]]}."
-        )
-    if shape == "operating":
-        return (
-            f"{label[names[0]]} differs from {label[names[1]]} minus {label[names[2]]} "
-            f"by {actual * 100:+.1f}% of {label[names[1]]}."
-        )
-    if shape == "share":
-        return f"{label[names[0]]} is {actual * 100:.1f}% of {label[names[1]]}."
-    return f"Ratio {formula} is {actual:.4f}."
+def ratio_wording(formula, actual, year):
+    _, names, wording = _shape(formula)
+    fund, _, account = _split(names[0]) if names else ("", "", "")
+    values = dict(
+        formula=formula,
+        actual=actual,
+        percent=actual * 100,
+        label=[operand_label(name) for name in names],
+        short=[operand_label(name, short=True) for name in names],
+        pair=_pair_title(names),
+        fund=fund,
+        account=operand_label(account),
+        report=f"The {year} report" if year else "The next report",
+        first=f"the {year - 1} report" if year else "the original report",
+        prior=f"{year - 1} " if year else "prior-year ",
+        period=f"from {year - 1} to {year}" if year else "from the prior year",
+    )
+    return tuple(text.format(**values) for text in wording)
 
 
 def anomaly_formula(discrepancy):
@@ -192,7 +193,7 @@ def describe_anomaly(discrepancy):
     if not found:
         return "Unusual Account Ratio", text
     year = int(discrepancy["year"]) if discrepancy.get("year") else None
-    return ratio_title(found["formula"]), ratio_sentence(found["formula"], float(found["actual"]), year)
+    return ratio_wording(found["formula"], float(found["actual"]), year)
 
 
 def plain_caption(caption):

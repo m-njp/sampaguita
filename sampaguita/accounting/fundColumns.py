@@ -1,15 +1,21 @@
 import re
 from collections import defaultdict
 from decimal import Decimal, InvalidOperation
+from itertools import pairwise
+
+from .staticRollup import place_of
 
 TITLE = re.compile(r"\b(?:balance sheets?|financial (?:position|condition|performance))\b")
 YEAR = re.compile(r"(?:[cf]y\s*|december 31,?\s+)?(20\d\d)(?:\s*\(?(?:as )?restated\)?)?")
+DATE = re.compile(r"(?:as (?:at|of)|end(?:ed|ing)) december 31,?\s+(20\d\d)\b")
+SCALED = re.compile(r"\b(?:in|pesos?|php) (?:thousands?|millions?|billions?)\b")
 FUNDS = {
     "GF": re.compile(r"\b(?:gen(?:eral)?\.? fund|gf)\b"),
     "SEF": re.compile(r"\b(?:special education fund|sef)\b"),
     "TF": re.compile(r"\b(?:trust fund|tf)\b"),
 }
 CONSOLIDATED = "CONSOLIDATED"
+HEAD_ROWS = 8
 
 
 def text(cell):
@@ -20,107 +26,77 @@ def label(row):
     return " ".join(text(cell) for cell in row["cells"] if cell["type"] in ("s", "str", "inlineStr"))
 
 
-def column(address):
-    return re.match("[A-Z]+", address)[0]
-
-
-def index(address):
-    result = 0
-    for letter in column(address):
-        result = 26 * result + ord(letter) - 64
-    return result
+def index(cell):
+    return place_of(cell["address"])
 
 
 def currency_pair(years, rows):
-    if len(years) != 2 or any(len(cols) != 1 for cols, _ in years):
+    if len(years) != 2 or any(len(columns) != 1 for columns, _ in years):
         return False
-    columns = {next(iter(cols)) for cols, _ in years}
+    columns = set().union(*(columns for columns, _ in years))
     matches = 0
     for row in rows:
-        markers = {index(cell["address"]) for cell in row["cells"] if text(cell) in ("₱", "p", "php")}
-        numeric = {index(cell["address"]) for cell in row["cells"] if cell["type"] == "n"}
+        markers = {index(cell) for cell in row["cells"] if text(cell) in ("₱", "p", "php")}
+        numeric = {index(cell) for cell in row["cells"] if cell["type"] == "n"}
         if numeric & columns:
             return False
-        if columns <= markers and {column + 1 for column in columns} <= numeric:
-            matches += 1
+        matches += columns <= markers and {column + 1 for column in columns} <= numeric
     return matches >= 2
 
 
+def fund_names(name):
+    return [CONSOLIDATED] if name in ("consolidated", "all funds", "total") else [fund for fund, pattern in FUNDS.items() if pattern.fullmatch(name)]
+
+
 def header_columns(sheet, head, body):
-    year = int(sheet["report_year"])
-    merges = {mergedRange.split(":")[0]: mergedRange.split(":")[-1] for mergedRange in sheet.get("merges", [])}
+    year, years, group = int(sheet["report_year"]), [], []
+    merges = dict(mergedRange.split(":") for mergedRange in sheet.get("merges", []))
 
     def span(cell):
-        first = cell["address"]
-        return set(range(index(first), index(merges.get(first, first)) + 1))
+        return set(range(index(cell), place_of(merges.get(cell["address"], cell["address"])) + 1))
 
-    years, group = [], []
     for row in head:
-        headers = []
-        for cell in row["cells"]:
-            name = text(cell)
-            if match := YEAR.fullmatch(name):
-                years.append((span(cell), int(match[1])))
-            elif name in ("consolidated", "all funds", "total"):
-                headers.append((CONSOLIDATED, span(cell)))
-            else:
-                for fund, pattern in FUNDS.items():
-                    if pattern.fullmatch(name):
-                        headers.append((fund, span(cell)))
-        if len(headers) > 1:
-            group.extend(headers)
+        years += [(span(cell), int(match[1])) for cell in row["cells"] if (match := YEAR.fullmatch(text(cell)))]
+        headers = [(fund, span(cell)) for cell in row["cells"] for fund in fund_names(text(cell))]
+        group += headers if len(headers) > 1 else []
 
-    heading = " ".join(label(headRow) for headRow in head)
-    scaled = re.search(r"\b(?:in|pesos?|php) (?:thousands?|millions?|billions?)\b", heading)
-    dates = re.findall(r"(?:as (?:at|of)|end(?:ed|ing)) december 31,?\s+(20\d\d)\b", heading)
-    held = scaled or any(int(date) != year for date in dates)
-    current = [cols for cols, printed in years if printed == year]
+    heading = " ".join(map(label, head))
+    dates = DATE.findall(heading)
+    isHeld = SCALED.search(heading) or any(int(date) != year for date in dates)
+    current = [columns for columns, printed in years if printed == year]
     if group:
-        result = defaultdict(list)
-        for fund, cols in group:
-            result[fund].extend(cols & section for section in current if cols & section)
-        return {
-            fund: matches[0] if len(matches) == 1 and not held else set() for fund, matches in result.items()
-        }
+        matches = defaultdict(list)
+        for fund, columns in group:
+            matches[fund] += [columns & section for section in current if columns & section]
+        return {fund: found[0] if len(found) == 1 and not isHeld else set() for fund, found in matches.items()}
 
     funds = [fund for fund, pattern in FUNDS.items() if pattern.search(heading)]
     if not funds and re.search(r"\b(?:consolidated|all funds)\b", heading):
         funds = [CONSOLIDATED]
     if len(funds) != 1:
         return {}
-    columns = current[0] if len(current) == 1 and not held else set()
-    if columns and currency_pair(years, body):
-        columns = {column + 1 for column in columns}
-    if (
-        (not years or len(current) == len(years) == 1)
-        and dates
-        and not held
-        and "comparative" not in heading
-    ):
-        columns = None
-    return {funds[0]: columns}
+    if dates and not isHeld and "comparative" not in heading and (not years or len(current) == len(years) == 1):
+        return {funds[0]: None}
+    columns = current[0] if len(current) == 1 and not isHeld else set()
+    return {funds[0]: {column + 1 for column in columns} if columns and currency_pair(years, body) else columns}
 
 
 def amount_cell(row, columns):
     if columns == set():
         return {}, "HELD_SCOPE"
-    cells = [cell for cell in row["cells"] if columns is None or index(cell["address"]) in columns]
+    cells = [cell for cell in row["cells"] if columns is None or index(cell) in columns]
     numeric = [cell for cell in cells if cell["type"] == "n"]
     if len(numeric) > 1:
         return {}, "AMBIGUOUS"
     if not numeric:
-        if len(cells) == 1:
-            return cells[0], "NON_NUMERIC"
-        return {}, "BLANK"
+        return (cells[0], "NON_NUMERIC") if len(cells) == 1 else ({}, "BLANK")
     cell = numeric[0]
     if cell.get("value") in (None, ""):
         return cell, "UNCACHED" if "formula" in cell else "BLANK"
     try:
-        if Decimal(str(cell["value"])).is_finite():
-            return cell, "READ"
+        return cell, "READ" if Decimal(str(cell["value"])).is_finite() else "NON_NUMERIC"
     except InvalidOperation:
-        pass
-    return cell, "NON_NUMERIC"
+        return cell, "NON_NUMERIC"
 
 
 def readings(sheets, identify):
@@ -129,36 +105,20 @@ def readings(sheets, identify):
         if sheet["state"] != "visible":
             continue
         rows = [row for row in sheet["rows"] if row.get("hidden", "0") not in ("1", "true")]
-        titles = [(rowPosition, match[0]) for rowPosition, row in enumerate(rows) if (match := TITLE.search(label(row)))]
-        for titlePosition, (start, title) in enumerate(titles):
-            end = titles[titlePosition + 1][0] if titlePosition + 1 < len(titles) else len(rows)
-            scope = None
-            for rowPosition in range(start, end):
-                row = rows[rowPosition]
-                line = label(row)
-                role = identify(title, line)
-                if not role:
-                    continue
-                if scope is None:
-                    split = min(rowPosition, start + 8)
-                    head = rows[max(0, start - 1) : split]
-                    scope = header_columns(sheet, head, rows[split:end])
+        titles = [(place, match[0]) for place, row in enumerate(rows) if (match := TITLE.search(label(row)))]
+        for (start, title), (end, _) in pairwise([*titles, (len(rows), "")]):
+            named = [(place, role) for place in range(start, end) if (role := identify(title, label(rows[place])))]
+            if not named:
+                continue
+            split = min(named[0][0], start + HEAD_ROWS)
+            scope = header_columns(sheet, rows[max(0, start - 1) : split], rows[split:end])
+            for place, role in named:
                 for fund, columns in scope.items():
-                    cell, state = amount_cell(row, columns)
+                    cell, state = amount_cell(rows[place], columns)
                     groups[sheet["town"], int(sheet["report_year"])].append(
-                        {
-                            "file": sheet["file"],
-                            "sha256": sheet["sha256"],
-                            "sheet": sheet["sheet"],
-                            "fund": fund,
-                            "role": role,
-                            "row": row["row"],
-                            "label": line,
-                            "cell": cell.get("address"),
-                            "raw": cell.get("value"),
-                            "formula": cell.get("formula"),
-                            "state": state,
-                        }
+                        {name: sheet[name] for name in ("file", "sha256", "sheet")}
+                        | dict(fund=fund, role=role, row=rows[place]["row"], label=label(rows[place]), cell=cell.get("address"))
+                        | dict(raw=cell.get("value"), formula=cell.get("formula"), state=state)
                     )
     return groups
 

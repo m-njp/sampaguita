@@ -15,16 +15,13 @@ def has_amount(row):
     return any(amount.get("cells") for amount in (row.get("amounts") or {}).values())
 
 
-def unknown_rows(blocks, decisions, book, group):
+def unknown_rows(blocks, named, book, group):
     out = []
     for block in blocks:
         if block.get("status") != "ok" or block.get("role") not in ("position", "performance"):
             continue
         for row in block["rows"]:
-            if not row.get("key") or not has_amount(row):
-                continue
-            decision = decisions.get(row["id"]) or {}
-            if text_vote(row) or (decision.get("cls") and not decision.get("ood")):
+            if not row.get("key") or not has_amount(row) or text_vote(row) or (block["sheet"], row["row"]) in named:
                 continue
             out.append(
                 dict(
@@ -35,8 +32,6 @@ def unknown_rows(blocks, decisions, book, group):
                     section=row.get("section") or "",
                     key=row["key"],
                     text=row.get("scrubbed") or row["caption"],
-                    top=decision.get("top"),
-                    ood=bool(decision.get("ood")),
                 )
             )
     return out
@@ -72,8 +67,6 @@ def cluster(rows):
             municipalities=len({hit["group"] for hit in hits}),
             roles=dict(Counter(hit["role"] for hit in hits).most_common()),
             sections=dict(Counter(hit["section"] or "(silent)" for hit in hits).most_common()),
-            model_top=dict(Counter(hit["top"] or "(none)" for hit in hits).most_common(3)),
-            ood_rows=sum(hit["ood"] for hit in hits),
             examples=[dict(caption=texts[member], rows=len(byKey[member])) for member in ranked[:TOP]],
         )
 
@@ -93,13 +86,14 @@ def cluster(rows):
 
 
 def development():
+    from sampaguita.clues.graphReadings import saved_readings
     from sampaguita.structure.workbookPanels import group, pool_books, structure
 
-    decisions = json.loads(Path("artifacts/model/decisions_v25p.json").read_text(encoding="utf8"))
-    rows = []
+    readings, rows = saved_readings(), []
     for workbook, sheets, year in pool_books():
         blocks, _ = structure(workbook, sheets, year)
-        rows += unknown_rows(blocks, decisions, workbook["book_sha"], group(workbook))
+        named = {(sheet, row) for sheet, row, _ in readings.get(workbook["book_sha"], {}).get("named", ())}
+        rows += unknown_rows(blocks, named, workbook["book_sha"], group(workbook))
     report = cluster(rows) | dict(scope="development pool: Cagayan cache and the development workbooks")
     OUT.write_text(json.dumps(report, indent=1, sort_keys=True, ensure_ascii=False), encoding="utf8")
     return report

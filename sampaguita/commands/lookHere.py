@@ -1,7 +1,10 @@
 import argparse
 import json
 from collections import Counter
+from contextlib import contextmanager
 from pathlib import Path
+
+AT_ONCE = 2
 
 
 def read_figures(arguments):
@@ -36,12 +39,9 @@ def analyse(arguments):
     parser.add_argument("--town", default="", help="the town, when the titles do not name it")
     parser.add_argument("--province", default="", help="the province, when the town is not clear without it")
     parser.add_argument("--year", type=int, help="the year of the report, when the titles do not print it")
-    parser.add_argument("--no-suggestions", action="store_true", help="skip what unread lines likely mean, which takes a few minutes on the graphics card")
-    parser.add_argument("--each", action="store_true", help="write one report for each town and year; FILE can also be a folder, and no suggestions are made")
-    parser.add_argument("--engine", choices=("rules", "graph"), default="rules", help="graph: the local model names the accounts of each sheet and exact arithmetic checks them, about half a minute for each workbook")
+    parser.add_argument("--each", action="store_true", help="write one report for each town and year; FILE can also be a folder")
+    add_engine(parser)
     options = parser.parse_args(arguments)
-    if options.each and options.engine == "graph":
-        parser.error("--engine graph reads the named workbooks one by one, so leave out --each")
 
     def say(record, mine):
         proven, traced = sum(len(workbook["broken"]) for workbook in mine), len(tracedFindings.findings(record, mine))
@@ -51,14 +51,16 @@ def analyse(arguments):
         if options.town or options.province or options.year:
             parser.error("--each reads the town and year of every workbook by itself")
         paths = [path for name in options.files for path in (sorted(Path(name).rglob("*.xlsx")) if Path(name).is_dir() else [name])]
-        pages, unread = newWorkbook.analyse_each(paths)
+        with engine(options) as server:
+            pages, unread = newWorkbook.analyse_each(paths, server=server)
         for record, mine, missing in pages:
             newWorkbookPage.write([record], mine, missing)
             say(record, mine)
         print("\n".join([*unread, f"{len(pages)} reports are in {newWorkbookPage.FOLDER.resolve()}. Workbooks that could not be read: {len(unread)}."]))
         return
     try:
-        records, workbooks, missing = read_named(options)
+        with engine(options) as server:
+            records, workbooks, missing = newWorkbook.analyse(options.files, options.town, options.province, options.year, server=server)
     except newWorkbook.Unreadable as problem:
         raise SystemExit(str(problem)) from None
     for record in records:
@@ -66,30 +68,37 @@ def analyse(arguments):
     for workbook in workbooks:
         say_accounts(workbook)
     print(f"Open {newWorkbookPage.write(records, workbooks, missing).resolve()}")
-    if options.engine == "rules" and not options.no_suggestions and suggest(workbooks):
-        newWorkbookPage.write(records, workbooks, missing)
-        print("The report now also says what those lines likely mean. Reload it.")
 
 
-def read_named(options):
-    from sampaguita.clues import newWorkbook
+def add_engine(parser):
+    parser.add_argument(
+        "--engine",
+        choices=("graph", "rules"),
+        default="graph",
+        help="graph: the local model names the accounts of each sheet and exact arithmetic checks them, about 40 seconds for each workbook. rules: no model, so unusual wording stays unread",
+    )
 
-    named = options.files, options.town, options.province, options.year
+
+@contextmanager
+def engine(options, **changes):
     if options.engine == "rules":
-        return newWorkbook.analyse(*named)
+        yield None
+        return
     from sampaguita.model.localLlm import LocalServer, ModelRefused, ModelUnavailable
 
     try:
-        with LocalServer() as server:
-            return newWorkbook.analyse(*named, server=server)
+        with LocalServer(**changes) as server:
+            yield server
     except (ModelUnavailable, ModelRefused) as problem:
-        raise SystemExit(f"{problem}\nNothing was read. Leave out --engine graph to read without the model.") from None
+        raise SystemExit(f"{problem}\nThe reading stopped. Add --engine rules to read without the model.") from None
 
 
 def say_accounts(workbook):
     from sampaguita.accounting.accountSolver import TIER1, TIER1_UNSCOPED
+    from sampaguita.core.auditHarness import SYMBOLIC
 
     if "accounts" not in workbook:
+        print(f"{Path(workbook['file']).name}: read without the model, {SYMBOLIC}")
         return
     read = [answer for answer in workbook["accounts"] if answer.get("cell")]
     proven = sum(answer["evidence"] in (TIER1, TIER1_UNSCOPED) for answer in read)
@@ -98,37 +107,24 @@ def say_accounts(workbook):
         print(f"  {reading['sheet'].strip()}: {reading['provenanceMode']}")
 
 
-def suggest(workbooks):
-    import subprocess
-
-    from sampaguita.model import likelyMeanings
-
-    unread = sum(line["label"] is None for workbook in workbooks for line in workbook["lines"])
-    if not unread or not likelyMeanings.can_suggest():
-        return False
-    print(f"Reading {unread} lines with unknown wording. This takes a few minutes.", flush=True)
-    try:
-        found = likelyMeanings.new([line for workbook in workbooks for line in workbook["lines"]], [page for workbook in workbooks for page in workbook["statements"]])
-    except subprocess.CalledProcessError as problem:
-        print("The suggestions could not be made:", problem.stderr.decode("utf8", "replace").strip().splitlines()[-1:])
-        return False
-    for workbook in workbooks:
-        books = {line["book"][:12] for line in workbook["lines"]}
-        workbook["likely"] = [suggestion for suggestion in found if suggestion["book"] in books]
-    print(f"{len(found)} of them have a likely meaning.")
-    return bool(found)
-
-
 def where_to_look(arguments):
-    from sampaguita.clues import leads, leadTests
-    from sampaguita.model import likelyMeanings
+    from sampaguita.clues import graphReadings, leads, leadTests
 
-    parser = argparse.ArgumentParser(prog="run.py where-to-look", description="Find what deserves a look in the known reports and save it.")
+    parser = argparse.ArgumentParser(
+        prog="run.py where-to-look",
+        description="Find what deserves a look in the known reports and save it. The first run lets the local model read every known workbook, which takes hours. A stopped run goes on where it ended.",
+    )
     parser.add_argument("--test", action="store_true", help="also plant errors on purpose and compare with COA's reports, about a minute more")
+    parser.add_argument("--most", type=int, help="let the model read at most this many more workbooks")
+    add_engine(parser)
     options = parser.parse_args(arguments)
     contents, records = leads.review()
     print(json.dumps(Counter(record["level"] for record in records), indent=1))
-    likely = likelyMeanings.save()
-    print("The trained models are not here, so no line gets a likely meaning." if likely is None else f"{len(likely)} unread lines have a likely meaning.")
+    if options.engine == "graph" and graphReadings.unread_books()[: options.most]:
+        with engine(options, questionsAtOnce=AT_ONCE, mmprojOffload=False) as server:
+            for progress in graphReadings.read_known(server, options.most):
+                print(progress, flush=True)
+    likely, waiting = graphReadings.save(), len(graphReadings.unread_books())
+    print("The model has read none of the known workbooks, so no line gets a likely meaning." if likely is None else f"{len(likely)} unread lines have a likely meaning. The model has not read {waiting} workbooks yet.")
     if options.test:
         print(json.dumps(leadTests.run(contents, records), indent=1))

@@ -6,7 +6,7 @@ from pathlib import Path
 
 FREEZE = Path("artifacts/freezeManifest.json")
 DIGEST = FREEZE.with_suffix(".sha256")
-WEIGHTS = Path("artifacts/qwen3-0.6b")
+WEIGHTS = Path("artifacts/qwen3.5-4b")
 DELETED_FREEZE = "ceef8131ace7db5010d85b8b4bed6144781b925d8351b16e8dc55be979857f80"
 FILES = (
     "run.py",
@@ -33,10 +33,10 @@ TREES = (
     "sampaguita/readers",
     "sampaguita/pdfReview",
     "artifacts/model",
-    "artifacts/vendor",
+    "artifacts/regionOnePanel",
     "results/dashboard/development",
 )
-SKIP = ("artifacts/model/explainer/cache/", "artifacts/model/blind/")
+SKIP = ("artifacts/model/blind/",)
 
 
 def sha(path):
@@ -64,10 +64,12 @@ def frozen_files():
 
 def weights():
     source = json.loads((WEIGHTS / "source.json").read_text(encoding="utf8"))
-    for name, fileRecord in source["files"].items():
-        got = sha(WEIGHTS / name)
-        assert got == (fileRecord if isinstance(fileRecord, str) else fileRecord["sha256"]), name
-    return dict(repo=source.get("repo"), revision=source["revision"], files=len(source["files"]))
+    pinned = dict(source["files"])
+    for archive in source["server"]["archives"]:
+        pinned |= {f"server/{name}": expected for name, (expected, _) in archive["holds"].items()}
+    for name, expected in pinned.items():
+        assert sha(WEIGHTS / name) == expected, name
+    return dict(repo=source["repo"], revision=source["revision"], files=len(pinned))
 
 
 def write():
@@ -76,8 +78,8 @@ def write():
     manifest = dict(
         created=date.today().isoformat(),
         purpose="Sampaguita 2.5P pre-blind freeze, written before any fresh blind file is opened",
-        primary_arm="v25p",
-        model_tag="multitaskRecipe",
+        primary_arm="graph",
+        model_tag="Qwen3.5-4B-Q6_K",
         files={frozenFile: sha(frozenFile) for frozenFile in frozen_files()},
         weights=weights(),
         supersedes=dict(

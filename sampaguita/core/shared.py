@@ -26,10 +26,6 @@ def read(path):
         return list(csv.DictReader(stream))
 
 
-def save(name, rows, fields=(), *, folder=None):
-    write_csv((folder or ARCHIVE) / (name + ".csv"), rows, fields)
-
-
 def write_csv(path, rows, fields=()):
     with path.open("w", encoding="utf8", newline="") as stream:
         columns = list(dict.fromkeys(key for row in rows for key in row)) or fields

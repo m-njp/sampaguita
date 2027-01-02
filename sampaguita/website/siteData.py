@@ -4,19 +4,20 @@ from pathlib import Path
 
 from sampaguita.accounting import brokenTotals, yearContinuity
 from sampaguita.core.shared import RESULTS, read
-from sampaguita.model import rowPrompts
+from sampaguita.structure import mathGraph
 from sampaguita.structure.workbookPanels import cagayan_books, load
+from sampaguita.website.caseReadings import saved_readings
 from sampaguita.website.freshness import fingerprints
 from sampaguita.website.pdfPage import executive_summaries, printed_line
 from sampaguita.website.replayCases import CASES
 from sampaguita.website.statementCase import POSITION, statement_case
 from sampaguita.website.townFigures import town_years, web_name
+from verification.checks.regionTwoScore import BLANK, BOTH, OTHER, SAME, WITH_TRANSFERS
+from verification.checks.regionTwoScore import OUT as REGION_TWO
 
 OUTPUT = Path("website/src/data")
-MODEL = Path("artifacts/qwen3-0.6b/config.json")
-TRAINING = RESULTS / "dashboard" / "development" / "training_multitaskRecipe.json"
 STRESS = RESULTS / "stressTests" / "layoutStress.json"
-WORDING = RESULTS / "statementReader" / "gates.json"
+WORDING = RESULTS / "graphBinder" / "benchmark.json"
 ZIP_CODES = Path("reference/cagayanZipCodes.csv")
 
 
@@ -24,25 +25,35 @@ def _read_share(count):
     return dict(part=count.get("right", 0), whole=count.get("right", 0) + count.get("blank", 0) + count.get("wrong", 0))
 
 
-def performance():
+def performance(readings):
     counts = load(STRESS)["counts"]
     inLine, inTotal = (counts[f"planted: two digits swapped in a {place}, typed only"] for place in ("line", "total"))
     clean = counts["untouched workbooks, typed only"]
     exchanged = counts["planted: two lines exchanged in one group, with formulas"]
-    reworded = load(WORDING)["challenges"]["wording"]["deployed"]["one line reworded"]
-    folds = load(TRAINING)["folds"].values()
-    scored, seconds = sum(fold["inference_rows"] for fold in folds), sum(fold["inference_seconds"] for fold in folds)
+    wording = load(WORDING)["wording"]
+    if wording["measured"] != wording["prepared"]:
+        raise SystemExit("Not every reworded line is measured yet. Run: python -B run.py graph-benchmark --part wording")
     return dict(
         swappedInLine=dict(part=inLine["reported"], whole=inLine["planted"]),
         swappedInTotal=dict(part=inTotal["reported"], whole=inTotal["planted"]),
         falseAlarms=dict(part=clean["alarms"], whole=clean["workbooks"]),
         exchanged=dict(part=exchanged["reported"], whole=exchanged["planted"]),
-        reworded=dict(part=reworded["accepted right"], whole=reworded["lines"]),
+        reworded=dict(part=wording["accounts"]["right"], whole=sum(wording["accounts"].values())),
         movedColumns=_read_share(counts["layout: moved three columns right"]),
         companyWording=_read_share(counts["layout: private company wording"]),
         inThousands=_read_share(counts["title: (in thousand pesos)"]),
-        millisecondsPerLine=round(1000 * seconds / scored, 1),
-        modelLayers=load(MODEL)["num_hidden_layers"],
+        secondsPerStatement=round(sum(reading["seconds"] for reading in readings.values()) / len(readings)),
+        **regions(),
+    )
+
+
+def regions():
+    first, second = load(WORDING)["region"], load(REGION_TWO)
+    figures, outcomes = first["expanded"], second["outcomes"]
+    totals = dict(same=(SAME, WITH_TRANSFERS), different=(BOTH, OTHER), blank=(BLANK,))
+    return dict(
+        regionOne=dict(workbooks=first["workbooks"], wrong=figures["wrong"], right=dict(part=figures["right"] + figures["right_blanks"], whole=figures["asked"])),
+        regionTwo=dict(workbooks=second["workbooks"]) | {name: dict(part=sum(outcomes.get(outcome, 0) for outcome in kinds), whole=second["figures"]) for name, kinds in totals.items()},
     )
 
 
@@ -65,7 +76,7 @@ def coverage(books, cases):
 
 
 def code_excerpts():
-    functions = dict(read=printed_line, classify=rowPrompts.prompt, verify=brokenTotals.equation, compare=yearContinuity.compare)
+    functions = dict(read=printed_line, classify=mathGraph.render_sheet_outline, verify=brokenTotals.equation, compare=yearContinuity.compare)
     excerpts = {}
     for name, function in functions.items():
         path = Path(inspect.getsourcefile(function)).resolve().relative_to(Path.cwd())
@@ -73,13 +84,13 @@ def code_excerpts():
     return excerpts
 
 
-def write_all(output=OUTPUT):
-    (output / "cases").mkdir(parents=True, exist_ok=True)
-    books = cagayan_books()
-    cases = {case.name: statement_case(books, case) for case in CASES}
+def write_all():
+    (OUTPUT / "cases").mkdir(parents=True, exist_ok=True)
+    books, readings = cagayan_books(), saved_readings()
+    cases = {case.name: statement_case(books, case, readings[case.name]) for case in CASES}
     covered, figures = coverage(books, cases.values())
     contents = {
-        "performance": performance(),
+        "performance": performance(readings),
         "coverage": covered,
         "townYears": figures,
         **{f"cases/{name}": case for name, case in cases.items()},
@@ -88,5 +99,5 @@ def write_all(output=OUTPUT):
     }
     for name, content in contents.items():
         text = json.dumps(content, ensure_ascii=False, indent=1) + "\n"
-        (output / f"{name}.json").write_text(text, encoding="utf8", newline="\n")
+        (OUTPUT / f"{name}.json").write_text(text, encoding="utf8", newline="\n")
     return contents

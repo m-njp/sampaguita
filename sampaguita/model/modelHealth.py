@@ -131,29 +131,32 @@ def line_question(row):
     return f"{role_definitions_text(load_policy(), row['role'])}\n{row['prompt']}\n{OWN_WORDS}"
 
 
-def company_rows(books=WORDING_BOOKS, most=MOST_WORDING):
+def company_rows():
+    from sampaguita.model.rowPrompts import prompt
     from sampaguita.model.trainingRows import rows_of
     from sampaguita.structure.workbookPanels import PANEL, load, read_book, structure
     from verification.checks.layoutStress import company_words
 
     found = {}
-    for member in [item for item in load(PANEL / "inventory.json") if "book" in item][:books]:
+    for member in [item for item in load(PANEL / "inventory.json") if "book" in item][:WORDING_BOOKS]:
         sheets, _ = read_book(PANEL / member["book"])
         blocks, _ = structure(member, sheets)
+        places = {row["id"]: (block, row) for block in blocks for row in block["rows"]}
         for row in rows_of(member, blocks, member.get("report_year", 2024)):
             caption = company_words(row["caption"] or "", 0)
             if row["label"] not in (None, NONE) and caption != row["caption"]:
-                found.setdefault((row["role"], caption.casefold()), dict(role=row["role"], caption=caption, label=row["label"], prompt=company_words(row["prompt"], 0)))
-    return list(found.values())[:most]
+                question = company_words(prompt(*places[row["id"]]), 0)
+                found.setdefault((row["role"], caption.casefold()), dict(role=row["role"], caption=caption, label=row["label"], prompt=question))
+    return list(found.values())[:MOST_WORDING]
 
 
-def nonsense_rows(most=MOST_NONSENSE):
+def nonsense_rows():
     found = {}
     with NONSENSE.open(encoding="utf8") as stream:
         for line in stream:
             row = json.loads(line)
             found.setdefault(ROW.search(row["prompt"])[1], dict(role=row["role"], caption=ROW.search(row["prompt"])[1], label=NONE, prompt=row["prompt"]))
-    return list(found.values())[:most]
+    return list(found.values())[:MOST_NONSENSE]
 
 
 def name_lines(server, rows):

@@ -1,4 +1,4 @@
-from collections import Counter, defaultdict
+from collections import defaultdict
 
 from sampaguita.clues import matchingFigures
 from sampaguita.clues.matchingFigures import settled
@@ -134,7 +134,3 @@ def over_budget(figures):
         if report not in strongest or item["gap"] > strongest[report]["gap"]:
             strongest[report] = item
     return list(strongest.values())
-
-
-def kinds(clues):
-    return Counter(item["kind"] for item in clues)

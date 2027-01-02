@@ -1,5 +1,3 @@
-import re
-
 from sampaguita.core.shared import display, number
 
 ROLE_TEXT = {
@@ -8,8 +6,6 @@ ROLE_TEXT = {
 }
 CONTEXT = 2
 WIDTH = 120
-STATEMENT_LINE = re.compile(r"(?m)^Statement: .*$")
-SECTION_LINE = re.compile(r"(?m)^Section: .*$")
 
 
 def _has_amount(row):
@@ -21,22 +17,13 @@ def _neighbor(row):
     return f"{_caption(row)} {tag}"
 
 
-def mask_section(promptText):
-    return SECTION_LINE.sub("Section: unknown", promptText, count=1)
-
-
-def mask_statement_and_section(promptText):
-    out = STATEMENT_LINE.sub("Statement: unknown", promptText, count=1)
-    return SECTION_LINE.sub("Section: unknown", out, count=1)
-
-
-def _value(row, year):
+def amount_in(row, year):
     cells = row["amounts"].get(year, {}).get("cells", [])
     return display(number(cells[0])) if len(cells) == 1 else None
 
 
 def _main_year(block, row):
-    return next((year for year in block["axes"] if _value(row, year) is not None), None)
+    return next((year for year in block["axes"] if amount_in(row, year) is not None), None)
 
 
 def _caption(row):
@@ -48,8 +35,8 @@ def magnitude(block, row):
     year = _main_year(block, row)
     if year is None:
         return "no single amount"
-    values = [value for row in block["rows"] if (value := _value(row, year)) is not None]
-    value = _value(row, year)
+    values = [value for row in block["rows"] if (value := amount_in(row, year)) is not None]
+    value = amount_in(row, year)
     peak = max((abs(value) for value in values), default=0)
     rank = 1 + sum(abs(otherValue) > abs(value) for otherValue in values)
     share = 0 if not peak else round(100 * abs(value) / peak)
@@ -67,12 +54,11 @@ def level(block, row):
     return f"{kind}, {children} children" if kind in ("total", "difference") else kind
 
 
-def prompt(block, row, tagNeighbors=True):
+def prompt(block, row):
     rows = [candidateRow for candidateRow in block["rows"] if candidateRow["caption"] or candidateRow["id"] == row["id"]]
     rowPosition = next(position for position, candidateRow in enumerate(rows) if candidateRow["id"] == row["id"])
-    formatNeighbor = _neighbor if tagNeighbors else _caption
-    before = [formatNeighbor(contextRow) for contextRow in rows[max(0, rowPosition - CONTEXT) : rowPosition]]
-    after = [formatNeighbor(contextRow) for contextRow in rows[rowPosition + 1 : rowPosition + 1 + CONTEXT]]
+    before = [_neighbor(contextRow) for contextRow in rows[max(0, rowPosition - CONTEXT) : rowPosition]]
+    after = [_neighbor(contextRow) for contextRow in rows[rowPosition + 1 : rowPosition + 1 + CONTEXT]]
     section = row["section"] or "unknown"
     if row["subsection"]:
         section += f" / {row['subsection']}"

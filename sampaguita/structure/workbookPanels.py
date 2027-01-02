@@ -8,7 +8,6 @@ from sampaguita.structure.statementCascade import analyse
 
 PANEL = Path("results/regionOnePanel")
 CACHE = Path("cache/sheets.jsonl")
-STRUCTURE = ("split", "header", "local")
 
 
 def load(path):
@@ -19,17 +18,17 @@ def textkey(text):
     return hashlib.sha256(text.encode()).hexdigest()[:16]
 
 
-def development_books(panel=PANEL):
+def development_books():
     books = {}
-    for member in load(panel / "inventory.json"):
+    for member in load(PANEL / "inventory.json"):
         if "book" in member:
-            books[str(member["id"])] = (member, *read_book(panel / member["book"]))
+            books[str(member["id"])] = (member, *read_book(PANEL / member["book"]))
     return books
 
 
-def cagayan_books(cache=CACHE):
+def cagayan_books():
     books, meta = defaultdict(list), {}
-    with open(cache, encoding="utf8") as sheetStream:
+    with open(CACHE, encoding="utf8") as sheetStream:
         for line in sheetStream:
             sheet = json.loads(line)
             if sheet["kind"] != "fs_workbook":
@@ -56,14 +55,14 @@ def group(workbook):
     return f"{workbook['province']}|{workbook['town']}"
 
 
-def structure(workbook, sheets, reportYear=2024, province=None, **switches):
+def structure(workbook, sheets, reportYear=2024, province=None):
     from sampaguita.core.entityScrub import scrub
 
     book = workbook["book_sha"][:12]
     blocks, captions = [], {}
     for sheetPosition, sheet in enumerate(sheets):
         sheet = dict(sheet, sha256=workbook["book_sha"], report_year=reportYear)
-        for block in analyse(sheet, f"{book}:{sheetPosition}", reportYear, **switches):
+        for block in analyse(sheet, f"{book}:{sheetPosition}", reportYear):
             for row in block["rows"]:
                 if row["caption"]:
                     scrubbedCaption = scrub(row["caption"], workbook["town"], province or workbook["province"], reportYear)

@@ -1,6 +1,5 @@
-import { model } from "../words/home";
 import type { CaseRecord, Line } from "../words/statementCase";
-import { LENGTH, steps, type Step, UNSORTED } from "../words/steps";
+import { LENGTH, proofOf, steps, type Step } from "../words/steps";
 import { calm, Clock } from "./clock";
 import { placePage } from "./pdfView";
 import { connectTimeline, endOf, startOf, stepAt } from "./timeline";
@@ -43,17 +42,14 @@ export function connectReplay(root: HTMLElement, { rows: lines, pdf }: CaseRecor
   function describe(line: Line) {
     if (line === described) return;
     described = line;
-    const { account, score, accepted } = line.model!;
-    const share = `${(score * 100).toFixed(2)}%`;
     find("prompt").textContent = line.prompt;
-    find("answer").textContent = accepted ? account : UNSORTED;
-    find("score").textContent = accepted ? share : `Best Guess: ${account}, ${share}`;
+    find("answer").textContent = line.model!.account;
+    find("proof").textContent = proofOf(line.model!);
   }
 
   function count(time: number) {
     const read = Math.min(classified.length, Math.max(0, (time - startOf.classify - FIRST_LINE) / between));
     find("live-lines").textContent = `${Math.floor(read)} of ${classified.length} lines`;
-    find("live-time").textContent = `${(read * model.millisecondsPerLine).toFixed(1)} ms`;
     return classified[Math.min(classified.length - 1, Math.floor(read))];
   }
 

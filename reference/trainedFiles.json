@@ -1,7 +1,0 @@
-{
- "about": "What Sampaguita was trained to add to Qwen3-0.6B. run.py fetch-model downloads it and checks the hash.",
- "url": "https://github.com/m-njp/sampaguita/releases/download/v0.1.0/sampaguita-trained-heads-v0.1.0.zip",
- "sha256": "3efbb2b5b9062526f370f715e731b098a260ad44738b39903499ab9ae1db0bb0",
- "bytes": 38762729,
- "folder": "artifacts/model/multitaskRecipe"
-}

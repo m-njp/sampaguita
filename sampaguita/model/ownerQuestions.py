@@ -2,39 +2,15 @@ import json
 import random
 from pathlib import Path
 
-import numpy as np
-
-from sampaguita.core.policy import load_policy
-from sampaguita.model.classNames import LABELS, NONE, PERFORMANCE, POSITION
-from sampaguita.model.pageFiles import read_pages
-
-READER = Path("artifacts/model/statementReader")
 OBSERVATIONS = Path("reference/coaObservations.jsonl")
 TYPES = Path("reference/observationTypes.json")
 TYPED = Path("results/answerKey/observationTypes.json")
 QUESTIONS = Path("results/answerKey/ownerQuestions.json")
 GUESSES = Path("results/answerKey/ownerQuestionGuesses.json")
 FEEDBACK = Path("reference/humanFeedback.jsonl")
-MEANINGS = 40
 PROBLEMS = 60
 SEED = 20261231
-AROUND = 4
 REPORTS = "../../data/towns/"
-NO_CAPTION = "(no caption)"
-ACCOUNTS = {"position": POSITION, "performance": PERFORMANCE}
-STATEMENTS = {"position": "Statement of Financial Position", "performance": "Statement of Financial Performance"}
-
-
-def chances(logits, allowed):
-    masked = np.where(allowed, logits.astype(np.float64), -np.inf)
-    masked -= masked.max()
-    values = np.exp(masked)
-    return values / values.sum()
-
-
-def doubt(logits, allowed):
-    values = np.sort(chances(logits, allowed))[::-1]
-    return float(1 - (values[0] - values[1]))
 
 
 def shuffled(keys, name):
@@ -45,65 +21,6 @@ def shuffled(keys, name):
 
 def options(entries):
     return [dict(key=key, name=entry["name"], hint=entry["meanings"][0]) for key, entry in entries.items()]
-
-
-def around(page, position, phrase):
-    lines = []
-    for other in range(max(0, position - AROUND), min(len(page["lines"]), position + AROUND + 1)):
-        line = page["lines"][other]
-        lines.append(dict(text=phrase if other == position else line["caption"], asked=other == position, heading=not line["amount"]))
-    return lines
-
-
-def meaning_candidates(pages, folds, root=READER):
-    places = {line["id"]: (page, position) for page in pages for position, line in enumerate(page["lines"])}
-    out = []
-    for fold in folds:
-        for name in ("oof", "reworded"):
-            scores = np.load(root / f"{name}{fold}.npz")
-            for row, logits, phrase in zip(scores["ids"], scores["logits"], scores["phrases"], strict=True):
-                page, position = places[str(row)]
-                line = page["lines"][position]
-                printed = name == "oof"
-                if (printed and (line["label"] or line["caption"] == NO_CAPTION)) or (not printed and not phrase):
-                    continue
-                allowed = np.array([label in (line["allowed"] or LABELS) for label in LABELS])
-                caption = line["caption"] if printed else str(phrase)
-                ranked = [LABELS[place] for place in np.argsort(-chances(logits, allowed)) if allowed[place]]
-                out.append(dict(row=str(row), caption=caption, printed=printed, doubt=doubt(logits, allowed), ranked=ranked[:3]))
-    return out, places
-
-
-def meaning_questions(pages, folds, count=MEANINGS):
-    candidates, places = meaning_candidates(pages, folds)
-    definitions = load_policy().accounts
-    chosen, seen, perGuess = [], set(), {}
-    for item in sorted(candidates, key=lambda item: (-item["doubt"], item["row"])):
-        name = " ".join(item["caption"].lower().split())
-        guess = item["ranked"][0]
-        if name in seen or perGuess.get(guess, 0) >= max(3, count // 8):
-            continue
-        seen.add(name)
-        perGuess[guess] = perGuess.get(guess, 0) + 1
-        page, position = places[item["row"]]
-        number = f"meaning|{item['row']}|{name}"
-        chosen.append(
-            (
-                dict(
-                    id=number,
-                    kind="meaning",
-                    title="What Does This Line Mean?",
-                    place=STATEMENTS[page["role"]],
-                    lines=around(page, position, item["caption"]),
-                    choices=shuffled(dict.fromkeys([*item["ranked"], NONE]), number),
-                    all=options({label: definitions[label] for label in (*ACCOUNTS[page["role"]], NONE)}),
-                ),
-                dict(item, kind="meaning", role=page["role"], guess=guess),
-            )
-        )
-        if len(chosen) == count:
-            break
-    return chosen
 
 
 def problem_questions(count=PROBLEMS):
@@ -131,8 +48,15 @@ def problem_questions(count=PROBLEMS):
     return out
 
 
-def build(folds=range(5)):
-    pairs = meaning_questions(read_pages(), folds) + problem_questions()
+def meaning_questions():
+    if not (QUESTIONS.exists() and GUESSES.exists()):
+        return []
+    guesses = json.loads(GUESSES.read_text(encoding="utf8"))
+    return [(question, guesses[question["id"]]) for question in json.loads(QUESTIONS.read_text(encoding="utf8")) if question["kind"] == "meaning"]
+
+
+def build():
+    pairs = meaning_questions() + problem_questions()
     QUESTIONS.parent.mkdir(parents=True, exist_ok=True)
     QUESTIONS.write_text(json.dumps([question for question, _ in pairs], ensure_ascii=False, indent=1) + "\n", encoding="utf8", newline="\n")
     guesses = {question["id"]: guess for question, guess in pairs}

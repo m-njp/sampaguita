@@ -6,7 +6,6 @@ from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
 import pytest
-from testNamingConventions import PORTABLE_SCRIPTS
 
 from sampaguita.core.auditHarness import ABSTAINED, REPAIRED, SYMBOLIC, VERIFIED, Outcome
 from sampaguita.core.policy import FEWEST_REASONING_TOKENS, load_policy
@@ -15,19 +14,14 @@ POLICY_HOME = Path("sampaguita/core/policy.py")
 ENGINE = [Path("sampaguita") / name for name in ("accounting", "clues", "core", "facts", "model", "pdfReview", "readers", "structure")]
 MODEL_CODE = (Path("sampaguita"), Path("foundry"))
 SETTING = re.compile(r"(?:^|_)(?:TOLERANCE|CENT|PESO|ALPHA|RISK|CONFIDENCE)(?:_|$)|^MOST_WRONG", re.IGNORECASE)
-AWAITING_RETIREMENT = {
-    "SequenceClassification": {"sampaguita/model/qwenClassifier.py"},
-    "num_labels": {"sampaguita/model/qwenClassifier.py"},
-    "LEXICAL_OOD": {
-        "sampaguita/model/developmentRun.py",
-        "sampaguita/model/freshDecisions.py",
-        "sampaguita/model/learningGates.py",
-        "sampaguita/model/mondrianConformal.py",
-        "sampaguita/model/readerChallenges.py",
-    },
-    r"\bpossible_changes\b": {"sampaguita/accounting/statementChecks.py"},
-    r"(?m)^(?:CROSS|SURPLUS) = ": {"sampaguita/accounting/accountSolver.py"},
-    r"(?i)liabilites|financal|recievable|due fom": {"sampaguita/model/faceStatementOntology.py"},
+RETIRED = {
+    "SequenceClassification": "AutoModelForSequenceClassification.from_pretrained(folder)",
+    "num_labels": "load(folder, num_labels=23)",
+    "LEXICAL_OOD": "if novelty > LEXICAL_OOD:",
+    r"\bpossible_changes\b": "min(possible_changes(between))",
+    r"\b(?:CROSS|SURPLUS)\b": "CROSS = {}",
+    r"(?i)liabilites|financal|recievable|due fom": '"Total Current Liabilites"',
+    r"(?i)qwen3-0\.6b|venv-neural": 'Path("artifacts/qwen3-0.6b")',
 }
 
 
@@ -57,14 +51,14 @@ def repeated_settings(source):
                     yield f"{node.lineno}: {target.id} set outside the policy"
 
 
-@pytest.mark.parametrize("pattern,places", AWAITING_RETIREMENT.items())
-def test_retired_ideas_stay_where_they_are_and_never_spread(pattern, places):
-    found = {path.as_posix() for path in files_in(MODEL_CODE) if re.search(pattern, path.read_text(encoding="utf8"))}
-    assert found == places, f"{pattern}: new in {sorted(found - places)}, gone from {sorted(places - found)}"
+@pytest.mark.parametrize("pattern,example", RETIRED.items())
+def test_retired_ideas_never_come_back(pattern, example):
+    assert re.search(pattern, example)
+    assert not [path.as_posix() for path in files_in(MODEL_CODE) if re.search(pattern, path.read_text(encoding="utf8"))]
 
 
 def test_zero_duplicated_policy_literals():
-    paths = [path for path in files_in((Path("sampaguita"), Path("verification/checks"))) if path != POLICY_HOME and path not in PORTABLE_SCRIPTS]
+    paths = [path for path in files_in((Path("sampaguita"), Path("verification/checks"))) if path != POLICY_HOME]
     found = [f"{path.as_posix()}:{problem}" for path in paths for problem in repeated_settings(path.read_text(encoding="utf8"))]
     assert not found, "\n".join(found)
 
