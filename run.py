@@ -14,6 +14,7 @@ from pathlib import Path
 
 from sampaguita.commands import (
     answerKey,
+    auditCommands,
     blindRun,
     cardReadings,
     downloads,
@@ -60,6 +61,9 @@ COMMANDS = {
     "broken-totals": qualityChecks.broken_totals,
     "stress-test": qualityChecks.stress_test,
     "graph-benchmark": qualityChecks.graph_benchmark,
+    "restatement-audit": auditCommands.restatement_audit,
+    "lead-briefs": auditCommands.lead_briefs,
+    "audit-chat": auditCommands.audit_chat,
     "gates": modelTraining.gates,
     "learning-gates": modelTraining.learning_gates,
     "explain": modelTraining.explain,

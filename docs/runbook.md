@@ -63,7 +63,24 @@ in that question. Without `--engine graph` nothing changes.
 & $py -B run.py graph-benchmark --score    # show what has been measured so far
 ```
 
-Each run leaves a record of what the model read and answered in `cache/traces/`. That folder stays on your computer.
+## Ask the local model about the reports
+
+```powershell
+& $py -B run.py audit-chat "<town>" --year <year>            # ask questions; a workbook or PDF of the town works too
+& $py -B run.py audit-chat "<town>" --question "<question>"  # one question, one answer
+& $py -B run.py lead-briefs "<town>" --year <year>           # what Where to Look found, in plain words, with the cell to open
+& $py -B run.py restatement-audit --all --vision             # why figures were printed differently a year later, if the summaries say so
+& $py -B run.py restatement-audit --benchmark --vision       # compare that with the passages a person reviewed
+```
+
+`audit-chat` finds the workbook, the Executive Summary and the years beside it by itself. An answer is shown only when
+its amounts stand in the files, its cells were read again and its quotes were found word for word. Otherwise it says that no
+answer passed. The last line of each answer says how it was made: `llm_verified`, `llm_repaired_verified` after a
+correction, `symbolic_only_explicit_flag` without the model, or `abstained_unverified`. These checks prove the amounts and
+quotes, not every word around them, so open the named cell or page before you use an answer.
+
+Each run leaves a record of what the model read and answered, in `cache/traces/` or in the `traces` folder beside its results.
+These folders stay on your computer.
 
 ## Train the model
 

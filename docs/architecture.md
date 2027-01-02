@@ -25,12 +25,12 @@ Two things stand beside these steps and never change a figure. **Where to Look**
 | `sampaguita/readers` | workbook and PDF readers: worksheet decoding, column orientation, table layout, page text |
 | `sampaguita/structure` | statement structure: the cascade, the graph of sums, workbook panels, sheets without a title, the independent cell re-read |
 | `sampaguita/facts` | every figure of every sheet with its cell, in one rebuildable store (`cache/`) |
-| `sampaguita/clues` | eight kinds of clues over those figures, and where they say to look. Suspicions only, never findings |
+| `sampaguita/clues` | eight kinds of clues over those figures, and where they say to look, with short briefs by the local model. Suspicions only, never findings |
 | `sampaguita/accounting` | Decimal accounting: the account solver, ledger replay, fund review, reconciliation |
 | `sampaguita/model` | everything the model needs: the account list, training rows, the Qwen classifier and statement reader, the limits that keep it silent (conformal calibration), suggested meanings, explanations tied to a quote |
 | `sampaguita/blindValidation` | the pre-blind freeze, sealed write-once outputs, audit packages, the fresh blind run |
 | `sampaguita/discovery` | anomaly ranking by account ratios and unknown-caption discovery (leads only) |
-| `sampaguita/pdfReview` | Executive Summary checks: fiscal-year follow-up, published columns, revision traces |
+| `sampaguita/pdfReview` | Executive Summary checks: fiscal-year follow-up, published columns, revision traces, and whether a summary says why a figure changed |
 | `sampaguita/reports` | the page of `run.py analyse` and the Teach page. `pages/`, `styles/` and `scripts/` are hand-written, `builders/` fills them, and the colors, fonts and sizes come from `website/` |
 | `sampaguita/website` | writes the numbers, pictures and code excerpts of the website from the saved results |
 | `website` | the website itself: `src/words` holds the text, `src/components` the parts, `src/styles` the design, `src/data` what `run.py website` wrote |

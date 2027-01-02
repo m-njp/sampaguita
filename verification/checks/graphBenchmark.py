@@ -28,8 +28,8 @@ PARTS = ("region", "wording", "nonsense", "sheets")
 REPORT_YEAR = 2024
 
 
-def fingerprint():
-    return hashlib.sha256(b"".join(path.read_bytes() for path in CODE)).hexdigest()[:12]
+def fingerprint(lora=""):
+    return hashlib.sha256(b"".join(path.read_bytes() for path in CODE) + lora.encode()).hexdigest()[:12]
 
 
 def read_lines(path):
@@ -243,8 +243,7 @@ def score(run):
     return result
 
 
-def measure(server, parts, most):
-    run = fingerprint()
+def measure(server, parts, most, run):
     steps = dict(
         region=lambda: region(server, run),
         wording=lambda: one_line_changed(server, run, "wording", wording_rows(), most),
