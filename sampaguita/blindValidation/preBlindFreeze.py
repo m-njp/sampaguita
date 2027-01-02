@@ -14,6 +14,7 @@ FILES = (
     "Run.cmd",
     "pyproject.toml",
     "requirements.txt",
+    "reference/auditPolicy.json",
     "verification/tests/testModel.py",
     "verification/checks/diskUsage.py",
     "private-records/blind-validation-protocol.md",

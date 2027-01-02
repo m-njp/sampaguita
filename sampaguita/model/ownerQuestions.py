@@ -4,11 +4,11 @@ from pathlib import Path
 
 import numpy as np
 
+from sampaguita.core.policy import load_policy
 from sampaguita.model.classNames import LABELS, NONE, PERFORMANCE, POSITION
 from sampaguita.model.pageFiles import read_pages
 
 READER = Path("artifacts/model/statementReader")
-DEFINITIONS = Path("reference/accountDefinitions.json")
 OBSERVATIONS = Path("reference/coaObservations.jsonl")
 TYPES = Path("reference/observationTypes.json")
 TYPED = Path("results/answerKey/observationTypes.json")
@@ -76,7 +76,7 @@ def meaning_candidates(pages, folds, root=READER):
 
 def meaning_questions(pages, folds, count=MEANINGS):
     candidates, places = meaning_candidates(pages, folds)
-    definitions = json.loads(DEFINITIONS.read_text(encoding="utf8"))
+    definitions = load_policy().accounts
     chosen, seen, perGuess = [], set(), {}
     for item in sorted(candidates, key=lambda item: (-item["doubt"], item["row"])):
         name = " ".join(item["caption"].lower().split())

@@ -5,6 +5,7 @@ from urllib.parse import quote
 
 import numpy as np
 
+from sampaguita.core.policy import load_policy
 from sampaguita.core.shared import RESULTS
 from sampaguita.discovery import anomalyRanking
 from sampaguita.discovery.ratioSchema import ratios
@@ -12,7 +13,7 @@ from sampaguita.discovery.ratioSchema import ratios
 DEV = RESULTS / "dashboard" / "development"
 PANEL = Path("results/regionOnePanel")
 YEAR = 2024
-PESO = Decimal("1.00")
+PESO = load_policy().tolerances["summaryPesos"]
 SEED = 20261216
 COMPARED = ("assets", "liabilities", "equity", "revenue", "expenses")
 TRANSFERS = {"revenue": "transfer_in", "expenses": "transfer_out"}

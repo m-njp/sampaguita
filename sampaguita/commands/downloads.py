@@ -12,6 +12,7 @@ from pathlib import Path, PurePosixPath
 TOWNS = Path("data/towns")
 REGION_ONE = Path("results/regionOnePanel")
 MODEL = Path("artifacts/qwen3-0.6b")
+LOCAL_MODEL = Path("artifacts/qwen3.5-4b")
 MODEL_HOST = "https://huggingface.co"
 TRAINED = Path("reference/trainedFiles.json")
 REPORT_TYPES = {".pdf", ".xls", ".xlsx", ".zip"}
@@ -180,3 +181,41 @@ def fetch_model(arguments):
         fetch_model_file(f"{MODEL_HOST}/{source['repo']}/resolve/{source['revision']}/{name}", target, expected)
     fetch_trained(json.loads(TRAINED.read_text(encoding="utf8")))
     print("The model is complete")
+
+
+def unpack_listed(archivePath, folder, holds):
+    with zipfile.ZipFile(archivePath) as archive:
+        for name, (expected, _) in holds.items():
+            if (folder / name).exists():
+                continue
+            content = archive.read(name)
+            if sha(content) != expected:
+                raise SystemExit(f"{archivePath.name}: {name} does not match the recorded hash and was not unpacked")
+            save_new(folder / name, content)
+
+
+def fetch_local_model(arguments):
+    argparse.ArgumentParser(
+        prog="run.py fetch-local-model", description="Download Qwen3.5-4B, 4.2 GB, and the llama.cpp server that runs it on this computer, 0.7 GB"
+    ).parse_args(arguments)
+    source = json.loads((LOCAL_MODEL / "source.json").read_text(encoding="utf8"))
+    for name, expected in source["files"].items():
+        target = LOCAL_MODEL / name
+        if target.exists():
+            print("already here", name)
+            continue
+        print(f"downloading {name}, {source['bytes'][name]:,} bytes", flush=True)
+        fetch_model_file(f"{MODEL_HOST}/{source['repo']}/resolve/{source['revision']}/{name}", target, expected)
+    folder = LOCAL_MODEL / "server"
+    for archive in source["server"]["archives"]:
+        if all((folder / name).exists() for name in archive["holds"]):
+            print("already here", archive["name"])
+            continue
+        print(f"downloading {archive['name']}, {archive['bytes']:,} bytes", flush=True)
+        archivePath = LOCAL_MODEL / archive["name"]
+        try:
+            fetch_model_file(archive["url"], archivePath, archive["sha256"])
+            unpack_listed(archivePath, folder, archive["holds"])
+        finally:
+            archivePath.unlink(missing_ok=True)
+    print("The local model is complete. Check it with: run.py llm-check")

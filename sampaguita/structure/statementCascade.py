@@ -1,5 +1,4 @@
 import re
-from decimal import Decimal
 
 from openpyxl.utils.cell import (
     column_index_from_string,
@@ -9,12 +8,13 @@ from openpyxl.utils.cell import (
 )
 
 from sampaguita.accounting.staticRollup import static_trees
+from sampaguita.core.policy import load_policy
 from sampaguita.core.shared import number, scaled
 from sampaguita.readers.statementColumns import norm
 from sampaguita.readers.statementScope import LAST_YEAR, THIS_YEAR, coverage, not_actual, one_fund
 
 HEAD_ROWS = 15
-TOLERANCE = Decimal("0.05")
+TOLERANCE = load_policy().tolerances["equationPesos"]
 SMALLEST_BESIDE = 1000
 WIDE = 10**6
 

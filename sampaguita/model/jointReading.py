@@ -4,12 +4,13 @@ from pathlib import Path
 
 import numpy as np
 
+from sampaguita.core.policy import load_policy
 from sampaguita.model import mondrianConformal
 from sampaguita.model.classNames import LABELS, NONE
 
 ROOT = Path("artifacts/model/jointReading")
-RISK = 0.02
-CONFIDENCE = 0.9
+RISK = load_policy().risk["jointPhraseRisk"]
+CONFIDENCE = load_policy().risk["phraseConfidence"]
 NOTHING = LABELS.index(NONE)
 
 

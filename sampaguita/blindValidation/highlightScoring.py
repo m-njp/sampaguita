@@ -1,7 +1,10 @@
 import hashlib
 from decimal import Decimal
 
-LINES = ("assets", "liabilities", "equity", "revenue", "expenses")
+from sampaguita.core.policy import load_policy
+
+LINES = load_policy().highlights
+TOLERANCE = load_policy().tolerances["equationPesos"]
 
 
 def digest(text):
@@ -82,10 +85,10 @@ def assess(pred, gold, pdf, audit):
         if all(positionRow["accepted"] for positionRow in positionTriple):
             answer, comparativeValue, currentValue = (Decimal(positionRow["value"]) for positionRow in positionTriple)
             delta = answer - comparativeValue - currentValue
-            checks.append(abs(delta) <= Decimal("0.05"))
+            checks.append(abs(delta) <= TOLERANCE)
             for positionRow in positionTriple:
                 positionRow["balance_residual"] = str(delta)
-                if abs(delta) > Decimal("0.05"):
+                if abs(delta) > TOLERANCE:
                     positionRow["flags"].append("Balance identity fails")
     acceptedRows = {rowKey: result for rowKey, result in rows.items() if result["accepted"]}
     evaluated = {rowKey: result for rowKey, result in acceptedRows.items() if rowKey in audit}

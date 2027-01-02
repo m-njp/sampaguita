@@ -29,7 +29,7 @@ def test_lines_with_a_known_meaning_never_reach_the_models():
 
 
 def test_a_suggestion_changes_nothing_else_on_the_page():
-    workbook = dict(file="data/a b.xlsx", report=("Cagayan", "Sample", 2031), broken=[], pages=[])
+    workbook = dict(file="data/a b.xlsx", report=("Cagayan", "Sample", 2031), figures=[], broken=[], pages=[])
     plain = newWorkbookPage.parts_of(RECORD, [workbook], [])
     suggestion, *others = newWorkbookPage.parts_of(RECORD, [workbook | dict(likely=[LINE])], [])
     assert others == plain

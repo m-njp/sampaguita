@@ -28,7 +28,7 @@ def broken(gap, caption, year=2022):
 
 def sample(*records, **changes):
     page = dict(sheet=TRAP, statement="position", figures=3, hidden=False, scaled=False, untitled=False, misread=0)
-    workbook = dict(file="data/a b.xlsx", report=("Cagayan", TRAP, 2022), pages=[page], broken=list(records))
+    workbook = dict(file="data/a b.xlsx", report=("Cagayan", TRAP, 2022), pages=[page], figures=[], broken=list(records))
     return dict(province="Cagayan", town=TRAP, year=2022, level="As Expected", places=[]) | changes, workbook
 
 

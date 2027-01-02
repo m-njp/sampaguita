@@ -2,14 +2,18 @@ import hashlib
 import re
 import unicodedata
 from collections import Counter
+from concurrent.futures import ProcessPoolExecutor
+from functools import lru_cache
+from itertools import repeat
 from pathlib import Path
 from zipfile import BadZipFile, is_zipfile
 
+from sampaguita.accounting import tableSlips
 from sampaguita.accounting.brokenTotals import broken_totals
 from sampaguita.clues import expectedAmounts, leads
 from sampaguita.clues.leadDetails import add_details
 from sampaguita.clues.reportContents import Contents, figures_of
-from sampaguita.core.shared import display
+from sampaguita.core.shared import DATA, display, read
 from sampaguita.facts import figureStore
 from sampaguita.facts.figureReader import is_text, read_sheet, title_year
 from sampaguita.model.statementPages import pages_of
@@ -31,6 +35,7 @@ TOWN = (
 PROVINCE = re.compile(r"^province of (?P<province>[^,()]+)", re.I)
 BARE_PLACE = re.compile(r"^(?P<town>[^\W\d][^,()\d]{2,30}),\s*(?P<province>[^\W\d][^,()\d]{2,30})$")
 MOST_SHEETS = 0.5
+READERS = 4
 
 
 class Unreadable(Exception):
@@ -122,8 +127,44 @@ def read_twice(figures, cells):
     return agreed, len(figures) - len(agreed)
 
 
-def read_workbook(path, known=(), town="", province="", year=None):
+@lru_cache(maxsize=1)
+def downloaded():
+    index = DATA / "financial-statements/index.csv"
+    return {row["sha256"]: (row["municipality"], "Cagayan", int(row["report_year"])) for row in read(index)} if index.exists() else {}
+
+
+def read_accounts(server, source, blocks, sheets, raw):
+    from sampaguita.accounting import graphBinder
+    from sampaguita.model.auditTools import Source
+
+    opened = Source(source["province"], source["town"], source["report_year"], source["kind"], Path(source["file"]), source["book"])
+    harness = graphBinder.sheet_harness(server, opened, sheets, raw)
+
+    def again(sheet, cell):
+        return reread(raw.get(sheet, {}).get(cell))
+
+    return graphBinder.bind_book(blocks, sheets, harness, again, (source["report_year"], source["report_year"] - 1))
+
+
+def graph_reading(server, source, blocks, sheets, raw, lines):
+    from sampaguita.accounting import graphBinder
+    from sampaguita.model.likelyMeanings import suggestion
+
+    accounts, bindings = read_accounts(server, source, blocks, sheets, raw)
+    graphBinder.name_rows(blocks, bindings)
+    readings = [dict(sheet=binding.graph.sheet, provenanceMode=binding.provenanceMode, gear=binding.gear, runs=binding.runs) for binding in bindings]
+    return dict(
+        accounts=[dict(account=account, year=year, **answer) for (account, year), answer in accounts.items()],
+        readings=readings,
+        likely=[suggestion(line, account) for line, account in graphBinder.new_meanings(lines, bindings)],
+    )
+
+
+def read_workbook(path, known=(), town="", province="", year=None, server=None):
     sheets, raw = open_workbook(path)
+    digest = hashlib.sha256(Path(path).read_bytes()).hexdigest()
+    if not (town or province or year) and digest in downloaded():
+        town, province, year = downloaded()[digest]
     printedTown, printedProvince = printed_place(sheets)
     if not (town or printedTown):
         raise Unreadable("No title names the town. Add --town and the name.")
@@ -131,7 +172,6 @@ def read_workbook(path, known=(), town="", province="", year=None):
     if not year:
         raise Unreadable("No title prints the year. Add --year and the year.")
     province, town = settle_place(town or printedTown, province or printedProvince, known)
-    digest = hashlib.sha256(Path(path).read_bytes()).hexdigest()
     source = dict(
         book=digest[:12], file=Path(path).resolve().as_posix(), region="", province=province, town=town, report_year=year, kind="fs_workbook"
     )
@@ -148,12 +188,14 @@ def read_workbook(path, known=(), town="", province="", year=None):
         sheetFields = source | about | dict(sheet_id=f"{digest[:12]}:{position}", sheet_fund=about["fund"], sheet_year=about["year"])
         figures += [sheetFields | figure | dict(amount=float(figure["amount"])) for figure in found]
     lines = rows_of(dict(book_sha=digest, town=town, province=province), blocks, year)
-    return dict(
+    graphFields = graph_reading(server, source, blocks, sheets, raw, lines) if server else {}
+    return graphFields | dict(
         file=source["file"],
         report=(province, town, year),
         figures=figures,
         pages=pages,
         broken=[source | record for record in broken_totals(blocks)],
+        slips=tableSlips.book_slips(sheets),
         lines=lines,
         statements=pages_of(blocks, lines),
     )
@@ -163,10 +205,36 @@ def known_figures():
     return figures_of() if figureStore.STORE.exists() else []
 
 
-def analyse(paths, town="", province="", year=None, known=None):
+def analyse(paths, town="", province="", year=None, known=None, server=None):
     known = known_figures() if known is None else known
     places = {(figure["province"], figure["town"]) for figure in known}
-    workbooks = [read_workbook(path, places, town, province, year) for path in paths]
+    workbooks = [read_workbook(path, places, town, province, year, server) for path in paths]
+    contents, others, records = compare(workbooks, known)
+    return records, workbooks, missing(contents, {workbook["report"] for workbook in workbooks}, others)
+
+
+def read_or_say_why(path, places):
+    try:
+        return read_workbook(path, places)
+    except Unreadable as problem:
+        return f"{Path(path).name}: {problem}"
+
+
+def analyse_each(paths, known=None):
+    known = known_figures() if known is None else known
+    places = {(figure["province"], figure["town"]) for figure in known}
+    with ProcessPoolExecutor(READERS) as pool:
+        answers = list(pool.map(read_or_say_why, paths, repeat(places), chunksize=4))
+    workbooks = [answer for answer in answers if isinstance(answer, dict)]
+    contents, others, records = compare(workbooks, known)
+    pages = []
+    for record in records:
+        report = record["province"], record["town"], record["year"]
+        pages.append((record, [workbook for workbook in workbooks if workbook["report"] == report], missing(contents, {report}, others)))
+    return pages, [answer for answer in answers if isinstance(answer, str)]
+
+
+def compare(workbooks, known):
     reports = {workbook["report"] for workbook in workbooks}
     others = [figure for figure in known if (figure["province"], figure["town"], figure["report_year"]) not in reports]
     contents = Contents(others + [figure for workbook in workbooks for figure in workbook["figures"]])
@@ -177,7 +245,7 @@ def analyse(paths, town="", province="", year=None, known=None):
     for record in records:
         if not others and record["level"] == "As Expected":
             record["level"] = "Can't Tell"
-    return records, workbooks, missing(contents, reports, others)
+    return contents, others, records
 
 
 def missing(contents, reports, others):

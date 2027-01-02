@@ -1,5 +1,6 @@
 import hashlib
 import io
+import json
 import zipfile
 from pathlib import Path
 
@@ -76,6 +77,26 @@ def test_the_training_is_unpacked_once_and_only_into_its_own_folder(tmp_path, mo
     assert weights.read_bytes() == b"first"
 
 
+def test_the_local_model_is_fetched_by_hash_and_only_listed_files_are_unpacked(tmp_path, monkeypatch):
+    monkeypatch.setattr(downloads, "LOCAL_MODEL", tmp_path)
+    archive = zipped(**{"llama-server.exe": b"server", "other.exe": b"not needed"})
+    contents = {"model.gguf": b"model", "server.zip": archive}
+    monkeypatch.setattr(downloads, "open_url", lambda url: io.BytesIO(contents[url.rpartition("/")[2]]))
+
+    def write(held):
+        record = dict(name="server.zip", url="https://example/server.zip", sha256=digest(archive), bytes=1, holds={"llama-server.exe": [digest(held), 6]})
+        source = dict(repo="one/two", revision="abc", files={"model.gguf": digest(b"model")}, bytes={"model.gguf": 5}, server=dict(archives=[record]))
+        (tmp_path / "source.json").write_text(json.dumps(source), encoding="utf8")
+
+    write(b"another server")
+    with pytest.raises(SystemExit, match="was not unpacked"):
+        downloads.fetch_local_model([])
+    assert not (tmp_path / "server").exists() and not (tmp_path / "server.zip").exists()
+    write(b"server")
+    downloads.fetch_local_model([])
+    assert sorted(path.name for path in tmp_path.rglob("*") if path.is_file()) == ["llama-server.exe", "model.gguf", "source.json"]
+
+
 def test_a_release_holds_the_calibration_or_is_not_packed(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
     folder = Path("artifacts/model/trained")
@@ -104,6 +125,9 @@ def test_a_release_holds_the_calibration_or_is_not_packed(tmp_path, monkeypatch)
         (".claude/skills/one.md", b""),
         ("private-records/notes.md", b""),
         ("data/report.xlsx", b""),
+        ("artifacts/qwen3.5-4b/model.gguf", b""),
+        ("tools/llama-server.exe", b""),
+        ("tools/LLAMA.DLL", b""),
         ("reference/large.csv", b"0" * (LIMIT + 1)),
         ("docs/notes.md", b"C:" + b"\\Users\\someone\\Documents"),
         ("results/record.json", b"C:" + b"\\\\Users\\\\someone"),

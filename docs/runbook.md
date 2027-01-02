@@ -18,6 +18,12 @@ It writes one offline page to `results/dashboard/analysed/`: what was read, what
 folder stays on your computer. Older workbooks of the same town give it a past to compare with. If the town, province or
 year is not printed clearly, add `--town`, `--province` or `--year`.
 
+To write one report for each town and year in a folder, name the folder and add `--each`:
+
+```powershell
+& $py -B run.py analyse "<folder>" --each
+```
+
 ## Check a change
 
 ```powershell
@@ -40,6 +46,25 @@ These need the COA files, see [what is not in the repository](evidence.md).
 & $py -B run.py website                # the numbers and pictures of the website
 ```
 
+## Check the local model
+
+Qwen3.5-4B runs on this computer and answers nobody else. It needs Windows and an NVIDIA GPU with 6 GB of memory.
+`run.py analyse` uses it only when you ask for it with `--engine graph`. The model then says which row of each statement
+holds which account, and exact arithmetic on the same sheet accepts or refuses each answer. The model never sees an amount
+in that question. Without `--engine graph` nothing changes.
+
+```powershell
+& $py -B run.py fetch-local-model          # download the model and its server, 4.9 GB
+& $py -B run.py llm-check                  # check every file, then ask questions with known answers
+& $py -B run.py llm-check --anti-lobotomy  # measure the five abilities a trained adapter must keep
+& $py -B run.py llm-check --bench-layers   # compare speed and graphics memory
+& $py -B run.py analyse "<workbook.xlsx>" --engine graph
+& $py -B run.py graph-benchmark            # test it on the answer keys, reworded lines and nonsense, several hours, can be stopped and continued
+& $py -B run.py graph-benchmark --score    # show what has been measured so far
+```
+
+Each run leaves a record of what the model read and answered in `cache/traces/`. That folder stays on your computer.
+
 ## Train the model
 
 Training needs the COA files and an NVIDIA GPU with 6 GB of memory. Use a new name for `<tag>`, so the model in use is not
@@ -50,5 +75,8 @@ overwritten.
 & $neural -B run.py classifier --train --tag <tag> --recipe multitask --rows artifacts\model\<tag>\trainingRows.jsonl
 & $py -B run.py wording-rows <tag> --judge
 ```
+
+Training saves its progress every 250 steps in `artifacts\model\<tag>\progress`. If it stops, run the same command again with
+`--resume`. It continues after the last save and skips finished folds.
 
 A new model replaces the one in use only if it reads the audited figures at least as well and makes no new mistakes.

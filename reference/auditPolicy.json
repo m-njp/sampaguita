@@ -1,0 +1,496 @@
+{
+ "schemaVersion": 1,
+ "activeProfile": "coa_lgu_ph",
+ "runtime": {
+  "host": "127.0.0.1",
+  "port": 0,
+  "loraAdapter": "",
+  "maxToolTurns": 5,
+  "maxSymbolicRepairs": 2,
+  "toolResultBudgetChars": 2400,
+  "startupTimeoutSeconds": 45,
+  "requestTimeoutSeconds": 240,
+  "textMode": {
+   "ctxSize": 16384,
+   "nGpuLayers": 99,
+   "flashAttn": true,
+   "cacheTypeK": "f16",
+   "cacheTypeV": "f16",
+   "mmprojOffload": true,
+   "noMmprojOffloadFallback": true,
+   "temperature": "0.0",
+   "reasoningBudgetTokens": 2048,
+   "deepAuditReasoningBudgetTokens": 3072
+  },
+  "visionMode": {
+   "ctxSize": 8192,
+   "nGpuLayers": 99,
+   "flashAttn": true,
+   "cacheTypeK": "f16",
+   "cacheTypeV": "f16",
+   "mmprojOffload": true,
+   "noMmprojOffloadFallback": true,
+   "imageMaxSidePx": 1280,
+   "temperature": "0.0",
+   "reasoningBudgetTokens": 2048
+  }
+ },
+ "profiles": {
+  "coa_lgu_ph": {
+   "tolerances": {
+    "equationPesos": "0.05",
+    "summaryPesos": "1.00",
+    "lineHintPesos": "0.005",
+    "cent": "0.01"
+   },
+   "risk": {
+    "conformalAlpha": "0.01",
+    "classRisk": "0.025",
+    "pooledRisk": "0.01",
+    "confidenceDefault": "0.95",
+    "phraseRisk": "0.01",
+    "jointPhraseRisk": "0.02",
+    "phraseConfidence": "0.90",
+    "mostWrongShare": "0.01",
+    "mostWrongShareSealed": "0.02",
+    "tier2MinConfidence": "0.85",
+    "gear1EscalateConfidence": "0.90"
+   },
+   "highlights": ["assets", "liabilities", "equity", "revenue", "expenses"],
+   "highlightClassMap": {
+    "assets": "assets",
+    "liabilities": "liabilities",
+    "equity": "equity",
+    "revenue": "revenue",
+    "expenses": "expense"
+   },
+   "sections": {
+    "position": ["assets", "liabilities", "equity"],
+    "performance": ["revenue", "expenses", "other"]
+   },
+   "combinedLines": ["liabilities_and_equity"],
+   "identities": [
+    {
+     "name": "balance_sheet",
+     "statement": "position",
+     "total": "assets",
+     "plus": ["liabilities", "equity"],
+     "minus": [],
+     "optional": [],
+     "fewestParts": 2,
+     "onlyWithout": []
+    },
+    {
+     "name": "combined_assets",
+     "statement": "position",
+     "total": "assets",
+     "plus": ["liabilities_and_equity"],
+     "minus": [],
+     "optional": [],
+     "fewestParts": 1,
+     "onlyWithout": []
+    },
+    {
+     "name": "combined_liabilities_equity",
+     "statement": "position",
+     "total": "liabilities_and_equity",
+     "plus": ["liabilities", "equity"],
+     "minus": [],
+     "optional": [],
+     "fewestParts": 2,
+     "onlyWithout": []
+    },
+    {
+     "name": "assets_split",
+     "statement": "position",
+     "total": "assets",
+     "plus": ["current_assets", "noncurrent_assets"],
+     "minus": [],
+     "optional": [],
+     "fewestParts": 2,
+     "onlyWithout": []
+    },
+    {
+     "name": "liabilities_split",
+     "statement": "position",
+     "total": "liabilities",
+     "plus": ["current_liabilities", "noncurrent_liabilities"],
+     "minus": [],
+     "optional": [],
+     "fewestParts": 2,
+     "onlyWithout": []
+    },
+    {
+     "name": "liabilities_single_current",
+     "statement": "position",
+     "total": "liabilities",
+     "plus": ["current_liabilities"],
+     "minus": [],
+     "optional": [],
+     "fewestParts": 1,
+     "onlyWithout": ["noncurrent_liabilities"]
+    },
+    {
+     "name": "expense_composition",
+     "statement": "performance",
+     "total": "expense",
+     "plus": ["personnel", "mooe", "financial_expenses", "noncash_expenses"],
+     "minus": [],
+     "optional": ["personnel", "mooe", "financial_expenses", "noncash_expenses"],
+     "fewestParts": 2,
+     "onlyWithout": []
+    },
+    {
+     "name": "operating_surplus",
+     "statement": "performance",
+     "total": "surplus",
+     "plus": ["revenue", "transfer_in"],
+     "minus": ["expense", "transfer_out"],
+     "optional": ["transfer_in", "transfer_out"],
+     "fewestParts": 2,
+     "onlyWithout": []
+    }
+   ],
+   "crossLinks": [
+    {
+     "name": "closing_equity",
+     "statement": "position",
+     "account": "equity",
+     "otherStatement": "changes",
+     "otherLine": "closing_equity",
+     "tag": "CLOSING_MATCH"
+    },
+    {
+     "name": "closing_cash",
+     "statement": "position",
+     "account": "cash",
+     "otherStatement": "cashflow",
+     "otherLine": "closing_cash",
+     "tag": "CLOSING_MATCH"
+    },
+    {
+     "name": "period_surplus_changes",
+     "statement": "performance",
+     "account": "surplus",
+     "otherStatement": "changes",
+     "otherLine": "period_surplus",
+     "tag": "FLOW_MATCH"
+    }
+   ],
+   "outsideAccounts": [
+    "due_from_funds",
+    "due_to_funds",
+    "subsidy_in",
+    "subsidy_out",
+    "drrmf_sender",
+    "drrmf_closing",
+    "payable",
+    "cash_inflow",
+    "cash_outflow",
+    "nontax",
+    "beginning_equity"
+   ],
+   "accounts": {
+    "cash": {
+     "name": "Cash and cash equivalents",
+     "meanings": [
+      "Money the entity can spend at once: cash on hand, cash in the treasury, deposits in banks and very short placements.",
+      "Notes, coins and bank balances available immediately."
+     ],
+     "statement": "position",
+     "tier": 2,
+     "subsection": "current",
+     "requiredSection": "assets",
+     "requiredSubsection": "current",
+     "forbiddenSections": []
+    },
+    "receivable": {
+     "name": "Current receivables",
+     "meanings": [
+      "Money other people, taxpayers, funds or agencies still owe the entity and should pay soon.",
+      "Amounts billed or due that have not been collected yet."
+     ],
+     "statement": "position",
+     "tier": 2,
+     "subsection": "current",
+     "requiredSection": "assets",
+     "requiredSubsection": "current",
+     "forbiddenSections": []
+    },
+    "inventories": {
+     "name": "Inventories",
+     "meanings": [
+      "Supplies, materials, medicines, food or goods kept to be used, given out or sold.",
+      "Stock that will be consumed in operations or sold."
+     ],
+     "statement": "position",
+     "tier": 2,
+     "subsection": "current",
+     "requiredSection": "assets",
+     "requiredSubsection": "current",
+     "forbiddenSections": []
+    },
+    "current_assets": {
+     "name": "Total current assets",
+     "meanings": [
+      "The sum of cash, receivables, inventories and other assets expected to be used or turned into cash within a year.",
+      "Subtotal of short-term assets."
+     ],
+     "statement": "position",
+     "tier": 1,
+     "subsection": "",
+     "requiredSection": "assets",
+     "requiredSubsection": "",
+     "forbiddenSections": []
+    },
+    "ppe": {
+     "name": "Property, plant and equipment",
+     "meanings": [
+      "Land, buildings, roads, vehicles, machines and furniture used for years, after depreciation.",
+      "Physical long-lived assets used in operations."
+     ],
+     "statement": "position",
+     "tier": 2,
+     "subsection": "noncurrent",
+     "requiredSection": "assets",
+     "requiredSubsection": "",
+     "forbiddenSections": []
+    },
+    "noncurrent_assets": {
+     "name": "Total non-current assets",
+     "meanings": [
+      "The sum of assets kept longer than a year, such as property, long-term investments and intangibles.",
+      "Subtotal of long-term assets."
+     ],
+     "statement": "position",
+     "tier": 1,
+     "subsection": "",
+     "requiredSection": "assets",
+     "requiredSubsection": "",
+     "forbiddenSections": []
+    },
+    "assets": {
+     "name": "Total assets",
+     "meanings": [
+      "The sum of everything the entity owns, both current and non-current.",
+      "Grand total of resources; equals liabilities plus equity."
+     ],
+     "statement": "position",
+     "tier": 1,
+     "subsection": "",
+     "requiredSection": "assets",
+     "requiredSubsection": "",
+     "forbiddenSections": []
+    },
+    "trust_liabilities": {
+     "name": "Trust liabilities",
+     "meanings": [
+      "Money the entity holds for someone else or for a set purpose and must pay out or return.",
+      "Funds received in trust, such as disaster funds or deposits for others."
+     ],
+     "statement": "position",
+     "tier": 2,
+     "subsection": "",
+     "requiredSection": "liabilities",
+     "requiredSubsection": "",
+     "forbiddenSections": []
+    },
+    "current_liabilities": {
+     "name": "Total current liabilities",
+     "meanings": [
+      "The sum of debts and obligations due within a year.",
+      "Subtotal of short-term debts."
+     ],
+     "statement": "position",
+     "tier": 1,
+     "subsection": "",
+     "requiredSection": "liabilities",
+     "requiredSubsection": "",
+     "forbiddenSections": []
+    },
+    "noncurrent_liabilities": {
+     "name": "Total non-current liabilities",
+     "meanings": [
+      "The sum of debts and obligations due after more than a year.",
+      "Subtotal of long-term debts."
+     ],
+     "statement": "position",
+     "tier": 1,
+     "subsection": "",
+     "requiredSection": "liabilities",
+     "requiredSubsection": "",
+     "forbiddenSections": []
+    },
+    "liabilities": {
+     "name": "Total liabilities",
+     "meanings": [
+      "The sum of everything the entity owes, both current and non-current.",
+      "Grand total of debts and obligations, without equity."
+     ],
+     "statement": "position",
+     "tier": 1,
+     "subsection": "",
+     "requiredSection": "liabilities",
+     "requiredSubsection": "",
+     "forbiddenSections": []
+    },
+    "equity": {
+     "name": "Net assets or equity",
+     "meanings": [
+      "What is left for the owners or the government after debts are taken from assets.",
+      "The ending balance of government equity, capital or accumulated surplus."
+     ],
+     "statement": "position",
+     "tier": 1,
+     "subsection": "",
+     "requiredSection": "equity",
+     "requiredSubsection": "",
+     "forbiddenSections": []
+    },
+    "tax": {
+     "name": "Tax revenue",
+     "meanings": [
+      "Income from taxes the entity itself collects, such as real property tax and business tax.",
+      "Local taxes earned this year."
+     ],
+     "statement": "performance",
+     "tier": 2,
+     "subsection": "",
+     "requiredSection": "revenue",
+     "requiredSubsection": "",
+     "forbiddenSections": []
+    },
+    "revenue": {
+     "name": "Total revenue",
+     "meanings": [
+      "The sum of all income earned this year from taxes, shares, fees, sales and other sources.",
+      "Grand total of income before expenses."
+     ],
+     "statement": "performance",
+     "tier": 1,
+     "subsection": "",
+     "requiredSection": "revenue",
+     "requiredSubsection": "",
+     "forbiddenSections": []
+    },
+    "personnel": {
+     "name": "Personnel services",
+     "meanings": [
+      "The cost of people: salaries, wages, allowances, bonuses and benefits of employees.",
+      "What the entity pays its workers."
+     ],
+     "statement": "performance",
+     "tier": 2,
+     "subsection": "",
+     "requiredSection": "expenses",
+     "requiredSubsection": "",
+     "forbiddenSections": []
+    },
+    "mooe": {
+     "name": "Maintenance and other operating expenses",
+     "meanings": [
+      "The cost of running day-to-day work other than pay: supplies, travel, utilities, repairs, services.",
+      "General running costs that are not salaries, interest or depreciation."
+     ],
+     "statement": "performance",
+     "tier": 2,
+     "subsection": "",
+     "requiredSection": "expenses",
+     "requiredSubsection": "",
+     "forbiddenSections": []
+    },
+    "financial_expenses": {
+     "name": "Financial expenses",
+     "meanings": [
+      "Interest on loans, bank charges and other costs of borrowing money.",
+      "What the entity pays lenders and banks for the use of money."
+     ],
+     "statement": "performance",
+     "tier": 2,
+     "subsection": "",
+     "requiredSection": "expenses",
+     "requiredSubsection": "",
+     "forbiddenSections": []
+    },
+    "noncash_expenses": {
+     "name": "Non-cash expenses",
+     "meanings": [
+      "Costs recorded without paying cash: depreciation, amortization, impairment and write-downs.",
+      "Value that assets lose as they age or are damaged."
+     ],
+     "statement": "performance",
+     "tier": 2,
+     "subsection": "",
+     "requiredSection": "expenses",
+     "requiredSubsection": "",
+     "forbiddenSections": []
+    },
+    "expense": {
+     "name": "Total expenses",
+     "meanings": [
+      "The sum of all operating costs this year.",
+      "Grand total of pay, running costs, interest and non-cash costs."
+     ],
+     "statement": "performance",
+     "tier": 1,
+     "subsection": "",
+     "requiredSection": "expenses",
+     "requiredSubsection": "",
+     "forbiddenSections": []
+    },
+    "transfer_in": {
+     "name": "Transfers, assistance and subsidy from",
+     "meanings": [
+      "Grants, aid or subsidies the entity receives from other funds, agencies or governments, shown apart from revenue.",
+      "Help coming in from others."
+     ],
+     "statement": "performance",
+     "tier": 2,
+     "subsection": "",
+     "requiredSection": "",
+     "requiredSubsection": "",
+     "forbiddenSections": ["assets", "liabilities", "equity", "revenue"]
+    },
+    "transfer_out": {
+     "name": "Transfers, assistance and subsidy to",
+     "meanings": [
+      "Grants, aid or subsidies the entity gives to other funds, agencies, governments or people.",
+      "Help going out to others."
+     ],
+     "statement": "performance",
+     "tier": 2,
+     "subsection": "",
+     "requiredSection": "",
+     "requiredSubsection": "",
+     "forbiddenSections": ["assets", "liabilities", "equity", "revenue"]
+    },
+    "surplus": {
+     "name": "Surplus or deficit for the period",
+     "meanings": [
+      "What remains this year after all expenses and transfers are taken from all income.",
+      "The final result of the year, at the bottom of the statement."
+     ],
+     "statement": "performance",
+     "tier": 1,
+     "subsection": "",
+     "requiredSection": "",
+     "requiredSubsection": "",
+     "forbiddenSections": ["assets", "liabilities", "equity", "revenue"]
+    },
+    "none": {
+     "name": "None of these accounts",
+     "meanings": [
+      "A line that is not one of the main accounts: a component, another kind of account, an interim subtotal, or a beginning balance.",
+      "Any other line, such as investments, intangible assets, payables, deferred credits, other income, or liabilities plus equity."
+     ],
+     "statement": "",
+     "tier": 0,
+     "subsection": "",
+     "requiredSection": "",
+     "requiredSubsection": "",
+     "forbiddenSections": []
+    }
+   }
+  }
+ }
+}

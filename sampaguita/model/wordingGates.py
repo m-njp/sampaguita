@@ -3,6 +3,7 @@ from pathlib import Path
 
 import numpy as np
 
+from sampaguita.core.policy import load_policy
 from sampaguita.model import mondrianConformal, wordingRows
 from sampaguita.model.classNames import LABELS, NONE
 from sampaguita.model.likelyAnswers import Likely, tally
@@ -22,7 +23,7 @@ OUT = Path("results/newWording/gates.json")
 FINAL = Path("reference/wordingTestFinal.json")
 NAMED_BEFORE = 73
 CLEARLY_MORE = 2 * NAMED_BEFORE
-MOST_WRONG = 0.01
+MOST_WRONG = load_policy().risk["mostWrongShare"]
 AUDITED_TODAY = {"correct": 298, "correct abstention": 10}
 
 

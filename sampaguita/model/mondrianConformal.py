@@ -4,6 +4,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
+from sampaguita.core.policy import load_policy, upper_bound
 from sampaguita.model.classNames import (
     LABELS,
     NONE,
@@ -14,10 +15,10 @@ from sampaguita.model.classNames import (
     SECTIONS,
 )
 
-ALPHA = 0.01
-CLASS_RISK = 0.025
-ROLE_RISK = 0.01
-CONFIDENCE = 0.95
+ALPHA = load_policy().risk["conformalAlpha"]
+CLASS_RISK = load_policy().risk["classRisk"]
+ROLE_RISK = load_policy().risk["pooledRisk"]
+upper = upper_bound
 MIN_ACCEPTED = 30
 OOD_QUANTILE = 0.99
 LEXICAL_OOD = 0.65
@@ -167,14 +168,6 @@ def scaled_softmax(logits, mask, temperatures, folds=None):
     else:
         scaledLogits = scaledLogits / float(temperatures)
     return softmax(scaledLogits, mask)
-
-
-def upper(errors, trials, confidence=CONFIDENCE):
-    from scipy.stats import beta
-
-    if trials == 0 or errors >= trials:
-        return 1.0
-    return float(beta.ppf(confidence, errors + 1, trials - errors))
 
 
 def lower_clopper_pearson(successes, trials, confidence=0.99):

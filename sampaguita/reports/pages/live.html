@@ -1,0 +1,49 @@
+<div class="live">
+  <div class="live-bar">
+    <h1>Live Work</h1>
+    <div class="live-switch" role="group" aria-label="View">
+      <button type="button" data-view="steps" aria-pressed="true">Steps</button>
+      <button type="button" data-view="gaps" aria-pressed="false">Gaps</button>
+    </div>
+    <span class="live-card" id="live-card"></span>
+  </div>
+  <figure class="panel live-heat" id="card-heat" hidden>
+    <figcaption>
+      <strong id="heat-now"></strong>
+      <span id="heat-words"></span>
+      <span class="quiet" id="heat-facts"></span>
+    </figcaption>
+    <svg viewBox="0 0 600 70" preserveAspectRatio="none" aria-hidden="true">
+      <polyline id="heat-line" />
+    </svg>
+    <p class="quiet" id="heat-before"></p>
+  </figure>
+  <section class="live-body" id="view-steps">
+    <div class="live-side">
+      <ul class="live-list" id="step-list"></ul>
+      <button type="button" class="live-more" id="step-more" hidden></button>
+    </div>
+    <div class="panel live-open" id="step-open" hidden>
+      <div class="live-head">
+        <h2 id="step-title"></h2>
+        <span class="quiet" id="step-time"></span>
+      </div>
+      <code class="live-command" id="step-command"></code>
+      <figure class="live-loss" id="step-loss" hidden>
+        <figcaption id="loss-words"></figcaption>
+        <svg viewBox="0 0 600 90" preserveAspectRatio="none" aria-hidden="true"><polyline id="loss-line" /></svg>
+      </figure>
+      <pre class="live-output" id="step-output" tabindex="0" aria-label="Output"></pre>
+    </div>
+    <p class="quiet" id="step-none">Nothing has run yet.</p>
+  </section>
+  <section class="live-body" id="view-gaps" hidden>
+    <div class="live-side">
+      <select id="gap-kind" aria-label="Show"></select>
+      <ul class="live-list" id="gap-list"></ul>
+      <button type="button" class="live-more" id="gap-more" hidden></button>
+    </div>
+    <div class="panel live-open" id="gap-open" hidden></div>
+    <p class="quiet" id="gap-none">No gaps have been read yet.</p>
+  </section>
+</div>

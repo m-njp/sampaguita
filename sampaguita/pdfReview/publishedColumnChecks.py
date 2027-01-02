@@ -2,7 +2,7 @@ import json
 from collections import defaultdict
 from decimal import Decimal
 
-from sampaguita.core.shared import ARCHIVE, CACHE, read, save
+from sampaguita.core.shared import ARCHIVE, CACHE, CENT, read, save
 from sampaguita.pdfReview.scopeChecks import candidates
 
 
@@ -67,7 +67,7 @@ def calculate(rows, hits):
                 else "reverse sign fits"
                 if computedChange == -printedChange
                 else "centavo"
-                if abs(residual) == Decimal(".01")
+                if abs(residual) == CENT
                 else "arithmetic conflict"
             )
         key = record["town"], int(record["year"]), record["line"]

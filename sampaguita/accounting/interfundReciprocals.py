@@ -1,9 +1,10 @@
 import re
-from decimal import Decimal
+
+from sampaguita.core.policy import load_policy
 
 from .fundColumns import CONSOLIDATED, FUNDS, readings, resolve
 
-TOLERANCE = Decimal("0.05")
+TOLERANCE = load_policy().tolerances["equationPesos"]
 ACCOUNTS = {
     "due_from": (r"\bdue (?:from|fom) other funds?\b", r"\b1[- ]03[- ]04[- ]050\b"),
     "due_to": (r"\bdue to other funds?\b", r"\b2[- ]03[- ]01[- ]010\b"),

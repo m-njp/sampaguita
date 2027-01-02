@@ -1,7 +1,9 @@
 import re
 from decimal import Decimal
 
-LIMIT = Decimal("0.05")
+from sampaguita.core.policy import load_policy
+
+LIMIT = load_policy().tolerances["equationPesos"]
 
 
 def direct_sum(address, cells):

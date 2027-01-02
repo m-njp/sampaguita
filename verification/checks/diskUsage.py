@@ -3,7 +3,7 @@ from collections import Counter
 from ctypes import wintypes
 from pathlib import Path
 
-LIMIT = 8_000_000_000
+LIMIT = 25_000_000_000
 ORIGINAL_LIMIT = 3_800_000_000
 
 
@@ -55,6 +55,8 @@ def measure():
         "original_budget_bytes": ORIGINAL_LIMIT,
         "amendment": (
             "2026-12-16: 3.8 GB -> 5.5 GB for the pinned Qwen3-0.6B checkpoint (Sampaguita 2.5P); "
-            "2026-12-31: 5.5 GB -> 8 GB for the in-project Python environment"
+            "2026-12-31: 5.5 GB -> 8 GB for the in-project Python environment; "
+            "2027-01-02: 8 GB -> 11 GB for larger models; "
+            "2027-01-02: 11 GB -> 25 GB for Qwen3.5-4B and its local server"
         ),
     }

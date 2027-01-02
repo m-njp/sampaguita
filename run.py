@@ -5,6 +5,7 @@ python -B run.py COMMAND [...]     run one command (listed below)
 """
 
 import argparse
+import multiprocessing
 import os
 import subprocess
 import sys
@@ -14,11 +15,15 @@ from pathlib import Path
 from sampaguita.commands import (
     answerKey,
     blindRun,
+    cardReadings,
     downloads,
     integrity,
+    liveWork,
+    localRuntime,
     lookHere,
     modelTraining,
     qualityChecks,
+    summaryMatching,
     website,
 )
 
@@ -27,6 +32,8 @@ ROOT = Path(__file__).resolve().parent
 COMMANDS = {
     "add-data": downloads.add_data,
     "fetch-model": downloads.fetch_model,
+    "fetch-local-model": downloads.fetch_local_model,
+    "llm-check": localRuntime.llm_check,
     "public-files": integrity.public_files,
     "check": integrity.check,
     "freeze": integrity.freeze,
@@ -52,14 +59,23 @@ COMMANDS = {
     "develop": modelTraining.develop,
     "broken-totals": qualityChecks.broken_totals,
     "stress-test": qualityChecks.stress_test,
+    "graph-benchmark": qualityChecks.graph_benchmark,
     "gates": modelTraining.gates,
     "learning-gates": modelTraining.learning_gates,
     "explain": modelTraining.explain,
     "unknown-captions": modelTraining.unknown_captions,
     "read-figures": lookHere.read_figures,
     "where-to-look": lookHere.where_to_look,
+    "summary-gaps": lookHere.summary_gaps,
+    "statement-checks": lookHere.statement_checks,
+    "matcher-rows": summaryMatching.matcher_rows,
+    "matcher": summaryMatching.matcher,
+    "matcher-bar": summaryMatching.matcher_bar,
     "analyse": lookHere.analyse,
     "website": website.website,
+    "live": liveWork.live,
+    "step": liveWork.step,
+    "with-card": cardReadings.with_card,
 }
 
 
@@ -163,4 +179,5 @@ def main():
     run_tests()
 
 
-main()
+if multiprocessing.current_process().name == "MainProcess":
+    main()

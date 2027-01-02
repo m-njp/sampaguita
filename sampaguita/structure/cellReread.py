@@ -1,4 +1,5 @@
 import sys
+from datetime import date, time, timedelta
 from pathlib import Path
 from zipfile import ZipFile, is_zipfile
 
@@ -84,7 +85,7 @@ def rawbook(path):
 
 
 def reread(cell):
-    if cell is not None:
+    if cell is not None and not isinstance(cell, (date, time, timedelta)):
         return number(dict(type="s" if isinstance(cell, str) else "n", value=str(cell)))
 
 

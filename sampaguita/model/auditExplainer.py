@@ -10,6 +10,7 @@ from collections import Counter, defaultdict
 from decimal import Decimal
 from pathlib import Path
 
+from sampaguita.core.shared import CENT
 from sampaguita.model.claimGrounding import (
     ACCOUNTS,
     CONFIDENCE,
@@ -73,8 +74,6 @@ ACCOUNT_TERMS = {
     "original_expenses": ("operating expense", "expense", "expenditure", "disbursement"),
     "prior_expenses": ("operating expense", "expense", "expenditure", "disbursement"),
 }
-
-CENT = Decimal("0.01")
 
 
 def cents(amount):

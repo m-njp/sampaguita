@@ -2,6 +2,7 @@ import json
 import re
 from decimal import Decimal
 
+from sampaguita.core.shared import CENT
 from sampaguita.pdfReview.narrativeSearch import amounts, clean
 
 FUNDS = ("GF", "SEF", "TF", "CONSOLIDATED", "UNKNOWN")
@@ -134,7 +135,7 @@ def ground(link, pages, workbook, accounts=None):
             return None, "amount not on page"
         if not got <= values(quote) | money(quote):
             return None, "amount not in quote"
-        matched = next(iter(got)).copy_abs().quantize(Decimal("0.01")) in workbook
+        matched = next(iter(got)).copy_abs().quantize(CENT) in workbook
     if not any(re.search(term, quote, flags=re.I) for term in TERMS[link["account"]]):
         return None, "account not named in quote"
     return dict(link, quote=quote, matched=matched, label="advisory"), None

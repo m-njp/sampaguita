@@ -1,9 +1,8 @@
 from collections import Counter, defaultdict
 from decimal import Decimal
 
-from sampaguita.core.shared import ARCHIVE, read, save
+from sampaguita.core.shared import ARCHIVE, CENT, read, save
 
-CENT = Decimal(".01")
 SIDES = ("left", "right")
 
 

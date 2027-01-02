@@ -8,6 +8,29 @@ def broken_totals(arguments):
     print(json.dumps({name: len(value) if isinstance(value, list) else value for name, value in result.items()}, indent=1))
 
 
+def graph_benchmark(arguments):
+    import argparse
+
+    from sampaguita.model.localLlm import LocalServer, ModelUnavailable
+    from verification.checks import graphBenchmark
+
+    parser = argparse.ArgumentParser(prog="run.py graph-benchmark", description="Test how the local model names whole sheets: the answer keys of Region I, reworded lines, nonsense lines and nonsense sheets.")
+    parser.add_argument("--part", action="append", choices=graphBenchmark.PARTS, help="measure only this part; can be given more than once")
+    parser.add_argument("--most", type=int, default=10**6, help="stop each list of changed lines after this many; a later run goes on from there")
+    parser.add_argument("--at-once", type=int, default=1, help="questions the model answers side by side; the picture reader then leaves the graphics card to make room")
+    parser.add_argument("--score",action="store_true", help="only score what has been measured")
+    options = parser.parse_args(arguments)
+    if not options.score:
+        changes = dict(questionsAtOnce=options.at_once, mmprojOffload=False) if options.at_once > 1 else {}
+        try:
+            with LocalServer(**changes) as server:
+                for progress in graphBenchmark.measure(server, options.part or graphBenchmark.PARTS, options.most):
+                    print(progress, flush=True)
+        except ModelUnavailable as problem:
+            raise SystemExit(str(problem)) from None
+    print(json.dumps(graphBenchmark.score(graphBenchmark.fingerprint()), indent=1))
+
+
 def stress_test(arguments):
     from verification.checks.layoutStress import run, run_part
 

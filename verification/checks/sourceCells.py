@@ -5,7 +5,7 @@ from openpyxl import load_workbook
 from openpyxl.utils.cell import coordinate_from_string
 
 from sampaguita.core.movedPaths import current_path
-from sampaguita.core.shared import ARCHIVE, DATA, read, save, sha
+from sampaguita.core.shared import ARCHIVE, CENT, DATA, read, save, sha
 
 
 def as_money(raw):
@@ -14,7 +14,7 @@ def as_money(raw):
     text = str(raw).strip().lstrip("₱P= ").replace(",", "")
     if text.startswith("(") and text.endswith(")"):
         text = "-" + text[1:-1]
-    return str(Decimal(text).quantize(Decimal(".01"), rounding=ROUND_HALF_UP))
+    return str(Decimal(text).quantize(CENT, rounding=ROUND_HALF_UP))
 
 
 def sample():

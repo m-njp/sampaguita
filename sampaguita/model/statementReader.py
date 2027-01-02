@@ -5,7 +5,6 @@ encoded by the same network and compared, which lets a caption nobody has listed
 Neural environment, strictly offline. No peso amount is ever part of a page.
 """
 
-import json
 import math
 import random
 import time
@@ -14,13 +13,13 @@ from pathlib import Path
 import numpy as np
 import torch
 
+from sampaguita.core.policy import load_policy
 from sampaguita.model import qwenClassifier
 from sampaguita.model.classNames import LABELS, NONE, PERFORMANCE, POSITION, SECTIONS
 from sampaguita.model.pageFiles import read_pages
 from sampaguita.model.statementWording import SPLITS, Wording, reworded_views, varied, with_feedback
 
 ROOT = Path("artifacts/model/statementReader")
-DEFINITIONS = Path("reference/accountDefinitions.json")
 SECTION_MEANINGS = {
     "assets": "Section of things the entity owns.",
     "liabilities": "Section of debts and obligations.",
@@ -111,7 +110,7 @@ class Encoder:
         self.tokenizer = qwenClassifier.tokenizer()
         self.pad = self.tokenizer.pad_token_id
         self.memory = {}
-        self.definitions = json.loads(DEFINITIONS.read_text(encoding="utf8"))
+        self.definitions = load_policy().accounts
 
     def tokens(self, text):
         if text not in self.memory:

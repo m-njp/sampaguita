@@ -1,12 +1,12 @@
-import json
 import re
 from decimal import Decimal
 from html import escape
 from pathlib import Path
 
 from sampaguita.clues.leads import READABLE
+from sampaguita.core.policy import load_policy
 from sampaguita.core.shared import RESULTS
-from sampaguita.reports.builders import leadWording
+from sampaguita.reports.builders import leadWording, tracedFindings
 from sampaguita.reports.builders.findingWording import (
     broken_total_proven,
     broken_total_reason,
@@ -16,7 +16,6 @@ from sampaguita.reports.builders.reportPage import report_page, write_page
 from sampaguita.reports.builders.yearsChart import years_chart
 
 FOLDER = RESULTS / "dashboard" / "analysed"
-DEFINITIONS = Path("reference/accountDefinitions.json")
 NAMES_LINES = ("money moved", "property not explained")
 NOTHING_FOUND = {
     "As Expected": "Every total that could be checked adds up, and no line stands out.",
@@ -68,6 +67,17 @@ def broken_total(record):
     return dict(group="Does Not Add Up", name=name + year, note=leadWording.exact(abs(gap)), title=f"{name} Does Not Add Up{year}", body=body)
 
 
+def traced(part):
+    rows = [(kind, (leadWording.line_name(name), leadWording.exact(amount), cell)) for kind, name, amount, cell in part["rows"]]
+    body = (
+        f"<p>{escape(part['words'])}</p>"
+        + table((part["place"], "Amount", "Cell"), rows)
+        + f'<p class="quiet">{escape(part.get('reviewed', tracedFindings.REVIEWED))}</p>'
+        + workbook_links(part["files"])
+    )
+    return dict(group=part["group"], name=part["name"], note=leadWording.pesos(float(abs(part["gap"]))), title=part["name"], body=body)
+
+
 def printed_row(printed, isNamed):
     words = leadWording.MEASURES.get(printed["measure"], "")
     page = leadWording.page_name(printed) + leadWording.fund_words(printed) + (f", {words}" if words else "")
@@ -94,7 +104,7 @@ def lead(record, place):
 
 
 def likely_meanings(found, file):
-    names = json.loads(DEFINITIONS.read_text(encoding="utf8"))
+    names = load_policy().accounts
     rows = "".join(
         f"<tr><td>{escape(line['caption'])}</td><td>{escape(names[line['label']]['name'])}</td><td>{escape(line['sheet'].strip())}, row {escape(str(line['row']))}</td></tr>"
         for line in found
@@ -130,7 +140,11 @@ def what_was_read(workbook):
 def parts_of(record, workbooks, missing):
     mine = [workbook for workbook in workbooks if workbook["report"] == (record["province"], record["town"], record["year"])]
     broken = sorted((broken for workbook in mine for broken in workbook["broken"]), key=lambda broken: -abs(Decimal(broken["failed"][0]["gap"])))
-    found = [broken_total(item) for item in broken] + [lead(record, place) for place in record["places"]]
+    traces = [traced(part) for part in tracedFindings.findings(record, mine)]
+    questions = [part for part in traces if part["group"] == tracedFindings.QUESTION]
+    slips = [part for part in traces if part["group"] == tracedFindings.ADD_UP]
+    gaps = [part for part in traces if part["group"] == tracedFindings.AGAINST]
+    found = [*questions, *map(broken_total, broken), *slips, *gaps, *(lead(record, place) for place in record["places"])]
     notes = [*([] if found else [NOTHING_FOUND[record["level"]]]), *missing]
     likely = [likely_meanings(workbook["likely"], workbook["file"]) for workbook in mine if workbook.get("likely")]
     read = "".join(f"<p>{escape(note)}</p>" for note in notes) + "".join(what_was_read(workbook) for workbook in mine)

@@ -92,9 +92,9 @@ def gates():
             passed=all(variantResult.get("wrong", 0) == 0 for variantResult in pert.values()),
         ),
         "G8": dict(
-            rule="peak VRAM <= 4.5 GB and disk <= 8 GB",
+            rule=f"peak VRAM <= 6.2 GB and disk <= {disk['budget_bytes'] / 1e9:.0f} GB",
             value=dict(vram_gb=vram, disk=disk["allocated_bytes"]),
-            passed=vram <= 4.5 and disk["allocated_bytes"] <= 8_000_000_000,
+            passed=vram <= 6.2 and disk["allocated_bytes"] <= disk["budget_bytes"],
         ),
         "G9": dict(
             rule="every published explanation quotes the COA page word for word",

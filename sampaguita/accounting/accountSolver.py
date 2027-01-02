@@ -1,8 +1,8 @@
 import re
 from collections import Counter, defaultdict
-from decimal import Decimal
 from itertools import product
 
+from sampaguita.core.policy import load_policy
 from sampaguita.core.shared import display, number
 from sampaguita.model.faceStatementOntology import (
     CLASS,
@@ -19,7 +19,7 @@ from sampaguita.model.faceStatementOntology import (
 from sampaguita.readers.statementColumns import patterns as HIGHLIGHT_PATTERNS
 from sampaguita.readers.statementScope import NOT_STATED
 
-TOLERANCE = Decimal("0.05")
+TOLERANCE = load_policy().tolerances["equationPesos"]
 LINE = {line: accountClass for accountClass, line in CLASS.items()}
 PARENTS = {
     "liabilities": ("current_liabilities", "noncurrent_liabilities"),

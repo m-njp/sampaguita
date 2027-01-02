@@ -31,11 +31,13 @@ def _allowed(text):
     return f"'sha256-{b64encode(sha256(text.encode()).digest()).decode()}'"
 
 
-def report_page(title, body, style, script):
+def report_page(title, body, style, script, connect=False):
     light = (WEBSITE / "public/light.js").read_text(encoding="utf8").strip()
     css = "\n".join((fonts(), tokens(), asset("frame.css"), asset(style)))
     code = "\n".join((asset("light.js"), asset(script)))
     policy = f"default-src 'none'; font-src data:; style-src {_allowed(css)}; script-src {_allowed(light)} {_allowed(code)}; base-uri 'none'; form-action 'none'"
+    if connect:
+        policy += "; connect-src 'self'"
     return Template(asset("frame.html")).substitute(
         title=escape(title),
         policy=policy,

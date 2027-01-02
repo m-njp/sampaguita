@@ -1,0 +1,36 @@
+{
+ "about": "Questions with known answers for run.py llm-check. The errata page is a scan without text; its counts were read by eye on 2027-01-02.",
+ "vision": {
+  "town": "Santa Ana",
+  "year": 2022,
+  "page": 5,
+  "question": "This page corrects a published report. For the column As Published and for the column Correction, give how many audit recommendations were fully implemented, partially implemented and not implemented.",
+  "expect": {
+   "publishedFully": 5,
+   "publishedPartially": 8,
+   "publishedNot": 1,
+   "correctedFully": 7,
+   "correctedPartially": 6,
+   "correctedNot": 1
+  }
+ },
+ "tools": [
+  {"tool": "resolve_report_context", "question": "Which files and sheets do we have for Aparri in 2014?", "arguments": {"town": "Aparri", "year": 2014}},
+  {"tool": "inspect_sheet_window", "question": "Show me rows 28 to 40 of the sheet \"Aparri 2014:CF\".", "arguments": {"sheet": "Aparri 2014:CF", "startRow": 28, "endRow": 40}},
+  {"tool": "inspect_account_and_deltas", "question": "Was the total revenue that Santa Ana reported for 2022 changed a year later?", "arguments": {"town": "Santa Ana", "account": "revenue"}},
+  {"tool": "compute_and_verify_cells", "question": "On the sheet \"Aparri 2014:CF\", do the cells E32 to E34 add up to the cell E35?", "arguments": {"sheet": "Aparri 2014:CF"}},
+  {"tool": "search_audit_passages", "question": "What did the auditors write about unliquidated cash advances in Santa Ana?", "arguments": {}},
+  {"tool": "inspect_anomalies_and_broken_totals", "question": "Which totals do not add up in the 2014 report of Aparri?", "arguments": {"town": "Aparri", "year": 2014}},
+  {"tool": "inspect_pdf_page_vision", "question": "Page 5 of the 2022 Executive Summary of Santa Ana is a scan without text. Look at the page.", "arguments": {"town": "Santa Ana", "year": 2022, "pageNumber": 5}}
+ ],
+ "investigations": [
+  {
+   "question": "In the 2014 report of Aparri, does the Total Cash Inflow in cell E35 of the sheet \"Aparri 2014:CF\" agree with the lines above it, cells E32 to E34? Give the cell, the printed amount, the amount the lines add up to, and the difference.",
+   "expect": {"settled": true, "cell": "E35", "printed": "43,000.00", "computed": "43,500.00", "difference": "500.00"}
+  },
+  {
+   "question": "How much did Aparri spend on solar street lights in 2014? Search the auditors' summaries of that year and the findings. Give the amount only if a report prints it.",
+   "expect": {"settled": false}
+  }
+ ]
+}

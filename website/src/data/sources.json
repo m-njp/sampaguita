@@ -8,7 +8,7 @@
  "results/publishedSummaries/summary_position.csv": "e1284565911112e94bd386ad2841e1edaed398ba958bc2c9d6aa9f705cc7d8d0",
  "results/statementReader/gates.json": "13f9e4fccd9360e88840ba2b1b4b0e6be4cd480df3d2dd4cb6ca429243516783",
  "results/stressTests/layoutStress.json": "92193ee155194bf8bdcfdfcc7c82edbb863443abdd9b87b8c2e14072c1193866",
- "sampaguita/accounting/brokenTotals.py": "66b3d71bfbd3e538572cd09426cc9f659cd1edfa6791c45121bfc17b031d6769",
+ "sampaguita/accounting/brokenTotals.py": "1893f7067da01fb90fcf117d02c89292447989bf1e8b22c55b3846fa751da678",
  "sampaguita/accounting/yearContinuity.py": "1a30e6d8bf2926a52fc769dbbbbdd03fd2b7de076ced60b70f497cf0ba37893c",
  "sampaguita/model/rowPrompts.py": "e426fbc773f20571be31846d72bc00fdedc180ac67c59ffa99a1d4b4ccf8e3b9",
  "sampaguita/website/accountNames.py": "eb2579549cc354ef0651b6110e3234905297913c6138edb43ee28397f8922248",

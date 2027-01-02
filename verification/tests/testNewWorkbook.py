@@ -1,3 +1,5 @@
+import hashlib
+
 import pytest
 from openpyxl import Workbook
 
@@ -71,6 +73,15 @@ def test_an_unclear_province_is_asked_for():
 def test_what_the_person_says_wins(tmp_path):
     found = newWorkbook.read_workbook(save(tmp_path / "new.xlsx", POSITION), town="Elsewhere", province="Other", year=2030)
     assert found["report"] == ("Other", "Elsewhere", 2030)
+
+
+def test_a_downloaded_workbook_takes_its_place_from_the_index(tmp_path, monkeypatch):
+    path = save(tmp_path / "known.xlsx", POSITION)
+    digest = hashlib.sha256(path.read_bytes()).hexdigest()
+    monkeypatch.setattr(newWorkbook, "downloaded", lambda: {digest: ("Alcala", "Cagayan", 2025)})
+    known = [("Cagayan", "Alcala"), ("Pangasinan", "Alcala")]
+    assert newWorkbook.read_workbook(path, known)["report"] == ("Cagayan", "Alcala", 2025)
+    assert newWorkbook.read_workbook(path, known, town="Elsewhere", province="Other", year=2030)["report"] == ("Other", "Elsewhere", 2030)
 
 
 def test_a_sheet_without_a_title_is_known_by_its_totals(tmp_path):

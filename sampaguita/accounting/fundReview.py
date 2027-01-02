@@ -6,11 +6,10 @@ from itertools import pairwise
 
 from openpyxl.utils import column_index_from_string, get_column_letter
 
-from sampaguita.core.shared import CACHE, DATA, RESULTS, read, sha, tabs, write_csv
+from sampaguita.core.shared import CACHE, CENT, DATA, RESULTS, read, sha, tabs, write_csv
 from verification.checks.sourceCache import verify_cache
 
 ROOT = RESULTS / "transferReview"
-CENT = Decimal("0.01")
 GENERAL = r"(?:gen(?:eral)?\.? fund|gf)"
 TRUST = r"(?:trust fund|tf)"
 EDUCATION = r"(?:special education fund|sef)"

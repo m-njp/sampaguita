@@ -5,6 +5,9 @@ import re
 from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 
+from sampaguita.core.policy import load_policy
+
+CENT = load_policy().tolerances["cent"]
 CACHE = Path("cache")
 RESULTS = Path("results")
 ARCHIVE = RESULTS / "extractionArchive"
@@ -49,7 +52,7 @@ def span_columns(mergedRange):
 
 
 def money(value):
-    return Decimal(str(value)).quantize(Decimal(".01"), rounding=ROUND_HALF_UP)
+    return Decimal(str(value)).quantize(CENT, rounding=ROUND_HALF_UP)
 
 
 def display(raw):

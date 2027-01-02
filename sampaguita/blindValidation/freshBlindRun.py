@@ -11,6 +11,7 @@ from decimal import Decimal
 from pathlib import Path
 from zipfile import ZipFile, is_zipfile
 
+from sampaguita.core.policy import upper_bound
 from sampaguita.core.shared import sha
 
 PATHS = dict(blind=Path("results/dashboard/blind"), work=Path("artifacts/model/blind"))
@@ -724,14 +725,6 @@ def reread_gold(goldPath):
     return audit, Counter(result.split(":")[0] for result in results.values())
 
 
-def upper(errors, trials, confidence=0.95):
-    from scipy.stats import beta
-
-    if trials == 0 or errors >= trials:
-        return 1.0
-    return float(beta.ppf(confidence, errors + 1, trials - errors))
-
-
 def macro_classes(pairs, classes):
     classScores = []
     for accountClass in classes:
@@ -830,7 +823,7 @@ def score():
             false_accepts=sum(result["accepted"] and (result["wrong"] or not result["class_ok"]) for result in assessedRows.values()),
             flagged_wrong=sum(result["accepted"] and result["wrong"] and bool(result["flags"]) for result in assessedRows.values()),
             silent_rate=round(assessedMetrics["silent"] / assessedMetrics["unflagged"], 6) if assessedMetrics["unflagged"] else None,
-            silent_upper=round(upper(assessedMetrics["silent"], assessedMetrics["unflagged"]), 6),
+            silent_upper=round(upper_bound(assessedMetrics["silent"], assessedMetrics["unflagged"]), 6),
             silent_with_system_flags=sum(assessedRows[slotKey]["wrong"] for slotKey in clean),
             unflagged_with_system_flags=len(clean),
             abstentions=dict(

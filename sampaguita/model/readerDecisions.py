@@ -3,13 +3,15 @@ from pathlib import Path
 
 import numpy as np
 
+from sampaguita.core.policy import load_policy
 from sampaguita.model import mondrianConformal
 from sampaguita.model.classNames import LABELS, NONE
 from sampaguita.model.pageFiles import read_pages
 from sampaguita.model.statementWording import SPLITS, norm
 
 ROOT = Path("artifacts/model/statementReader")
-PHRASE_RISK = 0.01
+PHRASE_RISK = load_policy().risk["phraseRisk"]
+CONFIDENCE = load_policy().risk["phraseConfidence"]
 VOTES = 3
 
 
@@ -39,7 +41,7 @@ def calibration_rows(folds=range(SPLITS), root=ROOT):
     return rows, np.array(logits, dtype=float)
 
 
-def phrase_bar(rows, probs, risk=PHRASE_RISK, confidence=0.9):
+def phrase_bar(rows, probs, risk=PHRASE_RISK, confidence=CONFIDENCE):
     best = defaultdict(lambda: [0.0, 0.0])
     for row, values in zip(rows, probs, strict=True):
         top = LABELS[int(values.argmax())]

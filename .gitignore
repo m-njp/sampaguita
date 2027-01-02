@@ -35,6 +35,7 @@ SKILL.md
 /artifacts/**
 !/artifacts/**/
 !/artifacts/qwen3-0.6b/source.json
+!/artifacts/qwen3.5-4b/source.json
 
 /results/**
 !/results/**/
@@ -99,8 +100,15 @@ SKILL.md
 !/results/whereToLook/leads.json
 !/results/whereToLook/tests.json
 
+# What the local model writes while it runs or trains
+cache/traces/
+foundry/outputs/
+
 # Never shared, wherever they are
 *.safetensors
+*.gguf
+*.exe
+*.dll
 *.npz
 *.zip
 *.xls

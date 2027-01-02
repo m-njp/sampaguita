@@ -15,6 +15,7 @@ os.environ["USE_HUB_KERNELS"] = "NO"
 import numpy as np  # noqa: E402
 import torch  # noqa: E402
 
+import sampaguita.model.trainingProgress as trainingProgress  # noqa: E402
 from sampaguita.model.classNames import LABELS, NONE, SECTIONS  # noqa: E402
 
 WEIGHTS = Path("artifacts/qwen3-0.6b")
@@ -268,7 +269,7 @@ def _frozen_layer_module(model, layerIndex=FROZEN_LAYER):
     return core.layers[layerIndex]
 
 
-def train_fold(textTokenizer, rows, fold, printLog, recipe="basic"):
+def train_fold(textTokenizer, rows, fold, printLog, recipe="basic", progressPath=None):
     from sampaguita.model.semanticAugmentation import augment_fold, build_vocab
 
     isRobust = recipe in ("robust", "multitask")
@@ -341,9 +342,23 @@ def train_fold(textTokenizer, rows, fold, printLog, recipe="basic"):
     )
     model.train()
     torch.cuda.reset_peak_memory_stats()
-    startTime, curve, run = time.perf_counter(), [], []
+    done, secondsBefore, peakBefore, curve, run = 0, 0.0, 0.0, [], []
+    progress = None
+    if progressPath is not None:
+        identity = trainingProgress.fingerprint(
+            seed=SEED, fold=fold, recipe=recipe, lora=_recipe_config(recipe), batch=BATCH, epochs=EPOCHS,
+            rates=[learningRate, learningRateHead, weightDecay, smooth, warmup], ids=ids, idsMasked=idsMasked,
+            labels=labelTensor.tolist(), sections=sectionTargets.tolist() if isMultitask else None, allowed=allowedMask.long().tolist(),
+        )  # fmt: skip
+        progress = trainingProgress.Progress(progressPath, model, optimizer, sched, randomGenerator, identity)
+        if progressPath.exists():
+            counts = progress.load()
+            done, secondsBefore, peakBefore = counts["done"], counts["seconds"], counts["peak"]
+            curve, run = counts["curve"], counts["run"]
+            printLog(f"fold {fold} goes on after step {done}/{total}")
+    startTime = time.perf_counter() - secondsBefore
     try:
-        for step, batchIndices in enumerate(plan):
+        for step, batchIndices in enumerate(plan[done:], done):
             if isMultitask:
                 drop = [randomGenerator.random() < SEC_DROPOUT for _ in batchIndices]
                 inputIds, attentionMask = collate_seqs(
@@ -353,7 +368,7 @@ def train_fold(textTokenizer, rows, fold, printLog, recipe="basic"):
             else:
                 inputIds, attentionMask = collate(ids, batchIndices, textTokenizer.pad_token_id)
             with torch.autocast("cuda", dtype=torch.bfloat16):
-                logits = model(input_ids=inputIds, attention_mask=attentionMask).logits
+                logits = model(input_ids=inputIds).logits
             batchLabels = labelTensor[batchIndices].cuda()
             crossEntropy = masked_cross_entropy(logits, batchLabels, allowedMask[batchIndices].cuda(), weight=classWeights, labelSmoothing=smooth)
             if isRobust:
@@ -384,6 +399,11 @@ def train_fold(textTokenizer, rows, fold, printLog, recipe="basic"):
                     f"{time.perf_counter() - startTime:.0f}s peak {torch.cuda.max_memory_allocated() / 1e9:.2f} GB"
                 )
                 run = []
+            if progress and ((step + 1) % trainingProgress.SAVE_EVERY == 0 or step + 1 == total):
+                progress.save(
+                    done=step + 1, seconds=time.perf_counter() - startTime, curve=curve, run=run,
+                    peak=max(peakBefore, torch.cuda.max_memory_allocated() / 1e9),
+                )  # fmt: skip
     finally:
         if hook is not None:
             hook.remove()
@@ -398,7 +418,7 @@ def train_fold(textTokenizer, rows, fold, printLog, recipe="basic"):
         epochs=EPOCHS,
         batch=BATCH,
         seconds=round(time.perf_counter() - startTime, 1),
-        peak_vram_gb=round(torch.cuda.max_memory_allocated() / 1e9, 3),
+        peak_vram_gb=round(max(peakBefore, torch.cuda.max_memory_allocated() / 1e9), 3),
         class_weights={label: round(float(weight), 4) for label, weight in zip(LABELS, classWeights.tolist(), strict=True)},
         loss=curve,
     )
@@ -554,7 +574,9 @@ def print_log(message):
     print(message, flush=True)
 
 
-def train(folds, rowsPath=ROWS, root=MODEL, reportPath=REPORT, recipe="basic"):
+def train(folds, rowsPath=ROWS, root=MODEL, reportPath=REPORT, recipe="basic", resume=False):
+    if not resume:
+        trainingProgress.check_free(root, folds)
     revision = verify_weights()
     textTokenizer = tokenizer()
     rows = read(rowsPath)
@@ -581,7 +603,11 @@ def train(folds, rowsPath=ROWS, root=MODEL, reportPath=REPORT, recipe="basic"):
     )
     report.setdefault("folds", {})
     for fold in folds:
-        model, info, vocab = train_fold(textTokenizer, rows, fold, print_log, recipe=recipe)
+        if trainingProgress.is_finished(root, fold, report):
+            print_log(f"fold {fold} is finished already")
+            continue
+        progressPath = trainingProgress.place(root, fold)
+        model, info, vocab = train_fold(textTokenizer, rows, fold, print_log, recipe=recipe, progressPath=progressPath)
         torch.cuda.reset_peak_memory_stats()
         startTime = time.perf_counter()
         trained = [row for row in rows if row["label"] and row["fold"] != fold]
@@ -629,6 +655,7 @@ def train(folds, rowsPath=ROWS, root=MODEL, reportPath=REPORT, recipe="basic"):
         reportPath.write_text(
             json.dumps(report, indent=1, sort_keys=True), encoding="utf8", newline="\n"
         )
+        progressPath.unlink()
         print_log(f"fold {fold} done: {info['seconds']}s train, {info['inference_seconds']}s inference")
         del model
         torch.cuda.empty_cache()
@@ -812,6 +839,7 @@ def main(arguments=None):
     parser.add_argument("--rows", type=Path, default=ROWS)
     parser.add_argument("--tag", default="", help="train or score the model set in artifacts/model/TAG")
     parser.add_argument("--recipe", choices=("basic", "robust", "multitask"), default="robust")
+    parser.add_argument("--resume", action="store_true", help="go on with a training that was stopped, and skip its finished folds")
     args = parser.parse_args(arguments)
     if not torch.cuda.is_available():
         raise SystemExit("A CUDA GPU is required")
@@ -826,6 +854,7 @@ def main(arguments=None):
             root,
             report,
             recipe=args.recipe,
+            resume=args.resume,
         )
     else:
         score(

@@ -2,7 +2,9 @@ import re
 from collections import defaultdict
 from decimal import Decimal
 
-TOLERANCE = Decimal("0.05")
+from sampaguita.core.policy import load_policy
+
+TOLERANCE = load_policy().tolerances["equationPesos"]
 ZERO = Decimal(0)
 _SUM = re.compile(
     r"=?\+?SUM\(\s*(\$?)([A-Z]{1,3})(\$?)([1-9]\d*)\s*:\s*(\$?)\2(\$?)([1-9]\d*)\s*\)",

@@ -14,10 +14,12 @@ from sampaguita.accounting.accountSolver import (
     prefer_totals,
 )
 from sampaguita.accounting.yearContinuity import exchanged_years
+from sampaguita.core.policy import load_policy
 from sampaguita.core.shared import RESULTS, display, number
 from sampaguita.model.faceStatementOntology import EXPANDED
 from sampaguita.structure.workbookPanels import cagayan_books, development_books, structure
 
+LINE_TOLERANCE = load_policy().tolerances["lineHintPesos"]
 TOTAL_CAPTION = re.compile(r"(?:grand |sub ?)?total\b.*")
 MOST_LINES = 60
 MOST_CANDIDATES = 8
@@ -269,7 +271,7 @@ def candidates(items):
 
 
 def line_hint(item):
-    same = [part for part in item["parts"] if part["value"] and abs(abs(part["value"]) - abs(item["gap"])) <= Decimal("0.005")]
+    same = [part for part in item["parts"] if part["value"] and abs(abs(part["value"]) - abs(item["gap"])) <= LINE_TOLERANCE]
     if len(same) != 1:
         return None
     return dict(kind="left out" if item["gap"] * same[0]["value"] < 0 else "counted twice", line=same[0])

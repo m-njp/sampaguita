@@ -11,7 +11,7 @@ SNAKE = re.compile(r"^_{0,2}[a-z][a-z0-9_]*$")
 PASCAL = re.compile(r"^_?[A-Z][a-zA-Z0-9]*$")
 UPPER = re.compile(r"^_?[A-Z][A-Z0-9_]*$")
 VERSION_TAG = re.compile(r"v2[0-13-9]|v25|phase\d", re.IGNORECASE)
-EXTERNAL_NAMES = {"_", "tmp_path", "_fields_", "__all__", "np", "nn"}
+EXTERNAL_NAMES = {"_", "tmp_path", "_fields_", "__all__", "np", "nn", "do_GET"}
 SHORT_NAMES = {"x", "y", "ok", "np", "nn", "_"}
 
 

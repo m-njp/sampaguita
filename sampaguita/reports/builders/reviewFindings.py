@@ -4,7 +4,7 @@ from collections import defaultdict
 from decimal import Decimal
 from urllib.parse import quote
 
-from sampaguita.core.shared import RESULTS
+from sampaguita.core.shared import CENT, RESULTS
 from sampaguita.model.auditExplainer import discrepancies
 from sampaguita.reports.builders import brokenTotalCards, panelReading
 from sampaguita.reports.builders.findingRecords import findings as recorded_findings
@@ -18,7 +18,6 @@ from sampaguita.reports.builders.findingWording import (
     restatement_pair,
 )
 
-CENT = Decimal("0.01")
 SHOWN_RATIOS = 12
 REGION_ONE = "Region I (Unsupervised)"
 ORDER_NOTE = (

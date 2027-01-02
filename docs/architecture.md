@@ -10,6 +10,10 @@ Sampaguita 2.5P reads a COA statement workbook in five steps:
 
 The findings are compared with the Executive Summary PDFs and kept as results. `run.py analyse` writes one page for a workbook, which opens without a server.
 
+`run.py analyse --engine graph` is a second way through steps 3 to 5, off by default. Arithmetic first finds which rows add
+up to which, without reading a word. Qwen3.5-4B then sees the whole sheet without its amounts and says which row holds which
+account. The same arithmetic, and a second look at the words alone, accept or refuse each answer.
+
 Two things stand beside these steps and never change a figure. **Where to Look** points at pages that are unusual.
 **Likely, Please Check** suggests what a blank line means when two separately trained models agree.
 
@@ -19,7 +23,7 @@ Two things stand beside these steps and never change a figure. **Where to Look**
 |---|---|
 | `sampaguita/core` | shared helpers (`shared.py`: money, CSV, hashing, result folders) and `movedPaths.py` |
 | `sampaguita/readers` | workbook and PDF readers: worksheet decoding, column orientation, table layout, page text |
-| `sampaguita/structure` | statement structure: the cascade, workbook panels, sheets without a title, the independent cell re-read |
+| `sampaguita/structure` | statement structure: the cascade, the graph of sums, workbook panels, sheets without a title, the independent cell re-read |
 | `sampaguita/facts` | every figure of every sheet with its cell, in one rebuildable store (`cache/`) |
 | `sampaguita/clues` | eight kinds of clues over those figures, and where they say to look. Suspicions only, never findings |
 | `sampaguita/accounting` | Decimal accounting: the account solver, ledger replay, fund review, reconciliation |

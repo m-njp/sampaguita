@@ -6,7 +6,7 @@ from openpyxl import load_workbook
 from openpyxl.utils.cell import coordinate_from_string
 
 from sampaguita.accounting import formulaEvidence
-from sampaguita.core.shared import ARCHIVE, DATA, display, read, save
+from sampaguita.core.shared import ARCHIVE, CENT, DATA, display, read, save
 from verification.checks.sourceCells import as_money
 
 
@@ -21,7 +21,7 @@ def trace():
         periods = []
         covered = []
         for period, name in (("C", "current"), ("B", "prior")):
-            if abs(Decimal(row[name + "_pdf_minus_book"] or 0)) <= Decimal(".01"):
+            if abs(Decimal(row[name + "_pdf_minus_book"] or 0)) <= CENT:
                 continue
             result = cases[row["town"], row["year"], period]
             periods.append(period)
