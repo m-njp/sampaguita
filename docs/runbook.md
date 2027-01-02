@@ -76,7 +76,14 @@ answer. The model never sees an amount in that question.
 & $py -B run.py restatement-audit --benchmark --vision       # compare that with the passages a person reviewed
 ```
 
-`audit-chat` finds the workbook, the Executive Summary and the years beside it by itself. An answer is shown only when
+`audit-chat` finds the workbook, the Executive Summary and the years beside it by itself. A new PDF works too: it joins the
+reports of its town for that one talk and is not saved. If it does not clearly name its town or year, add `--town` and
+`--year`.
+
+What `restatement-audit` says is a lead, not a finding. On sentences it had never seen, it found 14 of 20 real reasons and took
+2 of 20 others for a reason. "Not disclosed" therefore means that somebody should read the page.
+
+An answer is shown only when
 its amounts stand in the files, its cells were read again and its quotes were found word for word. Otherwise it says that no
 answer passed. The last line of each answer says how it was made: `llm_verified`, `llm_repaired_verified` after a
 correction, `symbolic_only_explicit_flag` without the model, or `abstained_unverified`. These checks prove the amounts and

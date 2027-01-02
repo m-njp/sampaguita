@@ -4,6 +4,7 @@ import sys
 
 AT_ONCE = 2
 STOP_WORDS = ("", "exit", "quit", "stop")
+LEADS_ONLY = "These answers are leads for an auditor, not findings: read the page before using one."
 
 
 def print_every_letter():
@@ -27,7 +28,7 @@ def restatement_audit(arguments):
     from sampaguita.pdfReview import restatementAudit
 
     parser = argparse.ArgumentParser(
-        prog="run.py restatement-audit", description="Read the Executive Summaries beside every figure that was printed differently a year later, and say whether they give a reason."
+        prog="run.py restatement-audit", description="Read the Executive Summaries beside every figure that was printed differently a year later, and say whether they give a reason. " + LEADS_ONLY
     )
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--benchmark", action="store_true", help="compare with the 15 passages a person reviewed")
@@ -38,7 +39,7 @@ def restatement_audit(arguments):
     options = parser.parse_args(arguments)
     evidence = restatementAudit.Evidence()
     if options.summary:
-        print(json.dumps(restatementAudit.summary_of(restatementAudit.read_lines(restatementAudit.all_path(options.lora))), indent=1))
+        show_restatements(restatementAudit, options.lora)
         return
     try:
         if options.vision:
@@ -58,7 +59,12 @@ def restatement_audit(arguments):
                 print(f"{record['id']}: {told}", flush=True)
     except (ModelUnavailable, ModelRefused) as problem:
         raise SystemExit(str(problem)) from None
-    print(json.dumps(restatementAudit.summary_of(restatementAudit.read_lines(restatementAudit.all_path(options.lora))), indent=1))
+    show_restatements(restatementAudit, options.lora)
+
+
+def show_restatements(restatementAudit, lora):
+    print(json.dumps(restatementAudit.summary_of(restatementAudit.read_lines(restatementAudit.all_path(lora))), indent=1))
+    print(LEADS_ONLY)
 
 
 def lead_briefs(arguments):

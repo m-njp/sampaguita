@@ -77,12 +77,14 @@ def test_ontology_section_and_subsection_parity():
     assert SECTION["trust_liabilities"] == "liabilities" and FORBIDDEN["surplus"] == {"assets", "liabilities", "equity", "revenue"}
     assert accounts["ppe"]["subsection"] == "noncurrent" and not accounts["ppe"]["requiredSubsection"]
     assert POLICY.highlights == HIGHLIGHTS and POLICY.highlightClassMap == CLASS
-    assert POLICY.outsideAccounts == tuple(OUTSIDE)
+    assert POLICY.outsideAccounts == OUTSIDE and all(OUTSIDE.values())
 
 
-def test_account_wording_is_the_wording_the_reader_was_trained_on():
+def test_only_the_meaning_of_expense_differs_from_the_recorded_definitions():
     written = json.loads(Path("reference/accountDefinitions.json").read_text(encoding="utf8"))
-    assert {label: dict(name=account["name"], meanings=list(account["meanings"])) for label, account in POLICY.accounts.items()} == written
+    current = {label: dict(name=account["name"], meanings=list(account["meanings"])) for label, account in POLICY.accounts.items()}
+    assert current.keys() == written.keys() and [label for label in current if current[label] != written[label]] == ["expense"]
+    assert current["expense"]["name"] == written["expense"]["name"] and "before transfers" in current["expense"]["meanings"][0]
 
 
 def test_equations_agree_with_the_account_solver():
@@ -151,6 +153,14 @@ def starved_vision(record):
     record["runtime"]["visionMode"]["reasoningBudgetTokens"] = 2047
 
 
+def answers_from_memory(record):
+    record["runtime"]["reusePromptState"] = True
+
+
+def nameless_alias(record):
+    profile_of(record)["otherNames"]["goodwill"] = ["Goodwill"]
+
+
 def unknown_line(record):
     profile_of(record)["identities"][0]["plus"] = ["liabilities", "goodwill"]
 
@@ -171,6 +181,8 @@ def certain_risk(record):
         (open_to_the_network, "only listen on this computer"),
         (starved_reasoning, "too few tokens"),
         (starved_vision, "too few tokens"),
+        (answers_from_memory, "questions asked before it"),
+        (nameless_alias, "unknown account"),
         (unknown_line, "unknown line"),
         (wrong_statement, "wrong statement"),
         (certain_risk, "below one"),
@@ -181,6 +193,38 @@ def test_a_spoiled_policy_is_refused(tmp_path, spoil, problem):
     spoil(record)
     path.write_text(json.dumps(record), encoding="utf8")
     with pytest.raises(ValueError, match=problem):
+        read_policy(path)
+
+
+@pytest.mark.parametrize(
+    "name,value",
+    [
+        ("seed", None),
+        ("seed", -1),
+        ("maxToolTurns", 0),
+        ("maxToolTurns", True),
+        ("maxSymbolicRepairs", -1),
+        ("toolResultBudgetChars", 499),
+        ("startupTimeoutSeconds", 0),
+        ("requestTimeoutSeconds", 0),
+        ("requestTimeoutSeconds", "240"),
+    ],
+)
+def test_a_runtime_limit_out_of_range_is_refused(tmp_path, name, value):
+    record, path = saved_policy(), tmp_path / "policy.json"
+    record["runtime"][name] = value
+    path.write_text(json.dumps(record), encoding="utf8")
+    with pytest.raises(ValueError, match=f"{name} must be a whole number"):
+        read_policy(path)
+
+
+@pytest.mark.parametrize("mode", ["textMode", "visionMode"])
+@pytest.mark.parametrize("value", ["-0.1", "NaN", "Infinity", "warm", 0.0, None])
+def test_a_temperature_that_is_no_number_is_refused(tmp_path, mode, value):
+    record, path = saved_policy(), tmp_path / "policy.json"
+    record["runtime"][mode]["temperature"] = value
+    path.write_text(json.dumps(record), encoding="utf8")
+    with pytest.raises(ValueError, match="temperature"):
         read_policy(path)
 
 

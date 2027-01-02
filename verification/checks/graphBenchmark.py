@@ -140,14 +140,19 @@ def spread(rows, groupOf):
 
 def caption_cell(blocks, blockId, row):
     block = next(block for block in blocks if block["id"] == blockId)
-    return block["sheet"], next(line["caption_cell"] for line in block["rows"] if line["row"] == row)
+    cells = {line["row"]: line["caption_cell"] for line in block["rows"]}
+    usual = Counter(cell.rstrip("0123456789") for cell in cells.values() if cell).most_common(1)[0][0]
+    return block["sheet"], cells[row] or f"{usual}{row}"
 
 
 def reworded(sheets, sheetName, address, phrase):
     changed = [deepcopy(sheet) if sheet["sheet"] == sheetName else sheet for sheet in sheets]
     for sheet in changed:
         if sheet["sheet"] == sheetName:
-            cell = next(cell for row in sheet["rows"] for cell in row["cells"] if cell["address"] == address)
+            cells = next(row["cells"] for row in sheet["rows"] if str(row["row"]) == address.lstrip("ABCDEFGHIJKLMNOPQRSTUVWXYZ"))
+            cell = next((cell for cell in cells if cell["address"] == address), None)
+            if cell is None:
+                cells.insert(0, cell := dict(address=address))
             cell.update(type="s", value=phrase)
     return changed
 

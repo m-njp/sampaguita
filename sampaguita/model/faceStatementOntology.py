@@ -15,45 +15,7 @@ SECTION = {label: account["requiredSection"] for label, account in ACCOUNTS.item
 FORBIDDEN = {label: frozenset(account["forbiddenSections"]) for label, account in ACCOUNTS.items() if account["forbiddenSections"]}
 SUBSECTION = {label: account["requiredSubsection"] for label, account in ACCOUNTS.items() if account["requiredSubsection"]}
 LONG_WORD = 8
-OTHER_NAMES = {
-    "equity": ("Total net assets/equity", "Total government equity", "Total equity"),
-    "revenue": ("Total revenues", "Total income"),
-    "expense": ("Total operating expenses", "Total current operating expenses"),
-    "receivable": ("Accounts receivable", "Receivables", "Receivables - net"),
-    "cash": ("Total cash",),
-    "ppe": ("Property, plant and equipment - net",),
-    "surplus": ("Surplus (deficit) for the period",),
-    "tax": ("Tax revenues",),
-    "personnel": ("Personal services",),
-    "mooe": ("Total MOOE", "Total maint. and other operating expenses"),
-}
-OUTSIDE = {
-    "due_from_funds": ("Due from other funds", "Due from other fund"),
-    "due_to_funds": ("Due to other funds", "Due to other fund", "Due to other funds (SEF)"),
-    "subsidy_in": ("Subsidy from other funds", "Subsidies from other funds"),
-    "subsidy_out": ("Subsidy to other funds", "Subsidies to other funds"),
-    "drrmf_sender": (
-        "Transfers of unspent current year DRRM funds to the trust funds",
-        "Transfer of unspent current year DRRM funds to the trust fund",
-        "Transfers of unspent current year DRRM funds to the trust fund",
-    ),
-    "drrmf_closing": (
-        "Trust liabilities - disaster risk reduction and management fund",
-        "Trust liabilities - LDRRMF",
-        "Trust liabilities - DRRMF",
-    ),
-    "payable": ("Accounts payable",),
-    "cash_inflow": ("Total cash inflows", "Total cash inflow"),
-    "cash_outflow": ("Total cash outflows", "Total cash outflow"),
-    "nontax": ("Total non-tax revenue", "Total non-tax revenues"),
-    "beginning_equity": (
-        "Government equity - beg.",
-        "Government equity, beginning",
-        "Net assets/equity - beg.",
-        "Net assets/equity, beginning",
-        "Beginning balance",
-    ),
-}
+OUTSIDE = load_policy().outsideAccounts
 
 
 def spellings(name):
@@ -65,9 +27,7 @@ def spellings(name):
 
 def _lookup():
     table = {}
-    if set(OUTSIDE) & set(LABELS) or tuple(OUTSIDE) != load_policy().outsideAccounts:
-        raise ValueError("The outside lines differ from the audit policy")
-    names = {label: (account["name"], *OTHER_NAMES.get(label, ())) for label, account in ACCOUNTS.items()}
+    names = {label: (account["name"], *load_policy().otherNames.get(label, ())) for label, account in ACCOUNTS.items()}
     for cls, written in [*names.items(), *OUTSIDE.items()]:
         for key in {spelling for name in written for spelling in spellings(name)}:
             if table.setdefault(key, cls) != cls:

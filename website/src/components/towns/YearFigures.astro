@@ -55,12 +55,13 @@ const accounts = [
             <span>{words.report(year.year + 1)}</span>
             <span />
           </li>
-          {year.changes.map(({ caption, own, later, difference }) => (
+          {year.changes.map(({ caption, own, later, difference, transfersOnly }) => (
             <li>
               <span>{caption}</span>
               <span>{money(own)}</span>
               <span>{money(later)}</span>
               <strong>{words.difference(difference)}</strong>
+              {transfersOnly && <span class="note">{words.transfersOnly}</span>}
             </li>
           ))}
         </ul>
@@ -156,6 +157,13 @@ const accounts = [
     text-align: right;
   }
 
+  li > .note {
+    grid-column: 1 / -1;
+    font-size: var(--text-small);
+    color: var(--color-muted);
+    text-align: left;
+  }
+
   @media (width >= 48rem) {
     dl {
       grid-template-columns: repeat(3, auto);
@@ -176,7 +184,7 @@ const accounts = [
       grid-template-columns: 10rem repeat(3, 10rem);
     }
 
-    li > :not(:first-child) {
+    li > :not(:first-child, .note) {
       text-align: right;
     }
   }

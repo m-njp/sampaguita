@@ -284,6 +284,14 @@ def test_the_server_listens_only_here_and_gets_no_key_on_the_command_line():
         server_command(dict(server.runtime, host="0.0.0.0"), server.settings, source_record())
 
 
+def test_an_answer_depends_on_no_chance_and_no_earlier_question(monkeypatch):
+    server, sent = LocalServer(), []
+    monkeypatch.setattr(server, "request", lambda path, body: sent.append(body) or dict(choices=[dict(message={})]))
+    server.chat([])
+    server.thinking_tool_step([])
+    assert [(body["temperature"], body["seed"], body["cache_prompt"]) for body in sent] == [(0.0, server.runtime["seed"], False)] * 2
+
+
 def test_the_server_is_found_by_its_own_port_and_ends_cleanly():
     server = LocalServer()
     server.launch([sys.executable, "-c", STAND_IN])

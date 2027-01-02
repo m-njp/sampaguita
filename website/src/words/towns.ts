@@ -3,7 +3,7 @@ import townYears from "../data/townYears.json";
 import { pesos } from "./amounts";
 import { checkTown, site } from "./site";
 
-type Change = { caption: string; own: string; later: string; difference: string };
+type Change = { caption: string; own: string; later: string; difference: string; transfersOnly: boolean };
 export type Year = {
   year: number;
   assets: string | null;
@@ -51,6 +51,7 @@ export const townWords = {
   source: (year: number) => `Open the ${year} Report`,
   gap: (gap: string) => `Liabilities and Equity Are ${pesos(size(gap))} ${Number(gap) > 0 ? "More" : "Less"} Than Assets`,
   changed: (year: number) => `Changed in the ${year + 1} Report`,
+  transfersOnly: "Only Transfers Are Counted Differently",
   difference: (difference: string) => `${Number(difference) > 0 ? "+" : "−"}${pesos(size(difference))}`,
   page: ({ name }: Town) => ({
     title: `${name}, Cagayan: Financial Statements, ${first} to ${last} | ${site.name}`,

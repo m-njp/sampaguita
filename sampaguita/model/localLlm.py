@@ -231,7 +231,8 @@ class LocalServer:
             raise ModelUnavailable(f"The local model did not answer: {problem}{said}") from None
 
     def chat(self, messages, **options):
-        answer = self.request("/v1/chat/completions", dict(messages=messages, temperature=float(self.settings["temperature"]), cache_prompt=True, **options))
+        repeatable = dict(temperature=float(self.settings["temperature"]), seed=self.runtime["seed"], cache_prompt=self.runtime["reusePromptState"])
+        answer = self.request("/v1/chat/completions", dict(messages=messages, **repeatable, **options))
         choice = answer["choices"][0]
         message = choice["message"]
         return dict(

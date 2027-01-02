@@ -8,6 +8,18 @@ from sampaguita.core.shared import CACHE, DATA, read, sha
 PAGES_WITH_WORDS = 4
 
 
+class UnreadablePdf(Exception):
+    pass
+
+
+def page_texts(path):
+    try:
+        with pdfium.PdfDocument(path) as pdf:
+            return {number: page.get_textpage().get_text_bounded() for number, page in enumerate(pdf, 1)}
+    except pdfium.PdfiumError as problem:
+        raise UnreadablePdf(f"The PDF could not be opened: {problem}") from None
+
+
 def pages_of(document):
     path = DATA / document["file"]
     assert sha(path) == document["sha256"]

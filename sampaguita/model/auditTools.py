@@ -144,6 +144,10 @@ class AuditTools:
         mine = [source for key, source in self.sources.items() if key[:3] == (province, town, year)]
         return sorted(mine, key=lambda source: (source.kind != STATEMENTS, source.kind))
 
+    def has_recorded_summary(self, province, town, year):
+        source = self.sources.get((province, town, year, SUMMARY))
+        return source is None or source in known_sources()
+
     def checked(self, source):
         from sampaguita.clues.newWorkbook import SEALED
 
@@ -187,13 +191,9 @@ class AuditTools:
             self.checked(source)
             if source.sha256 in saved_pages():
                 return saved_pages()[source.sha256]
-            import pypdfium2
+            from sampaguita.readers.pageText import page_texts
 
-            document = pypdfium2.PdfDocument(source.path)
-            try:
-                return {position + 1: clean(document[position].get_textpage().get_text_bounded()) for position in range(len(document))}
-            finally:
-                document.close()
+            return {number: clean(text) for number, text in page_texts(source.path).items()}
 
         return self.keep(("pages", source), read_pages)
 
@@ -304,7 +304,7 @@ class AuditTools:
                 lines.append(f"{fiscal} as first reported {shown(first[0])}, as printed a year later {shown(later[0])}: {same}")
         highlight = next((name for name, label in policy.highlightClassMap.items() if label == account), None)
         for row in read(ARCHIVE / "evidence.csv") if highlight and (ARCHIVE / "evidence.csv").exists() else []:
-            if (row["town"], row["line"]) == (place[1], highlight) and place[0] == "Cagayan" and abs(int(row["year"]) - year) <= 1:
+            if (row["town"], row["line"]) == (place[1], highlight) and place[0] == "Cagayan" and abs(int(row["year"]) - year) <= 1 and self.has_recorded_summary(*place, int(row["year"])):
                 told = [f"{int(row['year']) - age}={shown(Decimal(row[side]))}" for side, age in (("current", 0), ("prior", 1)) if row[side]]
                 lines.append(f"Executive Summary {row['year']}, page {row['page']}: {', '.join(told) or 'not readable'}")
         return ToolResult("\n".join(lines))
@@ -422,7 +422,7 @@ class AuditTools:
                 cells = ", ".join(f"{item['sheet']}!{item['cell']} {item['year']}={shown(item['amount'])}" for item in clue["printed"][:3])
                 lines.append(f"- {spot['level']}: {spot['statement']} \"{short(spot['name'])}\", {clue['kind']}, gap {shown(clue['gap'])}; {cells}")
         for gap in saved_record(RESULTS / "summaryGaps/gaps.json") or []:
-            if place[0] == "Cagayan" and (gap["town"], gap["reportYear"]) == (place[1], year):
+            if place[0] == "Cagayan" and (gap["town"], gap["reportYear"]) == (place[1], year) and self.has_recorded_summary(*place, year):
                 terms = "; ".join(f"{term['place']} \"{short(term['caption'])}\" {shown(term['amount'])}" for term in gap["terms"])
                 lines.append(
                     f"Summary differs from workbook, {gap['line']} {gap['year']}: {gap['summaryPlace']} {shown(gap['summary'])}, "

@@ -5,6 +5,8 @@
   "host": "127.0.0.1",
   "port": 0,
   "loraAdapter": "",
+  "seed": 0,
+  "reusePromptState": false,
   "maxToolTurns": 5,
   "maxSymbolicRepairs": 2,
   "toolResultBudgetChars": 2400,
@@ -177,19 +179,45 @@
      "tag": "FLOW_MATCH"
     }
    ],
-   "outsideAccounts": [
-    "due_from_funds",
-    "due_to_funds",
-    "subsidy_in",
-    "subsidy_out",
-    "drrmf_sender",
-    "drrmf_closing",
-    "payable",
-    "cash_inflow",
-    "cash_outflow",
-    "nontax",
-    "beginning_equity"
-   ],
+   "outsideAccounts": {
+    "due_from_funds": ["Due from other funds", "Due from other fund"],
+    "due_to_funds": ["Due to other funds", "Due to other fund", "Due to other funds (SEF)"],
+    "subsidy_in": ["Subsidy from other funds", "Subsidies from other funds"],
+    "subsidy_out": ["Subsidy to other funds", "Subsidies to other funds"],
+    "drrmf_sender": [
+     "Transfers of unspent current year DRRM funds to the trust funds",
+     "Transfer of unspent current year DRRM funds to the trust fund",
+     "Transfers of unspent current year DRRM funds to the trust fund"
+    ],
+    "drrmf_closing": [
+     "Trust liabilities - disaster risk reduction and management fund",
+     "Trust liabilities - LDRRMF",
+     "Trust liabilities - DRRMF"
+    ],
+    "payable": ["Accounts payable"],
+    "cash_inflow": ["Total cash inflows", "Total cash inflow"],
+    "cash_outflow": ["Total cash outflows", "Total cash outflow"],
+    "nontax": ["Total non-tax revenue", "Total non-tax revenues"],
+    "beginning_equity": [
+     "Government equity - beg.",
+     "Government equity, beginning",
+     "Net assets/equity - beg.",
+     "Net assets/equity, beginning",
+     "Beginning balance"
+    ]
+   },
+   "otherNames": {
+    "equity": ["Total net assets/equity", "Total government equity", "Total equity"],
+    "revenue": ["Total revenues", "Total income"],
+    "expense": ["Total operating expenses", "Total current operating expenses"],
+    "receivable": ["Accounts receivable", "Receivables", "Receivables - net"],
+    "cash": ["Total cash"],
+    "ppe": ["Property, plant and equipment - net"],
+    "surplus": ["Surplus (deficit) for the period"],
+    "tax": ["Tax revenues"],
+    "personnel": ["Personal services"],
+    "mooe": ["Total MOOE", "Total maint. and other operating expenses"]
+   },
    "accounts": {
     "cash": {
      "name": "Cash and cash equivalents",
@@ -428,7 +456,7 @@
     "expense": {
      "name": "Total expenses",
      "meanings": [
-      "The sum of all operating costs this year.",
+      "All operating costs of the period together, before transfers, assistance and subsidies are counted.",
       "Grand total of pay, running costs, interest and non-cash costs."
      ],
      "statement": "performance",

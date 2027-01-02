@@ -1,4 +1,4 @@
-"""Sampaguita 2.5P: integrity checks, fresh blind validation, reading workbooks, the website, saved report audits, and verification tests.
+"""Sampaguita: integrity checks, fresh blind validation, reading workbooks, the website, saved report audits, and verification tests.
 
 python -B run.py                   run the verification tests
 python -B run.py COMMAND [...]     run one command (listed below)

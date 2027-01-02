@@ -25,6 +25,7 @@ SKILL.md
 !/docs/conventions.md
 !/docs/evidence.md
 !/docs/runbook.md
+/docs/assets/*.html
 
 # Downloaded or generated: only the files named below are shared
 /data/**

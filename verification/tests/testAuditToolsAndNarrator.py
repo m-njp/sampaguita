@@ -22,7 +22,14 @@ from sampaguita.clues.leadNarrator import (
 from sampaguita.core.auditHarness import ABSTAINED, REPAIRED, SYMBOLIC, VERIFIED
 from sampaguita.model import auditChat
 from sampaguita.model.auditChat import AuditChat, resolve_target
-from sampaguita.model.auditTools import STATEMENTS, SUMMARY, ToolProblem
+from sampaguita.model.auditTools import (
+    STATEMENTS,
+    SUMMARY,
+    AuditTools,
+    ToolProblem,
+    known_sources,
+)
+from sampaguita.pdfReview.summaryTitle import printed_home
 
 SAID = "Receivables of P4,000.50 had no list of the people who owe the money."
 ELSEWHERE = "The town planted nine hundred trees along the river this year."
@@ -260,8 +267,74 @@ def test_peso_signs_can_be_printed_into_any_pipe():
     assert told.stdout.decode("utf8").strip() == chr(0x20B1)
 
 
-def test_a_pdf_outside_the_record_is_refused(tmp_path):
+def pdf_of(path, *pages):
+    parts = ["<< /Type /Catalog /Pages 2 0 R >>", ""]
+    fonts = "/Resources << /Font << /F1 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> >> >>"
+    for lines in pages:
+        text = "BT /F1 11 Tf 14 TL 40 780 Td " + " ".join(f"({line}) Tj T*" for line in lines) + " ET"
+        parts.append(f"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] {fonts} /Contents {len(parts) + 2} 0 R >>")
+        parts.append(f"<< /Length {len(text)} >>\nstream\n{text}\nendstream")
+    kids = " ".join(f"{number} 0 R" for number in range(3, 3 + 2 * len(pages), 2))
+    parts[1] = f"<< /Type /Pages /Kids [{kids}] /Count {len(pages)} >>"
+    written, places = "%PDF-1.4\n", []
+    for number, part in enumerate(parts, 1):
+        places.append(len(written))
+        written += f"{number} 0 obj\n{part}\nendobj\n"
+    table = "".join(f"{place:010d} 00000 n \n" for place in places)
+    end = f"xref\n0 {len(parts) + 1}\n0000000000 65535 f \n{table}trailer\n<< /Size {len(parts) + 1} /Root 1 0 R >>\nstartxref\n{len(written)}\n%%EOF\n"
+    path.write_bytes((written + end).encode("latin-1"))
+    return path
+
+
+TOLD = "The auditors found that Testville kept no list of its roads."
+PRINTED = ["EXECUTIVE SUMMARY", "The Municipality of Testville is a coastal town.", "Testville has nine barangays.", "The audit covered Calendar Year 2001 of Testville.", TOLD]
+
+
+def test_an_unknown_pdf_is_read_by_its_own_words(tmp_path):
+    tools, home = resolve_target(str(pdf_of(tmp_path / "summary.pdf", PRINTED, [])))
+    assert home == ("", "Testville", 2001)
+    ((source),) = tools.reports(*home)
+    assert source.kind == SUMMARY and source not in known_sources()
+    assert "scanned pages without text: 2" in tools.resolve_report_context("Testville", 2001).text
+    assert TOLD in tools.search_audit_passages("list of roads", "Testville").text
+    assert tools.inspect_pdf_page_vision("Testville", 2001, 2).image.startswith("data:image/png;base64,")
+
+
+def test_an_answer_may_quote_an_unknown_pdf(tmp_path):
+    tools, home = resolve_target(str(pdf_of(tmp_path / "summary.pdf", PRINTED)))
+    look = looked()
+    look["toolCalls"][0]["function"] = dict(name="search_audit_passages", arguments=json.dumps(dict(query="list of roads", town="Testville")))
+    reply = AuditChat(Writer(told("It kept no list of its roads.", TOLD), steps=[look]), tools, home, tmp_path / "traces").ask("What about the roads?")
+    assert reply["provenanceMode"] == VERIFIED and reply["sources"] == [f'Testville 2001, Executive Summary page 1: "{TOLD.rstrip(".")}"']
+
+
+def test_an_unknown_pdf_is_paired_with_the_workbook_of_the_same_report(tmp_path):
+    workbook = next(source for source in known_sources() if source.kind == STATEMENTS and source.path.is_file() and source.province == "Cagayan")
+    path = pdf_of(tmp_path / "summary.pdf", ["EXECUTIVE SUMMARY"])
+    tools, home = resolve_target(str(path), workbook.year, workbook.town)
+    assert home == (workbook.province, workbook.town, workbook.year)
+    kinds = {source.kind: source for source in tools.reports(*home)}
+    assert kinds[STATEMENTS] == workbook and kinds[SUMMARY].path == path
+    assert not tools.has_recorded_summary(*home) and AuditTools().has_recorded_summary(*home)
+
+
+@pytest.mark.parametrize("lines,options,problem", [(["Nothing here"], {}, "--town"), (["Nothing here"], dict(town="Testville"), "--year"), (None, {}, "could not be opened")])
+def test_a_pdf_that_does_not_say_enough_is_not_guessed(tmp_path, lines, options, problem):
     path = tmp_path / "summary.pdf"
-    path.write_bytes(b"%PDF-1.4 something else")
-    with pytest.raises(ToolProblem, match="not one of the recorded reports"):
-        resolve_target(str(path))
+    path.write_bytes(b"%PDF-1.4 something else") if lines is None else pdf_of(path, lines)
+    with pytest.raises(ToolProblem, match=problem):
+        resolve_target(str(path), **options)
+
+
+def test_a_sealed_pdf_stays_closed(tmp_path):
+    folder = tmp_path / "phase4-fresh-inputs"
+    folder.mkdir()
+    with pytest.raises(ToolProblem, match="sealed"):
+        resolve_target(str(pdf_of(folder / "summary.pdf", PRINTED)), 2001, "Testville")
+
+
+def test_a_neighbouring_town_is_not_taken_for_the_town_of_the_report():
+    pages = {1: "The Municipality of Otherville lies north of it. December 31, 2001. Visitors pass Otherville."}
+    assert printed_home(pages, set()) == ("", 2001)
+    even = {1: " ".join(["Municipality of Northtown and Municipality of Southtown."] * 5)}
+    assert printed_home(even, set()) == ("", None)

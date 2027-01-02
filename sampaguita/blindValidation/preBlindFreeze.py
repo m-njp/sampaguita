@@ -77,7 +77,7 @@ def write():
 
     manifest = dict(
         created=date.today().isoformat(),
-        purpose="Sampaguita 2.5P pre-blind freeze, written before any fresh blind file is opened",
+        purpose="Sampaguita pre-blind freeze, written before any fresh blind file is opened",
         primary_arm="graph",
         model_tag="Qwen3.5-4B-Q6_K",
         files={frozenFile: sha(frozenFile) for frozenFile in frozen_files()},
@@ -89,11 +89,11 @@ def write():
     )
     data = json.dumps(manifest, indent=1, sort_keys=True).encode()
     if FREEZE.exists() and FREEZE.read_bytes() != data:
-        raise SystemExit("Refusing to replace the 2.5P freeze manifest")
+        raise SystemExit("Refusing to replace the freeze manifest")
     FREEZE.write_bytes(data)
     text = sha(FREEZE) + "  " + FREEZE.name + "\n"
     if DIGEST.exists() and DIGEST.read_text(encoding="utf8") != text:
-        raise SystemExit("Refusing to replace the 2.5P freeze digest")
+        raise SystemExit("Refusing to replace the freeze digest")
     if not DIGEST.exists():
         with DIGEST.open("x", encoding="utf8", newline="\n") as digestStream:
             digestStream.write(text)

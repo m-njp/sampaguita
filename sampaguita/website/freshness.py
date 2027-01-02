@@ -7,11 +7,13 @@ RESULTS = (
     "data/towns/finances/documents.csv",
     "reference/cagayanZipCodes.csv",
     "results/brokenTotals/records.json",
+    "results/extractionArchive/evidence.csv",
     "results/graphBinder/benchmark.json",
     "results/graphBinder/regionTwo.json",
     "results/graphBinder/websiteReadings.json",
     "results/publishedSummaries/summary_position.csv",
     "results/stressTests/layoutStress.json",
+    "results/summaryGaps/gaps.json",
 )
 CODE = (
     "sampaguita/accounting/brokenTotals.py",

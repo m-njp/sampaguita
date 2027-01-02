@@ -69,7 +69,7 @@ def from_file(path, year, town, province):
         if source.sha256 == digest:
             return tools, (source.province, source.town, source.year)
     if path.suffix.lower() == ".pdf":
-        raise ToolProblem("This PDF is not one of the recorded reports. Name the town and the year instead.")
+        return from_summary(path, digest, tools, year, town, province)
     try:
         sheets, raw = open_workbook(path)
         printedTown, printedProvince = printed_place(sheets)
@@ -83,6 +83,24 @@ def from_file(path, year, town, province):
         raise ToolProblem("No title prints the year. Add --year and the year.")
     source = Source(*home, STATEMENTS, path, digest)
     return AuditTools((source,), home, {source: (sheets, raw)}), home
+
+
+def from_summary(path, digest, tools, year, town, province):
+    from sampaguita.clues.newWorkbook import Unreadable, settle_place
+    from sampaguita.pdfReview.summaryTitle import printed_home
+    from sampaguita.readers.pageText import UnreadablePdf, page_texts
+
+    places = {(source.province, source.town) for source in tools.sources.values()}
+    try:
+        printedTown, printedYear = printed_home(page_texts(path), {place[1] for place in places})
+        if not (town or printedTown):
+            raise ToolProblem("The PDF does not clearly name its town. Add --town and the name.")
+        if not (year or printedYear):
+            raise ToolProblem("The PDF does not clearly name its year. Add --year and the year.")
+        home = (*settle_place(town or printedTown, province, places), year or printedYear)
+    except (Unreadable, UnreadablePdf) as problem:
+        raise ToolProblem(str(problem)) from None
+    return AuditTools((Source(*home, SUMMARY, path, digest),), home), home
 
 
 class RememberedSums:

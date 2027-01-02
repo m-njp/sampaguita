@@ -108,8 +108,13 @@ test("every town has a page with the figures of each year, and only real differe
         assert.ok(html.includes(Number(value).toLocaleString("en-US", { minimumFractionDigits: 2 })), `${name} ${year}: ${value}`);
       const left = assets && liabilities && equity ? centavos(liabilities) + centavos(equity) - centavos(assets) : null;
       assert.equal(gap === null ? null : centavos(gap), left !== null && Math.abs(left) <= 5 ? 0 : left, `${name} ${year}`);
-      for (const { own, later, difference } of changes) assert.equal(centavos(later) - centavos(own), centavos(difference), `${name} ${year}`);
+      for (const { own, later, difference } of changes) {
+        assert.equal(centavos(later) - centavos(own), centavos(difference), `${name} ${year}`);
+        for (const value of [own, later]) assert.ok(html.includes(Number(value).toLocaleString("en-US", { minimumFractionDigits: 2 })), `${name} ${year}: ${value}`);
+      }
     }
+    const transfers = years[name].flatMap(({ changes }) => changes).filter(({ transfersOnly }) => transfersOnly);
+    assert.equal(html.split("Only Transfers Are Counted Differently").length - 1, transfers.length, name);
   }
 });
 

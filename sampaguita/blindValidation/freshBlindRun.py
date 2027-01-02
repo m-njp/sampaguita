@@ -1,4 +1,4 @@
-"""Fresh blind validation of Sampaguita 2.5P: ingest, lock, frozen runs, seals and scores."""
+"""Fresh blind validation of Sampaguita: ingest, lock, frozen runs, seals and scores."""
 
 import argparse
 import json

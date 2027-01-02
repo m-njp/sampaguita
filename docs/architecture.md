@@ -1,6 +1,6 @@
 # Architecture
 
-Sampaguita 2.5P reads a COA statement workbook in five steps:
+Sampaguita reads a COA statement workbook in five steps:
 
 1. **Check the files.** Every source file must match its recorded hash.
 2. **Read the sheets.** Columns, years, funds and headings are found wherever they stand.

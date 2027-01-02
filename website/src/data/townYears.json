@@ -25,7 +25,15 @@
    "equity": "141136760.11",
    "gap": "0.00",
    "report": "https://www.coa.gov.ph/download/1577/cagayan/22748/abulug-executive-summary-2016.pdf",
-   "changes": []
+   "changes": [
+    {
+     "caption": "Total Expenses",
+     "own": "77647053.70",
+     "later": "77647053.05",
+     "difference": "-0.65",
+     "transfersOnly": false
+    }
+   ]
   },
   {
    "year": 2017,
@@ -212,13 +220,15 @@
      "caption": "Total Assets",
      "own": "574936973.17",
      "later": "574679455.47",
-     "difference": "-257517.70"
+     "difference": "-257517.70",
+     "transfersOnly": false
     },
     {
      "caption": "Total Liabilities",
      "own": "45471718.87",
      "later": "45214201.17",
-     "difference": "-257517.70"
+     "difference": "-257517.70",
+     "transfersOnly": false
     }
    ]
   },
@@ -263,7 +273,8 @@
      "caption": "Net Assets/Equity",
      "own": "148952276.68",
      "later": "119725958.75",
-     "difference": "-29226317.93"
+     "difference": "-29226317.93",
+     "transfersOnly": false
     }
    ]
   },
@@ -375,7 +386,22 @@
    "equity": "324859140.08",
    "gap": "0.00",
    "report": "https://www.coa.gov.ph/download/1577/cagayan/22751/amulung-executive-summary-2016.pdf",
-   "changes": []
+   "changes": [
+    {
+     "caption": "Total Revenue",
+     "own": "121540905.92",
+     "later": "110736401.40",
+     "difference": "-10804504.52",
+     "transfersOnly": false
+    },
+    {
+     "caption": "Total Expenses",
+     "own": "91830976.55",
+     "later": "67347617.05",
+     "difference": "-24483359.50",
+     "transfersOnly": false
+    }
+   ]
   },
   {
    "year": 2017,
@@ -420,7 +446,22 @@
    "equity": "522363833.88",
    "gap": "0.00",
    "report": "https://www.coa.gov.ph/download/5165/cagayan/68245/amulung-executive-summary-2021.pdf",
-   "changes": []
+   "changes": [
+    {
+     "caption": "Total Revenue",
+     "own": "267296433.15",
+     "later": "267413883.15",
+     "difference": "117450.00",
+     "transfersOnly": false
+    },
+    {
+     "caption": "Total Expenses",
+     "own": "187435247.77",
+     "later": "200906953.80",
+     "difference": "13471706.03",
+     "transfersOnly": false
+    }
+   ]
   },
   {
    "year": 2022,
@@ -429,7 +470,22 @@
    "equity": "761249530.79",
    "gap": "0.00",
    "report": "https://www.coa.gov.ph/download/5674/cagayan/74918/amulung-executive-summary-2022.pdf",
-   "changes": []
+   "changes": [
+    {
+     "caption": "Total Revenue",
+     "own": "403490440.93",
+     "later": "403990440.93",
+     "difference": "500000.00",
+     "transfersOnly": true
+    },
+    {
+     "caption": "Total Expenses",
+     "own": "317410297.16",
+     "later": "317910297.16",
+     "difference": "500000.00",
+     "transfersOnly": true
+    }
+   ]
   },
   {
    "year": 2023,
@@ -447,7 +503,22 @@
    "equity": "734180869.22",
    "gap": "0.00",
    "report": "https://www.coa.gov.ph/download/8393/cagayan/95281/amulung-executive-summary-2024.pdf",
-   "changes": []
+   "changes": [
+    {
+     "caption": "Total Revenue",
+     "own": "258235144.32",
+     "later": "256735144.32",
+     "difference": "-1500000.00",
+     "transfersOnly": true
+    },
+    {
+     "caption": "Total Expenses",
+     "own": "264823443.57",
+     "later": "250478152.24",
+     "difference": "-14345291.33",
+     "transfersOnly": true
+    }
+   ]
   },
   {
    "year": 2025,
@@ -490,13 +561,29 @@
      "caption": "Total Liabilities",
      "own": "96233448.22",
      "later": "93313326.71",
-     "difference": "-2920121.51"
+     "difference": "-2920121.51",
+     "transfersOnly": false
     },
     {
      "caption": "Net Assets/Equity",
      "own": "415578456.23",
      "later": "418498577.74",
-     "difference": "2920121.51"
+     "difference": "2920121.51",
+     "transfersOnly": false
+    },
+    {
+     "caption": "Total Revenue",
+     "own": "180564851.93",
+     "later": "176419851.93",
+     "difference": "-4145000.00",
+     "transfersOnly": true
+    },
+    {
+     "caption": "Total Expenses",
+     "own": "119976852.71",
+     "later": "117826852.71",
+     "difference": "-2150000.00",
+     "transfersOnly": false
     }
    ]
   },
@@ -530,13 +617,15 @@
      "caption": "Total Assets",
      "own": "834103956.02",
      "later": "872162118.70",
-     "difference": "38058162.68"
+     "difference": "38058162.68",
+     "transfersOnly": false
     },
     {
      "caption": "Total Liabilities",
      "own": "120580856.18",
      "later": "158639018.86",
-     "difference": "38058162.68"
+     "difference": "38058162.68",
+     "transfersOnly": false
     }
    ]
   },
@@ -547,7 +636,15 @@
    "equity": "746227752.15",
    "gap": "0.00",
    "report": "https://www.coa.gov.ph/download/2477/cagayan/32084/aparri-executive-summary-2020.pdf",
-   "changes": []
+   "changes": [
+    {
+     "caption": "Total Revenue",
+     "own": "256215540.18",
+     "later": "256215540.81",
+     "difference": "0.63",
+     "transfersOnly": false
+    }
+   ]
   },
   {
    "year": 2021,
@@ -698,13 +795,15 @@
      "caption": "Total Assets",
      "own": "1543432411.59",
      "later": "1542784868.15",
-     "difference": "-647543.44"
+     "difference": "-647543.44",
+     "transfersOnly": false
     },
     {
      "caption": "Total Liabilities",
      "own": "305882834.80",
      "later": "305235291.37",
-     "difference": "-647543.43"
+     "difference": "-647543.43",
+     "transfersOnly": false
     }
    ]
   },
@@ -744,7 +843,15 @@
    "equity": "136351606.14",
    "gap": "0.00",
    "report": "https://www.coa.gov.ph/download/1577/cagayan/22754/ballesteros-executive-summary-2016.pdf",
-   "changes": []
+   "changes": [
+    {
+     "caption": "Total Revenue",
+     "own": "91768740.49",
+     "later": "92742413.30",
+     "difference": "973672.81",
+     "transfersOnly": false
+    }
+   ]
   },
   {
    "year": 2017,
@@ -771,7 +878,15 @@
    "equity": "217022802.41",
    "gap": "0.00",
    "report": "https://www.coa.gov.ph/download/326/cagayan/3561/ballesteros-executive-summary-2019.pdf",
-   "changes": []
+   "changes": [
+    {
+     "caption": "Total Expenses",
+     "own": "90225478.78",
+     "later": "100580803.46",
+     "difference": "10355324.68",
+     "transfersOnly": false
+    }
+   ]
   },
   {
    "year": 2020,
@@ -854,7 +969,22 @@
    "equity": "83635920.41",
    "gap": "0.00",
    "report": "https://www.coa.gov.ph/download/1577/cagayan/22755/buguey-executive-summary-2016.pdf",
-   "changes": []
+   "changes": [
+    {
+     "caption": "Total Revenue",
+     "own": "92729377.71",
+     "later": "110948353.42",
+     "difference": "18218975.71",
+     "transfersOnly": false
+    },
+    {
+     "caption": "Total Expenses",
+     "own": "85314257.02",
+     "later": "103471139.79",
+     "difference": "18156882.77",
+     "transfersOnly": false
+    }
+   ]
   },
   {
    "year": 2017,
@@ -908,7 +1038,15 @@
    "equity": "227419818.08",
    "gap": "0.00",
    "report": "https://www.coa.gov.ph/download/5674/cagayan/75039/buguey-executive-summary-2022.pdf",
-   "changes": []
+   "changes": [
+    {
+     "caption": "Total Expenses",
+     "own": "156190740.62",
+     "later": "161628041.79",
+     "difference": "5437301.17",
+     "transfersOnly": true
+    }
+   ]
   },
   {
    "year": 2023,
@@ -1023,13 +1161,29 @@
      "caption": "Total Assets",
      "own": "789913165.77",
      "later": "789908288.55",
-     "difference": "-4877.22"
+     "difference": "-4877.22",
+     "transfersOnly": false
     },
     {
      "caption": "Total Liabilities",
      "own": "179636880.87",
      "later": "179632003.65",
-     "difference": "-4877.22"
+     "difference": "-4877.22",
+     "transfersOnly": false
+    },
+    {
+     "caption": "Total Revenue",
+     "own": "244865921.96",
+     "later": "246710793.85",
+     "difference": "1844871.89",
+     "transfersOnly": false
+    },
+    {
+     "caption": "Total Expenses",
+     "own": "152969080.86",
+     "later": "170687549.51",
+     "difference": "17718468.65",
+     "transfersOnly": false
     }
    ]
   },
@@ -1123,7 +1277,22 @@
    "equity": "208375168.43",
    "gap": "0.00",
    "report": "https://www.coa.gov.ph/download/2477/cagayan/31413/camalaniugan-executive-summary-2020.pdf",
-   "changes": []
+   "changes": [
+    {
+     "caption": "Total Revenue",
+     "own": "129755046.99",
+     "later": "121718046.99",
+     "difference": "-8037000.00",
+     "transfersOnly": false
+    },
+    {
+     "caption": "Total Expenses",
+     "own": "106548599.27",
+     "later": "106126802.27",
+     "difference": "-421797.00",
+     "transfersOnly": true
+    }
+   ]
   },
   {
    "year": 2021,
@@ -1251,7 +1420,15 @@
    "equity": "410092286.35",
    "gap": "0.00",
    "report": "https://www.coa.gov.ph/download/5674/cagayan/75140/claveria-executive-summary-2022.pdf",
-   "changes": []
+   "changes": [
+    {
+     "caption": "Total Expenses",
+     "own": "144585912.00",
+     "later": "150278761.84",
+     "difference": "5692849.84",
+     "transfersOnly": true
+    }
+   ]
   },
   {
    "year": 2023,
@@ -1352,7 +1529,22 @@
    "equity": "277952260.13",
    "gap": "0.00",
    "report": "https://www.coa.gov.ph/download/5165/cagayan/68431/enrile-executive-summary-2021.pdf",
-   "changes": []
+   "changes": [
+    {
+     "caption": "Total Revenue",
+     "own": "180960936.28",
+     "later": "232214788.95",
+     "difference": "51253852.67",
+     "transfersOnly": true
+    },
+    {
+     "caption": "Total Expenses",
+     "own": "147465006.24",
+     "later": "157030745.24",
+     "difference": "9565739.00",
+     "transfersOnly": true
+    }
+   ]
   },
   {
    "year": 2022,
@@ -1408,7 +1600,15 @@
    "equity": "198080709.51",
    "gap": "0.00",
    "report": "https://www.coa.gov.ph/download/2363/cagayan/36207/gattaran-executive-summary-2015.pdf",
-   "changes": []
+   "changes": [
+    {
+     "caption": "Total Expenses",
+     "own": "0.00",
+     "later": "139027038.47",
+     "difference": "139027038.47",
+     "transfersOnly": false
+    }
+   ]
   },
   {
    "year": 2016,
@@ -1485,19 +1685,22 @@
      "caption": "Total Assets",
      "own": "917937671.14",
      "later": "975296161.17",
-     "difference": "57358490.03"
+     "difference": "57358490.03",
+     "transfersOnly": false
     },
     {
      "caption": "Total Liabilities",
      "own": "117902853.25",
      "later": "177552821.05",
-     "difference": "59649967.80"
+     "difference": "59649967.80",
+     "transfersOnly": false
     },
     {
      "caption": "Net Assets/Equity",
      "own": "800034817.89",
      "later": "797743340.12",
-     "difference": "-2291477.77"
+     "difference": "-2291477.77",
+     "transfersOnly": false
     }
    ]
   },
@@ -1513,19 +1716,22 @@
      "caption": "Total Assets",
      "own": "917937671.14",
      "later": "976006032.37",
-     "difference": "58068361.23"
+     "difference": "58068361.23",
+     "transfersOnly": false
     },
     {
      "caption": "Total Liabilities",
      "own": "117902853.25",
      "later": "178262692.25",
-     "difference": "60359839.00"
+     "difference": "60359839.00",
+     "transfersOnly": false
     },
     {
      "caption": "Net Assets/Equity",
      "own": "800034817.89",
      "later": "797743340.12",
-     "difference": "-2291477.77"
+     "difference": "-2291477.77",
+     "transfersOnly": false
     }
    ]
   },
@@ -1561,13 +1767,15 @@
      "caption": "Total Assets",
      "own": "312534113.55",
      "later": "312544058.92",
-     "difference": "9945.37"
+     "difference": "9945.37",
+     "transfersOnly": false
     },
     {
      "caption": "Net Assets/Equity",
      "own": "264325700.96",
      "later": "264335646.33",
-     "difference": "9945.37"
+     "difference": "9945.37",
+     "transfersOnly": false
     }
    ]
   },
@@ -1578,7 +1786,15 @@
    "equity": "370467107.20",
    "gap": "0.00",
    "report": "https://www.coa.gov.ph/download/1577/cagayan/22761/gonzaga-executive-summary-2016.pdf",
-   "changes": []
+   "changes": [
+    {
+     "caption": "Total Expenses",
+     "own": "134258239.06",
+     "later": "128653985.16",
+     "difference": "-5604253.90",
+     "transfersOnly": false
+    }
+   ]
   },
   {
    "year": 2017,
@@ -1632,7 +1848,15 @@
    "equity": "611961067.53",
    "gap": "0.00",
    "report": "https://www.coa.gov.ph/download/5674/cagayan/75038/gonzaga-executive-summary-2022.pdf",
-   "changes": []
+   "changes": [
+    {
+     "caption": "Total Expenses",
+     "own": "270479149.83",
+     "later": "276534500.19",
+     "difference": "6055350.36",
+     "transfersOnly": true
+    }
+   ]
   },
   {
    "year": 2023,
@@ -1641,7 +1865,22 @@
    "equity": "544311047.31",
    "gap": "0.00",
    "report": "https://www.coa.gov.ph/download/6380/cagayan/87143/gonzaga-executive-summary-2023-2.pdf",
-   "changes": []
+   "changes": [
+    {
+     "caption": "Total Revenue",
+     "own": "300707898.28",
+     "later": "300720731.61",
+     "difference": "12833.33",
+     "transfersOnly": false
+    },
+    {
+     "caption": "Total Expenses",
+     "own": "334875276.97",
+     "later": "334888110.30",
+     "difference": "12833.33",
+     "transfersOnly": false
+    }
+   ]
   },
   {
    "year": 2024,
@@ -1821,13 +2060,15 @@
      "caption": "Total Assets",
      "own": "563412180.60",
      "later": "600212180.60",
-     "difference": "36800000.00"
+     "difference": "36800000.00",
+     "transfersOnly": false
     },
     {
      "caption": "Net Assets/Equity",
      "own": "178085522.43",
      "later": "214885522.43",
-     "difference": "36800000.00"
+     "difference": "36800000.00",
+     "transfersOnly": false
     }
    ]
   },
@@ -1838,7 +2079,22 @@
    "equity": "305201436.63",
    "gap": "0.00",
    "report": "https://www.coa.gov.ph/download/326/cagayan/3572/lal-lo-executive-summary-2019.pdf",
-   "changes": []
+   "changes": [
+    {
+     "caption": "Total Revenue",
+     "own": "255315652.54",
+     "later": "366273676.51",
+     "difference": "110958023.97",
+     "transfersOnly": false
+    },
+    {
+     "caption": "Total Expenses",
+     "own": "222883426.67",
+     "later": "286659102.27",
+     "difference": "63775675.60",
+     "transfersOnly": false
+    }
+   ]
   },
   {
    "year": 2020,
@@ -1883,7 +2139,22 @@
    "equity": "824420206.51",
    "gap": "0.00",
    "report": "https://www.coa.gov.ph/download/8393/cagayan/95034/lal-lo-executive-summary-2024.pdf",
-   "changes": []
+   "changes": [
+    {
+     "caption": "Total Revenue",
+     "own": "480346235.57",
+     "later": "392532447.18",
+     "difference": "-87813788.39",
+     "transfersOnly": true
+    },
+    {
+     "caption": "Total Expenses",
+     "own": "479059043.44",
+     "later": "362039777.54",
+     "difference": "-117019265.90",
+     "transfersOnly": true
+    }
+   ]
   },
   {
    "year": 2025,
@@ -1975,7 +2246,22 @@
    "equity": "495683863.90",
    "gap": "0.00",
    "report": "https://www.coa.gov.ph/download/5674/cagayan/75182/lasam-executive-summary-2022.pdf",
-   "changes": []
+   "changes": [
+    {
+     "caption": "Total Revenue",
+     "own": "233314810.32",
+     "later": "244550098.03",
+     "difference": "11235287.71",
+     "transfersOnly": false
+    },
+    {
+     "caption": "Total Expenses",
+     "own": "193237695.84",
+     "later": "204472983.55",
+     "difference": "11235287.71",
+     "transfersOnly": false
+    }
+   ]
   },
   {
    "year": 2023,
@@ -2018,7 +2304,8 @@
      "caption": "Total Liabilities",
      "own": "20971748.79",
      "later": "51687714.29",
-     "difference": "30715965.50"
+     "difference": "30715965.50",
+     "transfersOnly": false
     }
    ]
   },
@@ -2034,7 +2321,22 @@
      "caption": "Total Liabilities",
      "own": "58155727.25",
      "later": "58155737.25",
-     "difference": "10.00"
+     "difference": "10.00",
+     "transfersOnly": false
+    },
+    {
+     "caption": "Total Revenue",
+     "own": "74061819.48",
+     "later": "74006154.56",
+     "difference": "-55664.92",
+     "transfersOnly": false
+    },
+    {
+     "caption": "Total Expenses",
+     "own": "50618449.32",
+     "later": "50562784.40",
+     "difference": "-55664.92",
+     "transfersOnly": false
     }
    ]
   },
@@ -2063,7 +2365,15 @@
    "equity": "201625111.78",
    "gap": "0.00",
    "report": "https://www.coa.gov.ph/download/849/cagayan/8953/pamplona-executive-summary-2018-3.pdf",
-   "changes": []
+   "changes": [
+    {
+     "caption": "Total Expenses",
+     "own": "76595094.37",
+     "later": "75477094.37",
+     "difference": "-1118000.00",
+     "transfersOnly": false
+    }
+   ]
   },
   {
    "year": 2019,
@@ -2099,7 +2409,15 @@
    "equity": "367182243.68",
    "gap": "0.00",
    "report": "https://www.coa.gov.ph/download/5674/cagayan/75141/pamplona-executive-summary-2022.pdf",
-   "changes": []
+   "changes": [
+    {
+     "caption": "Total Expenses",
+     "own": "133534894.28",
+     "later": "134899630.65",
+     "difference": "1364736.37",
+     "transfersOnly": true
+    }
+   ]
   },
   {
    "year": 2023,
@@ -2160,19 +2478,29 @@
      "caption": "Total Assets",
      "own": "291469507.38",
      "later": "291558798.30",
-     "difference": "89290.92"
+     "difference": "89290.92",
+     "transfersOnly": false
     },
     {
      "caption": "Total Liabilities",
      "own": "19682270.24",
      "later": "19569891.72",
-     "difference": "-112378.52"
+     "difference": "-112378.52",
+     "transfersOnly": false
     },
     {
      "caption": "Net Assets/Equity",
      "own": "271787237.14",
      "later": "271988906.58",
-     "difference": "201669.44"
+     "difference": "201669.44",
+     "transfersOnly": false
+    },
+    {
+     "caption": "Total Revenue",
+     "own": "231383047.64",
+     "later": "231584717.08",
+     "difference": "201669.44",
+     "transfersOnly": false
     }
    ]
   },
@@ -2329,7 +2657,15 @@
    "equity": "215907406.77",
    "gap": "0.00",
    "report": "https://www.coa.gov.ph/download/5165/cagayan/67869/piat-executive-summary-2021.pdf",
-   "changes": []
+   "changes": [
+    {
+     "caption": "Total Expenses",
+     "own": "124337318.85",
+     "later": "120638108.05",
+     "difference": "-3699210.80",
+     "transfersOnly": false
+    }
+   ]
   },
   {
    "year": 2022,
@@ -2338,7 +2674,15 @@
    "equity": "243503849.30",
    "gap": "0.00",
    "report": "https://www.coa.gov.ph/download/5674/cagayan/74883/piat-executive-summary-2022.pdf",
-   "changes": []
+   "changes": [
+    {
+     "caption": "Total Expenses",
+     "own": "142898365.28",
+     "later": "144080365.28",
+     "difference": "1182000.00",
+     "transfersOnly": true
+    }
+   ]
   },
   {
    "year": 2023,
@@ -2361,13 +2705,15 @@
      "caption": "Total Assets",
      "own": "376184298.61",
      "later": "367773314.73",
-     "difference": "-8410983.88"
+     "difference": "-8410983.88",
+     "transfersOnly": false
     },
     {
      "caption": "Total Liabilities",
      "own": "76338966.99",
      "later": "67927983.11",
-     "difference": "-8410983.88"
+     "difference": "-8410983.88",
+     "transfersOnly": false
     }
    ]
   },
@@ -2434,7 +2780,15 @@
    "equity": "93318186.79",
    "gap": "0.00",
    "report": "https://www.coa.gov.ph/download/326/cagayan/3580/rizal-executive-summary-2019-2.pdf",
-   "changes": []
+   "changes": [
+    {
+     "caption": "Total Expenses",
+     "own": "74474304.38",
+     "later": "71474304.38",
+     "difference": "-3000000.00",
+     "transfersOnly": false
+    }
+   ]
   },
   {
    "year": 2020,
@@ -2479,7 +2833,22 @@
    "equity": "167036159.63",
    "gap": "0.00",
    "report": "https://www.coa.gov.ph/download/8393/cagayan/95296/rizal-executive-summary-2024-4.pdf",
-   "changes": []
+   "changes": [
+    {
+     "caption": "Total Revenue",
+     "own": "128489291.14",
+     "later": "128803462.38",
+     "difference": "314171.24",
+     "transfersOnly": false
+    },
+    {
+     "caption": "Total Expenses",
+     "own": "162027018.04",
+     "later": "131334171.45",
+     "difference": "-30692846.59",
+     "transfersOnly": false
+    }
+   ]
   },
   {
    "year": 2025,
@@ -2508,7 +2877,15 @@
    "equity": "103191432.49",
    "gap": "0.00",
    "report": "https://www.coa.gov.ph/download/2363/cagayan/36216/sanchez-mira-executive-summary-2015.pdf",
-   "changes": []
+   "changes": [
+    {
+     "caption": "Total Expenses",
+     "own": "65588576.68",
+     "later": "65372576.88",
+     "difference": "-215999.80",
+     "transfersOnly": false
+    }
+   ]
   },
   {
    "year": 2016,
@@ -2571,7 +2948,22 @@
    "equity": "439465626.55",
    "gap": "0.00",
    "report": "https://www.coa.gov.ph/download/5674/cagayan/75142/sanchez-mira-executive-summary-2022.pdf",
-   "changes": []
+   "changes": [
+    {
+     "caption": "Total Revenue",
+     "own": "195361038.44",
+     "later": "195244038.44",
+     "difference": "-117000.00",
+     "transfersOnly": true
+    },
+    {
+     "caption": "Total Expenses",
+     "own": "165903883.25",
+     "later": "171279183.95",
+     "difference": "5375300.70",
+     "transfersOnly": true
+    }
+   ]
   },
   {
    "year": 2023,
@@ -2627,7 +3019,15 @@
    "equity": "202803319.56",
    "gap": "0.00",
    "report": "https://www.coa.gov.ph/download/1577/cagayan/22771/santa-ana-executive-summary-2016.pdf",
-   "changes": []
+   "changes": [
+    {
+     "caption": "Total Expenses",
+     "own": "115248703.82",
+     "later": "108357302.42",
+     "difference": "-6891401.40",
+     "transfersOnly": false
+    }
+   ]
   },
   {
    "year": 2017,
@@ -2641,7 +3041,22 @@
      "caption": "Total Liabilities",
      "own": "101988492.69",
      "later": "105332563.12",
-     "difference": "3344070.43"
+     "difference": "3344070.43",
+     "transfersOnly": false
+    },
+    {
+     "caption": "Total Revenue",
+     "own": "161123318.30",
+     "later": "162299070.87",
+     "difference": "1175752.57",
+     "transfersOnly": false
+    },
+    {
+     "caption": "Total Expenses",
+     "own": "122202352.02",
+     "later": "122946321.64",
+     "difference": "743969.62",
+     "transfersOnly": false
     }
    ]
   },
@@ -2670,7 +3085,15 @@
    "equity": "411867356.20",
    "gap": "0.00",
    "report": "https://www.coa.gov.ph/download/2477/cagayan/32038/santa-ana-executive-summary-2020.pdf",
-   "changes": []
+   "changes": [
+    {
+     "caption": "Total Revenue",
+     "own": "232527270.99",
+     "later": "209742462.64",
+     "difference": "-22784808.35",
+     "transfersOnly": false
+    }
+   ]
   },
   {
    "year": 2021,
@@ -2679,7 +3102,22 @@
    "equity": "483161739.47",
    "gap": "0.00",
    "report": "https://www.coa.gov.ph/download/5165/cagayan/68272/sta-ana-executive-summary-2021.pdf",
-   "changes": []
+   "changes": [
+    {
+     "caption": "Total Revenue",
+     "own": "225805950.90",
+     "later": "225907032.33",
+     "difference": "101081.43",
+     "transfersOnly": false
+    },
+    {
+     "caption": "Total Expenses",
+     "own": "190601755.80",
+     "later": "190601586.73",
+     "difference": "-169.07",
+     "transfersOnly": false
+    }
+   ]
   },
   {
    "year": 2022,
@@ -2688,7 +3126,22 @@
    "equity": "554713216.90",
    "gap": "0.00",
    "report": "https://www.coa.gov.ph/download/5674/cagayan/75040/santa-ana-executive-summary-2022.pdf",
-   "changes": []
+   "changes": [
+    {
+     "caption": "Total Revenue",
+     "own": "304238539.70",
+     "later": "305128195.78",
+     "difference": "889656.08",
+     "transfersOnly": true
+    },
+    {
+     "caption": "Total Expenses",
+     "own": "221854405.79",
+     "later": "228497818.86",
+     "difference": "6643413.07",
+     "transfersOnly": false
+    }
+   ]
   },
   {
    "year": 2023,
@@ -2798,7 +3251,15 @@
    "equity": "311537622.15",
    "gap": "0.00",
    "report": "https://www.coa.gov.ph/download/5674/cagayan/75184/sta-praxedes-executive-summary-2022.pdf",
-   "changes": []
+   "changes": [
+    {
+     "caption": "Total Expenses",
+     "own": "75646378.94",
+     "later": "79651958.97",
+     "difference": "4005580.03",
+     "transfersOnly": true
+    }
+   ]
   },
   {
    "year": 2023,
@@ -2821,19 +3282,29 @@
      "caption": "Total Assets",
      "own": "309916874.86",
      "later": "308607112.89",
-     "difference": "-1309761.97"
+     "difference": "-1309761.97",
+     "transfersOnly": false
     },
     {
      "caption": "Total Liabilities",
      "own": "53443099.82",
      "later": "52697882.31",
-     "difference": "-745217.51"
+     "difference": "-745217.51",
+     "transfersOnly": false
     },
     {
      "caption": "Net Assets/Equity",
      "own": "256473775.04",
      "later": "255909230.58",
-     "difference": "-564544.46"
+     "difference": "-564544.46",
+     "transfersOnly": false
+    },
+    {
+     "caption": "Total Revenue",
+     "own": "100013210.05",
+     "later": "101039917.25",
+     "difference": "1026707.20",
+     "transfersOnly": false
     }
    ]
   },
@@ -2873,7 +3344,15 @@
    "equity": "70474222.33",
    "gap": "0.00",
    "report": "https://www.coa.gov.ph/download/1577/cagayan/22773/santa-teresita-executive-summary-2016.pdf",
-   "changes": []
+   "changes": [
+    {
+     "caption": "Total Expenses",
+     "own": "67031539.93",
+     "later": "67018539.93",
+     "difference": "-13000.00",
+     "transfersOnly": true
+    }
+   ]
   },
   {
    "year": 2017,
@@ -2905,19 +3384,22 @@
      "caption": "Total Assets",
      "own": "192393296.24",
      "later": "190827131.57",
-     "difference": "-1566164.67"
+     "difference": "-1566164.67",
+     "transfersOnly": false
     },
     {
      "caption": "Total Liabilities",
      "own": "51005241.83",
      "later": "56402080.95",
-     "difference": "5396839.12"
+     "difference": "5396839.12",
+     "transfersOnly": false
     },
     {
      "caption": "Net Assets/Equity",
      "own": "141388054.41",
      "later": "134425050.62",
-     "difference": "-6963003.79"
+     "difference": "-6963003.79",
+     "transfersOnly": false
     }
    ]
   },
@@ -2998,7 +3480,8 @@
      "caption": "Total Assets",
      "own": "183330058.14",
      "later": "186330058.14",
-     "difference": "3000000.00"
+     "difference": "3000000.00",
+     "transfersOnly": false
     }
    ]
   },
@@ -3018,7 +3501,15 @@
    "equity": "203077285.32",
    "gap": "0.00",
    "report": "https://www.coa.gov.ph/download/1300/cagayan/16171/santo-nino-executive-summary-2017-2.pdf",
-   "changes": []
+   "changes": [
+    {
+     "caption": "Total Revenue",
+     "own": "140411033.17",
+     "later": "140305910.17",
+     "difference": "-105123.00",
+     "transfersOnly": false
+    }
+   ]
   },
   {
    "year": 2018,
@@ -3081,7 +3572,22 @@
    "equity": "649349960.47",
    "gap": "0.00",
    "report": "https://www.coa.gov.ph/download/8393/cagayan/95302/sto-nino-executive-summary-2024-2.pdf",
-   "changes": []
+   "changes": [
+    {
+     "caption": "Total Revenue",
+     "own": "254577873.74",
+     "later": "254556078.94",
+     "difference": "-21794.80",
+     "transfersOnly": false
+    },
+    {
+     "caption": "Total Expenses",
+     "own": "199587749.35",
+     "later": "199565954.55",
+     "difference": "-21794.80",
+     "transfersOnly": false
+    }
+   ]
   },
   {
    "year": 2025,
@@ -3133,19 +3639,22 @@
      "caption": "Total Assets",
      "own": "487601961.51",
      "later": "546555883.49",
-     "difference": "58953921.98"
+     "difference": "58953921.98",
+     "transfersOnly": false
     },
     {
      "caption": "Total Liabilities",
      "own": "153696486.06",
      "later": "209112714.58",
-     "difference": "55416228.52"
+     "difference": "55416228.52",
+     "transfersOnly": false
     },
     {
      "caption": "Net Assets/Equity",
      "own": "487499202.78",
      "later": "337443168.91",
-     "difference": "-150056033.87"
+     "difference": "-150056033.87",
+     "transfersOnly": false
     }
    ]
   },
@@ -3215,13 +3724,15 @@
      "caption": "Total Assets",
      "own": "1159443854.72",
      "later": "1146475237.91",
-     "difference": "-12968616.81"
+     "difference": "-12968616.81",
+     "transfersOnly": false
     },
     {
      "caption": "Total Liabilities",
      "own": "289706710.96",
      "later": "276738094.15",
-     "difference": "-12968616.81"
+     "difference": "-12968616.81",
+     "transfersOnly": false
     }
    ]
   },
@@ -3297,7 +3808,15 @@
    "equity": "522352819.96",
    "gap": "0.00",
    "report": "https://www.coa.gov.ph/download/2477/cagayan/39567/tuao-executive-summary-2020.pdf",
-   "changes": []
+   "changes": [
+    {
+     "caption": "Total Expenses",
+     "own": "192711549.26",
+     "later": "190827008.64",
+     "difference": "-1884540.62",
+     "transfersOnly": false
+    }
+   ]
   },
   {
    "year": 2021,
@@ -3311,13 +3830,15 @@
      "caption": "Total Assets",
      "own": "726167377.87",
      "later": "726465150.41",
-     "difference": "297772.54"
+     "difference": "297772.54",
+     "transfersOnly": false
     },
     {
      "caption": "Net Assets/Equity",
      "own": "630534341.63",
      "later": "630832114.17",
-     "difference": "297772.54"
+     "difference": "297772.54",
+     "transfersOnly": false
     }
    ]
   },
@@ -3346,7 +3867,15 @@
    "equity": "742544919.95",
    "gap": "0.00",
    "report": "https://www.coa.gov.ph/download/8393/cagayan/95303/tuao-executive-summary-2024.pdf",
-   "changes": []
+   "changes": [
+    {
+     "caption": "Total Expenses",
+     "own": "269606127.57",
+     "later": "277751737.57",
+     "difference": "8145610.00",
+     "transfersOnly": true
+    }
+   ]
   },
   {
    "year": 2025,
@@ -3384,7 +3913,15 @@
    "equity": "2096683718.49",
    "gap": "0.00",
    "report": "https://www.coa.gov.ph/download/1575/cagayan/22738/tuguegarao-city-executive-summary-2016.pdf",
-   "changes": []
+   "changes": [
+    {
+     "caption": "Total Expenses",
+     "own": "522806566.73",
+     "later": "522806576.73",
+     "difference": "10.00",
+     "transfersOnly": false
+    }
+   ]
   },
   {
    "year": 2017,

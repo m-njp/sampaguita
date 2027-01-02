@@ -14,6 +14,7 @@ SCHEMA_VERSION = 1
 LOOPBACK = ("127.0.0.1", "localhost")
 FEWEST_REASONING_TOKENS = 2048
 MODES = ("textMode", "visionMode")
+LEAST_ALLOWED = dict(seed=0, maxToolTurns=1, maxSymbolicRepairs=0, toolResultBudgetChars=500, startupTimeoutSeconds=1, requestTimeoutSeconds=1)
 STATEMENTS = {"position": POSITION, "performance": PERFORMANCE}
 STATEMENT_NAMES = {"position": "Statement of Financial Position", "performance": "Statement of Financial Performance"}
 
@@ -30,7 +31,8 @@ class AuditPolicy:
     combinedLines: tuple
     identities: tuple
     crossLinks: tuple
-    outsideAccounts: tuple
+    outsideAccounts: Mapping
+    otherNames: Mapping
     accounts: Mapping
     runtime: Mapping
 
@@ -94,12 +96,26 @@ def _check_lines(profile):
     _require(set(profile["highlightClassMap"].values()) <= set(LABELS), "a highlight names an unknown account")
     _require({section for sections in profile["sections"].values() for section in sections} == set(SECTIONS), "the sections differ from the model")
     outside = profile["outsideAccounts"]
-    _require(len(set(outside)) == len(outside) and not set(outside) & set(LABELS), "an outside account repeats a name")
+    _require(not set(outside) & set(LABELS), "an outside account repeats a name")
+    _require(set(profile["otherNames"]) <= set(LABELS) - {NONE}, "other names belong to an unknown account")
+    _require(all((*outside.values(), *profile["otherNames"].values())), "an account is listed without any other name")
+
+
+def _is_temperature(text):
+    try:
+        value = Decimal(text) if isinstance(text, str) else Decimal("NaN")
+    except InvalidOperation:
+        return False
+    return value.is_finite() and value >= 0
 
 
 def _check_runtime(runtime):
     _require(runtime["host"] in LOOPBACK, "the model may only listen on this computer")
+    for name, least in LEAST_ALLOWED.items():
+        _require(type(runtime[name]) is int and runtime[name] >= least, f"{name} must be a whole number of at least {least}")
+    _require(runtime["reusePromptState"] is False, "an answer may not depend on the questions asked before it")
     for mode in MODES:
+        _require(_is_temperature(runtime[mode]["temperature"]), f"{mode} has a temperature that is no number of at least zero")
         _require(runtime[mode]["reasoningBudgetTokens"] >= FEWEST_REASONING_TOKENS, f"{mode} leaves too few tokens for reasoning")
     text = runtime["textMode"]
     _require(text["deepAuditReasoningBudgetTokens"] >= text["reasoningBudgetTokens"], "a deep audit may not reason less than a quick one")

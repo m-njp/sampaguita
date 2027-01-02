@@ -89,7 +89,7 @@ def settle_place(town, province, known):
         return fitting[0]
     if len(fitting) > 1:
         places = " and ".join(place[0] for place in sameName)
-        raise Unreadable(f"{sameName[0][1]} is in {places}, and this workbook does not say which one it is. Add --province and the name.")
+        raise Unreadable(f"{sameName[0][1]} is in {places}, and the file does not say which one it is. Add --province and the name.")
     return proper(province), proper(town)
 
 
